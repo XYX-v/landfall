@@ -1,0 +1,40 @@
+L2 v6 pocket metrics (pre-registered)
+Train proteins only. Frozen 32 not scored. Research/teaching only.
+
+新指标是事后修订的口径，旧 center-hit 口径下的结论不变（v4：baseline top-3 4/116，A–E 均未过 4Å 质心门槛）。
+产品不得据此宣称“预测口袋位置”，除非预登记采纳规则通过
+（相对随机 bootstrap CI 下界>0 且达到 oracle 的 50%）。
+
+Plan docs/l2-v6-pocket-metric-plan.md
+n_proteins=116 n_ligand_heavies=116
+M1=top-10% contact recall; M2=top-3 cluster Jaccard; M3=center-to-ligand-atom hit @6A top-3
+
+Headline (mean over train proteins)
+- M1 rec_contact  model=0.3525  oracle=0.8333  random=0.1047  fpocket=0.1538
+- M2 jaccard      model=0.1226  oracle=0.7582  random=0.0136  fpocket=0.1541
+- M3 atom-hit     model=0.5862 (68/116)  oracle=0.7500 (87/116)  random=0.2759 (32/116)  fpocket=0.5714
+
+Adoption (all of M1/M2/M3): baseline=FAIL  passed_ids=[]
+Product claim of pocket location: no
+
+M1 extras (baseline): prec_contact=0.3962 frac_ca5=0.1857 frac_ca6=0.2549
+M3 median min-dist A: model=4.9175 oracle=3.1458 random=8.6696
+
+Candidates A-E (and A6/A8/A10)
+- A: M1=0.3525 M2=0.1504 M3=0.5172 (60/116) pass=False M1_ok=False M2_ok=False M3_ok=True
+- B: M1=0.3525 M2=0.0726 M3=0.4397 (51/116) pass=False M1_ok=False M2_ok=False M3_ok=True
+- C: M1=0.2985 M2=0.0958 M3=0.5431 (63/116) pass=False M1_ok=False M2_ok=False M3_ok=True
+- D: M1=0.3415 M2=0.1237 M3=0.5948 (69/116) pass=False M1_ok=False M2_ok=False M3_ok=True
+- E: M1=0.2985 M2=0.1003 M3=0.1983 (23/116) pass=False M1_ok=False M2_ok=False M3_ok=False
+- A6: M1=0.3525 M2=0.1438 M3=0.5948 (69/116) pass=False M1_ok=False M2_ok=False M3_ok=True
+- A8: M1=0.3525 M2=0.1554 M3=0.4483 (52/116) pass=False M1_ok=False M2_ok=False M3_ok=True
+- A10: M1=0.3525 M2=0.1734 M3=0.4138 (48/116) pass=False M1_ok=False M2_ok=False M3_ok=True
+
+External tools (cache only; not features)
+- fpocket n=7 M1=0.1538 M2=0.1541 M3=0.5714
+  landfall_on_same M1=0.2939 M2=0.1189 M3=0.8571
+- P2Rank n=7 M1=0.2152 M2=0.1410 M3=0.8571
+  landfall_on_same M1=0.2939 M2=0.1189 M3=0.8571
+
+Old 4A centroid center-hit is not reported as a gate here. See results/l2_v4_gate.json.
+Research/teaching only. Not a clinical conclusion.

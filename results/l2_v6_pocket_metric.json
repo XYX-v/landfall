@@ -1,0 +1,893 @@
+{
+  "retrieved_at": "2026-12-01T17:56:37+00:00",
+  "git_commit": "5cc69ab12211ef4fc869b26ca0bd571d0ef954f0",
+  "plan": "docs/l2-v6-pocket-metric-plan.md",
+  "status": "ok",
+  "metric_revision": true,
+  "old_center_hit_unchanged": true,
+  "product_may_claim_pocket_location": false,
+  "official_test_used": false,
+  "model_version_unchanged": "l2-evo-0.1",
+  "n": 31486,
+  "n_proteins": 116,
+  "n_pos": 3597,
+  "skipped_frozen_label_rows": 32,
+  "n_with_ligand_heavies": 116,
+  "protocol": {
+    "M1": "top-10% residue contact recall vs true binding residues; also prec and CA-to-ligand-atom 5/6A",
+    "M2": "top-3 cluster residue Jaccard vs true binding residues",
+    "M3": "top-3 pocket center within 6.0 A of any mapped ligand heavy atom",
+    "not": "not 4A centroid center-hit; not DCA-4A product claim",
+    "top_frac": 0.1,
+    "adoption": {
+      "vs_random_bootstrap_ci_lo_positive": true,
+      "oracle_frac": 0.5,
+      "all_of": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "seed": 20261201,
+      "n_boot": 200
+    }
+  },
+  "note": "新指标是事后修订的口径，旧 center-hit 口径下的结论不变（v4：baseline top-3 4/116，A–E 均未过 4Å 质心门槛）。 Train proteins only. Frozen 32 not scored. fpocket/P2Rank are not features. Research/teaching only.",
+  "oracle": {
+    "id": "oracle",
+    "role": "upper_bound",
+    "summary": {
+      "n_proteins": 116,
+      "M1_mean_rec_contact": 0.8332781831717443,
+      "M1_mean_prec_contact": 0.8762550988458522,
+      "M1_mean_frac_ca5": 0.30805617224452614,
+      "M1_mean_frac_ca6": 0.43350665008086325,
+      "M2_mean_jaccard": 0.7582458918392742,
+      "M3_hit": {
+        "n": 116,
+        "n_hit": 87,
+        "rate": 0.75
+      },
+      "M3_median_min_dist": 3.1457509916453343
+    },
+    "adoption": null
+  },
+  "random": {
+    "id": "random",
+    "role": "shuffled_v3_oof",
+    "summary": {
+      "n_proteins": 116,
+      "M1_mean_rec_contact": 0.10471644922376559,
+      "M1_mean_prec_contact": 0.122746990018734,
+      "M1_mean_frac_ca5": 0.07415205058405809,
+      "M1_mean_frac_ca6": 0.10834362796364141,
+      "M2_mean_jaccard": 0.013595147083539984,
+      "M3_hit": {
+        "n": 116,
+        "n_hit": 32,
+        "rate": 0.27586206896551724
+      },
+      "M3_median_min_dist": 8.66962249811576
+    },
+    "adoption": null
+  },
+  "baseline": {
+    "id": "baseline",
+    "role": "landfall_v3best_cluster",
+    "summary": {
+      "n_proteins": 116,
+      "M1_mean_rec_contact": 0.3525380940237238,
+      "M1_mean_prec_contact": 0.3961524226802287,
+      "M1_mean_frac_ca5": 0.1856552753632102,
+      "M1_mean_frac_ca6": 0.2548928013286656,
+      "M2_mean_jaccard": 0.12260633113612861,
+      "M3_hit": {
+        "n": 116,
+        "n_hit": 68,
+        "rate": 0.5862068965517241
+      },
+      "M3_median_min_dist": 4.917463187708417
+    },
+    "adoption": {
+      "M1": {
+        "vs_random_ci_lo_positive": true,
+        "vs_oracle_frac": false,
+        "oracle_frac_required": 0.5,
+        "model": 0.3525380940237238,
+        "random": 0.10471644922376559,
+        "oracle": 0.8332781831717443,
+        "passed": false,
+        "paired_vs_random": {
+          "n": 116,
+          "base": 0.10471644922376559,
+          "new": 0.35253809402372377,
+          "delta": 0.24782164479995816,
+          "delta_ci": [
+            0.21650818637518127,
+            0.27519708480446303
+          ],
+          "n_boot": 200
+        }
+      },
+      "M2": {
+        "vs_random_ci_lo_positive": true,
+        "vs_oracle_frac": false,
+        "oracle_frac_required": 0.5,
+        "model": 0.12260633113612861,
+        "random": 0.013595147083539984,
+        "oracle": 0.7582458918392742,
+        "passed": false,
+        "paired_vs_random": {
+          "n": 116,
+          "base": 0.013595147083539986,
+          "new": 0.12260633113612861,
+          "delta": 0.10901118405258862,
+          "delta_ci": [
+            0.09313912652368377,
+            0.12876440109507006
+          ],
+          "n_boot": 200
+        }
+      },
+      "M3": {
+        "vs_random_ci_lo_positive": true,
+        "vs_oracle_frac": true,
+        "oracle_frac_required": 0.5,
+        "model": 0.5862068965517241,
+        "random": 0.27586206896551724,
+        "oracle": 0.75,
+        "passed": true,
+        "paired_vs_random": {
+          "n": 116,
+          "base": 0.27586206896551724,
+          "new": 0.5862068965517241,
+          "delta": 0.31034482758620685,
+          "delta_ci": [
+            0.20689655172413796,
+            0.43103448275862066
+          ],
+          "n_boot": 200
+        }
+      },
+      "passed_all": false
+    },
+    "passed": false
+  },
+  "candidates": [
+    {
+      "id": "A",
+      "role": "v4_candidate",
+      "summary": {
+        "n_proteins": 116,
+        "M1_mean_rec_contact": 0.3525380940237238,
+        "M1_mean_prec_contact": 0.3961524226802287,
+        "M1_mean_frac_ca5": 0.1856552753632102,
+        "M1_mean_frac_ca6": 0.2548928013286656,
+        "M2_mean_jaccard": 0.15044007991637773,
+        "M3_hit": {
+          "n": 116,
+          "n_hit": 60,
+          "rate": 0.5172413793103449
+        },
+        "M3_median_min_dist": 5.8321623608818784
+      },
+      "adoption": {
+        "M1": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": false,
+          "oracle_frac_required": 0.5,
+          "model": 0.3525380940237238,
+          "random": 0.10471644922376559,
+          "oracle": 0.8332781831717443,
+          "passed": false,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.10471644922376559,
+            "new": 0.35253809402372377,
+            "delta": 0.24782164479995816,
+            "delta_ci": [
+              0.21650818637518127,
+              0.27519708480446303
+            ],
+            "n_boot": 200
+          }
+        },
+        "M2": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": false,
+          "oracle_frac_required": 0.5,
+          "model": 0.15044007991637773,
+          "random": 0.013595147083539984,
+          "oracle": 0.7582458918392742,
+          "passed": false,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.013595147083539986,
+            "new": 0.15044007991637776,
+            "delta": 0.13684493283283777,
+            "delta_ci": [
+              0.12095596278990729,
+              0.1520967949869473
+            ],
+            "n_boot": 200
+          }
+        },
+        "M3": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": true,
+          "oracle_frac_required": 0.5,
+          "model": 0.5172413793103449,
+          "random": 0.27586206896551724,
+          "oracle": 0.75,
+          "passed": true,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.27586206896551724,
+            "new": 0.5172413793103449,
+            "delta": 0.24137931034482762,
+            "delta_ci": [
+              0.14655172413793105,
+              0.33642241379310356
+            ],
+            "n_boot": 200
+          }
+        },
+        "passed_all": false
+      },
+      "passed": false
+    },
+    {
+      "id": "B",
+      "role": "v4_candidate",
+      "summary": {
+        "n_proteins": 116,
+        "M1_mean_rec_contact": 0.3525380940237238,
+        "M1_mean_prec_contact": 0.3961524226802287,
+        "M1_mean_frac_ca5": 0.1856552753632102,
+        "M1_mean_frac_ca6": 0.2548928013286656,
+        "M2_mean_jaccard": 0.07257885940026364,
+        "M3_hit": {
+          "n": 116,
+          "n_hit": 51,
+          "rate": 0.4396551724137931
+        },
+        "M3_median_min_dist": 6.5419488780866075
+      },
+      "adoption": {
+        "M1": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": false,
+          "oracle_frac_required": 0.5,
+          "model": 0.3525380940237238,
+          "random": 0.10471644922376559,
+          "oracle": 0.8332781831717443,
+          "passed": false,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.10471644922376559,
+            "new": 0.35253809402372377,
+            "delta": 0.24782164479995816,
+            "delta_ci": [
+              0.21650818637518127,
+              0.27519708480446303
+            ],
+            "n_boot": 200
+          }
+        },
+        "M2": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": false,
+          "oracle_frac_required": 0.5,
+          "model": 0.07257885940026364,
+          "random": 0.013595147083539984,
+          "oracle": 0.7582458918392742,
+          "passed": false,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.013595147083539986,
+            "new": 0.07257885940026364,
+            "delta": 0.058983712316723655,
+            "delta_ci": [
+              0.04224778335645904,
+              0.0724958404251047
+            ],
+            "n_boot": 200
+          }
+        },
+        "M3": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": true,
+          "oracle_frac_required": 0.5,
+          "model": 0.4396551724137931,
+          "random": 0.27586206896551724,
+          "oracle": 0.75,
+          "passed": true,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.27586206896551724,
+            "new": 0.4396551724137931,
+            "delta": 0.16379310344827586,
+            "delta_ci": [
+              0.060344827586206906,
+              0.26745689655172417
+            ],
+            "n_boot": 200
+          }
+        },
+        "passed_all": false
+      },
+      "passed": false
+    },
+    {
+      "id": "C",
+      "role": "v4_candidate",
+      "summary": {
+        "n_proteins": 116,
+        "M1_mean_rec_contact": 0.29853650873014476,
+        "M1_mean_prec_contact": 0.33635327773338336,
+        "M1_mean_frac_ca5": 0.1647717279482974,
+        "M1_mean_frac_ca6": 0.2269226716698511,
+        "M2_mean_jaccard": 0.09584970681257768,
+        "M3_hit": {
+          "n": 116,
+          "n_hit": 63,
+          "rate": 0.5431034482758621
+        },
+        "M3_median_min_dist": 5.500012572603043
+      },
+      "adoption": {
+        "M1": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": false,
+          "oracle_frac_required": 0.5,
+          "model": 0.29853650873014476,
+          "random": 0.10471644922376559,
+          "oracle": 0.8332781831717443,
+          "passed": false,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.10471644922376559,
+            "new": 0.29853650873014476,
+            "delta": 0.19382005950637915,
+            "delta_ci": [
+              0.16262009618576054,
+              0.2177581020253729
+            ],
+            "n_boot": 200
+          }
+        },
+        "M2": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": false,
+          "oracle_frac_required": 0.5,
+          "model": 0.09584970681257768,
+          "random": 0.013595147083539984,
+          "oracle": 0.7582458918392742,
+          "passed": false,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.013595147083539986,
+            "new": 0.09584970681257766,
+            "delta": 0.08225455972903768,
+            "delta_ci": [
+              0.06740160278711861,
+              0.09792532026737705
+            ],
+            "n_boot": 200
+          }
+        },
+        "M3": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": true,
+          "oracle_frac_required": 0.5,
+          "model": 0.5431034482758621,
+          "random": 0.27586206896551724,
+          "oracle": 0.75,
+          "passed": true,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.27586206896551724,
+            "new": 0.5431034482758621,
+            "delta": 0.26724137931034486,
+            "delta_ci": [
+              0.16379310344827586,
+              0.38814655172413803
+            ],
+            "n_boot": 200
+          }
+        },
+        "passed_all": false
+      },
+      "passed": false
+    },
+    {
+      "id": "D",
+      "role": "v4_candidate",
+      "summary": {
+        "n_proteins": 116,
+        "M1_mean_rec_contact": 0.3415103777851598,
+        "M1_mean_prec_contact": 0.38417389522690515,
+        "M1_mean_frac_ca5": 0.1900798392022119,
+        "M1_mean_frac_ca6": 0.2573964154318919,
+        "M2_mean_jaccard": 0.12373494674435424,
+        "M3_hit": {
+          "n": 116,
+          "n_hit": 69,
+          "rate": 0.5948275862068966
+        },
+        "M3_median_min_dist": 4.907443585302577
+      },
+      "adoption": {
+        "M1": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": false,
+          "oracle_frac_required": 0.5,
+          "model": 0.3415103777851598,
+          "random": 0.10471644922376559,
+          "oracle": 0.8332781831717443,
+          "passed": false,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.10471644922376559,
+            "new": 0.3415103777851598,
+            "delta": 0.2367939285613942,
+            "delta_ci": [
+              0.2067094622828235,
+              0.26487483166041026
+            ],
+            "n_boot": 200
+          }
+        },
+        "M2": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": false,
+          "oracle_frac_required": 0.5,
+          "model": 0.12373494674435424,
+          "random": 0.013595147083539984,
+          "oracle": 0.7582458918392742,
+          "passed": false,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.013595147083539986,
+            "new": 0.12373494674435423,
+            "delta": 0.11013979966081425,
+            "delta_ci": [
+              0.09080430736806339,
+              0.13075090216787397
+            ],
+            "n_boot": 200
+          }
+        },
+        "M3": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": true,
+          "oracle_frac_required": 0.5,
+          "model": 0.5948275862068966,
+          "random": 0.27586206896551724,
+          "oracle": 0.75,
+          "passed": true,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.27586206896551724,
+            "new": 0.5948275862068966,
+            "delta": 0.31896551724137934,
+            "delta_ci": [
+              0.21530172413793103,
+              0.4398706896551725
+            ],
+            "n_boot": 200
+          }
+        },
+        "passed_all": false
+      },
+      "passed": false
+    },
+    {
+      "id": "E",
+      "role": "v4_candidate",
+      "summary": {
+        "n_proteins": 116,
+        "M1_mean_rec_contact": 0.29853650873014476,
+        "M1_mean_prec_contact": 0.33635327773338336,
+        "M1_mean_frac_ca5": 0.1647717279482974,
+        "M1_mean_frac_ca6": 0.2269226716698511,
+        "M2_mean_jaccard": 0.10026488952053093,
+        "M3_hit": {
+          "n": 116,
+          "n_hit": 23,
+          "rate": 0.19827586206896552
+        },
+        "M3_median_min_dist": 8.785018216868865
+      },
+      "adoption": {
+        "M1": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": false,
+          "oracle_frac_required": 0.5,
+          "model": 0.29853650873014476,
+          "random": 0.10471644922376559,
+          "oracle": 0.8332781831717443,
+          "passed": false,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.10471644922376559,
+            "new": 0.29853650873014476,
+            "delta": 0.19382005950637915,
+            "delta_ci": [
+              0.16262009618576054,
+              0.2177581020253729
+            ],
+            "n_boot": 200
+          }
+        },
+        "M2": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": false,
+          "oracle_frac_required": 0.5,
+          "model": 0.10026488952053093,
+          "random": 0.013595147083539984,
+          "oracle": 0.7582458918392742,
+          "passed": false,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.013595147083539986,
+            "new": 0.10026488952053095,
+            "delta": 0.08666974243699097,
+            "delta_ci": [
+              0.07125811778528454,
+              0.09950941564814061
+            ],
+            "n_boot": 200
+          }
+        },
+        "M3": {
+          "vs_random_ci_lo_positive": false,
+          "vs_oracle_frac": false,
+          "oracle_frac_required": 0.5,
+          "model": 0.19827586206896552,
+          "random": 0.27586206896551724,
+          "oracle": 0.75,
+          "passed": false,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.27586206896551724,
+            "new": 0.19827586206896552,
+            "delta": -0.07758620689655171,
+            "delta_ci": [
+              -0.16400862068965516,
+              0.017456896551724194
+            ],
+            "n_boot": 200
+          }
+        },
+        "passed_all": false
+      },
+      "passed": false
+    },
+    {
+      "id": "A6",
+      "role": "v4_candidate",
+      "summary": {
+        "n_proteins": 116,
+        "M1_mean_rec_contact": 0.3525380940237238,
+        "M1_mean_prec_contact": 0.3961524226802287,
+        "M1_mean_frac_ca5": 0.1856552753632102,
+        "M1_mean_frac_ca6": 0.2548928013286656,
+        "M2_mean_jaccard": 0.14384951688636907,
+        "M3_hit": {
+          "n": 116,
+          "n_hit": 69,
+          "rate": 0.5948275862068966
+        },
+        "M3_median_min_dist": 5.216758854151231
+      },
+      "adoption": {
+        "M1": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": false,
+          "oracle_frac_required": 0.5,
+          "model": 0.3525380940237238,
+          "random": 0.10471644922376559,
+          "oracle": 0.8332781831717443,
+          "passed": false,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.10471644922376559,
+            "new": 0.35253809402372377,
+            "delta": 0.24782164479995816,
+            "delta_ci": [
+              0.21650818637518127,
+              0.27519708480446303
+            ],
+            "n_boot": 200
+          }
+        },
+        "M2": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": false,
+          "oracle_frac_required": 0.5,
+          "model": 0.14384951688636907,
+          "random": 0.013595147083539984,
+          "oracle": 0.7582458918392742,
+          "passed": false,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.013595147083539986,
+            "new": 0.1438495168863691,
+            "delta": 0.13025436980282912,
+            "delta_ci": [
+              0.11512882019055654,
+              0.14285016069198378
+            ],
+            "n_boot": 200
+          }
+        },
+        "M3": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": true,
+          "oracle_frac_required": 0.5,
+          "model": 0.5948275862068966,
+          "random": 0.27586206896551724,
+          "oracle": 0.75,
+          "passed": true,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.27586206896551724,
+            "new": 0.5948275862068966,
+            "delta": 0.31896551724137934,
+            "delta_ci": [
+              0.21530172413793097,
+              0.42262931034482765
+            ],
+            "n_boot": 200
+          }
+        },
+        "passed_all": false
+      },
+      "passed": false
+    },
+    {
+      "id": "A8",
+      "role": "v4_candidate",
+      "summary": {
+        "n_proteins": 116,
+        "M1_mean_rec_contact": 0.3525380940237238,
+        "M1_mean_prec_contact": 0.3961524226802287,
+        "M1_mean_frac_ca5": 0.1856552753632102,
+        "M1_mean_frac_ca6": 0.2548928013286656,
+        "M2_mean_jaccard": 0.1554179026042198,
+        "M3_hit": {
+          "n": 116,
+          "n_hit": 52,
+          "rate": 0.4482758620689655
+        },
+        "M3_median_min_dist": 6.207418801161254
+      },
+      "adoption": {
+        "M1": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": false,
+          "oracle_frac_required": 0.5,
+          "model": 0.3525380940237238,
+          "random": 0.10471644922376559,
+          "oracle": 0.8332781831717443,
+          "passed": false,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.10471644922376559,
+            "new": 0.35253809402372377,
+            "delta": 0.24782164479995816,
+            "delta_ci": [
+              0.21650818637518127,
+              0.27519708480446303
+            ],
+            "n_boot": 200
+          }
+        },
+        "M2": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": false,
+          "oracle_frac_required": 0.5,
+          "model": 0.1554179026042198,
+          "random": 0.013595147083539984,
+          "oracle": 0.7582458918392742,
+          "passed": false,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.013595147083539986,
+            "new": 0.15541790260421978,
+            "delta": 0.1418227555206798,
+            "delta_ci": [
+              0.1254118684602246,
+              0.15928432277043802
+            ],
+            "n_boot": 200
+          }
+        },
+        "M3": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": true,
+          "oracle_frac_required": 0.5,
+          "model": 0.4482758620689655,
+          "random": 0.27586206896551724,
+          "oracle": 0.75,
+          "passed": true,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.27586206896551724,
+            "new": 0.4482758620689655,
+            "delta": 0.1724137931034483,
+            "delta_ci": [
+              0.06896551724137928,
+              0.2844827586206896
+            ],
+            "n_boot": 200
+          }
+        },
+        "passed_all": false
+      },
+      "passed": false
+    },
+    {
+      "id": "A10",
+      "role": "v4_candidate",
+      "summary": {
+        "n_proteins": 116,
+        "M1_mean_rec_contact": 0.3525380940237238,
+        "M1_mean_prec_contact": 0.3961524226802287,
+        "M1_mean_frac_ca5": 0.1856552753632102,
+        "M1_mean_frac_ca6": 0.2548928013286656,
+        "M2_mean_jaccard": 0.1733799341295991,
+        "M3_hit": {
+          "n": 116,
+          "n_hit": 48,
+          "rate": 0.41379310344827586
+        },
+        "M3_median_min_dist": 7.053314072484795
+      },
+      "adoption": {
+        "M1": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": false,
+          "oracle_frac_required": 0.5,
+          "model": 0.3525380940237238,
+          "random": 0.10471644922376559,
+          "oracle": 0.8332781831717443,
+          "passed": false,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.10471644922376559,
+            "new": 0.35253809402372377,
+            "delta": 0.24782164479995816,
+            "delta_ci": [
+              0.21650818637518127,
+              0.27519708480446303
+            ],
+            "n_boot": 200
+          }
+        },
+        "M2": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": false,
+          "oracle_frac_required": 0.5,
+          "model": 0.1733799341295991,
+          "random": 0.013595147083539984,
+          "oracle": 0.7582458918392742,
+          "passed": false,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.013595147083539986,
+            "new": 0.17337993412959915,
+            "delta": 0.15978478704605917,
+            "delta_ci": [
+              0.14137050727358752,
+              0.17602227475256693
+            ],
+            "n_boot": 200
+          }
+        },
+        "M3": {
+          "vs_random_ci_lo_positive": true,
+          "vs_oracle_frac": true,
+          "oracle_frac_required": 0.5,
+          "model": 0.41379310344827586,
+          "random": 0.27586206896551724,
+          "oracle": 0.75,
+          "passed": true,
+          "paired_vs_random": {
+            "n": 116,
+            "base": 0.27586206896551724,
+            "new": 0.41379310344827586,
+            "delta": 0.13793103448275862,
+            "delta_ci": [
+              0.04288793103448274,
+              0.2502155172413793
+            ],
+            "n_boot": 200
+          }
+        },
+        "passed_all": false
+      },
+      "passed": false
+    }
+  ],
+  "any_passed": false,
+  "passed_ids": [],
+  "external_fpocket": {
+    "role": "external_baseline",
+    "n_proteins_with_cache": 7,
+    "summary": {
+      "n_proteins": 7,
+      "M1_mean_rec_contact": 0.15376959630264336,
+      "M1_mean_prec_contact": 0.2602769062596896,
+      "M1_mean_frac_ca5": 0.22797073801377962,
+      "M1_mean_frac_ca6": 0.29200498210541254,
+      "M2_mean_jaccard": 0.15413271476236673,
+      "M3_hit": {
+        "n": 7,
+        "n_hit": 4,
+        "rate": 0.5714285714285714
+      },
+      "M3_median_min_dist": 4.0383098926086864
+    },
+    "landfall_baseline_on_same": {
+      "n_proteins": 7,
+      "M1_mean_rec_contact": 0.2939174357796794,
+      "M1_mean_prec_contact": 0.4333953797278762,
+      "M1_mean_frac_ca5": 0.29178179245431757,
+      "M1_mean_frac_ca6": 0.38310988091296555,
+      "M2_mean_jaccard": 0.1189058240921462,
+      "M3_hit": {
+        "n": 7,
+        "n_hit": 6,
+        "rate": 0.8571428571428571
+      },
+      "M3_median_min_dist": 3.6216041137836505
+    }
+  },
+  "external_p2rank": {
+    "role": "external_baseline",
+    "n_proteins_with_cache": 7,
+    "summary": {
+      "n_proteins": 7,
+      "M1_mean_rec_contact": 0.21524677542911627,
+      "M1_mean_prec_contact": 0.30289555315559624,
+      "M1_mean_frac_ca5": 0.2492869098859056,
+      "M1_mean_frac_ca6": 0.31729750999837086,
+      "M2_mean_jaccard": 0.1409774594374024,
+      "M3_hit": {
+        "n": 7,
+        "n_hit": 6,
+        "rate": 0.8571428571428571
+      },
+      "M3_median_min_dist": 1.178538556370711
+    },
+    "landfall_baseline_on_same": {
+      "n_proteins": 7,
+      "M1_mean_rec_contact": 0.2939174357796794,
+      "M1_mean_prec_contact": 0.4333953797278762,
+      "M1_mean_frac_ca5": 0.29178179245431757,
+      "M1_mean_frac_ca6": 0.38310988091296555,
+      "M2_mean_jaccard": 0.1189058240921462,
+      "M3_hit": {
+        "n": 7,
+        "n_hit": 6,
+        "rate": 0.8571428571428571
+      },
+      "M3_median_min_dist": 3.6216041137836505
+    }
+  },
+  "fold_info": [
+    {
+      "fold": 0,
+      "A_bandwidth": 6.0
+    },
+    {
+      "fold": 1,
+      "A_bandwidth": 10.0
+    },
+    {
+      "fold": 2,
+      "A_bandwidth": 6.0
+    }
+  ]
+}
