@@ -115,3 +115,25 @@ L1 本轮候选的训练折决定树（写在评分之前）：
 诚实标注：只评分一次，结果好坏都报告。这是同一 32 个蛋白的第 4 次打分（`l2-small-0.4`、`l2-small-0.5`（未采用）、`l2-evo-0.1` 各一次）。L2 冻结 32 蛋白使用计数 3→4。`frozen_test_use_count` = 4。ESM 预训练库可能含测试蛋白同源序列，须披露。fpocket / P2Rank 是外部基线，不是 Landfall 特征，也不是「Landfall 预测口袋」。口袋中心命中仍是 `l2-small-0.4` 的 0/32，本次不评。
 
 预登记写入时间：`2026-12-02T01:23:28+08:00`。该时间戳写入之后才打分。
+
+## L2 v5 冻结测试预登记
+
+本节在看到本次冻结测试数字之前写入。训练折门槛已通过，见 `results/l2_v5_gate.json`：116 个训练蛋白，基线 `spatial+rankz+embed32+pocket2s` AUPRC 0.328583；全部组合中训练折 Δ 最大者为 `C`（AUPRC 0.427818，Δ +0.099235，配对 bootstrap 95% CI 0.090727–0.106297，n_boot=200，种子 `20261201`，`passed: true`）。该候选依赖（多种子 MLP + 基线 GBDT 等权平均；ESM 全维隐藏、表格特征、口袋二阶段）均可在测试蛋白上按与训练一致的流程构造；若某依赖当时无法得到，则改用其余组合中 Δ 最大且依赖可得到者。因此允许对冻结 32 评一次。
+
+候选：
+
+- id = `l2_v5_gate.json` 中 `best_id`（当前为 `C`）。
+- 训练集 = 全部训练蛋白（与门槛同一批：`ok`、有 AF、残基 ≥60、阳性 ≥8、且 `symbol`/`uniprot` 不在冻结 32）。
+- 特征 = v3 最佳去掉 ESM PCA32（改由全维/PCA64/PCA128 嵌入替代，训练折已选 `full`）+ 折内嵌套口袋二阶段对应的全训练拟合口袋二阶段 + 表格特征；C = A 的折内结构 × 多种子（seed 20261201/02/03）等权平均，再与基线 GBDT（`l2-evo-0.2` / v3 最佳）等权平均。与 `pipeline/l2_v5_gate.py` / `src/landfall/l2_v5_features.py` 一致。
+- 超参：只用训练折已选定的（C：`embed=full`，`hidden=128`，`dropout=0.1`，`lr=0.001`；MLP 种子固定 20261201/02/03，不得因结果换种子）。不在测试上搜超参。
+- 测试蛋白 ESM 嵌入与邻域特征走与训练同一管线；缺失保持 NaN，不填 0。PCA / 归一化只在训练数据上拟合，再变换测试。
+- 口袋二阶段：第一阶段在全部训练蛋白上拟合后给测试打分再聚类。
+- 测试残基与标签取法参照 `pipeline/eval_l2_frozen32.py`（`results/models/l2/metrics.json` 的 `test_symbols` + `results/l2_labels.json`）。
+- 写入 `results/models/l2-evo-0.3/` 与 `results/l2_v5_test.json`。不覆盖 `results/models/l2/`、`results/models/l2-evo-0.1/`、`results/models/l2-evo-0.2/` 或其他官方 `metrics.json`。不改网站/演示数据。
+
+采用准则（写在打分之前）：测试 AUPRC ≥ `l2-evo-0.2` 冻结测试 AUPRC 0.3297 + 0.01，且相对 `l2-evo-0.2` 同批测试行的配对 bootstrap 95% CI 下界 > 0（n_boot=200，种子 `20261201`）。AUROC 对照为 `l2-evo-0.2` 的 0.7563。fpocket 外部基线 AUPRC 0.360 只作对照，不进特征，不是采纳门槛。不满足则不采用，产品仍为 `l2-evo-0.2`。不得改判据重跑。
+
+诚实标注：只评分一次，结果好坏都报告。这是同一 32 个蛋白的第 5 次打分（`l2-small-0.4`、`l2-small-0.5`（未采用）、`l2-evo-0.1`、`l2-evo-0.2` 各一次）。L2 冻结 32 蛋白使用计数 4→5。`frozen_test_use_count` = 5。ESM 预训练库可能含测试蛋白同源序列，须披露。MLP 种子固定且不得因结果换种子。fpocket / P2Rank 是外部基线，不是 Landfall 特征，也不是「Landfall 预测口袋」。口袋中心命中仍是 `l2-small-0.4` 的 0/32，本次不评。
+
+预登记写入时间：`2026-12-02T02:04:55+08:00`。该时间戳写入之后才打分。
+
