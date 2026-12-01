@@ -1,0 +1,62 @@
+{
+  "retrieved_at": "2026-12-01T18:22:57+00:00",
+  "git_commit": "3ab1af9a1d5b4bb048f0f69179ce0b7e771ce9e4",
+  "official_test_used": false,
+  "n_proteins": 119,
+  "n_acc_with_positions": 118,
+  "n_positions": 9707,
+  "esm_150": {
+    "status": "ok",
+    "model": "facebook/esm2_t30_150M_UR50D",
+    "device": "cuda",
+    "n_reused": 119,
+    "n_pending": 0,
+    "n_written": 0,
+    "errors": []
+  },
+  "esm_1v": {
+    "status": "skipped",
+    "model": "facebook/esm1v_t33_650M_UR90S_1",
+    "device": "cuda",
+    "n_reused": 0,
+    "n_pending": 119,
+    "n_written": 0,
+    "errors": [
+      {
+        "model": "facebook/esm1v_t33_650M_UR90S_1",
+        "error": "TypeError: expected str, bytes or os.PathLike object, not NoneType"
+      }
+    ],
+    "reason": "ESM-1v not local; 650M download is not small, skipped"
+  },
+  "esm_mm": {
+    "status": "ok",
+    "model": "facebook/esm2_t33_650M_UR50D",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "n_reused": 6,
+    "n_pending": 112,
+    "n_written": 112,
+    "n_skipped": 1,
+    "skipped": [
+      {
+        "uniprot": "P04062",
+        "reason": "no_l1_positions"
+      }
+    ],
+    "errors": [],
+    "batch_size": 8
+  },
+  "esm_hidden": {
+    "status": "ok",
+    "model": "facebook/esm2_t33_650M_UR50D",
+    "device": "cuda",
+    "n_requested": 119,
+    "n_reused": 47,
+    "n_pending": 72,
+    "n_written": 72,
+    "n_skipped": 0,
+    "errors": []
+  },
+  "note": "L1 proteins only. Test labels unused. AlphaMissense is not a feature. ESM pretraining may include homologs of test proteins. Did not overwrite data/cache/esm/."
+}

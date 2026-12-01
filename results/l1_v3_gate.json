@@ -1,0 +1,393 @@
+{
+  "retrieved_at": "2026-12-01T18:37:39+00:00",
+  "git_commit": "3ab1af9a1d5b4bb048f0f69179ce0b7e771ce9e4",
+  "preregistered_in": "docs/l1-v3-plan.md",
+  "status": "gate_fail",
+  "official_test_used": false,
+  "star1_used": false,
+  "frozen_test_use_count_if_scored": 4,
+  "n_train": 9227,
+  "n_test_rows_coverage_only": 3318,
+  "baseline": "l1-evo-0.1",
+  "without_new": {
+    "n": 9227,
+    "n_pos": 6816,
+    "n_neg": 2411,
+    "auroc": 0.9549080481089218,
+    "auprc": 0.9809296227692058
+  },
+  "gbdt_grid": [
+    {
+      "max_depth": 2,
+      "learning_rate": 0.08,
+      "max_iter": 80
+    },
+    {
+      "max_depth": 3,
+      "learning_rate": 0.08,
+      "max_iter": 120
+    },
+    {
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "max_iter": 160
+    },
+    {
+      "max_depth": 4,
+      "learning_rate": 0.08,
+      "max_iter": 160
+    }
+  ],
+  "n_embed_ok_train": 9227,
+  "coverage_train": {
+    "esm_150": {
+      "n": 9227,
+      "n_present": 9227,
+      "frac": 1.0
+    },
+    "esm_ens": {
+      "n": 9227,
+      "n_present": 9227,
+      "frac": 1.0
+    },
+    "esm_1v": {
+      "n": 9227,
+      "n_present": 0,
+      "frac": 0.0
+    },
+    "esm_mm": {
+      "n": 9227,
+      "n_present": 9227,
+      "frac": 1.0
+    },
+    "esm_mutspec": {
+      "n": 9227,
+      "n_present": 9227,
+      "frac": 1.0
+    },
+    "cons_nb8": {
+      "n": 9227,
+      "n_present": 9227,
+      "frac": 1.0
+    },
+    "esm_llr_nb8": {
+      "n": 9227,
+      "n_present": 9227,
+      "frac": 1.0
+    },
+    "esm": {
+      "n": 9227,
+      "n_present": 9227,
+      "frac": 1.0
+    },
+    "msa": {
+      "n": 9227,
+      "n_present": 9225,
+      "frac": 0.9997832448249702
+    }
+  },
+  "coverage_test": {
+    "esm_150": {
+      "n": 3318,
+      "n_present": 3318,
+      "frac": 1.0
+    },
+    "esm_ens": {
+      "n": 3318,
+      "n_present": 3318,
+      "frac": 1.0
+    },
+    "esm_1v": {
+      "n": 3318,
+      "n_present": 0,
+      "frac": 0.0
+    },
+    "esm_mm": {
+      "n": 3318,
+      "n_present": 3318,
+      "frac": 1.0
+    },
+    "esm_mutspec": {
+      "n": 3318,
+      "n_present": 3318,
+      "frac": 1.0
+    },
+    "cons_nb8": {
+      "n": 3318,
+      "n_present": 3318,
+      "frac": 1.0
+    },
+    "esm_llr_nb8": {
+      "n": 3318,
+      "n_present": 3318,
+      "frac": 1.0
+    },
+    "esm": {
+      "n": 3318,
+      "n_present": 3318,
+      "frac": 1.0
+    },
+    "msa": {
+      "n": 3318,
+      "n_present": 3318,
+      "frac": 1.0
+    }
+  },
+  "esm_cache": {
+    "esm_150": "ok",
+    "esm_1v": "skipped",
+    "esm_1v_reason": "ESM-1v not local; 650M download is not small, skipped",
+    "esm_mm": "ok",
+    "esm_mm_reason": null,
+    "esm_hidden": "ok"
+  },
+  "choice": {
+    "candidate": null,
+    "reason": "无候选通过"
+  },
+  "candidates": [
+    {
+      "metrics": {
+        "n": 9227,
+        "n_pos": 6816,
+        "n_neg": 2411,
+        "auroc": 0.9532200808890395,
+        "auprc": 0.9799066333751865
+      },
+      "delta": -0.0016879672198822915,
+      "delta_ci": [
+        -0.0026874390912185685,
+        -0.0006141748141560625
+      ],
+      "passed": false,
+      "paired_delta": {
+        "n": 9227,
+        "metric": "auroc",
+        "base": {
+          "n": 9227,
+          "n_pos": 6816,
+          "n_neg": 2411,
+          "auroc": 0.9549080481089218,
+          "auprc": 0.9809296227692058
+        },
+        "new": {
+          "n": 9227,
+          "n_pos": 6816,
+          "n_neg": 2411,
+          "auroc": 0.9532200808890395,
+          "auprc": 0.9799066333751865
+        },
+        "delta": -0.0016879672198822915,
+        "delta_ci": [
+          -0.0026874390912185685,
+          -0.0006141748141560625
+        ],
+        "n_boot": 200,
+        "passed": false
+      },
+      "n_features": 38,
+      "id": "A_ensemble",
+      "features": "A_ensemble",
+      "model": "gbdt_fixed",
+      "pca": 0
+    },
+    {
+      "metrics": {
+        "n": 9227,
+        "n_pos": 6816,
+        "n_neg": 2411,
+        "auroc": 0.9561718480730923,
+        "auprc": 0.9818175749572845
+      },
+      "delta": 0.0012637999641704756,
+      "delta_ci": [
+        8.798063068945484e-05,
+        0.002179095888052118
+      ],
+      "passed": false,
+      "paired_delta": {
+        "n": 9227,
+        "metric": "auroc",
+        "base": {
+          "n": 9227,
+          "n_pos": 6816,
+          "n_neg": 2411,
+          "auroc": 0.9549080481089218,
+          "auprc": 0.9809296227692058
+        },
+        "new": {
+          "n": 9227,
+          "n_pos": 6816,
+          "n_neg": 2411,
+          "auroc": 0.9561718480730923,
+          "auprc": 0.9818175749572845
+        },
+        "delta": 0.0012637999641704756,
+        "delta_ci": [
+          8.798063068945484e-05,
+          0.002179095888052118
+        ],
+        "n_boot": 200,
+        "passed": false
+      },
+      "n_features": 35,
+      "id": "B_masked_marginal",
+      "features": "B_masked_marginal",
+      "model": "gbdt_fixed",
+      "pca": 0
+    },
+    {
+      "metrics": {
+        "n": 9227,
+        "n_pos": 6816,
+        "n_neg": 2411,
+        "auroc": 0.9531254563882674,
+        "auprc": 0.9803649623682975
+      },
+      "delta": -0.001782591720654425,
+      "delta_ci": [
+        -0.0022827182644797024,
+        -0.0012023736853674107
+      ],
+      "passed": false,
+      "paired_delta": {
+        "n": 9227,
+        "metric": "auroc",
+        "base": {
+          "n": 9227,
+          "n_pos": 6816,
+          "n_neg": 2411,
+          "auroc": 0.9549080481089218,
+          "auprc": 0.9809296227692058
+        },
+        "new": {
+          "n": 9227,
+          "n_pos": 6816,
+          "n_neg": 2411,
+          "auroc": 0.9531254563882674,
+          "auprc": 0.9803649623682975
+        },
+        "delta": -0.001782591720654425,
+        "delta_ci": [
+          -0.0022827182644797024,
+          -0.0012023736853674107
+        ],
+        "n_boot": 200,
+        "passed": false
+      },
+      "n_features": 36,
+      "id": "C_mutspec",
+      "features": "C_mutspec",
+      "model": "gbdt_fixed",
+      "pca": 0
+    },
+    {
+      "metrics": {
+        "n": 9227,
+        "n_pos": 6816,
+        "n_neg": 2411,
+        "auroc": 0.9551586965453721,
+        "auprc": 0.9809647307519993
+      },
+      "delta": 0.0002506484364502848,
+      "delta_ci": [
+        -0.00037998338347602353,
+        0.0009639292611098637
+      ],
+      "passed": false,
+      "paired_delta": {
+        "n": 9227,
+        "metric": "auroc",
+        "base": {
+          "n": 9227,
+          "n_pos": 6816,
+          "n_neg": 2411,
+          "auroc": 0.9549080481089218,
+          "auprc": 0.9809296227692058
+        },
+        "new": {
+          "n": 9227,
+          "n_pos": 6816,
+          "n_neg": 2411,
+          "auroc": 0.9551586965453721,
+          "auprc": 0.9809647307519993
+        },
+        "delta": 0.0002506484364502848,
+        "delta_ci": [
+          -0.00037998338347602353,
+          0.0009639292611098637
+        ],
+        "n_boot": 200,
+        "passed": false
+      },
+      "n_features": 37,
+      "id": "D_struct",
+      "features": "D_struct",
+      "model": "gbdt_fixed",
+      "pca": 0
+    },
+    {
+      "metrics": {
+        "n": 9227,
+        "n_pos": 6816,
+        "n_neg": 2411,
+        "auroc": 0.9612392487094558,
+        "auprc": 0.9839595061064824
+      },
+      "delta": 0.006331200600533937,
+      "delta_ci": [
+        0.004220443690632608,
+        0.008370435899172954
+      ],
+      "passed": false,
+      "paired_delta": {
+        "n": 9227,
+        "metric": "auroc",
+        "base": {
+          "n": 9227,
+          "n_pos": 6816,
+          "n_neg": 2411,
+          "auroc": 0.9549080481089218,
+          "auprc": 0.9809296227692058
+        },
+        "new": {
+          "n": 9227,
+          "n_pos": 6816,
+          "n_neg": 2411,
+          "auroc": 0.9612392487094558,
+          "auprc": 0.9839595061064824
+        },
+        "delta": 0.006331200600533937,
+        "delta_ci": [
+          0.004220443690632608,
+          0.008370435899172954
+        ],
+        "n_boot": 200,
+        "passed": false
+      },
+      "n_features": 70,
+      "id": "E_combo",
+      "features": "combo+pca16",
+      "model": "gbdt_search",
+      "pca": 16,
+      "search_params_oof": [
+        {
+          "max_depth": 3,
+          "learning_rate": 0.08,
+          "max_iter": 120
+        },
+        {
+          "max_depth": 4,
+          "learning_rate": 0.08,
+          "max_iter": 160
+        },
+        {
+          "max_depth": 4,
+          "learning_rate": 0.08,
+          "max_iter": 160
+        }
+      ]
+    }
+  ],
+  "note": "Train OOF only. Test labels unused. Test rows used only for feature coverage. 1-star not scored. AlphaMissense is not a feature. PCA fitted on train fold only. ESM pretraining may include homologs of test proteins. Threshold was not relaxed."
+}
