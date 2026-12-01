@@ -56,7 +56,7 @@ L1 本轮候选的训练折决定树（写在评分之前）：
 | 任务 | 已评变体 | 次数 | 下一次若评则为 |
 |---|---|---|---|
 | L1 | `l1-small-0.3`，`l1-nw-0.1`（未采用），`l1-evo-0.1` | 3 | 4 |
-| L2 | `l2-small-0.4`，`l2-small-0.5`（未采用），本次 `l2-evo-0.1` | 3 | 4 |
+| L2 | `l2-small-0.4`，`l2-small-0.5`（未采用），`l2-evo-0.1`，本次 `l2-evo-0.2` | 4 | 5 |
 | L3 | 体积规则 | 1 | 2 |
 
 `l2-small-0.5` 曾在同一 32 个蛋白上评过一次且未采用，不计入 `0.4` 的计数，但页面须写「同一 32 曾用于未采用的 0.5」。本次 `l2-evo-0.1` 是同一 32 个蛋白的第 3 次打分（`0.4`、`0.5` 各一次）。口袋中心命中仍以 `l2-small-0.4` 的结果为准（0/32），本次不评。
@@ -94,3 +94,24 @@ L1 本轮候选的训练折决定树（写在评分之前）：
 采用准则（写在打分之前）：测试 AUPRC 比 `results/models/l2/metrics.json` 里记录的冻结 `B2_gbdt` AUPRC 至少高 0.01，且 AUROC 不低于该冻结 AUROC。不满足则不采用，产品仍为 `l2-small-0.4`。
 
 诚实标注：这是同一 32 个蛋白的第 3 次打分（`l2-small-0.4`、`l2-small-0.5` 各一次；0.5 未采用）。`frozen_test_use_count` = 3。fpocket / P2Rank 是外部基线，不是 Landfall 特征，也不是「Landfall 预测口袋」。口袋中心命中仍是 `l2-small-0.4` 的 0/32，本次不评。ESM 预训练库可能含测试蛋白同源。
+
+## L2 v3 冻结测试预登记
+
+本节在看到本次冻结测试数字之前写入。训练折门槛已通过，见 `results/l2_v3_gate.json`：116 个训练蛋白，基线 `seq+struct+zscore+search` AUPRC 0.254998；全部组合中训练折 Δ 最大者为 `spatial+rankz+embed32+pocket2s`（AUPRC 0.328583，Δ +0.073585，配对 bootstrap 95% CI 0.063993–0.084785，n_boot=200，种子 `20261201`，`passed: true`）。该候选依赖（空间邻域、蛋白内 rank/z、ESM 末层 PCA32、口袋二阶段）均可在测试蛋白上按与训练一致的流程构造；若某依赖当时无法得到，则改用其余组合中 Δ 最大且依赖可得到者。因此允许对冻结 32 评一次。
+
+候选：
+
+- id = `l2_v3_gate.json` 中全部组合里训练折 Δ 最大者（当前为 `spatial+rankz+embed32+pocket2s`）。
+- 训练集 = 全部训练蛋白（与门槛同一批：`ok`、有 AF、残基 ≥60、阳性 ≥8、且 `symbol`/`uniprot` 不在冻结 32）。
+- 特征 = v2 基线 `L2_EVO` + 序列窗口 ±3/±7 + CA 8Å 邻域 cons/esm_wt_logp 均值最大值 + 蛋白内 z，再叠 spatial、rankz、ESM 隐藏 PCA→32、口袋二阶段；与 `pipeline/l2_v3_gate.py` / `src/landfall/l2_v3_features.py` 一致。
+- 超参：口袋第一阶段用冻结 `l2-small-0.4` GBDT 超参（只读 `results/models/l2/gbdt.pkl`）；第二阶段在全部训练蛋白上按蛋白 `GroupKFold` 嵌套搜 `GBDT_GRID`（mean AUPRC）。不在测试上搜超参。
+- 测试蛋白 ESM 嵌入与邻域特征走与训练同一管线；缺失保持 NaN，不填 0。PCA 只在训练嵌入上拟合，再变换测试。
+- 口袋二阶段：第一阶段在全部训练蛋白上拟合后给测试打分再聚类。
+- 测试残基与标签取法参照 `pipeline/eval_l2_frozen32.py`（`results/models/l2/metrics.json` 的 `test_symbols` + `results/l2_labels.json`）。
+- 写入 `results/models/l2-evo-0.2/` 与 `results/l2_v3_test.json`。不覆盖 `results/models/l2/`、`results/models/l2-evo-0.1/` 或其他官方 `metrics.json`。不改网站/演示数据。
+
+采用准则（写在打分之前）：测试 AUPRC ≥ `l2-evo-0.1` 冻结测试 AUPRC 0.2545 + 0.01，且相对 `l2-evo-0.1` 同批测试行的配对 bootstrap 95% CI 下界 > 0（n_boot=200，种子 `20261201`）。AUROC 对照为 `l2-evo-0.1` 的 0.7254。fpocket 外部基线 AUPRC 0.360 只作对照，不进特征，不是采纳门槛。不满足则不采用，产品仍为 `l2-evo-0.1`。不得改判据重跑。
+
+诚实标注：只评分一次，结果好坏都报告。这是同一 32 个蛋白的第 4 次打分（`l2-small-0.4`、`l2-small-0.5`（未采用）、`l2-evo-0.1` 各一次）。L2 冻结 32 蛋白使用计数 3→4。`frozen_test_use_count` = 4。ESM 预训练库可能含测试蛋白同源序列，须披露。fpocket / P2Rank 是外部基线，不是 Landfall 特征，也不是「Landfall 预测口袋」。口袋中心命中仍是 `l2-small-0.4` 的 0/32，本次不评。
+
+预登记写入时间：`2026-12-02T01:23:28+08:00`。该时间戳写入之后才打分。
