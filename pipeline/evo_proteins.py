@@ -61,6 +61,11 @@ def catalog(*, scope: str = "all") -> list[dict[str, Any]]:
             for split in ("train", "test"):
                 for row in doc.get(split) or []:
                     _add(by_acc, acc=row.get("accession") or "", symbol=row.get("symbol") or row.get("gene"), source="l3")
+    if scope in {"all", "panel"}:
+        panel_250 = RESULTS / "gene_panel_250.json"
+        if panel_250.exists():
+            for gene in (_load(panel_250).get("genes") or []):
+                _add(by_acc, acc=gene.get("uniprot") or "", symbol=gene.get("symbol"), source="panel")
     out = []
     SEQ_DIR.mkdir(parents=True, exist_ok=True)
     for acc, rec in sorted(by_acc.items()):
@@ -94,5 +99,27 @@ def with_sequence(scope: str = "all") -> list[dict[str, Any]]:
 
 if __name__ == "__main__":
     scope = sys.argv[1] if len(sys.argv) > 1 else "l1"
-    rows = with_sequence(scope)
-    print(json.dumps({"scope": scope, "n": len(rows), "n_aa": sum(int(r["length"]) for r in rows), "n_l1": sum("l1" in r["sources"] for r in rows)}, ensure_ascii=False), flush=True)
+    all_rows = catalog(scope=scope)
+    rows = [r for r in all_rows if r.get("seq")]
+    rows.sort(key=lambda r: (0 if "l1" in r.get("sources", []) else 1, r["uniprot"]))
+    n_no_af = sum(1 for r in all_rows if not r.get("af"))
+    n_no_uniprot = 0
+    if scope in {"all", "panel"}:
+        panel_250 = RESULTS / "gene_panel_250.json"
+        if panel_250.exists():
+            n_no_uniprot = sum(1 for g in (_load(panel_250).get("genes") or []) if not (g.get("uniprot") or "").strip())
+    print(
+        json.dumps(
+            {
+                "scope": scope,
+                "n": len(rows),
+                "n_aa": sum(int(r["length"]) for r in rows),
+                "n_l1": sum("l1" in r["sources"] for r in rows),
+                "n_catalog": len(all_rows),
+                "n_no_af": n_no_af,
+                "n_no_uniprot": n_no_uniprot,
+            },
+            ensure_ascii=False,
+        ),
+        flush=True,
+    )

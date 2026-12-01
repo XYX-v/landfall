@@ -469,6 +469,26 @@ export type DemoIndex = {
       kind?: string | null;
     }>;
   };
+  l1_evo?: {
+    model_version?: string | null;
+    n?: number | null;
+    source?: string | null;
+    official_test_used?: boolean | null;
+    roc?: Array<{ x: number; y: number }>;
+    pr?: Array<{ x: number; y: number }>;
+    set_sizes?: Array<{ size: number; n: number }>;
+    calibration_gbdt?: Array<{
+      bin_left?: number;
+      bin_right?: number;
+      mean_pred?: number;
+      frac_pos?: number;
+      n?: number;
+    }>;
+    eval_coverage?: number | null;
+    mean_set_size?: number | null;
+    oof_brier?: number | null;
+    status?: string | null;
+  };
   l2?: {
     model_version?: string | null;
     n_test?: number | null;

@@ -67391,7 +67391,7 @@
         },
         "predicted_binding": false,
         "experimental_binding": false,
-        "interval_note": "区间未校准",
+        "interval_note": "90% prediction set",
         "protein_pos": 600,
         "aa_ref": "V",
         "aa_alt": "E",

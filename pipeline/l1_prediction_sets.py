@@ -34,7 +34,7 @@ from pipeline.train_l1 import _gbdt, matrix  # noqa: E402
 def _sets(prob: np.ndarray, q: float) -> list[list[int]]:
     out = []
     for p in prob:
-        chosen = [c for c, score in ((0, 1.0 - (1.0 - p)), (1, p)) if (1.0 - score) <= q]
+        chosen = [c for c, score in ((0, 1.0 - p), (1, p)) if (1.0 - score) <= q]
         out.append(chosen or [0, 1])
     return out
 

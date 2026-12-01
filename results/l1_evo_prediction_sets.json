@@ -1,0 +1,76 @@
+{
+  "retrieved_at": "2026-12-01T16:33:33+00:00",
+  "model_version": "l1-evo-0.1",
+  "official_test_used": false,
+  "n_official_test_excluded": 3318,
+  "method": "classification set, nonconformity 1-p(true class), isotonic fit on the calibration fold only; OOF Brier/calibration from train-cluster GroupKFold",
+  "n_fit": 5558,
+  "n_cal": 1612,
+  "n_eval": 2057,
+  "n_train_oof": 9227,
+  "oof_brier": 0.06629704306031835,
+  "calibration_bins": [
+    {
+      "bin_left": 0.0,
+      "bin_right": 0.125,
+      "mean_pred": 0.043027377284285094,
+      "frac_pos": 0.05535841022001419,
+      "n": 1409
+    },
+    {
+      "bin_left": 0.125,
+      "bin_right": 0.25,
+      "mean_pred": 0.18310504646478876,
+      "frac_pos": 0.1926829268292683,
+      "n": 410
+    },
+    {
+      "bin_left": 0.25,
+      "bin_right": 0.375,
+      "mean_pred": 0.31030992204902386,
+      "frac_pos": 0.2826086956521739,
+      "n": 276
+    },
+    {
+      "bin_left": 0.375,
+      "bin_right": 0.5,
+      "mean_pred": 0.4356955005740451,
+      "frac_pos": 0.5258964143426295,
+      "n": 251
+    },
+    {
+      "bin_left": 0.5,
+      "bin_right": 0.625,
+      "mean_pred": 0.5657450037016187,
+      "frac_pos": 0.631768953068592,
+      "n": 277
+    },
+    {
+      "bin_left": 0.625,
+      "bin_right": 0.75,
+      "mean_pred": 0.691932664799149,
+      "frac_pos": 0.7581521739130435,
+      "n": 368
+    },
+    {
+      "bin_left": 0.75,
+      "bin_right": 0.875,
+      "mean_pred": 0.8205394006500232,
+      "frac_pos": 0.86731843575419,
+      "n": 716
+    },
+    {
+      "bin_left": 0.875,
+      "bin_right": 1.0,
+      "mean_pred": 0.9707509579551453,
+      "frac_pos": 0.9735507246376811,
+      "n": 5520
+    }
+  ],
+  "nominal": 0.9,
+  "q": 0.48275862068965525,
+  "eval_coverage": 0.91541079241614,
+  "mean_set_size": 1.0,
+  "fraction_both_classes": 0.0,
+  "status": "adequate"
+}

@@ -24545,7 +24545,7 @@
         "uniprot_domain": null,
         "predicted_binding": true,
         "experimental_binding": false,
-        "interval_note": "区间未校准",
+        "interval_note": "90% prediction set",
         "protein_pos": 12,
         "aa_ref": "G",
         "aa_alt": "C",

@@ -13189,31 +13189,6 @@
       }
     },
     {
-      "id": "alphafold_Q8NCM8",
-      "status": "ok",
-      "prediction_meta": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q8NCM8",
-        "status": 200,
-        "content_type": "application/json",
-        "retrieved_at": "2026-12-01T10:30:14+00:00",
-        "bytes": 3327
-      },
-      "model_id": "AF-Q8NCM8-3-F1",
-      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q8NCM8-3-F1-model_v6.cif",
-      "download": {
-        "url": "https://alphafold.ebi.ac.uk/files/AF-Q8NCM8-3-F1-model_v6.cif",
-        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-Q8NCM8-3-F1-model_v6.cif",
-        "ok": true,
-        "status": 200,
-        "bytes": 879189,
-        "sha256": "86959bd129f9a7662601e63dcdc1ed688e3976e4eda4c481d74686bac6387390",
-        "md5": "91ee4924f393d4c8d16f693f248770cd",
-        "md5_verified_against_provider": null,
-        "retrieved_at": "2026-12-01T10:30:14+00:00",
-        "content_length": null
-      }
-    },
-    {
       "id": "alphafold_O14686",
       "status": "unverified",
       "error": {
@@ -13227,31 +13202,6 @@
         "etag": null,
         "error": "HTTP 404",
         "method": "HEAD"
-      }
-    },
-    {
-      "id": "alphafold_Q9UKN7",
-      "status": "ok",
-      "prediction_meta": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q9UKN7",
-        "status": 200,
-        "content_type": "application/json",
-        "retrieved_at": "2026-12-01T10:30:30+00:00",
-        "bytes": 3068
-      },
-      "model_id": "AF-Q9UKN7-2-F1",
-      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9UKN7-2-F1-model_v6.cif",
-      "download": {
-        "url": "https://alphafold.ebi.ac.uk/files/AF-Q9UKN7-2-F1-model_v6.cif",
-        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-Q9UKN7-2-F1-model_v6.cif",
-        "ok": true,
-        "status": 200,
-        "bytes": 740914,
-        "sha256": "409fe11705f2a785be3c2c6cf485af886271afeb2d202452595bd9749672dc00",
-        "md5": "77cf5e906c6917288597a4a8b25c9915",
-        "md5_verified_against_provider": null,
-        "retrieved_at": "2026-12-01T10:30:30+00:00",
-        "content_length": null
       }
     },
     {
@@ -13687,47 +13637,6 @@
       }
     },
     {
-      "id": "alphafold_Q6KC79",
-      "status": "ok",
-      "prediction_meta": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q6KC79",
-        "status": 200,
-        "content_type": "application/json",
-        "retrieved_at": "2026-12-01T10:37:03+00:00",
-        "bytes": 10535
-      },
-      "model_id": "AF-Q6KC79-3-F1",
-      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q6KC79-3-F1-model_v6.cif",
-      "download": {
-        "url": "https://alphafold.ebi.ac.uk/files/AF-Q6KC79-3-F1-model_v6.cif",
-        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-Q6KC79-3-F1-model_v6.cif",
-        "ok": true,
-        "status": 200,
-        "bytes": 1030129,
-        "sha256": "f9929679f6783ad113194dc5e459e0af9121625712aa3be5e40e0372fc4c71b3",
-        "md5": "154e25bdcd9f7fadc063986f9e0e6f85",
-        "md5_verified_against_provider": null,
-        "retrieved_at": "2026-12-01T10:37:03+00:00",
-        "content_length": null
-      }
-    },
-    {
-      "id": "alphafold_Q9NZJ4",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q9NZJ4",
-        "probed_at": "2026-12-01T10:37:16+00:00",
-        "ok": false,
-        "status": 404,
-        "content_length": null,
-        "content_type": "application/json",
-        "last_modified": null,
-        "etag": null,
-        "error": "HTTP 404",
-        "method": "HEAD"
-      }
-    },
-    {
       "id": "alphafold_P02462",
       "status": "ok",
       "prediction_meta": {
@@ -13828,70 +13737,6 @@
       }
     },
     {
-      "id": "alphafold_Q14896",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q14896",
-        "probed_at": "2026-12-01T10:39:31+00:00",
-        "ok": false,
-        "status": null,
-        "content_length": null,
-        "content_type": null,
-        "last_modified": null,
-        "etag": null,
-        "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>",
-        "method": "GET"
-      }
-    },
-    {
-      "id": "alphafold_O14521",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/O14521",
-        "probed_at": "2026-12-01T10:39:41+00:00",
-        "ok": false,
-        "status": null,
-        "content_length": null,
-        "content_type": null,
-        "last_modified": null,
-        "etag": null,
-        "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>",
-        "method": "GET"
-      }
-    },
-    {
-      "id": "alphafold_Q02846",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q02846",
-        "probed_at": "2026-12-01T10:39:51+00:00",
-        "ok": false,
-        "status": null,
-        "content_length": null,
-        "content_type": null,
-        "last_modified": null,
-        "etag": null,
-        "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>",
-        "method": "GET"
-      }
-    },
-    {
-      "id": "alphafold_P35499",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/P35499",
-        "probed_at": "2026-12-01T10:40:01+00:00",
-        "ok": false,
-        "status": null,
-        "content_length": null,
-        "content_type": null,
-        "last_modified": null,
-        "etag": null,
-        "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>",
-        "method": "GET"
-      }
-    },
-    {
       "id": "alphafold_P78363",
       "status": "unverified",
       "error": {
@@ -13913,22 +13758,6 @@
       "error": {
         "url": "https://alphafold.ebi.ac.uk/api/prediction/P04629",
         "probed_at": "2026-12-01T10:40:21+00:00",
-        "ok": false,
-        "status": null,
-        "content_length": null,
-        "content_type": null,
-        "last_modified": null,
-        "etag": null,
-        "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>",
-        "method": "GET"
-      }
-    },
-    {
-      "id": "alphafold_Q99643",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q99643",
-        "probed_at": "2026-12-01T10:40:31+00:00",
         "ok": false,
         "status": null,
         "content_length": null,
@@ -13972,38 +13801,6 @@
       }
     },
     {
-      "id": "alphafold_Q5T1H1",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q5T1H1",
-        "probed_at": "2026-12-01T10:41:02+00:00",
-        "ok": false,
-        "status": null,
-        "content_length": null,
-        "content_type": null,
-        "last_modified": null,
-        "etag": null,
-        "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>",
-        "method": "GET"
-      }
-    },
-    {
-      "id": "alphafold_Q14004",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q14004",
-        "probed_at": "2026-12-01T10:41:12+00:00",
-        "ok": false,
-        "status": null,
-        "content_length": null,
-        "content_type": null,
-        "last_modified": null,
-        "etag": null,
-        "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>",
-        "method": "GET"
-      }
-    },
-    {
       "id": "alphafold_Q12809",
       "status": "unverified",
       "error": {
@@ -14036,38 +13833,6 @@
       }
     },
     {
-      "id": "alphafold_Q76LX8",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q76LX8",
-        "probed_at": "2026-12-01T10:41:42+00:00",
-        "ok": false,
-        "status": null,
-        "content_length": null,
-        "content_type": null,
-        "last_modified": null,
-        "etag": null,
-        "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>",
-        "method": "GET"
-      }
-    },
-    {
-      "id": "alphafold_P28329",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/P28329",
-        "probed_at": "2026-12-01T10:41:52+00:00",
-        "ok": false,
-        "status": null,
-        "content_length": null,
-        "content_type": null,
-        "last_modified": null,
-        "etag": null,
-        "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>",
-        "method": "GET"
-      }
-    },
-    {
       "id": "alphafold_Q13402",
       "status": "unverified",
       "error": {
@@ -14084,43 +13849,11 @@
       }
     },
     {
-      "id": "alphafold_P04049",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/P04049",
-        "probed_at": "2026-12-01T10:42:13+00:00",
-        "ok": false,
-        "status": null,
-        "content_length": null,
-        "content_type": null,
-        "last_modified": null,
-        "etag": null,
-        "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>",
-        "method": "GET"
-      }
-    },
-    {
       "id": "alphafold_P17405",
       "status": "unverified",
       "error": {
         "url": "https://alphafold.ebi.ac.uk/api/prediction/P17405",
         "probed_at": "2026-12-01T10:42:23+00:00",
-        "ok": false,
-        "status": null,
-        "content_length": null,
-        "content_type": null,
-        "last_modified": null,
-        "etag": null,
-        "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>",
-        "method": "GET"
-      }
-    },
-    {
-      "id": "alphafold_P38935",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/P38935",
-        "probed_at": "2026-12-01T10:42:33+00:00",
         "ok": false,
         "status": null,
         "content_length": null,
@@ -14196,91 +13929,11 @@
       }
     },
     {
-      "id": "alphafold_P30518",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/P30518",
-        "probed_at": "2026-12-01T10:43:24+00:00",
-        "ok": false,
-        "status": null,
-        "content_length": null,
-        "content_type": null,
-        "last_modified": null,
-        "etag": null,
-        "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>",
-        "method": "GET"
-      }
-    },
-    {
       "id": "alphafold_Q99250",
       "status": "unverified",
       "error": {
         "url": "https://alphafold.ebi.ac.uk/api/prediction/Q99250",
         "probed_at": "2026-12-01T10:43:34+00:00",
-        "ok": false,
-        "status": null,
-        "content_length": null,
-        "content_type": null,
-        "last_modified": null,
-        "etag": null,
-        "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>",
-        "method": "GET"
-      }
-    },
-    {
-      "id": "alphafold_Q9HC78",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q9HC78",
-        "probed_at": "2026-12-01T10:43:44+00:00",
-        "ok": false,
-        "status": null,
-        "content_length": null,
-        "content_type": null,
-        "last_modified": null,
-        "etag": null,
-        "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>",
-        "method": "GET"
-      }
-    },
-    {
-      "id": "alphafold_Q9H2B4",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q9H2B4",
-        "probed_at": "2026-12-01T10:43:54+00:00",
-        "ok": false,
-        "status": null,
-        "content_length": null,
-        "content_type": null,
-        "last_modified": null,
-        "etag": null,
-        "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>",
-        "method": "GET"
-      }
-    },
-    {
-      "id": "alphafold_P25054",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/P25054",
-        "probed_at": "2026-12-01T10:44:04+00:00",
-        "ok": false,
-        "status": null,
-        "content_length": null,
-        "content_type": null,
-        "last_modified": null,
-        "etag": null,
-        "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>",
-        "method": "GET"
-      }
-    },
-    {
-      "id": "alphafold_Q14353",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q14353",
-        "probed_at": "2026-12-01T10:44:14+00:00",
         "ok": false,
         "status": null,
         "content_length": null,
@@ -14304,38 +13957,6 @@
         "last_modified": null,
         "etag": null,
         "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>",
-        "method": "GET"
-      }
-    },
-    {
-      "id": "alphafold_Q93074",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q93074",
-        "probed_at": "2026-12-01T10:44:34+00:00",
-        "ok": false,
-        "status": null,
-        "content_length": null,
-        "content_type": null,
-        "last_modified": null,
-        "etag": null,
-        "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>",
-        "method": "GET"
-      }
-    },
-    {
-      "id": "alphafold_Q9UIF7",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q9UIF7",
-        "probed_at": "2026-12-01T10:44:45+00:00",
-        "ok": false,
-        "status": null,
-        "content_length": null,
-        "content_type": null,
-        "last_modified": null,
-        "etag": null,
-        "error": "URLError: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
         "method": "GET"
       }
     },
@@ -14481,22 +14102,6 @@
       }
     },
     {
-      "id": "alphafold_Q7Z6Z7",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q7Z6Z7",
-        "probed_at": "2026-12-01T10:46:41+00:00",
-        "ok": false,
-        "status": 404,
-        "content_length": null,
-        "content_type": "application/json",
-        "last_modified": null,
-        "etag": null,
-        "error": "HTTP 404",
-        "method": "HEAD"
-      }
-    },
-    {
       "id": "alphafold_Q8TAB3",
       "status": "ok",
       "prediction_meta": {
@@ -14618,31 +14223,6 @@
         "md5": "938815710b40ca4152e7e67683dc09a7",
         "md5_verified_against_provider": null,
         "retrieved_at": "2026-12-01T10:47:33+00:00",
-        "content_length": null
-      }
-    },
-    {
-      "id": "alphafold_P12111",
-      "status": "ok",
-      "prediction_meta": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/P12111",
-        "status": 200,
-        "content_type": "application/json",
-        "retrieved_at": "2026-12-01T10:47:42+00:00",
-        "bytes": 14118
-      },
-      "model_id": "AF-P12111-5-F1",
-      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-P12111-5-F1-model_v6.cif",
-      "download": {
-        "url": "https://alphafold.ebi.ac.uk/files/AF-P12111-5-F1-model_v6.cif",
-        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-P12111-5-F1-model_v6.cif",
-        "ok": true,
-        "status": 200,
-        "bytes": 1158202,
-        "sha256": "18f10adba8847dcecbf693c1db4318876212adc1e2ade2a25dac62ff899871f4",
-        "md5": "e3c9a3f55f50ccda225262679362247e",
-        "md5_verified_against_provider": null,
-        "retrieved_at": "2026-12-01T10:47:42+00:00",
         "content_length": null
       }
     },
@@ -15022,31 +14602,6 @@
       }
     },
     {
-      "id": "alphafold_Q14643",
-      "status": "ok",
-      "prediction_meta": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q14643",
-        "status": 200,
-        "content_type": "application/json",
-        "retrieved_at": "2026-12-01T10:50:39+00:00",
-        "bytes": 6895
-      },
-      "model_id": "AF-Q14643-4-F1",
-      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q14643-4-F1-model_v6.cif",
-      "download": {
-        "url": "https://alphafold.ebi.ac.uk/files/AF-Q14643-4-F1-model_v6.cif",
-        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-Q14643-4-F1-model_v6.cif",
-        "ok": true,
-        "status": 200,
-        "bytes": 2627594,
-        "sha256": "92d2334f9d69c8e74c0620ed4e1081f1987d70345321ba703a49c4895d37aedc",
-        "md5": "82efa1eb05bbaca17792df0f3775454c",
-        "md5_verified_against_provider": null,
-        "retrieved_at": "2026-12-01T10:50:39+00:00",
-        "content_length": null
-      }
-    },
-    {
       "id": "alphafold_P40337",
       "status": "ok",
       "prediction_meta": {
@@ -15118,47 +14673,6 @@
         "md5": "7e76ae2ca51f84141dd970c814310cb1",
         "md5_verified_against_provider": null,
         "retrieved_at": "2026-12-01T10:51:23+00:00",
-        "content_length": null
-      }
-    },
-    {
-      "id": "alphafold_Q9H799",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q9H799",
-        "probed_at": "2026-12-01T10:51:31+00:00",
-        "ok": false,
-        "status": 404,
-        "content_length": null,
-        "content_type": "application/json",
-        "last_modified": null,
-        "etag": null,
-        "error": "HTTP 404",
-        "method": "HEAD"
-      }
-    },
-    {
-      "id": "alphafold_P35556",
-      "status": "ok",
-      "prediction_meta": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/P35556",
-        "status": 200,
-        "content_type": "application/json",
-        "retrieved_at": "2026-12-01T10:51:35+00:00",
-        "bytes": 4402
-      },
-      "model_id": "AF-P35556-2-F1",
-      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-P35556-2-F1-model_v6.cif",
-      "download": {
-        "url": "https://alphafold.ebi.ac.uk/files/AF-P35556-2-F1-model_v6.cif",
-        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-P35556-2-F1-model_v6.cif",
-        "ok": true,
-        "status": 200,
-        "bytes": 1345356,
-        "sha256": "1265c45b1c98fae152f8a969ec71d445483ad7653343111e4b41079f4019cd2c",
-        "md5": "f16f7d32eb0e64429fe57404e9e65896",
-        "md5_verified_against_provider": null,
-        "retrieved_at": "2026-12-01T10:51:35+00:00",
         "content_length": null
       }
     },
@@ -15513,22 +15027,6 @@
       }
     },
     {
-      "id": "alphafold_P49792",
-      "status": "unverified",
-      "error": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/P49792",
-        "probed_at": "2026-12-01T10:54:46+00:00",
-        "ok": false,
-        "status": 404,
-        "content_length": null,
-        "content_type": "application/json",
-        "last_modified": null,
-        "etag": null,
-        "error": "HTTP 404",
-        "method": "HEAD"
-      }
-    },
-    {
       "id": "alphafold_O95342",
       "status": "ok",
       "prediction_meta": {
@@ -15650,31 +15148,6 @@
         "md5": "07e8230b55b432f389f008dad3c78e1b",
         "md5_verified_against_provider": null,
         "retrieved_at": "2026-12-01T10:56:23+00:00",
-        "content_length": null
-      }
-    },
-    {
-      "id": "alphafold_O75962",
-      "status": "ok",
-      "prediction_meta": {
-        "url": "https://alphafold.ebi.ac.uk/api/prediction/O75962",
-        "status": 200,
-        "content_type": "application/json",
-        "retrieved_at": "2026-12-01T10:56:33+00:00",
-        "bytes": 9273
-      },
-      "model_id": "AF-O75962-5-F1",
-      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-O75962-5-F1-model_v6.cif",
-      "download": {
-        "url": "https://alphafold.ebi.ac.uk/files/AF-O75962-5-F1-model_v6.cif",
-        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-O75962-5-F1-model_v6.cif",
-        "ok": true,
-        "status": 200,
-        "bytes": 2455392,
-        "sha256": "01d24d5632352264c164186122df104b574639cf7172ca1129dbad5dc24598e7",
-        "md5": "7fc403f467a34b6a88e1b8d6be298eaa",
-        "md5_verified_against_provider": null,
-        "retrieved_at": "2026-12-01T10:56:33+00:00",
         "content_length": null
       }
     },
@@ -17384,7 +16857,730 @@
         "retrieved_at": "2026-12-01T11:10:31+00:00",
         "content_length": null
       }
+    },
+    {
+      "id": "alphafold_Q8NCM8",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q8NCM8",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T10:30:14+00:00",
+        "bytes": 3327
+      },
+      "model_id": "AF-Q8NCM8-3-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q8NCM8-3-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q8NCM8-3-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-Q8NCM8-3-F1-model_v6.cif",
+        "ok": true,
+        "status": "reused",
+        "bytes": 879189,
+        "sha256": "86959bd129f9a7662601e63dcdc1ed688e3976e4eda4c481d74686bac6387390",
+        "md5": "91ee4924f393d4c8d16f693f248770cd",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:42:03+00:00",
+        "reused": true,
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_Q9UKN7",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q9UKN7",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T10:30:30+00:00",
+        "bytes": 3068
+      },
+      "model_id": "AF-Q9UKN7-2-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9UKN7-2-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q9UKN7-2-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-Q9UKN7-2-F1-model_v6.cif",
+        "ok": true,
+        "status": "reused",
+        "bytes": 740914,
+        "sha256": "409fe11705f2a785be3c2c6cf485af886271afeb2d202452595bd9749672dc00",
+        "md5": "77cf5e906c6917288597a4a8b25c9915",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:42:06+00:00",
+        "reused": true,
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_Q6KC79",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q6KC79",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T10:37:03+00:00",
+        "bytes": 10535
+      },
+      "model_id": "AF-Q6KC79-3-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q6KC79-3-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q6KC79-3-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-Q6KC79-3-F1-model_v6.cif",
+        "ok": true,
+        "status": "reused",
+        "bytes": 1030129,
+        "sha256": "f9929679f6783ad113194dc5e459e0af9121625712aa3be5e40e0372fc4c71b3",
+        "md5": "154e25bdcd9f7fadc063986f9e0e6f85",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:43:28+00:00",
+        "reused": true,
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_Q9NZJ4",
+      "status": "unverified",
+      "error": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q9NZJ4",
+        "probed_at": "2026-12-01T11:43:31+00:00",
+        "ok": false,
+        "status": 404,
+        "content_length": null,
+        "content_type": "application/json",
+        "last_modified": null,
+        "etag": null,
+        "error": "HTTP 404",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "alphafold_Q14896",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q14896",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T11:43:37+00:00",
+        "bytes": 8306
+      },
+      "model_id": "AF-Q14896-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q14896-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q14896-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-Q14896-F1-model_v6.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 1185611,
+        "sha256": "4eacd7dbc212f27e47af0fbdaa4823f1e7eb7252ce64de1c02a95d2019711149",
+        "md5": "6e851794a5a386c609ed668351ce6391",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:43:37+00:00",
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_O14521",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/O14521",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T11:43:45+00:00",
+        "bytes": 7340
+      },
+      "model_id": "AF-O14521-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-O14521-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-O14521-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-O14521-F1-model_v6.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 150831,
+        "sha256": "bb51437ad1ab725cc7b8b514d879690b0a0179ff13a7cc991086394b62d545c4",
+        "md5": "83b109578a4f8bfceeaec061ed362ea3",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:43:45+00:00",
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_Q02846",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q02846",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T11:43:47+00:00",
+        "bytes": 3917
+      },
+      "model_id": "AF-Q02846-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q02846-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q02846-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-Q02846-F1-model_v6.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 1012201,
+        "sha256": "da61cf5440d48b6fa8b1c0cf990d0d77ec499ce8ba7793bf9a0abf6d74ddeb8f",
+        "md5": "f9e92d90a23f2901eda16fe29050c299",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:43:47+00:00",
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_P35499",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/P35499",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T11:43:54+00:00",
+        "bytes": 5399
+      },
+      "model_id": "AF-P35499-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-P35499-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-P35499-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-P35499-F1-model_v6.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 1744895,
+        "sha256": "b2c6ff22558bf0ac03e52aeed2eb43b39befe9ceea480c119b74ee520406937d",
+        "md5": "31c892f06a958b3df9139347d3d92a80",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:43:54+00:00",
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_Q99643",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q99643",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T11:44:10+00:00",
+        "bytes": 9128
+      },
+      "model_id": "AF-Q99643-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q99643-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q99643-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-Q99643-F1-model_v6.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 163152,
+        "sha256": "22a77e33508f4b748d15d6c3685d03b28319ddc9bbbbbd6d65ee90ace6b7ceb1",
+        "md5": "77049f53a3bf8911c116bb1c07d7821d",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:44:10+00:00",
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_Q5T1H1",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q5T1H1",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T11:44:12+00:00",
+        "bytes": 5364
+      },
+      "model_id": "AF-Q5T1H1-4-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q5T1H1-4-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q5T1H1-4-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-Q5T1H1-4-F1-model_v6.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 580595,
+        "sha256": "78b90ad66a2656abeb94aadb021b4501b2b28ace41e563ed9e89aad553e0c120",
+        "md5": "06b5ddd68ca3c32c3b9bc9e2703e5138",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:44:12+00:00",
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_Q14004",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q14004",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T11:44:16+00:00",
+        "bytes": 9115
+      },
+      "model_id": "AF-Q14004-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q14004-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q14004-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-Q14004-F1-model_v6.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 1383152,
+        "sha256": "ea2d39bd04cf46364dda1b3c9e23126406a0b8ce8b8e622c62111133b5ac72b2",
+        "md5": "ffaa92aaf401512151b0e05a03babdfa",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:44:16+00:00",
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_Q76LX8",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q76LX8",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T11:44:26+00:00",
+        "bytes": 15309
+      },
+      "model_id": "AF-Q76LX8-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q76LX8-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q76LX8-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-Q76LX8-F1-model_v6.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 1310205,
+        "sha256": "3a3e6be1e9519580e2dff985e6a6bc2c4fe914e0ccfb4727badcda2379cc6bca",
+        "md5": "1a5b1351b86946106216150f18de54ca",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:44:26+00:00",
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_P28329",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/P28329",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T11:44:36+00:00",
+        "bytes": 8744
+      },
+      "model_id": "AF-P28329-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-P28329-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-P28329-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-P28329-F1-model_v6.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 674214,
+        "sha256": "d8daebcb113f1a64d09633868c1abe402227ed560a1c65ef5c00ac9d9c27d8d6",
+        "md5": "210bab83aefd7798adce0095b201ecff",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:44:36+00:00",
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_P04049",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/P04049",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T11:44:40+00:00",
+        "bytes": 5858
+      },
+      "model_id": "AF-P04049-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-P04049-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-P04049-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-P04049-F1-model_v6.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 598597,
+        "sha256": "264ce7ab214dade80cb13eb62b997d649b6e2c15c63638ce037757b7b1f6d13a",
+        "md5": "45a114919ab7939f40e4a0296f7bceb9",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:44:40+00:00",
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_P38935",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/P38935",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T11:44:44+00:00",
+        "bytes": 3701
+      },
+      "model_id": "AF-P38935-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-P38935-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-P38935-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-P38935-F1-model_v6.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 889248,
+        "sha256": "8dcb53e450774e9017066304ffbf628a8bf5be399341c9f8e8b408ebb6bc33b5",
+        "md5": "dd906db995d6ae9f0fa1542f9246b0b7",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:44:44+00:00",
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_P30518",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/P30518",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T11:44:50+00:00",
+        "bytes": 4533
+      },
+      "model_id": "AF-P30518-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-P30518-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-P30518-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-P30518-F1-model_v6.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 336298,
+        "sha256": "00f74edea09a2ac9b3b4ca85ee06f2fa3b4a216737bb92b701f8246f230a6846",
+        "md5": "1887aa7efe4ec667500ae9fe13170316",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:44:50+00:00",
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_Q9HC78",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q9HC78",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T11:44:53+00:00",
+        "bytes": 6046
+      },
+      "model_id": "AF-Q9HC78-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9HC78-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q9HC78-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-Q9HC78-F1-model_v6.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 659026,
+        "sha256": "2a00caf1f4e49b785331af4a939dd3c98a1197b894bc837cfb0aa6a295513e56",
+        "md5": "88667593427871be5b557e9ce55c716c",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:44:53+00:00",
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_Q9H2B4",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q9H2B4",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T11:44:57+00:00",
+        "bytes": 5043
+      },
+      "model_id": "AF-Q9H2B4-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9H2B4-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q9H2B4-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-Q9H2B4-F1-model_v6.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 615662,
+        "sha256": "63697ac404c625864ed9ab747dd728902e21443fa6e06b6e8fee78c0ae727529",
+        "md5": "360835a9eb60a590197e44e16c3fe43f",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:44:57+00:00",
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_P25054",
+      "status": "unverified",
+      "error": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/P25054",
+        "probed_at": "2026-12-01T11:45:00+00:00",
+        "ok": false,
+        "status": 404,
+        "content_length": null,
+        "content_type": "application/json",
+        "last_modified": null,
+        "etag": null,
+        "error": "HTTP 404",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "alphafold_Q14353",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q14353",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T11:45:02+00:00",
+        "bytes": 4213
+      },
+      "model_id": "AF-Q14353-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q14353-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q14353-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-Q14353-F1-model_v6.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 227069,
+        "sha256": "01041958b0d7f56d8dcb1fe8350107ea7a1fcb1a2ceaa384544d9c6afd602938",
+        "md5": "2aff65d3f5da852844ce1f0b16dce3dc",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:45:02+00:00",
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_Q93074",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q93074",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T11:45:08+00:00",
+        "bytes": 17810
+      },
+      "model_id": "AF-Q93074-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q93074-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q93074-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-Q93074-F1-model_v6.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 2050587,
+        "sha256": "8c038a78f19c431ce2a7f88f4dda9d172450ae023a8a10ef1cd1922173a70e0f",
+        "md5": "9d3412abc8a6997adde08f44ee56723b",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:45:08+00:00",
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_Q9UIF7",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q9UIF7",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T11:45:26+00:00",
+        "bytes": 15435
+      },
+      "model_id": "AF-Q9UIF7-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9UIF7-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q9UIF7-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-Q9UIF7-F1-model_v6.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 495376,
+        "sha256": "6d656f8d9c668967d00aa6426b18e7857706fcad09be10b36b02dc5de6bbdb3b",
+        "md5": "4baaab2d451ee16c013c14710cb6c063",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:45:26+00:00",
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_Q7Z6Z7",
+      "status": "unverified",
+      "error": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q7Z6Z7",
+        "probed_at": "2026-12-01T11:45:54+00:00",
+        "ok": false,
+        "status": 404,
+        "content_length": null,
+        "content_type": "application/json",
+        "last_modified": null,
+        "etag": null,
+        "error": "HTTP 404",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "alphafold_P12111",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/P12111",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T10:47:42+00:00",
+        "bytes": 14118
+      },
+      "model_id": "AF-P12111-5-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-P12111-5-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-P12111-5-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-P12111-5-F1-model_v6.cif",
+        "ok": true,
+        "status": "reused",
+        "bytes": 1158202,
+        "sha256": "18f10adba8847dcecbf693c1db4318876212adc1e2ade2a25dac62ff899871f4",
+        "md5": "e3c9a3f55f50ccda225262679362247e",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:46:12+00:00",
+        "reused": true,
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_Q14643",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q14643",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T10:50:39+00:00",
+        "bytes": 6895
+      },
+      "model_id": "AF-Q14643-4-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q14643-4-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-Q14643-4-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-Q14643-4-F1-model_v6.cif",
+        "ok": true,
+        "status": "reused",
+        "bytes": 2627594,
+        "sha256": "92d2334f9d69c8e74c0620ed4e1081f1987d70345321ba703a49c4895d37aedc",
+        "md5": "82efa1eb05bbaca17792df0f3775454c",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:46:51+00:00",
+        "reused": true,
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_Q9H799",
+      "status": "unverified",
+      "error": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/Q9H799",
+        "probed_at": "2026-12-01T11:47:16+00:00",
+        "ok": false,
+        "status": 404,
+        "content_length": null,
+        "content_type": "application/json",
+        "last_modified": null,
+        "etag": null,
+        "error": "HTTP 404",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "alphafold_P35556",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/P35556",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T10:51:35+00:00",
+        "bytes": 4402
+      },
+      "model_id": "AF-P35556-2-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-P35556-2-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-P35556-2-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-P35556-2-F1-model_v6.cif",
+        "ok": true,
+        "status": "reused",
+        "bytes": 1345356,
+        "sha256": "1265c45b1c98fae152f8a969ec71d445483ad7653343111e4b41079f4019cd2c",
+        "md5": "f16f7d32eb0e64429fe57404e9e65896",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:47:17+00:00",
+        "reused": true,
+        "content_length": null
+      }
+    },
+    {
+      "id": "alphafold_P49792",
+      "status": "unverified",
+      "error": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/P49792",
+        "probed_at": "2026-12-01T11:48:04+00:00",
+        "ok": false,
+        "status": 404,
+        "content_length": null,
+        "content_type": "application/json",
+        "last_modified": null,
+        "etag": null,
+        "error": "HTTP 404",
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "alphafold_O75962",
+      "status": "ok",
+      "prediction_meta": {
+        "url": "https://alphafold.ebi.ac.uk/api/prediction/O75962",
+        "status": 200,
+        "content_type": "application/json",
+        "retrieved_at": "2026-12-01T10:56:33+00:00",
+        "bytes": 9273
+      },
+      "model_id": "AF-O75962-5-F1",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-O75962-5-F1-model_v6.cif",
+      "download": {
+        "url": "https://alphafold.ebi.ac.uk/files/AF-O75962-5-F1-model_v6.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\alphafold\\AF-O75962-5-F1-model_v6.cif",
+        "ok": true,
+        "status": "reused",
+        "bytes": 2455392,
+        "sha256": "01d24d5632352264c164186122df104b574639cf7172ca1129dbad5dc24598e7",
+        "md5": "7fc403f467a34b6a88e1b8d6be298eaa",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-01T11:48:21+00:00",
+        "reused": true,
+        "content_length": null
+      }
+    },
+    {
+      "id": "uniprot_sprot",
+      "status": "ok",
+      "url": "https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz",
+      "md5_url": "https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz.md5",
+      "download": {
+        "url": "https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\uniprot_sprot.fasta.gz",
+        "ok": true,
+        "status": "reused",
+        "bytes": 93867502,
+        "sha256": "ee99d69f61547d4730fb5e3f71fa574447fbf51f7e841704a3b0f18b98321ac5",
+        "md5": "1be1a2a9a44d67f799bac78caa005a10",
+        "md5_verified_against_provider": null,
+        "md5_note": "official uniprot_sprot.fasta.gz.md5 returned HTTP 404; checksum not verified against provider",
+        "retrieved_at": "2026-12-01T13:50:10+00:00",
+        "reused": true,
+        "content_length": null
+      }
+    },
+    {
+      "id": "esm2_t33_650M_UR50D",
+      "status": "ok",
+      "model_id": "facebook/esm2_t33_650M_UR50D",
+      "hub": "https://huggingface.co/facebook/esm2_t33_650M_UR50D",
+      "snapshot_dir": "08e4846e537177426273712802403f7ba8261b6c",
+      "snapshot_path": "C:\\Users\\XYX-v.v\\.cache\\huggingface\\hub\\models--facebook--esm2_t33_650M_UR50D\\snapshots\\08e4846e537177426273712802403f7ba8261b6c",
+      "n_snapshots": 1
+    },
+    {
+      "id": "mmseqs2_docker",
+      "status": "ok",
+      "image": "soedinglab/mmseqs2",
+      "entry_point": "/usr/local/bin/mmseqs",
+      "digest": "soedinglab/mmseqs2@sha256:93a0c2e2ba5e57a0d962b87fff114dda9c1ee7013945a6f3ff28a4f6872215d8"
     }
   ],
-  "updated_at": "2026-12-01T11:10:34+00:00"
+  "updated_at": "2026-12-01T15:26:31+00:00"
 }

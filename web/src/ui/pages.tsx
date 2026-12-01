@@ -573,6 +573,45 @@ export function ModelsPage() {
           </p>
         </section>
       ) : null}
+      {index?.l1_evo?.calibration_gbdt?.length ? (
+        <section className="scroll-block" data-testid="l1-evo-calibration">
+          <h2>{t.l1EvoCalibration}</h2>
+          {(index.l1_evo.calibration_gbdt ?? []).map((bin) => (
+            <p key={`evo-${bin.bin_left}-${bin.bin_right}`} className="empty">
+              {`${bin.bin_left}–${bin.bin_right} · pred ${formatAuroc(bin.mean_pred, t.none)} · pos ${formatAuroc(bin.frac_pos, t.none)} · n=${bin.n ?? t.none}`}
+            </p>
+          ))}
+        </section>
+      ) : null}
+      {index?.l1_evo?.roc?.length ? (
+        <section className="scroll-block" data-testid="l1-evo-curves">
+          <h2>{t.l1EvoCurves}</h2>
+          <svg viewBox="0 0 100 100" width="180" height="180" role="img" aria-label="l1-evo ROC">
+            <path
+              d={(index.l1_evo.roc ?? []).map((p, i) => `${i ? "L" : "M"} ${p.x * 100} ${(1 - p.y) * 100}`).join(" ")}
+              fill="none"
+              stroke="currentColor"
+            />
+          </svg>
+          <svg viewBox="0 0 100 100" width="180" height="180" role="img" aria-label="l1-evo PR">
+            <path
+              d={(index.l1_evo.pr ?? []).map((p, i) => `${i ? "L" : "M"} ${p.x * 100} ${(1 - p.y) * 100}`).join(" ")}
+              fill="none"
+              stroke="currentColor"
+            />
+          </svg>
+        </section>
+      ) : null}
+      {index?.l1_evo?.set_sizes?.length ? (
+        <section className="scroll-block" data-testid="l1-evo-set-sizes">
+          <h2>{t.l1EvoSetSizes}</h2>
+          <p className="empty">
+            {index.l1_evo.set_sizes.map((row) => `${row.size}: ${row.n}`).join(" · ")}
+            {index.l1_evo.mean_set_size != null ? ` · mean ${formatAuroc(index.l1_evo.mean_set_size, t.none)}` : ""}
+            {index.l1_evo.eval_coverage != null ? ` · cov ${formatAuroc(index.l1_evo.eval_coverage, t.none)}` : ""}
+          </p>
+        </section>
+      ) : null}
       {index?.public_reproductions?.length ? (
         <section className="scroll-block" data-testid="public-reproductions">
           <h2>{t.publicReproductions}</h2>

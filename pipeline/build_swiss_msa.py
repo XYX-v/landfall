@@ -114,6 +114,16 @@ def _docker_mmseqs(query_fa: Path, sprot: Path, out_m8: Path) -> dict:
     return log
 
 
+def _m8_query_ids(path: Path) -> set[str]:
+    ids: set[str] = set()
+    with path.open(encoding="utf-8", errors="replace") as handle:
+        for line in handle:
+            if not line.strip():
+                continue
+            ids.add(line.split("\t", 1)[0])
+    return ids
+
+
 def parse_mmseqs_aln(path: Path, queries: dict[str, str]) -> dict[str, list[dict]]:
     out: dict[str, list[dict]] = {qid: [] for qid in queries}
     with path.open(encoding="utf-8", errors="replace") as handle:
@@ -207,14 +217,38 @@ def main() -> int:
         m8 = HIT_DIR / f"hits_{scope}.m8"
         method = "kmer_min_containment"
         if m8.exists() and m8.stat().st_size > 0:
-            hits_by = parse_mmseqs_aln(m8, queries)
-            n_covered = sum(1 for rec in need if hits_by.get(rec["uniprot"]))
-            if n_covered >= max(1, int(0.75 * len(need))):
-                method = "mmseqs2"
-                mmseqs_log = {"reused_m8": True, "hits_bytes": m8.stat().st_size, "n_covered": n_covered}
-                print({"method": method, "reused_m8": True, "n_with_hits": n_covered}, flush=True)
+            need_ids = set(queries)
+            m8_qids = _m8_query_ids(m8)
+            overlap = need_ids & m8_qids
+            n_need = len(need_ids)
+            match = n_need > 0 and len(overlap) >= max(1, int(0.75 * n_need))
+            print(
+                {
+                    "m8_need": n_need,
+                    "m8_queries": len(m8_qids),
+                    "m8_overlap": len(overlap),
+                    "m8_match": match,
+                },
+                flush=True,
+            )
+            if match:
+                hits_by = parse_mmseqs_aln(m8, queries)
+                n_covered = sum(1 for rec in need if hits_by.get(rec["uniprot"]))
+                if n_covered >= max(1, int(0.75 * len(need))):
+                    method = "mmseqs2"
+                    mmseqs_log = {
+                        "reused_m8": True,
+                        "hits_bytes": m8.stat().st_size,
+                        "n_covered": n_covered,
+                        "m8_queries": len(m8_qids),
+                        "m8_overlap": len(overlap),
+                    }
+                    print({"method": method, "reused_m8": True, "n_with_hits": n_covered}, flush=True)
+                else:
+                    hits_by = {}
             else:
                 hits_by = {}
+                print({"method": "mmseqs2_rerun", "reason": "m8 query set != need"}, flush=True)
         if method != "mmseqs2":
             try:
                 mmseqs_log = _docker_mmseqs(query_fa, SPROT_PATH, m8)
