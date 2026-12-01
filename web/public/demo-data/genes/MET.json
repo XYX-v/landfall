@@ -48894,14 +48894,14 @@
   "models": {
     "l1": {
       "at_query": {
+        "origin": "unlabelled",
+        "interval_note": "区间未校准",
         "protein_pos": 1230,
         "aa_ref": "Y",
         "aa_alt": "C",
-        "p_gbdt": 0.200897,
-        "origin": "unlabelled",
-        "interval_note": "区间未校准"
+        "p_gbdt": 0.581729
       },
-      "model_version": "l1-small-0.3"
+      "model_version": "l1-evo-0.1"
     }
   }
 }

@@ -101,13 +101,74 @@ def main() -> int:
                 ),
             }
         )
+    evo_star1 = RESULTS / "l1_evo_star1_external.json"
+    if evo_star1.exists():
+        doc = _load(evo_star1)
+        gbdt = doc.get("gbdt") or {}
+        am = doc.get("alphamissense") or {}
+        auroc = gbdt.get("auroc")
+        am_auroc = am.get("auroc")
+        checks.append(
+            {
+                "id": "l1_evo_star1",
+                "summary": (
+                    f"ClinVar 1-star on frozen test-cluster genes n={doc.get('n_scored')} "
+                    f"l1-evo-0.1 AUROC {auroc:.3f} AUPRC {gbdt.get('auprc'):.3f} AM {am_auroc:.3f}; "
+                    f"noisier labels; not the official test"
+                    if auroc is not None and am_auroc is not None
+                    else f"ClinVar 1-star l1-evo-0.1 n={doc.get('n_scored')}; noisier labels; not the official test"
+                ),
+            }
+        )
+    adopted = []
+    evo_test = RESULTS / "l1_evo_test.json"
+    evo_gate = RESULTS / "l1_evo_gate.json"
+    if evo_test.exists():
+        doc = _load(evo_test)
+        gate = _load(evo_gate) if evo_gate.exists() else {}
+        test = doc.get("test") or {}
+        combo = ((gate.get("combo") or {}).get("metrics") or {})
+        adopted.append(
+            {
+                "task": "L1-evo",
+                "status": "ok" if doc.get("adopted") else "not_adopted",
+                "model_version": doc.get("model_version"),
+                "summary": (
+                    f"train-fold MSA+ESM OOF AUROC {combo.get('auroc'):.3f}; "
+                    f"frozen test 3rd use AUROC {test.get('auroc'):.3f} AUPRC {test.get('auprc'):.3f} "
+                    f"n={test.get('n')}; demo scores use {doc.get('model_version')}; "
+                    f"does not overwrite l1-small-0.3"
+                    if test.get("auroc") is not None
+                    else f"l1-evo candidate {doc.get('candidate')}; frozen test unused in this payload"
+                ),
+            }
+        )
+    l2_evo = RESULTS / "l2_evo_test.json"
+    if l2_evo.exists():
+        doc = _load(l2_evo)
+        test = doc.get("test") or {}
+        auroc = test.get("auroc")
+        adopted.append(
+            {
+                "task": "L2-evo",
+                "status": "ok" if doc.get("adopted") else doc.get("status") or "ok",
+                "model_version": doc.get("model_version"),
+                "summary": (
+                    f"frozen test AUROC {auroc:.3f} n={test.get('n')}; model {doc.get('model_version')}"
+                    if auroc is not None
+                    else f"l2-evo {doc.get('model_version') or 'present'}"
+                ),
+            }
+        )
     for path in (DEMO / "index.json", WEB_DEMO / "index.json"):
         index = _load(path)
         index["failed_gates"] = rows
         if checks:
             index["external_checks"] = checks
+        if adopted:
+            index["adopted_variants"] = adopted
         path.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps({"gates": rows, "external": checks}, ensure_ascii=False), flush=True)
+    print(json.dumps({"gates": rows, "external": checks, "adopted": adopted}, ensure_ascii=False), flush=True)
     return 0
 
 

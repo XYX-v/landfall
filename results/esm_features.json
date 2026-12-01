@@ -1,0 +1,841 @@
+{
+  "retrieved_at": "2026-12-01T13:18:48+00:00",
+  "git_commit": "3e0aa0ad02df29c0b5d9dc4ba82ba8d354100146",
+  "status": "ok",
+  "official_test_used": false,
+  "model": "facebook/esm2_t33_650M_UR50D",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "n_proteins": 118,
+  "scope": "l1",
+  "errors": [],
+  "proteins": [
+    {
+      "uniprot": "O00255",
+      "symbol": "MEN1",
+      "length": 610,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "O00555",
+      "symbol": "CACNA1A",
+      "length": 2506,
+      "n_windows": 4,
+      "reused": false
+    },
+    {
+      "uniprot": "O14497",
+      "symbol": "ARID1A",
+      "length": 2285,
+      "n_windows": 4,
+      "reused": false
+    },
+    {
+      "uniprot": "O14686",
+      "symbol": "KMT2D",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "O15118",
+      "symbol": "NPC1",
+      "length": 1278,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "O15360",
+      "symbol": "FANCA",
+      "length": 1455,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "O43511",
+      "symbol": "SLC26A4",
+      "length": 780,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "O43526",
+      "symbol": "KCNQ2",
+      "length": 872,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "O75445",
+      "symbol": "USH2A",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "O75874",
+      "symbol": "IDH1",
+      "length": 414,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "O75923",
+      "symbol": "DYSF",
+      "length": 2080,
+      "n_windows": 4,
+      "reused": false
+    },
+    {
+      "uniprot": "O76039",
+      "symbol": "CDKL5",
+      "length": 960,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "O76090",
+      "symbol": "BEST1",
+      "length": 585,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P00441",
+      "symbol": "SOD1",
+      "length": 154,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P00451",
+      "symbol": "F8",
+      "length": 2351,
+      "n_windows": 4,
+      "reused": false
+    },
+    {
+      "uniprot": "P00519",
+      "symbol": "ABL1",
+      "length": 1130,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P00533",
+      "symbol": "EGFR",
+      "length": 1210,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P00740",
+      "symbol": "F9",
+      "length": 461,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P01112",
+      "symbol": "HRAS",
+      "length": 189,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P01116",
+      "symbol": "KRAS",
+      "length": 189,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P01130",
+      "symbol": "LDLR",
+      "length": 860,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P02452",
+      "symbol": "COL1A1",
+      "length": 1464,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P02458",
+      "symbol": "COL2A1",
+      "length": 1487,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P02461",
+      "symbol": "COL3A1",
+      "length": 1466,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P02462",
+      "symbol": "COL4A1",
+      "length": 1669,
+      "n_windows": 3,
+      "reused": false
+    },
+    {
+      "uniprot": "P02545",
+      "symbol": "LMNA",
+      "length": 664,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P04275",
+      "symbol": "VWF",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P04637",
+      "symbol": "TP53",
+      "length": 393,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P05186",
+      "symbol": "ALPL",
+      "length": 524,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P08123",
+      "symbol": "COL1A2",
+      "length": 1366,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P08514",
+      "symbol": "ITGA2B",
+      "length": 1039,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P08581",
+      "symbol": "MET",
+      "length": 1390,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P08F94",
+      "symbol": "PKHD1",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P10253",
+      "symbol": "GAA",
+      "length": 952,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P11532",
+      "symbol": "DMD",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P12830",
+      "symbol": "CDH1",
+      "length": 882,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P12883",
+      "symbol": "MYH7",
+      "length": 1935,
+      "n_windows": 3,
+      "reused": false
+    },
+    {
+      "uniprot": "P13569",
+      "symbol": "CFTR",
+      "length": 1480,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P15056",
+      "symbol": "BRAF",
+      "length": 766,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P15289",
+      "symbol": "ARSA",
+      "length": 507,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P16278",
+      "symbol": "GLB1",
+      "length": 677,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P17405",
+      "symbol": "SMPD1",
+      "length": 631,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P17813",
+      "symbol": "ENG",
+      "length": 658,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P20807",
+      "symbol": "CAPN3",
+      "length": 821,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P20823",
+      "symbol": "HNF1A",
+      "length": 631,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P20929",
+      "symbol": "NEB",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P21333",
+      "symbol": "FLNA",
+      "length": 2647,
+      "n_windows": 5,
+      "reused": false
+    },
+    {
+      "uniprot": "P21359",
+      "symbol": "NF1",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P21817",
+      "symbol": "RYR1",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P22304",
+      "symbol": "IDS",
+      "length": 550,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P29033",
+      "symbol": "GJB2",
+      "length": 226,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P29400",
+      "symbol": "COL4A5",
+      "length": 1685,
+      "n_windows": 3,
+      "reused": false
+    },
+    {
+      "uniprot": "P33897",
+      "symbol": "ABCD1",
+      "length": 745,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P35475",
+      "symbol": "IDUA",
+      "length": 653,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P35498",
+      "symbol": "SCN1A",
+      "length": 2009,
+      "n_windows": 3,
+      "reused": false
+    },
+    {
+      "uniprot": "P35523",
+      "symbol": "CLCN1",
+      "length": 988,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P35555",
+      "symbol": "FBN1",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P35557",
+      "symbol": "GCK",
+      "length": 465,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P35670",
+      "symbol": "ATP7B",
+      "length": 1465,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P37023",
+      "symbol": "ACVRL1",
+      "length": 503,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P38398",
+      "symbol": "BRCA1",
+      "length": 1863,
+      "n_windows": 3,
+      "reused": false
+    },
+    {
+      "uniprot": "P40692",
+      "symbol": "MLH1",
+      "length": 756,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P41180",
+      "symbol": "CASR",
+      "length": 1078,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P42336",
+      "symbol": "PIK3CA",
+      "length": 1068,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P43246",
+      "symbol": "MSH2",
+      "length": 934,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P46100",
+      "symbol": "ATRX",
+      "length": 2492,
+      "n_windows": 4,
+      "reused": false
+    },
+    {
+      "uniprot": "P49748",
+      "symbol": "ACADVL",
+      "length": 655,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P49815",
+      "symbol": "TSC2",
+      "length": 1807,
+      "n_windows": 3,
+      "reused": false
+    },
+    {
+      "uniprot": "P51587",
+      "symbol": "BRCA2",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P51608",
+      "symbol": "MECP2",
+      "length": 486,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P51787",
+      "symbol": "KCNQ1",
+      "length": 676,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P52701",
+      "symbol": "MSH6",
+      "length": 1360,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P53420",
+      "symbol": "COL4A4",
+      "length": 1690,
+      "n_windows": 3,
+      "reused": false
+    },
+    {
+      "uniprot": "P54098",
+      "symbol": "POLG",
+      "length": 1239,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P55017",
+      "symbol": "SLC12A3",
+      "length": 1021,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P55316",
+      "symbol": "FOXG1",
+      "length": 489,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P60484",
+      "symbol": "PTEN",
+      "length": 403,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "P78363",
+      "symbol": "ABCA4",
+      "length": 2273,
+      "n_windows": 4,
+      "reused": false
+    },
+    {
+      "uniprot": "P82279",
+      "symbol": "CRB1",
+      "length": 1406,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "P98161",
+      "symbol": "PKD1",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "Q01955",
+      "symbol": "COL4A3",
+      "length": 1670,
+      "n_windows": 3,
+      "reused": false
+    },
+    {
+      "uniprot": "Q02388",
+      "symbol": "COL7A1",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "Q03164",
+      "symbol": "KMT2A",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "Q06124",
+      "symbol": "PTPN11",
+      "length": 593,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "Q09472",
+      "symbol": "EP300",
+      "length": 2414,
+      "n_windows": 4,
+      "reused": false
+    },
+    {
+      "uniprot": "Q12809",
+      "symbol": "KCNH2",
+      "length": 1159,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "Q12879",
+      "symbol": "GRIN2A",
+      "length": 1464,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "Q13224",
+      "symbol": "GRIN2B",
+      "length": 1484,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "Q13315",
+      "symbol": "ATM",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "Q13402",
+      "symbol": "MYO7A",
+      "length": 2215,
+      "n_windows": 4,
+      "reused": false
+    },
+    {
+      "uniprot": "Q13635",
+      "symbol": "PTCH1",
+      "length": 1447,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "Q14204",
+      "symbol": "DYNC1H1",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "Q14524",
+      "symbol": "SCN5A",
+      "length": 2016,
+      "n_windows": 3,
+      "reused": false
+    },
+    {
+      "uniprot": "Q15878",
+      "symbol": "CACNA1E",
+      "length": 2313,
+      "n_windows": 4,
+      "reused": false
+    },
+    {
+      "uniprot": "Q16518",
+      "symbol": "RPE65",
+      "length": 533,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "Q27J81",
+      "symbol": "INF2",
+      "length": 1249,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "Q5JUK3",
+      "symbol": "KCNT1",
+      "length": 1230,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "Q6UB99",
+      "symbol": "ANKRD11",
+      "length": 2663,
+      "n_windows": 5,
+      "reused": false
+    },
+    {
+      "uniprot": "Q71F56",
+      "symbol": "MED13L",
+      "length": 2210,
+      "n_windows": 4,
+      "reused": false
+    },
+    {
+      "uniprot": "Q8TE73",
+      "symbol": "DNAH5",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "Q8WZ42",
+      "symbol": "TTN",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "Q92736",
+      "symbol": "RYR2",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "Q92793",
+      "symbol": "CREBBP",
+      "length": 2442,
+      "n_windows": 4,
+      "reused": false
+    },
+    {
+      "uniprot": "Q92834",
+      "symbol": "RPGR",
+      "length": 1020,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "Q96DT5",
+      "symbol": "DNAH11",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "Q96L73",
+      "symbol": "NSD1",
+      "length": 2696,
+      "n_windows": 5,
+      "reused": false
+    },
+    {
+      "uniprot": "Q99250",
+      "symbol": "SCN2A",
+      "length": 2005,
+      "n_windows": 3,
+      "reused": false
+    },
+    {
+      "uniprot": "Q99972",
+      "symbol": "MYOC",
+      "length": 504,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "Q9H251",
+      "symbol": "CDH23",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "Q9H9B1",
+      "symbol": "EHMT1",
+      "length": 1298,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "Q9P2D1",
+      "symbol": "CHD7",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "Q9UBP0",
+      "symbol": "SPAST",
+      "length": 616,
+      "n_windows": 1,
+      "reused": false
+    },
+    {
+      "uniprot": "Q9UM47",
+      "symbol": "NOTCH3",
+      "length": 2321,
+      "n_windows": 4,
+      "reused": false
+    },
+    {
+      "uniprot": "Q9UM73",
+      "symbol": "ALK",
+      "length": 1620,
+      "n_windows": 3,
+      "reused": false
+    },
+    {
+      "uniprot": "Q9UMN6",
+      "symbol": "KMT2B",
+      "length": 1400,
+      "n_windows": 2,
+      "reused": false
+    },
+    {
+      "uniprot": "Q9UPY3",
+      "symbol": "DICER1",
+      "length": 1922,
+      "n_windows": 3,
+      "reused": false
+    },
+    {
+      "uniprot": "Q9UQD0",
+      "symbol": "SCN8A",
+      "length": 1980,
+      "n_windows": 3,
+      "reused": false
+    },
+    {
+      "uniprot": "Q9Y6X0",
+      "symbol": "SETBP1",
+      "length": 1596,
+      "n_windows": 3,
+      "reused": false
+    }
+  ],
+  "note": "Wild-type marginal logits, not masked-marginal. Pretraining may include homologs of test proteins. Not AlphaMissense."
+}

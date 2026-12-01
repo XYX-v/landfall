@@ -1,0 +1,13 @@
+{
+  "url": "https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz",
+  "path": "E:\\生物信息学\\landfall\\data\\raw\\uniprot_sprot.fasta.gz",
+  "ok": true,
+  "status": "reused",
+  "bytes": 93867502,
+  "sha256": "ee99d69f61547d4730fb5e3f71fa574447fbf51f7e841704a3b0f18b98321ac5",
+  "md5": "1be1a2a9a44d67f799bac78caa005a10",
+  "md5_verified_against_provider": null,
+  "retrieved_at": "2026-12-01T13:50:10+00:00",
+  "reused": true,
+  "content_length": null
+}

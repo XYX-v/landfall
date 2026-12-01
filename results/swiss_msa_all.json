@@ -1,0 +1,4819 @@
+{
+  "retrieved_at": "2026-12-01T13:58:15+00:00",
+  "git_commit": "3e0aa0ad02df29c0b5d9dc4ba82ba8d354100146",
+  "status": "ok",
+  "official_test_used": false,
+  "library": "Swiss-Prot",
+  "library_path": "E:\\生物信息学\\landfall\\data\\raw\\uniprot_sprot.fasta.gz",
+  "sprot": {
+    "url": "https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz",
+    "bytes": 93867502,
+    "sha256": "ee99d69f61547d4730fb5e3f71fa574447fbf51f7e841704a3b0f18b98321ac5",
+    "md5": "1be1a2a9a44d67f799bac78caa005a10",
+    "ok": true,
+    "reused": true
+  },
+  "method": "mmseqs2",
+  "max_homologs": 32,
+  "scope": "all",
+  "n_have": 118,
+  "n_need": 480,
+  "n_proteins": 598,
+  "n_sites": 339514,
+  "n_sites_with_cons": 338649,
+  "site_coverage": 0.9974522405556178,
+  "mmseqs": {
+    "returncode": 0,
+    "stdout_tail": " sequence identity\nQuery database size: 480 type: Aminoacid\nTarget database size: 576073 type: Aminoacid\nCalculation of alignments\n[=================================================================] 480 0s 677ms\nTime for merging to result: 0h 0m 0s 184ms\n15360 alignments calculated\n12773 sequence pairs passed the thresholds (0.831576 of overall calculated)\n26.610416 hits per query sequence\nTime for processing: 0h 0m 7s 95ms\nrmdb /mmseqs/tmp/7819993235188464368/search_tmp/8684090180312855529/pref_0 -v 3 \n\nTime for processing: 0h 0m 0s 42ms\nrmdb /mmseqs/tmp/7819993235188464368/search_tmp/8684090180312855529/aln_0 -v 3 \n\nTime for processing: 0h 0m 0s 2ms\nrmdb /mmseqs/tmp/7819993235188464368/search_tmp/8684090180312855529/input_0 -v 3 \n\nTime for processing: 0h 0m 0s 3ms\nrmdb /mmseqs/tmp/7819993235188464368/search_tmp/8684090180312855529/aln_merge -v 3 \n\nTime for processing: 0h 0m 0s 3ms\n/mmseqs/hits.m8 exists and will be overwritten\nconvertalis /mmseqs/tmp/7819993235188464368/query /mmseqs/tmp/7819993235188464368/target /mmseqs/tmp/7819993235188464368/result /mmseqs/hits.m8 --sub-mat nucl:nucleotide.out,aa:blosum62.out --format-mode 0 --format-output query,target,fident,alnlen,mismatch,gapopen,qstart,qend,tstart,tend,evalue,bits,qaln,taln --translation-table 1 --gap-open nucl:5,aa:11 --gap-extend nucl:2,aa:1 --db-output 0 --db-load-mode 0 --search-type 0 --threads 8 --compressed 0 -v 3 \n\n[=================================================================] 480 0s 65ms\nTime for merging to hits.m8: 0h 0m 0s 828ms\nTime for processing: 0h 0m 9s 380ms\nrmdb /mmseqs/tmp/7819993235188464368/result -v 3 \n\nTime for processing: 0h 0m 0s 53ms\nrmdb /mmseqs/tmp/7819993235188464368/target -v 3 \n\nTime for processing: 0h 0m 0s 106ms\nrmdb /mmseqs/tmp/7819993235188464368/target_h -v 3 \n\nTime for processing: 0h 0m 0s 47ms\nrmdb /mmseqs/tmp/7819993235188464368/query -v 3 \n\nTime for processing: 0h 0m 0s 22ms\nrmdb /mmseqs/tmp/7819993235188464368/query_h -v 3 \n\nTime for processing: 0h 0m 0s 17ms\n",
+    "stderr_tail": "",
+    "hits_path": "E:\\生物信息学\\landfall\\data\\cache\\swiss_hits\\hits_all.m8",
+    "hits_bytes": 8829199
+  },
+  "proteins": [
+    {
+      "uniprot": "O00255",
+      "symbol": "MEN1",
+      "length": 610,
+      "n_homologs": 4,
+      "n_sites_with_cons": 610,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O00555",
+      "symbol": "CACNA1A",
+      "length": 2506,
+      "n_homologs": 31,
+      "n_sites_with_cons": 2506,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O14497",
+      "symbol": "ARID1A",
+      "length": 2285,
+      "n_homologs": 16,
+      "n_sites_with_cons": 2285,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O14686",
+      "symbol": "KMT2D",
+      "length": 1400,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O15118",
+      "symbol": "NPC1",
+      "length": 1278,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1278,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O15360",
+      "symbol": "FANCA",
+      "length": 1455,
+      "n_homologs": 1,
+      "n_sites_with_cons": 1455,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O43511",
+      "symbol": "SLC26A4",
+      "length": 780,
+      "n_homologs": 31,
+      "n_sites_with_cons": 780,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O43526",
+      "symbol": "KCNQ2",
+      "length": 872,
+      "n_homologs": 31,
+      "n_sites_with_cons": 872,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O75445",
+      "symbol": "USH2A",
+      "length": 1400,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1395,
+      "coverage": 0.9964285714285714
+    },
+    {
+      "uniprot": "O75874",
+      "symbol": "IDH1",
+      "length": 414,
+      "n_homologs": 31,
+      "n_sites_with_cons": 414,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O75923",
+      "symbol": "DYSF",
+      "length": 2080,
+      "n_homologs": 23,
+      "n_sites_with_cons": 2080,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O76039",
+      "symbol": "CDKL5",
+      "length": 960,
+      "n_homologs": 31,
+      "n_sites_with_cons": 960,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O76090",
+      "symbol": "BEST1",
+      "length": 585,
+      "n_homologs": 24,
+      "n_sites_with_cons": 585,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P00441",
+      "symbol": "SOD1",
+      "length": 154,
+      "n_homologs": 31,
+      "n_sites_with_cons": 154,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P00451",
+      "symbol": "F8",
+      "length": 2351,
+      "n_homologs": 31,
+      "n_sites_with_cons": 2351,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P00519",
+      "symbol": "ABL1",
+      "length": 1130,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1130,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P00533",
+      "symbol": "EGFR",
+      "length": 1210,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1210,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P00740",
+      "symbol": "F9",
+      "length": 461,
+      "n_homologs": 31,
+      "n_sites_with_cons": 461,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P01112",
+      "symbol": "HRAS",
+      "length": 189,
+      "n_homologs": 31,
+      "n_sites_with_cons": 189,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P01116",
+      "symbol": "KRAS",
+      "length": 189,
+      "n_homologs": 31,
+      "n_sites_with_cons": 189,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P01130",
+      "symbol": "LDLR",
+      "length": 860,
+      "n_homologs": 31,
+      "n_sites_with_cons": 856,
+      "coverage": 0.9953488372093023
+    },
+    {
+      "uniprot": "P02452",
+      "symbol": "COL1A1",
+      "length": 1464,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1464,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P02458",
+      "symbol": "COL2A1",
+      "length": 1487,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1487,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P02461",
+      "symbol": "COL3A1",
+      "length": 1466,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1466,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P02462",
+      "symbol": "COL4A1",
+      "length": 1669,
+      "n_homologs": 26,
+      "n_sites_with_cons": 1669,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P02545",
+      "symbol": "LMNA",
+      "length": 664,
+      "n_homologs": 31,
+      "n_sites_with_cons": 664,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P04275",
+      "symbol": "VWF",
+      "length": 1400,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P04637",
+      "symbol": "TP53",
+      "length": 393,
+      "n_homologs": 31,
+      "n_sites_with_cons": 393,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P05186",
+      "symbol": "ALPL",
+      "length": 524,
+      "n_homologs": 26,
+      "n_sites_with_cons": 524,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P08123",
+      "symbol": "COL1A2",
+      "length": 1366,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1366,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P08514",
+      "symbol": "ITGA2B",
+      "length": 1039,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1039,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P08581",
+      "symbol": "MET",
+      "length": 1390,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1390,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P08F94",
+      "symbol": "PKHD1",
+      "length": 1400,
+      "n_homologs": 4,
+      "n_sites_with_cons": 1400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P10253",
+      "symbol": "GAA",
+      "length": 952,
+      "n_homologs": 31,
+      "n_sites_with_cons": 952,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P11532",
+      "symbol": "DMD",
+      "length": 1400,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P12830",
+      "symbol": "CDH1",
+      "length": 882,
+      "n_homologs": 31,
+      "n_sites_with_cons": 882,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P12883",
+      "symbol": "MYH7",
+      "length": 1935,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1935,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P13569",
+      "symbol": "CFTR",
+      "length": 1480,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1480,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P15056",
+      "symbol": "BRAF",
+      "length": 766,
+      "n_homologs": 31,
+      "n_sites_with_cons": 766,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P15289",
+      "symbol": "ARSA",
+      "length": 507,
+      "n_homologs": 31,
+      "n_sites_with_cons": 504,
+      "coverage": 0.9940828402366864
+    },
+    {
+      "uniprot": "P16278",
+      "symbol": "GLB1",
+      "length": 677,
+      "n_homologs": 31,
+      "n_sites_with_cons": 677,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P17405",
+      "symbol": "SMPD1",
+      "length": 631,
+      "n_homologs": 18,
+      "n_sites_with_cons": 631,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P17813",
+      "symbol": "ENG",
+      "length": 658,
+      "n_homologs": 7,
+      "n_sites_with_cons": 658,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P20807",
+      "symbol": "CAPN3",
+      "length": 821,
+      "n_homologs": 31,
+      "n_sites_with_cons": 821,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P20823",
+      "symbol": "HNF1A",
+      "length": 631,
+      "n_homologs": 16,
+      "n_sites_with_cons": 631,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P20929",
+      "symbol": "NEB",
+      "length": 1400,
+      "n_homologs": 3,
+      "n_sites_with_cons": 1292,
+      "coverage": 0.9228571428571428
+    },
+    {
+      "uniprot": "P21333",
+      "symbol": "FLNA",
+      "length": 2647,
+      "n_homologs": 31,
+      "n_sites_with_cons": 2647,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P21359",
+      "symbol": "NF1",
+      "length": 1400,
+      "n_homologs": 8,
+      "n_sites_with_cons": 1400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P21817",
+      "symbol": "RYR1",
+      "length": 1400,
+      "n_homologs": 26,
+      "n_sites_with_cons": 1400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P22304",
+      "symbol": "IDS",
+      "length": 550,
+      "n_homologs": 31,
+      "n_sites_with_cons": 550,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P29033",
+      "symbol": "GJB2",
+      "length": 226,
+      "n_homologs": 31,
+      "n_sites_with_cons": 226,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P29400",
+      "symbol": "COL4A5",
+      "length": 1685,
+      "n_homologs": 23,
+      "n_sites_with_cons": 1685,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P33897",
+      "symbol": "ABCD1",
+      "length": 745,
+      "n_homologs": 31,
+      "n_sites_with_cons": 726,
+      "coverage": 0.974496644295302
+    },
+    {
+      "uniprot": "P35475",
+      "symbol": "IDUA",
+      "length": 653,
+      "n_homologs": 7,
+      "n_sites_with_cons": 652,
+      "coverage": 0.998468606431853
+    },
+    {
+      "uniprot": "P35498",
+      "symbol": "SCN1A",
+      "length": 2009,
+      "n_homologs": 31,
+      "n_sites_with_cons": 2009,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P35523",
+      "symbol": "CLCN1",
+      "length": 988,
+      "n_homologs": 31,
+      "n_sites_with_cons": 988,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P35555",
+      "symbol": "FBN1",
+      "length": 1400,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P35557",
+      "symbol": "GCK",
+      "length": 465,
+      "n_homologs": 31,
+      "n_sites_with_cons": 465,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P35670",
+      "symbol": "ATP7B",
+      "length": 1465,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1465,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P37023",
+      "symbol": "ACVRL1",
+      "length": 503,
+      "n_homologs": 31,
+      "n_sites_with_cons": 503,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P38398",
+      "symbol": "BRCA1",
+      "length": 1863,
+      "n_homologs": 21,
+      "n_sites_with_cons": 1863,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P40692",
+      "symbol": "MLH1",
+      "length": 756,
+      "n_homologs": 31,
+      "n_sites_with_cons": 756,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P41180",
+      "symbol": "CASR",
+      "length": 1078,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1078,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P42336",
+      "symbol": "PIK3CA",
+      "length": 1068,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1068,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P43246",
+      "symbol": "MSH2",
+      "length": 934,
+      "n_homologs": 31,
+      "n_sites_with_cons": 934,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P46100",
+      "symbol": "ATRX",
+      "length": 2492,
+      "n_homologs": 31,
+      "n_sites_with_cons": 2492,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P49748",
+      "symbol": "ACADVL",
+      "length": 655,
+      "n_homologs": 31,
+      "n_sites_with_cons": 655,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P49815",
+      "symbol": "TSC2",
+      "length": 1807,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1807,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P51587",
+      "symbol": "BRCA2",
+      "length": 1400,
+      "n_homologs": 3,
+      "n_sites_with_cons": 1400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P51608",
+      "symbol": "MECP2",
+      "length": 486,
+      "n_homologs": 10,
+      "n_sites_with_cons": 486,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P51787",
+      "symbol": "KCNQ1",
+      "length": 676,
+      "n_homologs": 31,
+      "n_sites_with_cons": 676,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P52701",
+      "symbol": "MSH6",
+      "length": 1360,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1360,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P53420",
+      "symbol": "COL4A4",
+      "length": 1690,
+      "n_homologs": 21,
+      "n_sites_with_cons": 1682,
+      "coverage": 0.9952662721893492
+    },
+    {
+      "uniprot": "P54098",
+      "symbol": "POLG",
+      "length": 1239,
+      "n_homologs": 9,
+      "n_sites_with_cons": 1239,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P55017",
+      "symbol": "SLC12A3",
+      "length": 1021,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1021,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P55316",
+      "symbol": "FOXG1",
+      "length": 489,
+      "n_homologs": 31,
+      "n_sites_with_cons": 489,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P60484",
+      "symbol": "PTEN",
+      "length": 403,
+      "n_homologs": 28,
+      "n_sites_with_cons": 403,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P78363",
+      "symbol": "ABCA4",
+      "length": 2273,
+      "n_homologs": 31,
+      "n_sites_with_cons": 2273,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P82279",
+      "symbol": "CRB1",
+      "length": 1406,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1406,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P98161",
+      "symbol": "PKD1",
+      "length": 1400,
+      "n_homologs": 24,
+      "n_sites_with_cons": 1400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q01955",
+      "symbol": "COL4A3",
+      "length": 1670,
+      "n_homologs": 20,
+      "n_sites_with_cons": 1670,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q02388",
+      "symbol": "COL7A1",
+      "length": 1400,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q03164",
+      "symbol": "KMT2A",
+      "length": 1400,
+      "n_homologs": 6,
+      "n_sites_with_cons": 1400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q06124",
+      "symbol": "PTPN11",
+      "length": 593,
+      "n_homologs": 31,
+      "n_sites_with_cons": 593,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q09472",
+      "symbol": "EP300",
+      "length": 2414,
+      "n_homologs": 31,
+      "n_sites_with_cons": 2414,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q12809",
+      "symbol": "KCNH2",
+      "length": 1159,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1159,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q12879",
+      "symbol": "GRIN2A",
+      "length": 1464,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1464,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q13224",
+      "symbol": "GRIN2B",
+      "length": 1484,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1484,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q13315",
+      "symbol": "ATM",
+      "length": 1400,
+      "n_homologs": 2,
+      "n_sites_with_cons": 1400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q13402",
+      "symbol": "MYO7A",
+      "length": 2215,
+      "n_homologs": 31,
+      "n_sites_with_cons": 2215,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q13635",
+      "symbol": "PTCH1",
+      "length": 1447,
+      "n_homologs": 28,
+      "n_sites_with_cons": 1447,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q14204",
+      "symbol": "DYNC1H1",
+      "length": 1400,
+      "n_homologs": 18,
+      "n_sites_with_cons": 1400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q14524",
+      "symbol": "SCN5A",
+      "length": 2016,
+      "n_homologs": 31,
+      "n_sites_with_cons": 2016,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q15878",
+      "symbol": "CACNA1E",
+      "length": 2313,
+      "n_homologs": 31,
+      "n_sites_with_cons": 2313,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q16518",
+      "symbol": "RPE65",
+      "length": 533,
+      "n_homologs": 31,
+      "n_sites_with_cons": 533,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q27J81",
+      "symbol": "INF2",
+      "length": 1249,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1249,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q5JUK3",
+      "symbol": "KCNT1",
+      "length": 1230,
+      "n_homologs": 23,
+      "n_sites_with_cons": 1230,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q6UB99",
+      "symbol": "ANKRD11",
+      "length": 2663,
+      "n_homologs": 31,
+      "n_sites_with_cons": 2663,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q71F56",
+      "symbol": "MED13L",
+      "length": 2210,
+      "n_homologs": 10,
+      "n_sites_with_cons": 2210,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q8TE73",
+      "symbol": "DNAH5",
+      "length": 1400,
+      "n_homologs": 12,
+      "n_sites_with_cons": 1400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q8WZ42",
+      "symbol": "TTN",
+      "length": 1400,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q92736",
+      "symbol": "RYR2",
+      "length": 1400,
+      "n_homologs": 30,
+      "n_sites_with_cons": 1400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q92793",
+      "symbol": "CREBBP",
+      "length": 2442,
+      "n_homologs": 31,
+      "n_sites_with_cons": 2442,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q92834",
+      "symbol": "RPGR",
+      "length": 1020,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1020,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q96DT5",
+      "symbol": "DNAH11",
+      "length": 1400,
+      "n_homologs": 11,
+      "n_sites_with_cons": 1400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q96L73",
+      "symbol": "NSD1",
+      "length": 2696,
+      "n_homologs": 31,
+      "n_sites_with_cons": 2696,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q99250",
+      "symbol": "SCN2A",
+      "length": 2005,
+      "n_homologs": 31,
+      "n_sites_with_cons": 2005,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q99972",
+      "symbol": "MYOC",
+      "length": 504,
+      "n_homologs": 31,
+      "n_sites_with_cons": 500,
+      "coverage": 0.9920634920634921
+    },
+    {
+      "uniprot": "Q9H251",
+      "symbol": "CDH23",
+      "length": 1400,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1398,
+      "coverage": 0.9985714285714286
+    },
+    {
+      "uniprot": "Q9H9B1",
+      "symbol": "EHMT1",
+      "length": 1298,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1298,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9P2D1",
+      "symbol": "CHD7",
+      "length": 1400,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9UBP0",
+      "symbol": "SPAST",
+      "length": 616,
+      "n_homologs": 31,
+      "n_sites_with_cons": 616,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9UM47",
+      "symbol": "NOTCH3",
+      "length": 2321,
+      "n_homologs": 31,
+      "n_sites_with_cons": 2321,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9UM73",
+      "symbol": "ALK",
+      "length": 1620,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1620,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9UMN6",
+      "symbol": "KMT2B",
+      "length": 1400,
+      "n_homologs": 14,
+      "n_sites_with_cons": 1400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9UPY3",
+      "symbol": "DICER1",
+      "length": 1922,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1922,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9UQD0",
+      "symbol": "SCN8A",
+      "length": 1980,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1980,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9Y6X0",
+      "symbol": "SETBP1",
+      "length": 1596,
+      "n_homologs": 3,
+      "n_sites_with_cons": 1596,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O00141",
+      "symbol": "O00141",
+      "length": 431,
+      "n_homologs": 31,
+      "n_sites_with_cons": 431,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O00231",
+      "symbol": "O00231",
+      "length": 422,
+      "n_homologs": 23,
+      "n_sites_with_cons": 422,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O00232",
+      "symbol": "O00232",
+      "length": 456,
+      "n_homologs": 9,
+      "n_sites_with_cons": 456,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O00329",
+      "symbol": "O00329",
+      "length": 1044,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1044,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O00398",
+      "symbol": "O00398",
+      "length": 339,
+      "n_homologs": 31,
+      "n_sites_with_cons": 326,
+      "coverage": 0.9616519174041298
+    },
+    {
+      "uniprot": "O00481",
+      "symbol": "O00481",
+      "length": 513,
+      "n_homologs": 31,
+      "n_sites_with_cons": 513,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O00487",
+      "symbol": "O00487",
+      "length": 310,
+      "n_homologs": 31,
+      "n_sites_with_cons": 310,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O00519",
+      "symbol": "O00519",
+      "length": 579,
+      "n_homologs": 31,
+      "n_sites_with_cons": 579,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O14561",
+      "symbol": "O14561",
+      "length": 156,
+      "n_homologs": 31,
+      "n_sites_with_cons": 156,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O14757",
+      "symbol": "O14757",
+      "length": 476,
+      "n_homologs": 31,
+      "n_sites_with_cons": 476,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O14775",
+      "symbol": "O14775",
+      "length": 395,
+      "n_homologs": 31,
+      "n_sites_with_cons": 395,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O14818",
+      "symbol": "O14818",
+      "length": 248,
+      "n_homologs": 31,
+      "n_sites_with_cons": 248,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O14842",
+      "symbol": "O14842",
+      "length": 300,
+      "n_homologs": 29,
+      "n_sites_with_cons": 300,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O14965",
+      "symbol": "O14965",
+      "length": 403,
+      "n_homologs": 31,
+      "n_sites_with_cons": 403,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O15178",
+      "symbol": "O15178",
+      "length": 435,
+      "n_homologs": 31,
+      "n_sites_with_cons": 435,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O15235",
+      "symbol": "O15235",
+      "length": 138,
+      "n_homologs": 31,
+      "n_sites_with_cons": 138,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O15530",
+      "symbol": "O15530",
+      "length": 556,
+      "n_homologs": 31,
+      "n_sites_with_cons": 556,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O43353",
+      "symbol": "O43353",
+      "length": 540,
+      "n_homologs": 31,
+      "n_sites_with_cons": 540,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O43570",
+      "symbol": "O43570",
+      "length": 354,
+      "n_homologs": 31,
+      "n_sites_with_cons": 354,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O43924",
+      "symbol": "O43924",
+      "length": 150,
+      "n_homologs": 18,
+      "n_sites_with_cons": 150,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O60218",
+      "symbol": "O60218",
+      "length": 316,
+      "n_homologs": 31,
+      "n_sites_with_cons": 316,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O60674",
+      "symbol": "O60674",
+      "length": 1132,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1132,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O60783",
+      "symbol": "O60783",
+      "length": 128,
+      "n_homologs": 31,
+      "n_sites_with_cons": 128,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O60885",
+      "symbol": "O60885",
+      "length": 1362,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1362,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O75164",
+      "symbol": "O75164",
+      "length": 1064,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1064,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O75469",
+      "symbol": "O75469",
+      "length": 434,
+      "n_homologs": 31,
+      "n_sites_with_cons": 434,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O75530",
+      "symbol": "O75530",
+      "length": 441,
+      "n_homologs": 18,
+      "n_sites_with_cons": 441,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O75909",
+      "symbol": "O75909",
+      "length": 580,
+      "n_homologs": 31,
+      "n_sites_with_cons": 580,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O95069",
+      "symbol": "O95069",
+      "length": 426,
+      "n_homologs": 31,
+      "n_sites_with_cons": 426,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O95398",
+      "symbol": "O95398",
+      "length": 923,
+      "n_homologs": 31,
+      "n_sites_with_cons": 923,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O95749",
+      "symbol": "O95749",
+      "length": 300,
+      "n_homologs": 31,
+      "n_sites_with_cons": 300,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O95989",
+      "symbol": "O95989",
+      "length": 172,
+      "n_homologs": 14,
+      "n_sites_with_cons": 172,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "O96017",
+      "symbol": "O96017",
+      "length": 543,
+      "n_homologs": 31,
+      "n_sites_with_cons": 531,
+      "coverage": 0.9779005524861878
+    },
+    {
+      "uniprot": "P00338",
+      "symbol": "P00338",
+      "length": 332,
+      "n_homologs": 31,
+      "n_sites_with_cons": 332,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P00374",
+      "symbol": "P00374",
+      "length": 187,
+      "n_homologs": 31,
+      "n_sites_with_cons": 187,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P00491",
+      "symbol": "P00491",
+      "length": 289,
+      "n_homologs": 31,
+      "n_sites_with_cons": 289,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P00742",
+      "symbol": "P00742",
+      "length": 488,
+      "n_homologs": 31,
+      "n_sites_with_cons": 479,
+      "coverage": 0.9815573770491803
+    },
+    {
+      "uniprot": "P00749",
+      "symbol": "P00749",
+      "length": 431,
+      "n_homologs": 31,
+      "n_sites_with_cons": 431,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P00797",
+      "symbol": "P00797",
+      "length": 406,
+      "n_homologs": 31,
+      "n_sites_with_cons": 406,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P00915",
+      "symbol": "P00915",
+      "length": 261,
+      "n_homologs": 31,
+      "n_sites_with_cons": 261,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P00918",
+      "symbol": "P00918",
+      "length": 260,
+      "n_homologs": 31,
+      "n_sites_with_cons": 260,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P01730",
+      "symbol": "P01730",
+      "length": 458,
+      "n_homologs": 14,
+      "n_sites_with_cons": 458,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P01834",
+      "symbol": "P01834",
+      "length": 107,
+      "n_homologs": 31,
+      "n_sites_with_cons": 107,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P01848",
+      "symbol": "P01848",
+      "length": 140,
+      "n_homologs": 3,
+      "n_sites_with_cons": 140,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P01850",
+      "symbol": "P01850",
+      "length": 176,
+      "n_homologs": 26,
+      "n_sites_with_cons": 175,
+      "coverage": 0.9943181818181818
+    },
+    {
+      "uniprot": "P01857",
+      "symbol": "P01857",
+      "length": 399,
+      "n_homologs": 31,
+      "n_sites_with_cons": 399,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P01903",
+      "symbol": "P01903",
+      "length": 254,
+      "n_homologs": 31,
+      "n_sites_with_cons": 254,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P01911",
+      "symbol": "P01911",
+      "length": 266,
+      "n_homologs": 31,
+      "n_sites_with_cons": 266,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P02766",
+      "symbol": "P02766",
+      "length": 147,
+      "n_homologs": 24,
+      "n_sites_with_cons": 147,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P03372",
+      "symbol": "P03372",
+      "length": 595,
+      "n_homologs": 31,
+      "n_sites_with_cons": 595,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P04049",
+      "symbol": "P04049",
+      "length": 648,
+      "n_homologs": 31,
+      "n_sites_with_cons": 648,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P04062",
+      "symbol": "P04062",
+      "length": 536,
+      "n_homologs": 12,
+      "n_sites_with_cons": 536,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P04181",
+      "symbol": "P04181",
+      "length": 439,
+      "n_homologs": 31,
+      "n_sites_with_cons": 439,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P04626",
+      "symbol": "P04626",
+      "length": 1255,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1255,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P04629",
+      "symbol": "P04629",
+      "length": 796,
+      "n_homologs": 31,
+      "n_sites_with_cons": 796,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P04746",
+      "symbol": "P04746",
+      "length": 511,
+      "n_homologs": 31,
+      "n_sites_with_cons": 511,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P04818",
+      "symbol": "P04818",
+      "length": 313,
+      "n_homologs": 31,
+      "n_sites_with_cons": 313,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P05388",
+      "symbol": "P05388",
+      "length": 317,
+      "n_homologs": 31,
+      "n_sites_with_cons": 317,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P05413",
+      "symbol": "P05413",
+      "length": 133,
+      "n_homologs": 31,
+      "n_sites_with_cons": 133,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P05981",
+      "symbol": "P05981",
+      "length": 417,
+      "n_homologs": 31,
+      "n_sites_with_cons": 417,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P06239",
+      "symbol": "P06239",
+      "length": 509,
+      "n_homologs": 31,
+      "n_sites_with_cons": 509,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P06241",
+      "symbol": "P06241",
+      "length": 537,
+      "n_homologs": 31,
+      "n_sites_with_cons": 537,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P06730",
+      "symbol": "P06730",
+      "length": 217,
+      "n_homologs": 31,
+      "n_sites_with_cons": 217,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P06746",
+      "symbol": "P06746",
+      "length": 335,
+      "n_homologs": 18,
+      "n_sites_with_cons": 335,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P07550",
+      "symbol": "P07550",
+      "length": 413,
+      "n_homologs": 31,
+      "n_sites_with_cons": 413,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P07711",
+      "symbol": "P07711",
+      "length": 333,
+      "n_homologs": 31,
+      "n_sites_with_cons": 333,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P07949",
+      "symbol": "P07949",
+      "length": 1114,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1114,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P08183",
+      "symbol": "P08183",
+      "length": 1280,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1280,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P08579",
+      "symbol": "P08579",
+      "length": 225,
+      "n_homologs": 20,
+      "n_sites_with_cons": 225,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P08684",
+      "symbol": "P08684",
+      "length": 503,
+      "n_homologs": 31,
+      "n_sites_with_cons": 503,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P08708",
+      "symbol": "P08708",
+      "length": 135,
+      "n_homologs": 31,
+      "n_sites_with_cons": 135,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P08709",
+      "symbol": "P08709",
+      "length": 466,
+      "n_homologs": 31,
+      "n_sites_with_cons": 466,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P08865",
+      "symbol": "P08865",
+      "length": 295,
+      "n_homologs": 31,
+      "n_sites_with_cons": 295,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P08922",
+      "symbol": "P08922",
+      "length": 2347,
+      "n_homologs": 31,
+      "n_sites_with_cons": 2347,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P09001",
+      "symbol": "P09001",
+      "length": 348,
+      "n_homologs": 31,
+      "n_sites_with_cons": 348,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P09211",
+      "symbol": "P09211",
+      "length": 210,
+      "n_homologs": 31,
+      "n_sites_with_cons": 210,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P09467",
+      "symbol": "P09467",
+      "length": 338,
+      "n_homologs": 31,
+      "n_sites_with_cons": 338,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P09471",
+      "symbol": "P09471",
+      "length": 354,
+      "n_homologs": 31,
+      "n_sites_with_cons": 354,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P09661",
+      "symbol": "P09661",
+      "length": 255,
+      "n_homologs": 26,
+      "n_sites_with_cons": 255,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P0C024",
+      "symbol": "P0C024",
+      "length": 238,
+      "n_homologs": 31,
+      "n_sites_with_cons": 228,
+      "coverage": 0.957983193277311
+    },
+    {
+      "uniprot": "P0DMS8",
+      "symbol": "P0DMS8",
+      "length": 318,
+      "n_homologs": 31,
+      "n_sites_with_cons": 318,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P0DP23",
+      "symbol": "P0DP23",
+      "length": 149,
+      "n_homologs": 32,
+      "n_sites_with_cons": 149,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P10275",
+      "symbol": "P10275",
+      "length": 920,
+      "n_homologs": 31,
+      "n_sites_with_cons": 920,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P10415",
+      "symbol": "P10415",
+      "length": 239,
+      "n_homologs": 30,
+      "n_sites_with_cons": 239,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P10721",
+      "symbol": "P10721",
+      "length": 976,
+      "n_homologs": 31,
+      "n_sites_with_cons": 976,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P11086",
+      "symbol": "P11086",
+      "length": 282,
+      "n_homologs": 13,
+      "n_sites_with_cons": 282,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P11172",
+      "symbol": "P11172",
+      "length": 480,
+      "n_homologs": 31,
+      "n_sites_with_cons": 480,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P11229",
+      "symbol": "P11229",
+      "length": 460,
+      "n_homologs": 31,
+      "n_sites_with_cons": 460,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P11309",
+      "symbol": "P11309",
+      "length": 313,
+      "n_homologs": 31,
+      "n_sites_with_cons": 313,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P11362",
+      "symbol": "P11362",
+      "length": 822,
+      "n_homologs": 31,
+      "n_sites_with_cons": 822,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P11473",
+      "symbol": "P11473",
+      "length": 427,
+      "n_homologs": 31,
+      "n_sites_with_cons": 427,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P12004",
+      "symbol": "P12004",
+      "length": 261,
+      "n_homologs": 31,
+      "n_sites_with_cons": 261,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P13984",
+      "symbol": "P13984",
+      "length": 249,
+      "n_homologs": 9,
+      "n_sites_with_cons": 249,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P14174",
+      "symbol": "P14174",
+      "length": 115,
+      "n_homologs": 22,
+      "n_sites_with_cons": 115,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P14324",
+      "symbol": "P14324",
+      "length": 419,
+      "n_homologs": 31,
+      "n_sites_with_cons": 367,
+      "coverage": 0.8758949880668258
+    },
+    {
+      "uniprot": "P14416",
+      "symbol": "P14416",
+      "length": 443,
+      "n_homologs": 31,
+      "n_sites_with_cons": 443,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P14678",
+      "symbol": "P14678",
+      "length": 240,
+      "n_homologs": 19,
+      "n_sites_with_cons": 240,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P14735",
+      "symbol": "P14735",
+      "length": 1019,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1019,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P14867",
+      "symbol": "P14867",
+      "length": 456,
+      "n_homologs": 31,
+      "n_sites_with_cons": 456,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P14902",
+      "symbol": "P14902",
+      "length": 403,
+      "n_homologs": 13,
+      "n_sites_with_cons": 399,
+      "coverage": 0.9900744416873449
+    },
+    {
+      "uniprot": "P15090",
+      "symbol": "P15090",
+      "length": 132,
+      "n_homologs": 31,
+      "n_sites_with_cons": 132,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P15121",
+      "symbol": "P15121",
+      "length": 316,
+      "n_homologs": 31,
+      "n_sites_with_cons": 316,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P15880",
+      "symbol": "P15880",
+      "length": 293,
+      "n_homologs": 31,
+      "n_sites_with_cons": 293,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P16050",
+      "symbol": "P16050",
+      "length": 662,
+      "n_homologs": 31,
+      "n_sites_with_cons": 662,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P16083",
+      "symbol": "P16083",
+      "length": 231,
+      "n_homologs": 31,
+      "n_sites_with_cons": 231,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P16234",
+      "symbol": "P16234",
+      "length": 1089,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1089,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P16442",
+      "symbol": "P16442",
+      "length": 354,
+      "n_homologs": 27,
+      "n_sites_with_cons": 346,
+      "coverage": 0.9774011299435028
+    },
+    {
+      "uniprot": "P17612",
+      "symbol": "P17612",
+      "length": 351,
+      "n_homologs": 31,
+      "n_sites_with_cons": 351,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P17931",
+      "symbol": "P17931",
+      "length": 250,
+      "n_homologs": 31,
+      "n_sites_with_cons": 250,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P17980",
+      "symbol": "P17980",
+      "length": 439,
+      "n_homologs": 31,
+      "n_sites_with_cons": 439,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P18031",
+      "symbol": "P18031",
+      "length": 435,
+      "n_homologs": 31,
+      "n_sites_with_cons": 434,
+      "coverage": 0.9977011494252873
+    },
+    {
+      "uniprot": "P18077",
+      "symbol": "P18077",
+      "length": 110,
+      "n_homologs": 21,
+      "n_sites_with_cons": 110,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P18124",
+      "symbol": "P18124",
+      "length": 248,
+      "n_homologs": 31,
+      "n_sites_with_cons": 248,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P18507",
+      "symbol": "P18507",
+      "length": 475,
+      "n_homologs": 31,
+      "n_sites_with_cons": 475,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P18621",
+      "symbol": "P18621",
+      "length": 184,
+      "n_homologs": 31,
+      "n_sites_with_cons": 184,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P19784",
+      "symbol": "P19784",
+      "length": 350,
+      "n_homologs": 31,
+      "n_sites_with_cons": 350,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P19793",
+      "symbol": "P19793",
+      "length": 462,
+      "n_homologs": 31,
+      "n_sites_with_cons": 462,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P20226",
+      "symbol": "P20226",
+      "length": 339,
+      "n_homologs": 31,
+      "n_sites_with_cons": 339,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P20248",
+      "symbol": "P20248",
+      "length": 432,
+      "n_homologs": 31,
+      "n_sites_with_cons": 432,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P20618",
+      "symbol": "P20618",
+      "length": 241,
+      "n_homologs": 31,
+      "n_sites_with_cons": 241,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P21554",
+      "symbol": "P21554",
+      "length": 472,
+      "n_homologs": 31,
+      "n_sites_with_cons": 472,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P21802",
+      "symbol": "P21802",
+      "length": 821,
+      "n_homologs": 31,
+      "n_sites_with_cons": 821,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P21860",
+      "symbol": "P21860",
+      "length": 1342,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1342,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P22102",
+      "symbol": "P22102",
+      "length": 1010,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1010,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P22392",
+      "symbol": "P22392",
+      "length": 152,
+      "n_homologs": 31,
+      "n_sites_with_cons": 152,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P22455",
+      "symbol": "P22455",
+      "length": 802,
+      "n_homologs": 31,
+      "n_sites_with_cons": 802,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P22607",
+      "symbol": "P22607",
+      "length": 806,
+      "n_homologs": 31,
+      "n_sites_with_cons": 790,
+      "coverage": 0.9801488833746899
+    },
+    {
+      "uniprot": "P22736",
+      "symbol": "P22736",
+      "length": 598,
+      "n_homologs": 31,
+      "n_sites_with_cons": 598,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P23396",
+      "symbol": "P23396",
+      "length": 243,
+      "n_homologs": 31,
+      "n_sites_with_cons": 243,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P23946",
+      "symbol": "P23946",
+      "length": 247,
+      "n_homologs": 31,
+      "n_sites_with_cons": 247,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P23975",
+      "symbol": "P23975",
+      "length": 617,
+      "n_homologs": 31,
+      "n_sites_with_cons": 617,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P24941",
+      "symbol": "P24941",
+      "length": 298,
+      "n_homologs": 31,
+      "n_sites_with_cons": 298,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P25106",
+      "symbol": "P25106",
+      "length": 362,
+      "n_homologs": 31,
+      "n_sites_with_cons": 362,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P25398",
+      "symbol": "P25398",
+      "length": 132,
+      "n_homologs": 22,
+      "n_sites_with_cons": 132,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P25440",
+      "symbol": "P25440",
+      "length": 801,
+      "n_homologs": 31,
+      "n_sites_with_cons": 801,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P25774",
+      "symbol": "P25774",
+      "length": 331,
+      "n_homologs": 31,
+      "n_sites_with_cons": 331,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P25786",
+      "symbol": "P25786",
+      "length": 263,
+      "n_homologs": 31,
+      "n_sites_with_cons": 263,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P25787",
+      "symbol": "P25787",
+      "length": 234,
+      "n_homologs": 31,
+      "n_sites_with_cons": 234,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P25788",
+      "symbol": "P25788",
+      "length": 255,
+      "n_homologs": 31,
+      "n_sites_with_cons": 255,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P25789",
+      "symbol": "P25789",
+      "length": 261,
+      "n_homologs": 31,
+      "n_sites_with_cons": 261,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P26373",
+      "symbol": "P26373",
+      "length": 211,
+      "n_homologs": 27,
+      "n_sites_with_cons": 211,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P27361",
+      "symbol": "P27361",
+      "length": 379,
+      "n_homologs": 31,
+      "n_sites_with_cons": 378,
+      "coverage": 0.9973614775725593
+    },
+    {
+      "uniprot": "P27635",
+      "symbol": "P27635",
+      "length": 214,
+      "n_homologs": 31,
+      "n_sites_with_cons": 214,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P27707",
+      "symbol": "P27707",
+      "length": 260,
+      "n_homologs": 17,
+      "n_sites_with_cons": 260,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P28066",
+      "symbol": "P28066",
+      "length": 241,
+      "n_homologs": 31,
+      "n_sites_with_cons": 241,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P28070",
+      "symbol": "P28070",
+      "length": 264,
+      "n_homologs": 17,
+      "n_sites_with_cons": 264,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P28072",
+      "symbol": "P28072",
+      "length": 239,
+      "n_homologs": 31,
+      "n_sites_with_cons": 238,
+      "coverage": 0.99581589958159
+    },
+    {
+      "uniprot": "P28074",
+      "symbol": "P28074",
+      "length": 263,
+      "n_homologs": 31,
+      "n_sites_with_cons": 263,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P28223",
+      "symbol": "P28223",
+      "length": 471,
+      "n_homologs": 31,
+      "n_sites_with_cons": 471,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P28472",
+      "symbol": "P28472",
+      "length": 473,
+      "n_homologs": 31,
+      "n_sites_with_cons": 473,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P28482",
+      "symbol": "P28482",
+      "length": 360,
+      "n_homologs": 31,
+      "n_sites_with_cons": 360,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P28845",
+      "symbol": "P28845",
+      "length": 292,
+      "n_homologs": 31,
+      "n_sites_with_cons": 292,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P28907",
+      "symbol": "P28907",
+      "length": 300,
+      "n_homologs": 9,
+      "n_sites_with_cons": 300,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P29274",
+      "symbol": "P29274",
+      "length": 412,
+      "n_homologs": 31,
+      "n_sites_with_cons": 412,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P29371",
+      "symbol": "P29371",
+      "length": 465,
+      "n_homologs": 31,
+      "n_sites_with_cons": 465,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P29373",
+      "symbol": "P29373",
+      "length": 138,
+      "n_homologs": 31,
+      "n_sites_with_cons": 138,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P29474",
+      "symbol": "P29474",
+      "length": 1203,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1203,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P29475",
+      "symbol": "P29475",
+      "length": 1434,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1434,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P30050",
+      "symbol": "P30050",
+      "length": 165,
+      "n_homologs": 31,
+      "n_sites_with_cons": 165,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P30405",
+      "symbol": "P30405",
+      "length": 207,
+      "n_homologs": 31,
+      "n_sites_with_cons": 207,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P30419",
+      "symbol": "P30419",
+      "length": 496,
+      "n_homologs": 31,
+      "n_sites_with_cons": 496,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P30542",
+      "symbol": "P30542",
+      "length": 326,
+      "n_homologs": 31,
+      "n_sites_with_cons": 326,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P30613",
+      "symbol": "P30613",
+      "length": 574,
+      "n_homologs": 31,
+      "n_sites_with_cons": 574,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P31153",
+      "symbol": "P31153",
+      "length": 395,
+      "n_homologs": 31,
+      "n_sites_with_cons": 395,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P31749",
+      "symbol": "P31749",
+      "length": 480,
+      "n_homologs": 31,
+      "n_sites_with_cons": 480,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P31947",
+      "symbol": "P31947",
+      "length": 248,
+      "n_homologs": 31,
+      "n_sites_with_cons": 248,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P32239",
+      "symbol": "P32239",
+      "length": 447,
+      "n_homologs": 31,
+      "n_sites_with_cons": 447,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P32969",
+      "symbol": "P32969",
+      "length": 192,
+      "n_homologs": 31,
+      "n_sites_with_cons": 192,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P33981",
+      "symbol": "P33981",
+      "length": 857,
+      "n_homologs": 31,
+      "n_sites_with_cons": 857,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P34947",
+      "symbol": "P34947",
+      "length": 590,
+      "n_homologs": 31,
+      "n_sites_with_cons": 590,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P34972",
+      "symbol": "P34972",
+      "length": 360,
+      "n_homologs": 31,
+      "n_sites_with_cons": 360,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P35222",
+      "symbol": "P35222",
+      "length": 781,
+      "n_homologs": 27,
+      "n_sites_with_cons": 781,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P35268",
+      "symbol": "P35268",
+      "length": 128,
+      "n_homologs": 28,
+      "n_sites_with_cons": 128,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P35372",
+      "symbol": "P35372",
+      "length": 400,
+      "n_homologs": 31,
+      "n_sites_with_cons": 400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P35462",
+      "symbol": "P35462",
+      "length": 400,
+      "n_homologs": 31,
+      "n_sites_with_cons": 400,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P35998",
+      "symbol": "P35998",
+      "length": 433,
+      "n_homologs": 31,
+      "n_sites_with_cons": 433,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P36578",
+      "symbol": "P36578",
+      "length": 427,
+      "n_homologs": 31,
+      "n_sites_with_cons": 427,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P36639",
+      "symbol": "P36639",
+      "length": 156,
+      "n_homologs": 6,
+      "n_sites_with_cons": 155,
+      "coverage": 0.9935897435897436
+    },
+    {
+      "uniprot": "P36873",
+      "symbol": "P36873",
+      "length": 323,
+      "n_homologs": 31,
+      "n_sites_with_cons": 323,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P36888",
+      "symbol": "P36888",
+      "length": 993,
+      "n_homologs": 31,
+      "n_sites_with_cons": 993,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P36897",
+      "symbol": "P36897",
+      "length": 503,
+      "n_homologs": 31,
+      "n_sites_with_cons": 503,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P37231",
+      "symbol": "P37231",
+      "length": 505,
+      "n_homologs": 31,
+      "n_sites_with_cons": 505,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P37840",
+      "symbol": "P37840",
+      "length": 140,
+      "n_homologs": 25,
+      "n_sites_with_cons": 140,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P39019",
+      "symbol": "P39019",
+      "length": 145,
+      "n_homologs": 31,
+      "n_sites_with_cons": 145,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P39023",
+      "symbol": "P39023",
+      "length": 403,
+      "n_homologs": 31,
+      "n_sites_with_cons": 403,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P39900",
+      "symbol": "P39900",
+      "length": 470,
+      "n_homologs": 31,
+      "n_sites_with_cons": 470,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P40337",
+      "symbol": "P40337",
+      "length": 213,
+      "n_homologs": 4,
+      "n_sites_with_cons": 213,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P40429",
+      "symbol": "P40429",
+      "length": 203,
+      "n_homologs": 31,
+      "n_sites_with_cons": 203,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P40763",
+      "symbol": "P40763",
+      "length": 770,
+      "n_homologs": 31,
+      "n_sites_with_cons": 770,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P41182",
+      "symbol": "P41182",
+      "length": 706,
+      "n_homologs": 31,
+      "n_sites_with_cons": 706,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P41597",
+      "symbol": "P41597",
+      "length": 374,
+      "n_homologs": 31,
+      "n_sites_with_cons": 327,
+      "coverage": 0.8743315508021391
+    },
+    {
+      "uniprot": "P42330",
+      "symbol": "P42330",
+      "length": 323,
+      "n_homologs": 31,
+      "n_sites_with_cons": 323,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P42338",
+      "symbol": "P42338",
+      "length": 1070,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1070,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P42574",
+      "symbol": "P42574",
+      "length": 277,
+      "n_homologs": 31,
+      "n_sites_with_cons": 277,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P42677",
+      "symbol": "P42677",
+      "length": 84,
+      "n_homologs": 31,
+      "n_sites_with_cons": 84,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P42766",
+      "symbol": "P42766",
+      "length": 123,
+      "n_homologs": 31,
+      "n_sites_with_cons": 123,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P43220",
+      "symbol": "P43220",
+      "length": 463,
+      "n_homologs": 31,
+      "n_sites_with_cons": 463,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P43235",
+      "symbol": "P43235",
+      "length": 329,
+      "n_homologs": 31,
+      "n_sites_with_cons": 329,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P43490",
+      "symbol": "P43490",
+      "length": 491,
+      "n_homologs": 7,
+      "n_sites_with_cons": 491,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P43686",
+      "symbol": "P43686",
+      "length": 418,
+      "n_homologs": 31,
+      "n_sites_with_cons": 418,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P45452",
+      "symbol": "P45452",
+      "length": 471,
+      "n_homologs": 31,
+      "n_sites_with_cons": 471,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P45974",
+      "symbol": "P45974",
+      "length": 858,
+      "n_homologs": 24,
+      "n_sites_with_cons": 858,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P46776",
+      "symbol": "P46776",
+      "length": 148,
+      "n_homologs": 31,
+      "n_sites_with_cons": 148,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P46777",
+      "symbol": "P46777",
+      "length": 297,
+      "n_homologs": 31,
+      "n_sites_with_cons": 297,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P46778",
+      "symbol": "P46778",
+      "length": 160,
+      "n_homologs": 31,
+      "n_sites_with_cons": 160,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P46779",
+      "symbol": "P46779",
+      "length": 137,
+      "n_homologs": 9,
+      "n_sites_with_cons": 137,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P46781",
+      "symbol": "P46781",
+      "length": 194,
+      "n_homologs": 31,
+      "n_sites_with_cons": 194,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P46782",
+      "symbol": "P46782",
+      "length": 204,
+      "n_homologs": 31,
+      "n_sites_with_cons": 204,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P46783",
+      "symbol": "P46783",
+      "length": 165,
+      "n_homologs": 25,
+      "n_sites_with_cons": 165,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P47900",
+      "symbol": "P47900",
+      "length": 373,
+      "n_homologs": 31,
+      "n_sites_with_cons": 373,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P47914",
+      "symbol": "P47914",
+      "length": 159,
+      "n_homologs": 14,
+      "n_sites_with_cons": 159,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P48556",
+      "symbol": "P48556",
+      "length": 350,
+      "n_homologs": 9,
+      "n_sites_with_cons": 350,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P48730",
+      "symbol": "P48730",
+      "length": 415,
+      "n_homologs": 31,
+      "n_sites_with_cons": 415,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P48735",
+      "symbol": "P48735",
+      "length": 452,
+      "n_homologs": 31,
+      "n_sites_with_cons": 452,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P49207",
+      "symbol": "P49207",
+      "length": 117,
+      "n_homologs": 31,
+      "n_sites_with_cons": 117,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P49366",
+      "symbol": "P49366",
+      "length": 369,
+      "n_homologs": 31,
+      "n_sites_with_cons": 369,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P49406",
+      "symbol": "P49406",
+      "length": 292,
+      "n_homologs": 31,
+      "n_sites_with_cons": 292,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P49720",
+      "symbol": "P49720",
+      "length": 205,
+      "n_homologs": 31,
+      "n_sites_with_cons": 205,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P49721",
+      "symbol": "P49721",
+      "length": 201,
+      "n_homologs": 31,
+      "n_sites_with_cons": 201,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P49759",
+      "symbol": "P49759",
+      "length": 484,
+      "n_homologs": 31,
+      "n_sites_with_cons": 484,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P49773",
+      "symbol": "P49773",
+      "length": 126,
+      "n_homologs": 31,
+      "n_sites_with_cons": 126,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P49841",
+      "symbol": "P49841",
+      "length": 420,
+      "n_homologs": 31,
+      "n_sites_with_cons": 420,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P50120",
+      "symbol": "P50120",
+      "length": 134,
+      "n_homologs": 31,
+      "n_sites_with_cons": 134,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P50579",
+      "symbol": "P50579",
+      "length": 478,
+      "n_homologs": 31,
+      "n_sites_with_cons": 478,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P50613",
+      "symbol": "P50613",
+      "length": 346,
+      "n_homologs": 31,
+      "n_sites_with_cons": 346,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P50914",
+      "symbol": "P50914",
+      "length": 215,
+      "n_homologs": 21,
+      "n_sites_with_cons": 215,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P51398",
+      "symbol": "P51398",
+      "length": 398,
+      "n_homologs": 2,
+      "n_sites_with_cons": 397,
+      "coverage": 0.9974874371859297
+    },
+    {
+      "uniprot": "P51449",
+      "symbol": "P51449",
+      "length": 518,
+      "n_homologs": 31,
+      "n_sites_with_cons": 518,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P51665",
+      "symbol": "P51665",
+      "length": 324,
+      "n_homologs": 31,
+      "n_sites_with_cons": 324,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P51813",
+      "symbol": "P51813",
+      "length": 675,
+      "n_homologs": 31,
+      "n_sites_with_cons": 674,
+      "coverage": 0.9985185185185185
+    },
+    {
+      "uniprot": "P51946",
+      "symbol": "P51946",
+      "length": 323,
+      "n_homologs": 31,
+      "n_sites_with_cons": 323,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P51948",
+      "symbol": "P51948",
+      "length": 309,
+      "n_homologs": 10,
+      "n_sites_with_cons": 309,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P52333",
+      "symbol": "P52333",
+      "length": 1124,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1111,
+      "coverage": 0.9884341637010676
+    },
+    {
+      "uniprot": "P52732",
+      "symbol": "P52732",
+      "length": 1056,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1056,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P52815",
+      "symbol": "P52815",
+      "length": 198,
+      "n_homologs": 29,
+      "n_sites_with_cons": 198,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P53355",
+      "symbol": "P53355",
+      "length": 1430,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1430,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P53779",
+      "symbol": "P53779",
+      "length": 464,
+      "n_homologs": 31,
+      "n_sites_with_cons": 464,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P54132",
+      "symbol": "P54132",
+      "length": 1417,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1417,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P55036",
+      "symbol": "P55036",
+      "length": 377,
+      "n_homologs": 11,
+      "n_sites_with_cons": 377,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P55072",
+      "symbol": "P55072",
+      "length": 806,
+      "n_homologs": 31,
+      "n_sites_with_cons": 806,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P55201",
+      "symbol": "P55201",
+      "length": 1214,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1214,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P56524",
+      "symbol": "P56524",
+      "length": 1084,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1084,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P56537",
+      "symbol": "P56537",
+      "length": 245,
+      "n_homologs": 31,
+      "n_sites_with_cons": 245,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P60709",
+      "symbol": "P60709",
+      "length": 375,
+      "n_homologs": 31,
+      "n_sites_with_cons": 375,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P60866",
+      "symbol": "P60866",
+      "length": 119,
+      "n_homologs": 31,
+      "n_sites_with_cons": 119,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P60900",
+      "symbol": "P60900",
+      "length": 246,
+      "n_homologs": 31,
+      "n_sites_with_cons": 246,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P61247",
+      "symbol": "P61247",
+      "length": 264,
+      "n_homologs": 31,
+      "n_sites_with_cons": 264,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P61254",
+      "symbol": "P61254",
+      "length": 145,
+      "n_homologs": 31,
+      "n_sites_with_cons": 145,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P61313",
+      "symbol": "P61313",
+      "length": 204,
+      "n_homologs": 31,
+      "n_sites_with_cons": 204,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P61353",
+      "symbol": "P61353",
+      "length": 136,
+      "n_homologs": 27,
+      "n_sites_with_cons": 136,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P61513",
+      "symbol": "P61513",
+      "length": 92,
+      "n_homologs": 31,
+      "n_sites_with_cons": 92,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P61586",
+      "symbol": "P61586",
+      "length": 193,
+      "n_homologs": 31,
+      "n_sites_with_cons": 193,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P61769",
+      "symbol": "P61769",
+      "length": 119,
+      "n_homologs": 31,
+      "n_sites_with_cons": 119,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P61927",
+      "symbol": "P61927",
+      "length": 97,
+      "n_homologs": 31,
+      "n_sites_with_cons": 97,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P61964",
+      "symbol": "P61964",
+      "length": 334,
+      "n_homologs": 31,
+      "n_sites_with_cons": 334,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62081",
+      "symbol": "P62081",
+      "length": 194,
+      "n_homologs": 31,
+      "n_sites_with_cons": 194,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62191",
+      "symbol": "P62191",
+      "length": 440,
+      "n_homologs": 31,
+      "n_sites_with_cons": 440,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62195",
+      "symbol": "P62195",
+      "length": 406,
+      "n_homologs": 31,
+      "n_sites_with_cons": 406,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62241",
+      "symbol": "P62241",
+      "length": 208,
+      "n_homologs": 31,
+      "n_sites_with_cons": 208,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62244",
+      "symbol": "P62244",
+      "length": 130,
+      "n_homologs": 31,
+      "n_sites_with_cons": 130,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62249",
+      "symbol": "P62249",
+      "length": 146,
+      "n_homologs": 31,
+      "n_sites_with_cons": 146,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62263",
+      "symbol": "P62263",
+      "length": 151,
+      "n_homologs": 31,
+      "n_sites_with_cons": 151,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62266",
+      "symbol": "P62266",
+      "length": 143,
+      "n_homologs": 31,
+      "n_sites_with_cons": 143,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62269",
+      "symbol": "P62269",
+      "length": 152,
+      "n_homologs": 31,
+      "n_sites_with_cons": 152,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62277",
+      "symbol": "P62277",
+      "length": 151,
+      "n_homologs": 31,
+      "n_sites_with_cons": 151,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62280",
+      "symbol": "P62280",
+      "length": 158,
+      "n_homologs": 31,
+      "n_sites_with_cons": 158,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62304",
+      "symbol": "P62304",
+      "length": 92,
+      "n_homologs": 10,
+      "n_sites_with_cons": 92,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62306",
+      "symbol": "P62306",
+      "length": 86,
+      "n_homologs": 31,
+      "n_sites_with_cons": 86,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62314",
+      "symbol": "P62314",
+      "length": 119,
+      "n_homologs": 12,
+      "n_sites_with_cons": 119,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62316",
+      "symbol": "P62316",
+      "length": 118,
+      "n_homologs": 8,
+      "n_sites_with_cons": 118,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62318",
+      "symbol": "P62318",
+      "length": 126,
+      "n_homologs": 19,
+      "n_sites_with_cons": 126,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62333",
+      "symbol": "P62333",
+      "length": 389,
+      "n_homologs": 31,
+      "n_sites_with_cons": 389,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62424",
+      "symbol": "P62424",
+      "length": 266,
+      "n_homologs": 31,
+      "n_sites_with_cons": 266,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62701",
+      "symbol": "P62701",
+      "length": 263,
+      "n_homologs": 31,
+      "n_sites_with_cons": 263,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62750",
+      "symbol": "P62750",
+      "length": 156,
+      "n_homologs": 31,
+      "n_sites_with_cons": 156,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62753",
+      "symbol": "P62753",
+      "length": 249,
+      "n_homologs": 31,
+      "n_sites_with_cons": 249,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62805",
+      "symbol": "P62805",
+      "length": 103,
+      "n_homologs": 31,
+      "n_sites_with_cons": 103,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62826",
+      "symbol": "P62826",
+      "length": 216,
+      "n_homologs": 31,
+      "n_sites_with_cons": 216,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62829",
+      "symbol": "P62829",
+      "length": 140,
+      "n_homologs": 31,
+      "n_sites_with_cons": 140,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62841",
+      "symbol": "P62841",
+      "length": 145,
+      "n_homologs": 31,
+      "n_sites_with_cons": 145,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62847",
+      "symbol": "P62847",
+      "length": 133,
+      "n_homologs": 22,
+      "n_sites_with_cons": 133,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62851",
+      "symbol": "P62851",
+      "length": 125,
+      "n_homologs": 27,
+      "n_sites_with_cons": 125,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62854",
+      "symbol": "P62854",
+      "length": 115,
+      "n_homologs": 31,
+      "n_sites_with_cons": 115,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62873",
+      "symbol": "P62873",
+      "length": 340,
+      "n_homologs": 31,
+      "n_sites_with_cons": 340,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62888",
+      "symbol": "P62888",
+      "length": 115,
+      "n_homologs": 31,
+      "n_sites_with_cons": 115,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62899",
+      "symbol": "P62899",
+      "length": 125,
+      "n_homologs": 31,
+      "n_sites_with_cons": 125,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62910",
+      "symbol": "P62910",
+      "length": 135,
+      "n_homologs": 31,
+      "n_sites_with_cons": 135,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62913",
+      "symbol": "P62913",
+      "length": 178,
+      "n_homologs": 31,
+      "n_sites_with_cons": 178,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62917",
+      "symbol": "P62917",
+      "length": 257,
+      "n_homologs": 31,
+      "n_sites_with_cons": 257,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62937",
+      "symbol": "P62937",
+      "length": 165,
+      "n_homologs": 31,
+      "n_sites_with_cons": 165,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62942",
+      "symbol": "P62942",
+      "length": 108,
+      "n_homologs": 31,
+      "n_sites_with_cons": 108,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62979",
+      "symbol": "P62979",
+      "length": 156,
+      "n_homologs": 31,
+      "n_sites_with_cons": 156,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P62987",
+      "symbol": "P62987",
+      "length": 128,
+      "n_homologs": 31,
+      "n_sites_with_cons": 128,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P63000",
+      "symbol": "P63000",
+      "length": 192,
+      "n_homologs": 31,
+      "n_sites_with_cons": 192,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P63096",
+      "symbol": "P63096",
+      "length": 354,
+      "n_homologs": 31,
+      "n_sites_with_cons": 354,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P63220",
+      "symbol": "P63220",
+      "length": 83,
+      "n_homologs": 31,
+      "n_sites_with_cons": 83,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P63244",
+      "symbol": "P63244",
+      "length": 317,
+      "n_homologs": 31,
+      "n_sites_with_cons": 317,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P68106",
+      "symbol": "P68106",
+      "length": 108,
+      "n_homologs": 31,
+      "n_sites_with_cons": 108,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P68363",
+      "symbol": "P68363",
+      "length": 451,
+      "n_homologs": 31,
+      "n_sites_with_cons": 451,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P68400",
+      "symbol": "P68400",
+      "length": 391,
+      "n_homologs": 31,
+      "n_sites_with_cons": 391,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P68871",
+      "symbol": "P68871",
+      "length": 147,
+      "n_homologs": 31,
+      "n_sites_with_cons": 147,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P69905",
+      "symbol": "P69905",
+      "length": 142,
+      "n_homologs": 31,
+      "n_sites_with_cons": 142,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P82650",
+      "symbol": "P82650",
+      "length": 360,
+      "n_homologs": 2,
+      "n_sites_with_cons": 360,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P82663",
+      "symbol": "P82663",
+      "length": 173,
+      "n_homologs": 5,
+      "n_sites_with_cons": 173,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P82664",
+      "symbol": "P82664",
+      "length": 201,
+      "n_homologs": 23,
+      "n_sites_with_cons": 201,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P82673",
+      "symbol": "P82673",
+      "length": 323,
+      "n_homologs": 3,
+      "n_sites_with_cons": 322,
+      "coverage": 0.9969040247678018
+    },
+    {
+      "uniprot": "P82675",
+      "symbol": "P82675",
+      "length": 430,
+      "n_homologs": 31,
+      "n_sites_with_cons": 430,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P82912",
+      "symbol": "P82912",
+      "length": 194,
+      "n_homologs": 31,
+      "n_sites_with_cons": 194,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P82914",
+      "symbol": "P82914",
+      "length": 257,
+      "n_homologs": 5,
+      "n_sites_with_cons": 257,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P82921",
+      "symbol": "P82921",
+      "length": 87,
+      "n_homologs": 4,
+      "n_sites_with_cons": 87,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P82930",
+      "symbol": "P82930",
+      "length": 218,
+      "n_homologs": 2,
+      "n_sites_with_cons": 218,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P82932",
+      "symbol": "P82932",
+      "length": 125,
+      "n_homologs": 5,
+      "n_sites_with_cons": 125,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P82933",
+      "symbol": "P82933",
+      "length": 396,
+      "n_homologs": 31,
+      "n_sites_with_cons": 396,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P83731",
+      "symbol": "P83731",
+      "length": 157,
+      "n_homologs": 31,
+      "n_sites_with_cons": 157,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P83881",
+      "symbol": "P83881",
+      "length": 106,
+      "n_homologs": 31,
+      "n_sites_with_cons": 106,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P84098",
+      "symbol": "P84098",
+      "length": 196,
+      "n_homologs": 31,
+      "n_sites_with_cons": 196,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "P98170",
+      "symbol": "P98170",
+      "length": 497,
+      "n_homologs": 31,
+      "n_sites_with_cons": 497,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q00987",
+      "symbol": "Q00987",
+      "length": 491,
+      "n_homologs": 13,
+      "n_sites_with_cons": 491,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q01959",
+      "symbol": "Q01959",
+      "length": 620,
+      "n_homologs": 31,
+      "n_sites_with_cons": 620,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q02127",
+      "symbol": "Q02127",
+      "length": 395,
+      "n_homologs": 31,
+      "n_sites_with_cons": 395,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q02156",
+      "symbol": "Q02156",
+      "length": 737,
+      "n_homologs": 31,
+      "n_sites_with_cons": 737,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q02224",
+      "symbol": "Q02224",
+      "length": 1400,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1392,
+      "coverage": 0.9942857142857143
+    },
+    {
+      "uniprot": "Q02543",
+      "symbol": "Q02543",
+      "length": 176,
+      "n_homologs": 22,
+      "n_sites_with_cons": 176,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q02750",
+      "symbol": "Q02750",
+      "length": 393,
+      "n_homologs": 31,
+      "n_sites_with_cons": 393,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q02878",
+      "symbol": "Q02878",
+      "length": 288,
+      "n_homologs": 18,
+      "n_sites_with_cons": 288,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q03181",
+      "symbol": "Q03181",
+      "length": 441,
+      "n_homologs": 31,
+      "n_sites_with_cons": 441,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q04771",
+      "symbol": "Q04771",
+      "length": 509,
+      "n_homologs": 31,
+      "n_sites_with_cons": 509,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q04828",
+      "symbol": "Q04828",
+      "length": 323,
+      "n_homologs": 31,
+      "n_sites_with_cons": 323,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q06187",
+      "symbol": "Q06187",
+      "length": 659,
+      "n_homologs": 31,
+      "n_sites_with_cons": 659,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q06609",
+      "symbol": "Q06609",
+      "length": 339,
+      "n_homologs": 31,
+      "n_sites_with_cons": 339,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q07020",
+      "symbol": "Q07020",
+      "length": 188,
+      "n_homologs": 31,
+      "n_sites_with_cons": 188,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q07699",
+      "symbol": "Q07699",
+      "length": 218,
+      "n_homologs": 11,
+      "n_sites_with_cons": 218,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q07817",
+      "symbol": "Q07817",
+      "length": 233,
+      "n_homologs": 31,
+      "n_sites_with_cons": 233,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q07820",
+      "symbol": "Q07820",
+      "length": 350,
+      "n_homologs": 28,
+      "n_sites_with_cons": 350,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q07869",
+      "symbol": "Q07869",
+      "length": 468,
+      "n_homologs": 31,
+      "n_sites_with_cons": 468,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q08345",
+      "symbol": "Q08345",
+      "length": 913,
+      "n_homologs": 31,
+      "n_sites_with_cons": 913,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q12866",
+      "symbol": "Q12866",
+      "length": 999,
+      "n_homologs": 31,
+      "n_sites_with_cons": 993,
+      "coverage": 0.993993993993994
+    },
+    {
+      "uniprot": "Q13084",
+      "symbol": "Q13084",
+      "length": 256,
+      "n_homologs": 4,
+      "n_sites_with_cons": 254,
+      "coverage": 0.9921875
+    },
+    {
+      "uniprot": "Q13405",
+      "symbol": "Q13405",
+      "length": 166,
+      "n_homologs": 6,
+      "n_sites_with_cons": 166,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q13451",
+      "symbol": "Q13451",
+      "length": 457,
+      "n_homologs": 31,
+      "n_sites_with_cons": 457,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q13526",
+      "symbol": "Q13526",
+      "length": 163,
+      "n_homologs": 25,
+      "n_sites_with_cons": 163,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q13627",
+      "symbol": "Q13627",
+      "length": 763,
+      "n_homologs": 31,
+      "n_sites_with_cons": 763,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q13888",
+      "symbol": "Q13888",
+      "length": 395,
+      "n_homologs": 9,
+      "n_sites_with_cons": 395,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q13889",
+      "symbol": "Q13889",
+      "length": 308,
+      "n_homologs": 11,
+      "n_sites_with_cons": 308,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q14197",
+      "symbol": "Q14197",
+      "length": 206,
+      "n_homologs": 7,
+      "n_sites_with_cons": 206,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q14416",
+      "symbol": "Q14416",
+      "length": 872,
+      "n_homologs": 31,
+      "n_sites_with_cons": 872,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q14832",
+      "symbol": "Q14832",
+      "length": 879,
+      "n_homologs": 31,
+      "n_sites_with_cons": 879,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q15008",
+      "symbol": "Q15008",
+      "length": 389,
+      "n_homologs": 9,
+      "n_sites_with_cons": 389,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q15119",
+      "symbol": "Q15119",
+      "length": 407,
+      "n_homologs": 22,
+      "n_sites_with_cons": 407,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q15369",
+      "symbol": "Q15369",
+      "length": 112,
+      "n_homologs": 8,
+      "n_sites_with_cons": 112,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q15370",
+      "symbol": "Q15370",
+      "length": 118,
+      "n_homologs": 3,
+      "n_sites_with_cons": 118,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q15562",
+      "symbol": "Q15562",
+      "length": 447,
+      "n_homologs": 21,
+      "n_sites_with_cons": 447,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q15759",
+      "symbol": "Q15759",
+      "length": 364,
+      "n_homologs": 31,
+      "n_sites_with_cons": 364,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q15910",
+      "symbol": "Q15910",
+      "length": 746,
+      "n_homologs": 31,
+      "n_sites_with_cons": 746,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q16288",
+      "symbol": "Q16288",
+      "length": 839,
+      "n_homologs": 31,
+      "n_sites_with_cons": 839,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q16539",
+      "symbol": "Q16539",
+      "length": 360,
+      "n_homologs": 31,
+      "n_sites_with_cons": 360,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q16540",
+      "symbol": "Q16540",
+      "length": 153,
+      "n_homologs": 9,
+      "n_sites_with_cons": 153,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q16548",
+      "symbol": "Q16548",
+      "length": 175,
+      "n_homologs": 25,
+      "n_sites_with_cons": 174,
+      "coverage": 0.9942857142857143
+    },
+    {
+      "uniprot": "Q16832",
+      "symbol": "Q16832",
+      "length": 855,
+      "n_homologs": 31,
+      "n_sites_with_cons": 852,
+      "coverage": 0.9964912280701754
+    },
+    {
+      "uniprot": "Q460N3",
+      "symbol": "Q460N3",
+      "length": 678,
+      "n_homologs": 31,
+      "n_sites_with_cons": 596,
+      "coverage": 0.8790560471976401
+    },
+    {
+      "uniprot": "Q4U2R6",
+      "symbol": "Q4U2R6",
+      "length": 128,
+      "n_homologs": 9,
+      "n_sites_with_cons": 128,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q5S007",
+      "symbol": "Q5S007",
+      "length": 2527,
+      "n_homologs": 23,
+      "n_sites_with_cons": 2527,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q5T653",
+      "symbol": "Q5T653",
+      "length": 305,
+      "n_homologs": 31,
+      "n_sites_with_cons": 305,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q6P161",
+      "symbol": "Q6P161",
+      "length": 138,
+      "n_homologs": 3,
+      "n_sites_with_cons": 138,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q6P1L8",
+      "symbol": "Q6P1L8",
+      "length": 145,
+      "n_homologs": 29,
+      "n_sites_with_cons": 145,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q6P6C2",
+      "symbol": "Q6P6C2",
+      "length": 394,
+      "n_homologs": 6,
+      "n_sites_with_cons": 394,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q6P988",
+      "symbol": "Q6P988",
+      "length": 496,
+      "n_homologs": 19,
+      "n_sites_with_cons": 496,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q7RTV0",
+      "symbol": "Q7RTV0",
+      "length": 110,
+      "n_homologs": 7,
+      "n_sites_with_cons": 110,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q7Z2W9",
+      "symbol": "Q7Z2W9",
+      "length": 205,
+      "n_homologs": 3,
+      "n_sites_with_cons": 205,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q7Z4V5",
+      "symbol": "Q7Z4V5",
+      "length": 671,
+      "n_homologs": 21,
+      "n_sites_with_cons": 668,
+      "coverage": 0.9955290611028316
+    },
+    {
+      "uniprot": "Q7Z7F7",
+      "symbol": "Q7Z7F7",
+      "length": 128,
+      "n_homologs": 3,
+      "n_sites_with_cons": 128,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q7Z7H8",
+      "symbol": "Q7Z7H8",
+      "length": 261,
+      "n_homologs": 5,
+      "n_sites_with_cons": 261,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q86TS9",
+      "symbol": "Q86TS9",
+      "length": 123,
+      "n_homologs": 5,
+      "n_sites_with_cons": 123,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q86WV6",
+      "symbol": "Q86WV6",
+      "length": 379,
+      "n_homologs": 17,
+      "n_sites_with_cons": 378,
+      "coverage": 0.9973614775725593
+    },
+    {
+      "uniprot": "Q8IXJ6",
+      "symbol": "Q8IXJ6",
+      "length": 389,
+      "n_homologs": 31,
+      "n_sites_with_cons": 389,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q8IXM3",
+      "symbol": "Q8IXM3",
+      "length": 137,
+      "n_homologs": 7,
+      "n_sites_with_cons": 137,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q8N5N7",
+      "symbol": "Q8N5N7",
+      "length": 158,
+      "n_homologs": 4,
+      "n_sites_with_cons": 158,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q8N6T7",
+      "symbol": "Q8N6T7",
+      "length": 355,
+      "n_homologs": 31,
+      "n_sites_with_cons": 355,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q8N884",
+      "symbol": "Q8N884",
+      "length": 522,
+      "n_homologs": 20,
+      "n_sites_with_cons": 522,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q8N983",
+      "symbol": "Q8N983",
+      "length": 215,
+      "n_homologs": 4,
+      "n_sites_with_cons": 155,
+      "coverage": 0.7209302325581395
+    },
+    {
+      "uniprot": "Q8NHU3",
+      "symbol": "Q8NHU3",
+      "length": 365,
+      "n_homologs": 27,
+      "n_sites_with_cons": 365,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q8TAE8",
+      "symbol": "Q8TAE8",
+      "length": 222,
+      "n_homologs": 4,
+      "n_sites_with_cons": 222,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q8TCC3",
+      "symbol": "Q8TCC3",
+      "length": 161,
+      "n_homologs": 4,
+      "n_sites_with_cons": 161,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q92552",
+      "symbol": "Q92552",
+      "length": 414,
+      "n_homologs": 2,
+      "n_sites_with_cons": 414,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q92665",
+      "symbol": "Q92665",
+      "length": 395,
+      "n_homologs": 4,
+      "n_sites_with_cons": 394,
+      "coverage": 0.9974683544303797
+    },
+    {
+      "uniprot": "Q92731",
+      "symbol": "Q92731",
+      "length": 530,
+      "n_homologs": 31,
+      "n_sites_with_cons": 530,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q92759",
+      "symbol": "Q92759",
+      "length": 462,
+      "n_homologs": 11,
+      "n_sites_with_cons": 462,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q92769",
+      "symbol": "Q92769",
+      "length": 488,
+      "n_homologs": 31,
+      "n_sites_with_cons": 488,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q92835",
+      "symbol": "Q92835",
+      "length": 1189,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1189,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q92847",
+      "symbol": "Q92847",
+      "length": 366,
+      "n_homologs": 31,
+      "n_sites_with_cons": 366,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q92918",
+      "symbol": "Q92918",
+      "length": 833,
+      "n_homologs": 31,
+      "n_sites_with_cons": 820,
+      "coverage": 0.9843937575030012
+    },
+    {
+      "uniprot": "Q95460",
+      "symbol": "Q95460",
+      "length": 341,
+      "n_homologs": 31,
+      "n_sites_with_cons": 341,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q96A35",
+      "symbol": "Q96A35",
+      "length": 216,
+      "n_homologs": 31,
+      "n_sites_with_cons": 216,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q96BP2",
+      "symbol": "Q96BP2",
+      "length": 118,
+      "n_homologs": 1,
+      "n_sites_with_cons": 117,
+      "coverage": 0.9915254237288136
+    },
+    {
+      "uniprot": "Q96DI7",
+      "symbol": "Q96DI7",
+      "length": 357,
+      "n_homologs": 31,
+      "n_sites_with_cons": 357,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q96DV4",
+      "symbol": "Q96DV4",
+      "length": 380,
+      "n_homologs": 20,
+      "n_sites_with_cons": 380,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q96EB6",
+      "symbol": "Q96EB6",
+      "length": 747,
+      "n_homologs": 31,
+      "n_sites_with_cons": 747,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q96EL2",
+      "symbol": "Q96EL2",
+      "length": 167,
+      "n_homologs": 8,
+      "n_sites_with_cons": 167,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q96EL3",
+      "symbol": "Q96EL3",
+      "length": 112,
+      "n_homologs": 3,
+      "n_sites_with_cons": 112,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q96GC5",
+      "symbol": "Q96GC5",
+      "length": 212,
+      "n_homologs": 2,
+      "n_sites_with_cons": 211,
+      "coverage": 0.9952830188679245
+    },
+    {
+      "uniprot": "Q96GD4",
+      "symbol": "Q96GD4",
+      "length": 344,
+      "n_homologs": 31,
+      "n_sites_with_cons": 343,
+      "coverage": 0.997093023255814
+    },
+    {
+      "uniprot": "Q96L21",
+      "symbol": "Q96L21",
+      "length": 214,
+      "n_homologs": 31,
+      "n_sites_with_cons": 214,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q96LA8",
+      "symbol": "Q96LA8",
+      "length": 375,
+      "n_homologs": 31,
+      "n_sites_with_cons": 375,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q96MU7",
+      "symbol": "Q96MU7",
+      "length": 727,
+      "n_homologs": 19,
+      "n_sites_with_cons": 727,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q96RI1",
+      "symbol": "Q96RI1",
+      "length": 486,
+      "n_homologs": 31,
+      "n_sites_with_cons": 486,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q96SW2",
+      "symbol": "Q96SW2",
+      "length": 442,
+      "n_homologs": 19,
+      "n_sites_with_cons": 442,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q99436",
+      "symbol": "Q99436",
+      "length": 277,
+      "n_homologs": 31,
+      "n_sites_with_cons": 277,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q99685",
+      "symbol": "Q99685",
+      "length": 303,
+      "n_homologs": 15,
+      "n_sites_with_cons": 303,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q99814",
+      "symbol": "Q99814",
+      "length": 870,
+      "n_homologs": 31,
+      "n_sites_with_cons": 870,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q99835",
+      "symbol": "Q99835",
+      "length": 787,
+      "n_homologs": 31,
+      "n_sites_with_cons": 787,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9BQ48",
+      "symbol": "Q9BQ48",
+      "length": 92,
+      "n_homologs": 15,
+      "n_sites_with_cons": 92,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9BQA1",
+      "symbol": "Q9BQA1",
+      "length": 342,
+      "n_homologs": 18,
+      "n_sites_with_cons": 342,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9BQC6",
+      "symbol": "Q9BQC6",
+      "length": 102,
+      "n_homologs": 3,
+      "n_sites_with_cons": 102,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9BRJ2",
+      "symbol": "Q9BRJ2",
+      "length": 306,
+      "n_homologs": 7,
+      "n_sites_with_cons": 306,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9BVC4",
+      "symbol": "Q9BVC4",
+      "length": 326,
+      "n_homologs": 30,
+      "n_sites_with_cons": 326,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9BWJ5",
+      "symbol": "Q9BWJ5",
+      "length": 86,
+      "n_homologs": 7,
+      "n_sites_with_cons": 86,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9BY41",
+      "symbol": "Q9BY41",
+      "length": 377,
+      "n_homologs": 31,
+      "n_sites_with_cons": 377,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9BYC8",
+      "symbol": "Q9BYC8",
+      "length": 188,
+      "n_homologs": 4,
+      "n_sites_with_cons": 188,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9BYC9",
+      "symbol": "Q9BYC9",
+      "length": 149,
+      "n_homologs": 31,
+      "n_sites_with_cons": 149,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9BYD1",
+      "symbol": "Q9BYD1",
+      "length": 178,
+      "n_homologs": 31,
+      "n_sites_with_cons": 178,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9BYD2",
+      "symbol": "Q9BYD2",
+      "length": 267,
+      "n_homologs": 27,
+      "n_sites_with_cons": 267,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9BYD3",
+      "symbol": "Q9BYD3",
+      "length": 311,
+      "n_homologs": 31,
+      "n_sites_with_cons": 294,
+      "coverage": 0.9453376205787781
+    },
+    {
+      "uniprot": "Q9BYN8",
+      "symbol": "Q9BYN8",
+      "length": 205,
+      "n_homologs": 3,
+      "n_sites_with_cons": 205,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9BZE1",
+      "symbol": "Q9BZE1",
+      "length": 423,
+      "n_homologs": 4,
+      "n_sites_with_cons": 422,
+      "coverage": 0.9976359338061466
+    },
+    {
+      "uniprot": "Q9GZQ6",
+      "symbol": "Q9GZQ6",
+      "length": 430,
+      "n_homologs": 31,
+      "n_sites_with_cons": 430,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9GZT9",
+      "symbol": "Q9GZT9",
+      "length": 426,
+      "n_homologs": 9,
+      "n_sites_with_cons": 425,
+      "coverage": 0.9976525821596244
+    },
+    {
+      "uniprot": "Q9H0U6",
+      "symbol": "Q9H0U6",
+      "length": 180,
+      "n_homologs": 11,
+      "n_sites_with_cons": 180,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9H2K2",
+      "symbol": "Q9H2K2",
+      "length": 1166,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1166,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9H2W6",
+      "symbol": "Q9H2W6",
+      "length": 279,
+      "n_homologs": 6,
+      "n_sites_with_cons": 279,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9H3N8",
+      "symbol": "Q9H3N8",
+      "length": 390,
+      "n_homologs": 31,
+      "n_sites_with_cons": 390,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9H7B4",
+      "symbol": "Q9H7B4",
+      "length": 428,
+      "n_homologs": 31,
+      "n_sites_with_cons": 428,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9H7Z6",
+      "symbol": "Q9H7Z6",
+      "length": 458,
+      "n_homologs": 31,
+      "n_sites_with_cons": 458,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9H999",
+      "symbol": "Q9H999",
+      "length": 370,
+      "n_homologs": 26,
+      "n_sites_with_cons": 370,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9H9J2",
+      "symbol": "Q9H9J2",
+      "length": 332,
+      "n_homologs": 5,
+      "n_sites_with_cons": 332,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9HCE5",
+      "symbol": "Q9HCE5",
+      "length": 456,
+      "n_homologs": 18,
+      "n_sites_with_cons": 456,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9HD33",
+      "symbol": "Q9HD33",
+      "length": 250,
+      "n_homologs": 10,
+      "n_sites_with_cons": 250,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9NP87",
+      "symbol": "Q9NP87",
+      "length": 494,
+      "n_homologs": 23,
+      "n_sites_with_cons": 494,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9NP92",
+      "symbol": "Q9NP92",
+      "length": 439,
+      "n_homologs": 2,
+      "n_sites_with_cons": 439,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9NQ50",
+      "symbol": "Q9NQ50",
+      "length": 206,
+      "n_homologs": 2,
+      "n_sites_with_cons": 206,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9NRX2",
+      "symbol": "Q9NRX2",
+      "length": 175,
+      "n_homologs": 31,
+      "n_sites_with_cons": 175,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9NUW8",
+      "symbol": "Q9NUW8",
+      "length": 608,
+      "n_homologs": 7,
+      "n_sites_with_cons": 608,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9NVS2",
+      "symbol": "Q9NVS2",
+      "length": 196,
+      "n_homologs": 4,
+      "n_sites_with_cons": 196,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9NWT8",
+      "symbol": "Q9NWT8",
+      "length": 199,
+      "n_homologs": 1,
+      "n_sites_with_cons": 199,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9NWU5",
+      "symbol": "Q9NWU5",
+      "length": 206,
+      "n_homologs": 24,
+      "n_sites_with_cons": 206,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9NWZ3",
+      "symbol": "Q9NWZ3",
+      "length": 460,
+      "n_homologs": 31,
+      "n_sites_with_cons": 460,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9NX20",
+      "symbol": "Q9NX20",
+      "length": 251,
+      "n_homologs": 31,
+      "n_sites_with_cons": 251,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9NYK5",
+      "symbol": "Q9NYK5",
+      "length": 338,
+      "n_homologs": 27,
+      "n_sites_with_cons": 336,
+      "coverage": 0.9940828402366864
+    },
+    {
+      "uniprot": "Q9NYV4",
+      "symbol": "Q9NYV4",
+      "length": 1490,
+      "n_homologs": 31,
+      "n_sites_with_cons": 1490,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9NZE8",
+      "symbol": "Q9NZE8",
+      "length": 188,
+      "n_homologs": 6,
+      "n_sites_with_cons": 188,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9NZQ7",
+      "symbol": "Q9NZQ7",
+      "length": 290,
+      "n_homologs": 7,
+      "n_sites_with_cons": 290,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9P013",
+      "symbol": "Q9P013",
+      "length": 229,
+      "n_homologs": 15,
+      "n_sites_with_cons": 229,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9P015",
+      "symbol": "Q9P015",
+      "length": 296,
+      "n_homologs": 28,
+      "n_sites_with_cons": 296,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9P0J6",
+      "symbol": "Q9P0J6",
+      "length": 103,
+      "n_homologs": 9,
+      "n_sites_with_cons": 103,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9P0M9",
+      "symbol": "Q9P0M9",
+      "length": 148,
+      "n_homologs": 31,
+      "n_sites_with_cons": 148,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9UDY8",
+      "symbol": "Q9UDY8",
+      "length": 824,
+      "n_homologs": 24,
+      "n_sites_with_cons": 823,
+      "coverage": 0.9987864077669902
+    },
+    {
+      "uniprot": "Q9UGC6",
+      "symbol": "Q9UGC6",
+      "length": 210,
+      "n_homologs": 31,
+      "n_sites_with_cons": 210,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9UHA3",
+      "symbol": "Q9UHA3",
+      "length": 163,
+      "n_homologs": 31,
+      "n_sites_with_cons": 163,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9UKK9",
+      "symbol": "Q9UKK9",
+      "length": 219,
+      "n_homologs": 8,
+      "n_sites_with_cons": 219,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9UKL0",
+      "symbol": "Q9UKL0",
+      "length": 485,
+      "n_homologs": 26,
+      "n_sites_with_cons": 485,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9UNA4",
+      "symbol": "Q9UNA4",
+      "length": 740,
+      "n_homologs": 31,
+      "n_sites_with_cons": 715,
+      "coverage": 0.9662162162162162
+    },
+    {
+      "uniprot": "Q9UNM6",
+      "symbol": "Q9UNM6",
+      "length": 376,
+      "n_homologs": 9,
+      "n_sites_with_cons": 376,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9UQM7",
+      "symbol": "Q9UQM7",
+      "length": 478,
+      "n_homologs": 31,
+      "n_sites_with_cons": 478,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9Y230",
+      "symbol": "Q9Y230",
+      "length": 463,
+      "n_homologs": 31,
+      "n_sites_with_cons": 463,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9Y233",
+      "symbol": "Q9Y233",
+      "length": 1055,
+      "n_homologs": 31,
+      "n_sites_with_cons": 789,
+      "coverage": 0.747867298578199
+    },
+    {
+      "uniprot": "Q9Y253",
+      "symbol": "Q9Y253",
+      "length": 713,
+      "n_homologs": 31,
+      "n_sites_with_cons": 713,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9Y265",
+      "symbol": "Q9Y265",
+      "length": 456,
+      "n_homologs": 31,
+      "n_sites_with_cons": 456,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9Y291",
+      "symbol": "Q9Y291",
+      "length": 106,
+      "n_homologs": 2,
+      "n_sites_with_cons": 106,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9Y2Q9",
+      "symbol": "Q9Y2Q9",
+      "length": 187,
+      "n_homologs": 2,
+      "n_sites_with_cons": 186,
+      "coverage": 0.9946524064171123
+    },
+    {
+      "uniprot": "Q9Y2R2",
+      "symbol": "Q9Y2R2",
+      "length": 807,
+      "n_homologs": 31,
+      "n_sites_with_cons": 807,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9Y2R5",
+      "symbol": "Q9Y2R5",
+      "length": 130,
+      "n_homologs": 29,
+      "n_sites_with_cons": 130,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9Y2R9",
+      "symbol": "Q9Y2R9",
+      "length": 242,
+      "n_homologs": 31,
+      "n_sites_with_cons": 242,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9Y399",
+      "symbol": "Q9Y399",
+      "length": 296,
+      "n_homologs": 31,
+      "n_sites_with_cons": 295,
+      "coverage": 0.9966216216216216
+    },
+    {
+      "uniprot": "Q9Y3B7",
+      "symbol": "Q9Y3B7",
+      "length": 192,
+      "n_homologs": 31,
+      "n_sites_with_cons": 192,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9Y3D3",
+      "symbol": "Q9Y3D3",
+      "length": 137,
+      "n_homologs": 31,
+      "n_sites_with_cons": 137,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9Y3D5",
+      "symbol": "Q9Y3D5",
+      "length": 142,
+      "n_homologs": 31,
+      "n_sites_with_cons": 142,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9Y3D9",
+      "symbol": "Q9Y3D9",
+      "length": 190,
+      "n_homologs": 3,
+      "n_sites_with_cons": 190,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9Y3U8",
+      "symbol": "Q9Y3U8",
+      "length": 105,
+      "n_homologs": 29,
+      "n_sites_with_cons": 105,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9Y676",
+      "symbol": "Q9Y676",
+      "length": 258,
+      "n_homologs": 7,
+      "n_sites_with_cons": 258,
+      "coverage": 1.0
+    },
+    {
+      "uniprot": "Q9Y6E0",
+      "symbol": "Q9Y6E0",
+      "length": 443,
+      "n_homologs": 31,
+      "n_sites_with_cons": 422,
+      "coverage": 0.9525959367945824
+    },
+    {
+      "uniprot": "Q9Y6G3",
+      "symbol": "Q9Y6G3",
+      "length": 142,
+      "n_homologs": 4,
+      "n_sites_with_cons": 142,
+      "coverage": 1.0
+    }
+  ],
+  "note": "Label-free. Existing per-protein caches are not overwritten. Query accessions and identical sequences excluded. Test-protein orthologs may be in Swiss-Prot."
+}

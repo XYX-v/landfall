@@ -113586,7 +113586,7 @@
   "models": {
     "l1": {
       "status": "ok",
-      "model_version": "l1-small-0.3",
+      "model_version": "l1-evo-0.1",
       "data_version": "d51dffccecae594b",
       "git_commit": null,
       "at_query": {
@@ -113621,7 +113621,7 @@
         "protein_pos": 858,
         "aa_ref": "L",
         "aa_alt": "R",
-        "p_gbdt": 0.697579
+        "p_gbdt": 0.966506
       },
       "note": "C/GNN do not use AlphaMissense as a feature. Unlabelled demo variants are scored by the trained GBDT and GNN."
     },

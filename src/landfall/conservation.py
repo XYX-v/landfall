@@ -185,60 +185,144 @@ def cluster_homologs(seqs: dict[str, str], cluster_of: dict[str, str], *, min_co
     return out
 
 
+def payload_from_columns(seq: str, cols: list[list[str]], n_hom: int) -> dict[str, Any]:
+    cons: list[float | None] = []
+    wt_freq: list[float | None] = []
+    depth: list[int] = []
+    gap_frac: list[float | None] = []
+    length = len(seq)
+    for i, col in enumerate(cols):
+        text = "".join(col)
+        n_gap = sum(1 for ch in text if ch in {"-", "X", "*", "."})
+        n_aa = len(text) - n_gap
+        n_other = max(0, len(col) - 1)
+        if n_hom == 0 or n_other == 0:
+            depth.append(0)
+            gap_frac.append(None)
+            cons.append(None)
+            wt_freq.append(None)
+        else:
+            depth.append(n_aa)
+            gap_frac.append(None if not text else round(n_gap / len(text), 6))
+            cons.append(round(shannon_occupancy(text), 6))
+            wt_freq.append(wt_frequency(text, seq[i] if i < length else "X"))
+    return {
+        "n_homologs": n_hom,
+        "cons": cons,
+        "wt_freq": wt_freq,
+        "depth": depth,
+        "gap_frac": gap_frac,
+        "columns": None if n_hom == 0 else ["".join(c) for c in cols],
+    }
+
+
+def columns_from_local_hits(seq: str, hits: list[dict[str, Any]], *, max_homologs: int = 32) -> dict[str, Any]:
+    """Fill query columns from MMseqs/BLAST local alignments (1-based qstart, qaln/taln)."""
+    seq = seq or ""
+    length = len(seq)
+    cols = [[seq[i]] for i in range(length)]
+    n_hom = 0
+    used: list[str] = []
+    for hit in hits:
+        if n_hom >= max(0, int(max_homologs)):
+            break
+        qaln = hit.get("qaln") or ""
+        taln = hit.get("taln") or ""
+        if not qaln or not taln or len(qaln) != len(taln):
+            continue
+        try:
+            qstart = int(hit.get("qstart") or 1)
+        except (TypeError, ValueError):
+            qstart = 1
+        qi = qstart - 1
+        for ca, cb in zip(qaln, taln):
+            if ca == "-":
+                continue
+            if 0 <= qi < length:
+                cols[qi].append(cb)
+            qi += 1
+        n_hom += 1
+        used.append(str(hit.get("acc") or ""))
+    out = payload_from_columns(seq, cols, n_hom)
+    out["hit_acc"] = used
+    return out
+
+
+def columns_from_homologs(seq: str, homolog_seqs: list[str], *, max_homologs: int = 8) -> dict[str, Any]:
+    """Query-centric pairwise alignments. Homologs identical to the query are skipped."""
+    seq = seq or ""
+    length = len(seq)
+    cols = [[seq[i]] for i in range(length)]
+    n_hom = 0
+    used: list[int] = []
+    for other in homolog_seqs:
+        if n_hom >= max(0, int(max_homologs)):
+            break
+        other = (other or "").replace("X", "").replace("*", "")
+        if not other or other == seq:
+            continue
+        qa, qb = needleman_wunsch(seq, other)
+        qi = 0
+        for ca, cb in zip(qa, qb):
+            if ca == "-":
+                continue
+            if qi < length:
+                cols[qi].append(cb)
+            qi += 1
+        n_hom += 1
+        used.append(len(other))
+    out = payload_from_columns(seq, cols, n_hom)
+    out["homolog_lengths"] = used
+    return out
+
+
 def per_site_conservation(seqs: dict[str, str], cluster_of: dict[str, str], *, max_homologs: int = 8) -> dict[str, dict[str, Any]]:
     """Query-centric pairwise alignments against cluster homologs."""
     homologs = cluster_homologs(seqs, cluster_of)
     payload: dict[str, dict[str, Any]] = {}
     for sid, seq in seqs.items():
-        length = len(seq)
-        cols = [[seq[i]] for i in range(length)]
-        n_hom = 0
-        for hid in (homologs.get(sid) or [])[: max(0, int(max_homologs))]:
-            other = seqs.get(hid) or ""
-            if not other:
-                continue
-            qa, qb = needleman_wunsch(seq, other)
-            qi = 0
-            for ca, cb in zip(qa, qb):
-                if ca == "-":
-                    continue
-                if qi < length:
-                    cols[qi].append(cb)
-                qi += 1
-            n_hom += 1
-        cons = []
-        wt_freq = []
-        for i, col in enumerate(cols):
-            text = "".join(col)
-            if n_hom == 0:
-                cons.append(None)
-                wt_freq.append(None)
-            else:
-                cons.append(round(shannon_occupancy(text), 6))
-                wt_freq.append(wt_frequency(text, seq[i] if i < length else "X"))
-        payload[sid] = {
-            "n_homologs": n_hom,
-            "cons": cons,
-            "wt_freq": wt_freq,
-            "columns": None if n_hom == 0 else ["".join(c) for c in cols],
-        }
-        # drop bulky columns after we still need them for mut_logratio at variant time
-        if n_hom == 0:
-            payload[sid]["columns"] = None
+        others = [seqs.get(hid) or "" for hid in (homologs.get(sid) or [])]
+        payload[sid] = columns_from_homologs(seq, others, max_homologs=max_homologs)
     return payload
+
+
+def _empty_site() -> dict[str, float | None]:
+    return {
+        "cons": None,
+        "wt_freq": None,
+        "mut_logratio": None,
+        "cons_missing": 1.0,
+        "msa_depth": None,
+        "msa_gap_frac": None,
+    }
 
 
 def site_scores(rec: dict[str, Any] | None, pos: int, wt: str, mut: str) -> dict[str, float | None]:
     if not rec:
-        return {"cons": None, "wt_freq": None, "mut_logratio": None, "cons_missing": 1.0}
+        return _empty_site()
     idx = pos - 1
     cons = rec.get("cons") or []
     wt_freq = rec.get("wt_freq") or []
     columns = rec.get("columns")
+    depth = rec.get("depth") or []
+    gap_frac = rec.get("gap_frac") or []
     c = cons[idx] if 0 <= idx < len(cons) else None
     f = wt_freq[idx] if 0 <= idx < len(wt_freq) else None
     lr = None
-    if columns and 0 <= idx < len(columns):
+    if c is not None and columns and 0 <= idx < len(columns):
         lr = mut_logratio(columns[idx], wt, mut)
+    d = depth[idx] if 0 <= idx < len(depth) else None
+    g = gap_frac[idx] if 0 <= idx < len(gap_frac) else None
+    if d is None and columns and 0 <= idx < len(columns):
+        col = columns[idx]
+        d = sum(1 for ch in col if ch not in {"-", "X", "*", "."})
+        g = None if not col else round(sum(1 for ch in col if ch in {"-", "X", "*", "."}) / len(col), 6)
     missing = 1.0 if c is None else 0.0
-    return {"cons": c, "wt_freq": f, "mut_logratio": lr, "cons_missing": missing}
+    return {
+        "cons": c,
+        "wt_freq": f,
+        "mut_logratio": lr,
+        "cons_missing": missing,
+        "msa_depth": None if d is None else float(d),
+        "msa_gap_frac": g,
+    }

@@ -240,7 +240,7 @@ describe("M1 coordinate linkage", () => {
                 status: "ok",
                 n_pockets: 1,
                 model_version: "l2-small-0.1",
-                pockets: [{ source: "landfall", id: "landfall_1", score: 0.62, n_residues: 4, residues: [{ uniprot_pos: 2 }] }],
+                pockets: [{ source: "landfall", id: "landfall_1", comp_id: "LIG", score: 0.62, n_residues: 4, residues: [{ uniprot_pos: 2 }] }],
               },
             },
           },

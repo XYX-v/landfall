@@ -589,6 +589,14 @@ export function ModelsPage() {
           ))}
         </section>
       ) : null}
+      {index?.adopted_variants?.length ? (
+        <section className="scroll-block" data-testid="adopted-variants">
+          <h2>{t.adoptedVariants}</h2>
+          {index.adopted_variants.map((row) => (
+            <p key={`${row.task}-${row.summary}`} className="empty">{`${row.task ?? ""} ${row.status ?? ""} ${row.model_version ?? ""} ${row.summary ?? ""}`}</p>
+          ))}
+        </section>
+      ) : null}
       {index?.external_checks?.length ? (
         <section className="scroll-block" data-testid="external-checks">
           <h2>{t.externalChecks}</h2>

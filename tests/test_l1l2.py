@@ -1,5 +1,5 @@
 from landfall.clinvar_l1 import clinvar_binary_label
-from landfall.conservation import needleman_wunsch, shannon_occupancy, site_scores
+from landfall.conservation import columns_from_homologs, needleman_wunsch, shannon_occupancy, site_scores
 from landfall.pockets import pocket_center_hit
 from landfall.structure_features import (
     BLOSUM62,
@@ -15,6 +15,7 @@ from landfall.structure_features import (
     rbf_expand,
     substitution_features,
 )
+from pipeline.l1_evo_gate import FEATURE_BOTH, FEATURE_ESM, FEATURE_MSA
 from pipeline.train_l1 import FEATURE_C, FEATURE_ENSEMBLE, FEATURE_NO_EVO
 
 
@@ -35,6 +36,16 @@ def test_l1_features_do_not_include_alphamissense_or_clinvar():
     assert "win_plddt" in FEATURE_C
     assert "nb_charge" in FEATURE_C
     assert "cons" not in FEATURE_NO_EVO
+    assert "am_pathogenicity" not in FEATURE_BOTH
+    assert "msa_depth" in FEATURE_BOTH
+    assert "msa_gap_frac" in FEATURE_BOTH
+    assert "esm_llr" in FEATURE_BOTH
+    assert "esm_wt_logp" in FEATURE_BOTH
+    assert "esm_missing" in FEATURE_BOTH
+    assert "msa_depth" in FEATURE_MSA
+    assert "esm_llr" in FEATURE_ESM
+    assert "am_pathogenicity" not in FEATURE_MSA
+    assert "am_pathogenicity" not in FEATURE_ESM
 
 
 def test_blosum_and_charge_change():
@@ -176,6 +187,56 @@ def test_conservation_alignment_and_entropy():
     assert scores["cons_missing"] == 0.0
     empty = site_scores(None, 1, "A", "C")
     assert empty["cons_missing"] == 1.0
+    assert empty["msa_depth"] is None
+    doc = columns_from_homologs("ACDE", ["ACDE", "ACDF"])
+    assert doc["n_homologs"] == 1
+    extra = site_scores(doc, 4, "E", "F")
+    assert extra["cons_missing"] == 0.0
+    assert extra["mut_logratio"] is not None
+    assert extra["msa_depth"] is not None
+    from landfall.conservation import columns_from_local_hits
+
+    local = columns_from_local_hits("ACDE", [{"acc": "x", "qstart": 1, "qaln": "ACDE", "taln": "ACDF"}])
+    assert local["n_homologs"] == 1
+    assert local["columns"][3] == "EF"
+    partial = columns_from_local_hits("ACDE", [{"acc": "x", "qstart": 1, "qaln": "AC", "taln": "AF"}])
+    assert partial["cons"][0] is not None
+    assert partial["cons"][3] is None
+    assert site_scores(partial, 4, "E", "F")["mut_logratio"] is None
+
+
+def test_esm_windows_cover_long_sequence():
+    from landfall.evo import esm_llr, window_for_position, windows
+
+    assert windows(1022) == [(0, 1022)]
+    spans = windows(2000)
+    assert spans[0] == (0, 1022)
+    assert spans[-1][1] == 2000
+    covered = set()
+    for a, b in spans:
+        covered.update(range(a, b))
+    assert covered == set(range(2000))
+    assert window_for_position(0, spans) == 0
+    assert window_for_position(1999, spans) == len(spans) - 1
+    rec = esm_llr([-0.2] * 20, "A", "C")
+    assert rec["esm_missing"] == 0.0
+    assert rec["esm_llr"] == 0.0
+    assert esm_llr(None, "A", "C")["esm_missing"] == 1.0
+
+
+def test_swiss_search_finds_homolog(tmp_path):
+    from landfall.swiss_search import search_homologs
+
+    query = "MKTLLLTLVVVTIVCLDLGYTKTLLLTLVVVTIVCLDLGYT"
+    homolog = "MKTLLLTLVVVTIVCLDLGYTATLLLTLVVVTIVCLDLGYT"
+    decoy = "A" * 80
+    fa = tmp_path / "tiny.fa"
+    fa.write_text(f">sp|P00001|Q_HUMAN\n{query}\n>sp|P00002|H_MOUSE\n{homolog}\n>sp|P00003|D_ECOLI\n{decoy}\n", encoding="utf-8")
+    hits = search_homologs({"P00001": query}, fa, min_seeds=8, max_hits=5, min_containment_k=0.2)
+    accs = [h["acc"] for h in hits["P00001"]]
+    assert "P00002" in accs
+    assert "P00001" not in accs
+    assert "P00003" not in accs
 
 
 def test_surface_points_oracle_hits_ligand():

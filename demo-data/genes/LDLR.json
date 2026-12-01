@@ -36676,14 +36676,14 @@
   "models": {
     "l1": {
       "at_query": {
+        "origin": "unlabelled",
+        "interval_note": "区间未校准",
         "protein_pos": 1,
         "aa_ref": "M",
         "aa_alt": "L",
-        "p_gbdt": 0.156269,
-        "origin": "unlabelled",
-        "interval_note": "区间未校准"
+        "p_gbdt": 0.63842
       },
-      "model_version": "l1-small-0.3"
+      "model_version": "l1-evo-0.1"
     }
   }
 }

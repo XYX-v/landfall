@@ -18367,14 +18367,14 @@
   "models": {
     "l1": {
       "at_query": {
+        "origin": "unlabelled",
+        "interval_note": "区间未校准",
         "protein_pos": 315,
         "aa_ref": "T",
         "aa_alt": "I",
-        "p_gbdt": 0.974734,
-        "origin": "unlabelled",
-        "interval_note": "区间未校准"
+        "p_gbdt": 0.948356
       },
-      "model_version": "l1-small-0.3"
+      "model_version": "l1-evo-0.1"
     }
   }
 }

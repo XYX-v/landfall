@@ -24513,15 +24513,11 @@
   "models": {
     "l1": {
       "status": "ok",
-      "model_version": "l1-small-0.3",
+      "model_version": "l1-evo-0.1",
       "data_version": "d51dffccecae594b",
       "git_commit": null,
       "at_query": {
-        "protein_pos": 12,
-        "aa_ref": "G",
-        "aa_alt": "C",
         "y": 1,
-        "p_gbdt": 0.9875469862051373,
         "p_gnn": 0.9994750618934631,
         "am_pathogenicity": 0.9975,
         "origin": "train",
@@ -24549,7 +24545,11 @@
         "uniprot_domain": null,
         "predicted_binding": true,
         "experimental_binding": false,
-        "interval_note": "区间未校准"
+        "interval_note": "区间未校准",
+        "protein_pos": 12,
+        "aa_ref": "G",
+        "aa_alt": "C",
+        "p_gbdt": 0.980401
       },
       "note": "C/GNN do not use AlphaMissense as a feature. Unlabelled demo variants are scored by the trained GBDT and GNN."
     },

@@ -525,6 +525,7 @@ export type DemoIndex = {
   };
   public_reproductions?: Array<{ id?: string; summary?: string }>;
   failed_gates?: Array<{ task?: string; status?: string; summary?: string }>;
+  adopted_variants?: Array<{ task?: string; status?: string; summary?: string; model_version?: string | null }>;
   external_checks?: Array<{ id?: string; summary?: string }>;
   pocket_recall_drugs?: Array<{
     label?: string | null;

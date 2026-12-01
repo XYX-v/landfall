@@ -1,0 +1,501 @@
+{
+  "retrieved_at": "2026-12-01T13:47:29+00:00",
+  "git_commit": "3e0aa0ad02df29c0b5d9dc4ba82ba8d354100146",
+  "preregistered_in": "docs/rule-revision-2026-12-01.md",
+  "model_version": "l1-evo-0.1",
+  "candidate": "msa+esm",
+  "replaces_l1_small_0_3": false,
+  "adopted": true,
+  "official_test_used": true,
+  "frozen_test_use_count": 3,
+  "n_train": 9227,
+  "n_test": 3318,
+  "feature_cols": [
+    "blosum62",
+    "delta_hydro",
+    "delta_volume",
+    "delta_charge",
+    "plddt",
+    "burial",
+    "in_pocket",
+    "lig_dist",
+    "ss_H",
+    "ss_E",
+    "ss_C",
+    "loeuf",
+    "mis_z",
+    "cons",
+    "cons_missing",
+    "wt_freq",
+    "mut_logratio",
+    "win_plddt",
+    "win_burial",
+    "win_hydro",
+    "nb_charge",
+    "nb_polar",
+    "ss_boundary",
+    "exposure",
+    "cleft",
+    "convexity",
+    "msa_depth",
+    "msa_gap_frac",
+    "esm_llr",
+    "esm_wt_logp",
+    "esm_missing"
+  ],
+  "test": {
+    "n": 3318,
+    "n_pos": 2229,
+    "n_neg": 1089,
+    "auroc": 0.951687435964935,
+    "auprc": 0.9726072505252813
+  },
+  "test_ci": {
+    "auroc_ci": [
+      0.9442259305724849,
+      0.9575498174566344
+    ],
+    "auprc_ci": [
+      0.9670486515512298,
+      0.9782890207375307
+    ],
+    "n_boot": 200
+  },
+  "official_gbdt_test_auroc": 0.9000035429131231,
+  "delta_vs_official": 0.05168389305181187,
+  "per_gene": [
+    {
+      "n": 60,
+      "n_pos": 11,
+      "n_neg": 49,
+      "auroc": 0.9758812615955473,
+      "auprc": 0.9045375079465989,
+      "group": "ABL1",
+      "n_labelled": 60
+    },
+    {
+      "n": 28,
+      "n_pos": 1,
+      "n_neg": 27,
+      "auroc": 1.0,
+      "auprc": 1.0,
+      "group": "ALK",
+      "n_labelled": 28
+    },
+    {
+      "n": 143,
+      "n_pos": 132,
+      "n_neg": 11,
+      "auroc": 0.9703856749311295,
+      "auprc": 0.9974643304249944,
+      "group": "ATP7B",
+      "n_labelled": 143
+    },
+    {
+      "n": 87,
+      "n_pos": 78,
+      "n_neg": 9,
+      "auroc": 0.8233618233618234,
+      "auprc": 0.9762985997155912,
+      "group": "CAPN3",
+      "n_labelled": 87
+    },
+    {
+      "n": 70,
+      "n_pos": 63,
+      "n_neg": 7,
+      "auroc": 0.9773242630385488,
+      "auprc": 0.9975864510335015,
+      "group": "CLCN1",
+      "n_labelled": 70
+    },
+    {
+      "n": 74,
+      "n_pos": 5,
+      "n_neg": 69,
+      "auroc": 0.6724637681159421,
+      "auprc": 0.3049432049432049,
+      "group": "DMD",
+      "n_labelled": 74
+    },
+    {
+      "n": 29,
+      "n_pos": 1,
+      "n_neg": 28,
+      "auroc": 0.8214285714285714,
+      "auprc": 0.16666666666666666,
+      "group": "DNAH5",
+      "n_labelled": 29
+    },
+    {
+      "n": 32,
+      "n_pos": 15,
+      "n_neg": 17,
+      "auroc": 0.9803921568627451,
+      "auprc": 0.9815204678362573,
+      "group": "DYNC1H1",
+      "n_labelled": 32
+    },
+    {
+      "n": 13,
+      "n_pos": 10,
+      "n_neg": 3,
+      "auroc": 0.7333333333333334,
+      "auprc": 0.8813455988455987,
+      "group": "DYSF",
+      "n_labelled": 13
+    },
+    {
+      "n": 102,
+      "n_pos": 7,
+      "n_neg": 95,
+      "auroc": 0.9984962406015038,
+      "auprc": 0.982142857142857,
+      "group": "EHMT1",
+      "n_labelled": 102
+    },
+    {
+      "n": 84,
+      "n_pos": 39,
+      "n_neg": 45,
+      "auroc": 0.9008547008547008,
+      "auprc": 0.9317325718198187,
+      "group": "ENG",
+      "n_labelled": 84
+    },
+    {
+      "n": 59,
+      "n_pos": 27,
+      "n_neg": 32,
+      "auroc": 0.90625,
+      "auprc": 0.9038372130712957,
+      "group": "FANCA",
+      "n_labelled": 59
+    },
+    {
+      "n": 88,
+      "n_pos": 9,
+      "n_neg": 79,
+      "auroc": 0.9451476793248945,
+      "auprc": 0.8356286959228136,
+      "group": "FLNA",
+      "n_labelled": 88
+    },
+    {
+      "n": 183,
+      "n_pos": 163,
+      "n_neg": 20,
+      "auroc": 0.954601226993865,
+      "auprc": 0.9939520141432718,
+      "group": "GAA",
+      "n_labelled": 183
+    },
+    {
+      "n": 339,
+      "n_pos": 330,
+      "n_neg": 9,
+      "auroc": 0.9444444444444445,
+      "auprc": 0.9981392380570462,
+      "group": "GCK",
+      "n_labelled": 339
+    },
+    {
+      "n": 80,
+      "n_pos": 72,
+      "n_neg": 8,
+      "auroc": 0.9288194444444444,
+      "auprc": 0.9893397624175353,
+      "group": "GJB2",
+      "n_labelled": 80
+    },
+    {
+      "n": 76,
+      "n_pos": 42,
+      "n_neg": 34,
+      "auroc": 0.9957983193277311,
+      "auprc": 0.9969001785111209,
+      "group": "GRIN2A",
+      "n_labelled": 76
+    },
+    {
+      "n": 79,
+      "n_pos": 51,
+      "n_neg": 28,
+      "auroc": 0.9887955182072828,
+      "auprc": 0.9949072789493157,
+      "group": "GRIN2B",
+      "n_labelled": 79
+    },
+    {
+      "n": 153,
+      "n_pos": 120,
+      "n_neg": 33,
+      "auroc": 0.9573232323232324,
+      "auprc": 0.9877708788226407,
+      "group": "HNF1A",
+      "n_labelled": 153
+    },
+    {
+      "n": 85,
+      "n_pos": 70,
+      "n_neg": 15,
+      "auroc": 0.8933333333333333,
+      "auprc": 0.9725239280615106,
+      "group": "IDUA",
+      "n_labelled": 85
+    },
+    {
+      "n": 146,
+      "n_pos": 137,
+      "n_neg": 9,
+      "auroc": 0.9699918896999189,
+      "auprc": 0.997931131769518,
+      "group": "KCNQ1",
+      "n_labelled": 146
+    },
+    {
+      "n": 7,
+      "n_pos": 3,
+      "n_neg": 4,
+      "auroc": 1.0,
+      "auprc": 1.0,
+      "group": "KCNT1",
+      "n_labelled": 7
+    },
+    {
+      "n": 170,
+      "n_pos": 138,
+      "n_neg": 32,
+      "auroc": 0.9139492753623187,
+      "auprc": 0.9798410190810085,
+      "group": "MLH1",
+      "n_labelled": 170
+    },
+    {
+      "n": 180,
+      "n_pos": 121,
+      "n_neg": 59,
+      "auroc": 0.9046084885838352,
+      "auprc": 0.9095216301703795,
+      "group": "MSH2",
+      "n_labelled": 180
+    },
+    {
+      "n": 76,
+      "n_pos": 45,
+      "n_neg": 31,
+      "auroc": 0.9584229390681004,
+      "auprc": 0.9746647974003683,
+      "group": "MSH6",
+      "n_labelled": 76
+    },
+    {
+      "n": 71,
+      "n_pos": 46,
+      "n_neg": 25,
+      "auroc": 0.9852173913043478,
+      "auprc": 0.9919593145705737,
+      "group": "MYOC",
+      "n_labelled": 71
+    },
+    {
+      "n": 133,
+      "n_pos": 37,
+      "n_neg": 96,
+      "auroc": 0.9907094594594595,
+      "auprc": 0.9857251202498649,
+      "group": "NSD1",
+      "n_labelled": 133
+    },
+    {
+      "n": 200,
+      "n_pos": 194,
+      "n_neg": 6,
+      "auroc": 0.9965635738831615,
+      "auprc": 0.9998945335469633,
+      "group": "PTEN",
+      "n_labelled": 200
+    },
+    {
+      "n": 91,
+      "n_pos": 8,
+      "n_neg": 83,
+      "auroc": 0.9864457831325302,
+      "auprc": 0.8133928571428571,
+      "group": "SETBP1",
+      "n_labelled": 91
+    },
+    {
+      "n": 56,
+      "n_pos": 56,
+      "n_neg": 0,
+      "auroc": null,
+      "auprc": null,
+      "group": "SOD1",
+      "n_labelled": 56
+    },
+    {
+      "n": 73,
+      "n_pos": 64,
+      "n_neg": 9,
+      "auroc": 0.9722222222222222,
+      "auprc": 0.9962957040483724,
+      "group": "SPAST",
+      "n_labelled": 73
+    },
+    {
+      "n": 171,
+      "n_pos": 72,
+      "n_neg": 99,
+      "auroc": 0.9618406285072951,
+      "auprc": 0.9576679184016116,
+      "group": "TSC2",
+      "n_labelled": 171
+    },
+    {
+      "n": 80,
+      "n_pos": 62,
+      "n_neg": 18,
+      "auroc": 0.8844086021505376,
+      "auprc": 0.9671863123837926,
+      "group": "VWF",
+      "n_labelled": 80
+    }
+  ],
+  "coverage_test": {
+    "msa": 3318,
+    "esm": 3318
+  },
+  "train_gate": {
+    "candidate": "msa+esm",
+    "choice": {
+      "candidate": "msa+esm",
+      "reason": "both singles passed and combo vs base passed"
+    },
+    "msa": {
+      "metrics": {
+        "n": 9227,
+        "n_pos": 6816,
+        "n_neg": 2411,
+        "auroc": 0.8991014992902251,
+        "auprc": 0.9582409336522398
+      },
+      "paired_delta": {
+        "n": 9227,
+        "metric": "auroc",
+        "base": {
+          "n": 9227,
+          "n_pos": 6816,
+          "n_neg": 2411,
+          "auroc": 0.8540755411426113,
+          "auprc": 0.9382640823231876
+        },
+        "new": {
+          "n": 9227,
+          "n_pos": 6816,
+          "n_neg": 2411,
+          "auroc": 0.8991014992902251,
+          "auprc": 0.9582409336522398
+        },
+        "delta": 0.04502595814761379,
+        "delta_ci": [
+          0.03913605996694642,
+          0.0508263117213111
+        ],
+        "n_boot": 200,
+        "passed": true
+      }
+    },
+    "esm": {
+      "metrics": {
+        "n": 9227,
+        "n_pos": 6816,
+        "n_neg": 2411,
+        "auroc": 0.9406881154547915,
+        "auprc": 0.9739328346204357
+      },
+      "paired_delta": {
+        "n": 9227,
+        "metric": "auroc",
+        "base": {
+          "n": 9227,
+          "n_pos": 6816,
+          "n_neg": 2411,
+          "auroc": 0.8540755411426113,
+          "auprc": 0.9382640823231876
+        },
+        "new": {
+          "n": 9227,
+          "n_pos": 6816,
+          "n_neg": 2411,
+          "auroc": 0.9406881154547915,
+          "auprc": 0.9739328346204357
+        },
+        "delta": 0.08661257431218017,
+        "delta_ci": [
+          0.080014606555194,
+          0.09310091316627964
+        ],
+        "n_boot": 200,
+        "passed": true
+      }
+    },
+    "combo": {
+      "metrics": {
+        "n": 9227,
+        "n_pos": 6816,
+        "n_neg": 2411,
+        "auroc": 0.9549080481089218,
+        "auprc": 0.9809296227692058
+      },
+      "paired_delta": {
+        "n": 9227,
+        "metric": "auroc",
+        "base": {
+          "n": 9227,
+          "n_pos": 6816,
+          "n_neg": 2411,
+          "auroc": 0.8540755411426113,
+          "auprc": 0.9382640823231876
+        },
+        "new": {
+          "n": 9227,
+          "n_pos": 6816,
+          "n_neg": 2411,
+          "auroc": 0.9549080481089218,
+          "auprc": 0.9809296227692058
+        },
+        "delta": 0.10083250696631052,
+        "delta_ci": [
+          0.0942927152240008,
+          0.1082935923407026
+        ],
+        "n_boot": 200,
+        "passed": true
+      }
+    },
+    "coverage": {
+      "msa_train": {
+        "n": 9227,
+        "n_present": 9225,
+        "frac": 0.9997832448249702
+      },
+      "msa_test": {
+        "n": 3318,
+        "n_present": 3318,
+        "frac": 1.0
+      },
+      "esm_train": {
+        "n": 9227,
+        "n_present": 9227,
+        "frac": 1.0
+      },
+      "esm_test": {
+        "n": 3318,
+        "n_present": 3318,
+        "frac": 1.0
+      }
+    }
+  },
+  "note": "Frozen test scored once. Official results/models/l1/metrics.json not overwritten. ESM pretraining may include homologs of test proteins. AlphaMissense is not a feature."
+}

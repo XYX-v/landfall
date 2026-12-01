@@ -12190,14 +12190,14 @@
   "models": {
     "l1": {
       "at_query": {
+        "origin": "unlabelled",
+        "interval_note": "区间未校准",
         "protein_pos": 12,
         "aa_ref": "G",
         "aa_alt": "V",
-        "p_gbdt": 0.989839,
-        "origin": "unlabelled",
-        "interval_note": "区间未校准"
+        "p_gbdt": 0.99676
       },
-      "model_version": "l1-small-0.3"
+      "model_version": "l1-evo-0.1"
     }
   }
 }

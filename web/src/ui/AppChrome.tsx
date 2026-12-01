@@ -2,7 +2,7 @@ import { copy } from "../i18n";
 import { useWorkspace, type Page } from "../store/workspace";
 import { Mark } from "./Mark";
 
-const NAV: { id: Page; label: (t: ReturnType<typeof copy>[keyof typeof copy]) => string }[] = [
+const NAV: { id: Page; label: (t: (typeof copy)[keyof typeof copy]) => string }[] = [
   { id: "investigate", label: (t) => t.navInvestigate },
   { id: "structure", label: (t) => t.navStructure },
   { id: "chemistry", label: (t) => t.navChemistry },

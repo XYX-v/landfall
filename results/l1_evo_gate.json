@@ -1,0 +1,149 @@
+{
+  "retrieved_at": "2026-12-01T13:40:20+00:00",
+  "git_commit": "3e0aa0ad02df29c0b5d9dc4ba82ba8d354100146",
+  "preregistered_in": "docs/rule-revision-2026-12-01.md",
+  "status": "ok",
+  "adopted": false,
+  "model_version_unchanged": "l1-small-0.3",
+  "official_test_used": false,
+  "frozen_test_use_count_if_scored": 3,
+  "candidate": "msa+esm",
+  "choice": {
+    "candidate": "msa+esm",
+    "reason": "both singles passed and combo vs base passed"
+  },
+  "n_train": 9227,
+  "n_test_rows_coverage_only": 3318,
+  "coverage": {
+    "msa_train": {
+      "n": 9227,
+      "n_present": 9225,
+      "frac": 0.9997832448249702
+    },
+    "msa_test": {
+      "n": 3318,
+      "n_present": 3318,
+      "frac": 1.0
+    },
+    "esm_train": {
+      "n": 9227,
+      "n_present": 9227,
+      "frac": 1.0
+    },
+    "esm_test": {
+      "n": 3318,
+      "n_present": 3318,
+      "frac": 1.0
+    }
+  },
+  "without_new": {
+    "n": 9227,
+    "n_pos": 6816,
+    "n_neg": 2411,
+    "auroc": 0.8540755411426113,
+    "auprc": 0.9382640823231876
+  },
+  "msa": {
+    "metrics": {
+      "n": 9227,
+      "n_pos": 6816,
+      "n_neg": 2411,
+      "auroc": 0.8991014992902251,
+      "auprc": 0.9582409336522398
+    },
+    "paired_delta": {
+      "n": 9227,
+      "metric": "auroc",
+      "base": {
+        "n": 9227,
+        "n_pos": 6816,
+        "n_neg": 2411,
+        "auroc": 0.8540755411426113,
+        "auprc": 0.9382640823231876
+      },
+      "new": {
+        "n": 9227,
+        "n_pos": 6816,
+        "n_neg": 2411,
+        "auroc": 0.8991014992902251,
+        "auprc": 0.9582409336522398
+      },
+      "delta": 0.04502595814761379,
+      "delta_ci": [
+        0.03913605996694642,
+        0.0508263117213111
+      ],
+      "n_boot": 200,
+      "passed": true
+    }
+  },
+  "esm": {
+    "metrics": {
+      "n": 9227,
+      "n_pos": 6816,
+      "n_neg": 2411,
+      "auroc": 0.9406881154547915,
+      "auprc": 0.9739328346204357
+    },
+    "paired_delta": {
+      "n": 9227,
+      "metric": "auroc",
+      "base": {
+        "n": 9227,
+        "n_pos": 6816,
+        "n_neg": 2411,
+        "auroc": 0.8540755411426113,
+        "auprc": 0.9382640823231876
+      },
+      "new": {
+        "n": 9227,
+        "n_pos": 6816,
+        "n_neg": 2411,
+        "auroc": 0.9406881154547915,
+        "auprc": 0.9739328346204357
+      },
+      "delta": 0.08661257431218017,
+      "delta_ci": [
+        0.080014606555194,
+        0.09310091316627964
+      ],
+      "n_boot": 200,
+      "passed": true
+    }
+  },
+  "combo": {
+    "metrics": {
+      "n": 9227,
+      "n_pos": 6816,
+      "n_neg": 2411,
+      "auroc": 0.9549080481089218,
+      "auprc": 0.9809296227692058
+    },
+    "paired_delta": {
+      "n": 9227,
+      "metric": "auroc",
+      "base": {
+        "n": 9227,
+        "n_pos": 6816,
+        "n_neg": 2411,
+        "auroc": 0.8540755411426113,
+        "auprc": 0.9382640823231876
+      },
+      "new": {
+        "n": 9227,
+        "n_pos": 6816,
+        "n_neg": 2411,
+        "auroc": 0.9549080481089218,
+        "auprc": 0.9809296227692058
+      },
+      "delta": 0.10083250696631052,
+      "delta_ci": [
+        0.0942927152240008,
+        0.1082935923407026
+      ],
+      "n_boot": 200,
+      "passed": true
+    }
+  },
+  "note": "Train OOF only. Test labels unused. Test rows used only for feature coverage. AlphaMissense is not a feature. ESM pretraining may include homologs of test proteins."
+}

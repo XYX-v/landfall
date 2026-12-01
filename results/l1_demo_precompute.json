@@ -1,53 +1,120 @@
 {
-  "retrieved_at": "2026-12-01T10:00:26+00:00",
+  "retrieved_at": "2026-12-01T15:05:17+00:00",
+  "model_version": "l1-evo-0.1",
+  "backed_up": [
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\demo\\l1_ABL1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\demo\\l1_ALK.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\demo\\l1_BRAF.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\demo\\l1_BRCA1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\demo\\l1_BRCA2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\demo\\l1_CFTR.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\demo\\l1_EGFR.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\demo\\l1_F8.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\demo\\l1_GBA.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\demo\\l1_HRAS.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\demo\\l1_IDH1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\demo\\l1_KRAS.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\demo\\l1_LDLR.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\demo\\l1_MET.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\demo\\l1_PIK3CA.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\demo\\l1_PTEN.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\demo\\l1_SOD1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\demo\\l1_TP53.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\web\\l1_ABL1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\web\\l1_ALK.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\web\\l1_BRAF.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\web\\l1_BRCA1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\web\\l1_BRCA2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\web\\l1_CFTR.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\web\\l1_EGFR.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\web\\l1_F8.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\web\\l1_GBA.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\web\\l1_HRAS.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\web\\l1_IDH1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\web\\l1_KRAS.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\web\\l1_LDLR.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\web\\l1_MET.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\web\\l1_PIK3CA.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\web\\l1_PTEN.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\web\\l1_SOD1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l1_small_scores\\web\\l1_TP53.json"
+  ],
+  "cache_fill": {
+    "msa_missing": [],
+    "esm_missing": []
+  },
   "genes": [
     {
       "symbol": "BRAF",
-      "status": "already_present"
+      "status": "ok",
+      "n": 14554,
+      "path": "E:\\生物信息学\\landfall\\demo-data\\scores\\l1_BRAF.json"
     },
     {
       "symbol": "EGFR",
-      "status": "already_present"
+      "status": "ok",
+      "n": 22990,
+      "path": "E:\\生物信息学\\landfall\\demo-data\\scores\\l1_EGFR.json"
     },
     {
       "symbol": "KRAS",
-      "status": "already_present"
+      "status": "ok",
+      "n": 3591,
+      "path": "E:\\生物信息学\\landfall\\demo-data\\scores\\l1_KRAS.json"
     },
     {
       "symbol": "TP53",
-      "status": "already_present"
+      "status": "ok",
+      "n": 7467,
+      "path": "E:\\生物信息学\\landfall\\demo-data\\scores\\l1_TP53.json"
     },
     {
       "symbol": "PIK3CA",
-      "status": "already_present"
+      "status": "ok",
+      "n": 20292,
+      "path": "E:\\生物信息学\\landfall\\demo-data\\scores\\l1_PIK3CA.json"
     },
     {
       "symbol": "ABL1",
-      "status": "already_present"
+      "status": "ok",
+      "n": 21470,
+      "path": "E:\\生物信息学\\landfall\\demo-data\\scores\\l1_ABL1.json"
     },
     {
       "symbol": "CFTR",
-      "status": "already_present"
+      "status": "ok",
+      "n": 28120,
+      "path": "E:\\生物信息学\\landfall\\demo-data\\scores\\l1_CFTR.json"
     },
     {
       "symbol": "HRAS",
-      "status": "already_present"
+      "status": "ok",
+      "n": 3591,
+      "path": "E:\\生物信息学\\landfall\\demo-data\\scores\\l1_HRAS.json"
     },
     {
       "symbol": "MET",
-      "status": "already_present"
+      "status": "ok",
+      "n": 26410,
+      "path": "E:\\生物信息学\\landfall\\demo-data\\scores\\l1_MET.json"
     },
     {
       "symbol": "ALK",
-      "status": "already_present"
+      "status": "ok",
+      "n": 30780,
+      "path": "E:\\生物信息学\\landfall\\demo-data\\scores\\l1_ALK.json"
     },
     {
       "symbol": "PTEN",
-      "status": "already_present"
+      "status": "ok",
+      "n": 7657,
+      "path": "E:\\生物信息学\\landfall\\demo-data\\scores\\l1_PTEN.json"
     },
     {
       "symbol": "IDH1",
-      "status": "already_present"
+      "status": "ok",
+      "n": 7866,
+      "path": "E:\\生物信息学\\landfall\\demo-data\\scores\\l1_IDH1.json"
     },
     {
       "symbol": "BRCA1",

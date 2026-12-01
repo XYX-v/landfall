@@ -1708,6 +1708,24 @@
     {
       "id": "l1_star1",
       "summary": "ClinVar 1-star on frozen test-cluster genes n=3563 GBDT AUROC 0.881 AM 0.944; not the official test"
+    },
+    {
+      "id": "l1_evo_star1",
+      "summary": "ClinVar 1-star on frozen test-cluster genes n=3563 l1-evo-0.1 AUROC 0.933 AUPRC 0.916 AM 0.944; noisier labels; not the official test"
+    }
+  ],
+  "adopted_variants": [
+    {
+      "task": "L1-evo",
+      "status": "ok",
+      "model_version": "l1-evo-0.1",
+      "summary": "train-fold MSA+ESM OOF AUROC 0.955; frozen test 3rd use AUROC 0.952 AUPRC 0.973 n=3318; demo scores use l1-evo-0.1; does not overwrite l1-small-0.3"
+    },
+    {
+      "task": "L2-evo",
+      "status": "ok",
+      "model_version": "l2-evo-0.1",
+      "summary": "frozen test AUROC 0.725 n=8374; model l2-evo-0.1"
     }
   ]
 }

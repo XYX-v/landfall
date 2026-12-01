@@ -7646,14 +7646,14 @@
   "models": {
     "l1": {
       "at_query": {
+        "origin": "unlabelled",
+        "interval_note": "区间未校准",
         "protein_pos": 4,
         "aa_ref": "K",
         "aa_alt": "E",
-        "p_gbdt": 0.955246,
-        "origin": "unlabelled",
-        "interval_note": "区间未校准"
+        "p_gbdt": 0.986928
       },
-      "model_version": "l1-small-0.3"
+      "model_version": "l1-evo-0.1"
     }
   }
 }

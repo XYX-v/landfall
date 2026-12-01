@@ -1,0 +1,55 @@
+{
+  "retrieved_at": "2026-12-01T14:05:01+00:00",
+  "git_commit": "3e0aa0ad02df29c0b5d9dc4ba82ba8d354100146",
+  "preregistered_in": "docs/rule-revision-2026-12-01.md",
+  "status": "ok",
+  "adopted": false,
+  "model_version_unchanged": "l2-small-0.4",
+  "official_test_used": false,
+  "n": 39860,
+  "n_proteins": 148,
+  "without_evo": {
+    "n": 39860,
+    "n_pos": 4427,
+    "n_neg": 35433,
+    "auroc": 0.6844073204498089,
+    "auprc": 0.20725103497573816
+  },
+  "with_evo": {
+    "n": 39860,
+    "n_pos": 4427,
+    "n_neg": 35433,
+    "auroc": 0.7002435282384808,
+    "auprc": 0.24720047588508032
+  },
+  "paired_delta": {
+    "n": 39860,
+    "metric": "auprc",
+    "base": {
+      "n": 39860,
+      "n_pos": 4427,
+      "n_neg": 35433,
+      "auroc": 0.6844073204498089,
+      "auprc": 0.20725103497573816
+    },
+    "new": {
+      "n": 39860,
+      "n_pos": 4427,
+      "n_neg": 35433,
+      "auroc": 0.7002435282384808,
+      "auprc": 0.24720047588508032
+    },
+    "delta": 0.03994944090934216,
+    "delta_ci": [
+      0.03260164052021061,
+      0.046515639579343356
+    ],
+    "n_boot": 200,
+    "passed": true
+  },
+  "coverage": {
+    "msa": 0.9996236828901154,
+    "esm": 1.0
+  },
+  "note": "Train proteins only. fpocket/P2Rank are not features. Frozen 32 not scored."
+}

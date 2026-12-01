@@ -43,18 +43,20 @@ def main() -> int:
         score_path = DEMO / "scores" / f"l1_{symbol}.json"
         if not score_path.exists():
             continue
+        scores = _load(score_path)
         pos, alt = int(parsed["aa_pos"]), str(parsed["aa_alt"])
         ref = str(parsed.get("aa_ref") or "")
         hit = next(
             (
                 c
-                for c in _load(score_path).get("cells") or []
+                for c in scores.get("cells") or []
                 if int(c.get("pos") or 0) == pos and c.get("alt") == alt
             ),
             None,
         )
         if not hit:
             continue
+        model_version = scores.get("model_version") or "l1-evo-0.1"
         for folder in (DEMO, WEB_DEMO):
             path = folder / "genes" / f"{symbol}.json"
             if not path.exists():
@@ -62,10 +64,6 @@ def main() -> int:
             gene = _load(path)
             l1 = gene.setdefault("models", {}).setdefault("l1", {})
             at = dict(l1.get("at_query") or {})
-            if int(at.get("protein_pos") or 0) == pos and at.get("p_gnn") is not None:
-                continue
-            if int(at.get("protein_pos") or 0) == pos and at.get("p_gbdt") is not None and symbol not in PRIMARY:
-                continue
             keep = {k: v for k, v in at.items() if k not in {"protein_pos", "aa_ref", "aa_alt", "p_gbdt"}}
             at = {
                 **keep,
@@ -77,7 +75,7 @@ def main() -> int:
                 "interval_note": at.get("interval_note") or "区间未校准",
             }
             l1["at_query"] = at
-            l1.setdefault("model_version", "l1-small-0.3")
+            l1["model_version"] = model_version
             path.write_text(json.dumps(gene, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         updated.append(f"{symbol} {ref}{pos}{alt}")
     print(json.dumps({"updated": updated}, ensure_ascii=False), flush=True)

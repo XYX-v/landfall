@@ -28264,9 +28264,9 @@
         "protein_pos": 175,
         "aa_ref": "R",
         "aa_alt": "H",
-        "p_gbdt": 0.777518
+        "p_gbdt": 0.954771
       },
-      "model_version": "l1-small-0.3"
+      "model_version": "l1-evo-0.1"
     }
   }
 }
