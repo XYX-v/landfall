@@ -1,0 +1,702 @@
+{
+  "retrieved_at": "2026-12-01T17:27:45+00:00",
+  "git_commit": "7a4df226de1bc863bc44d3a6a5bf0038e1070db3",
+  "preregistered_in": "docs/l3-v3-plan.md",
+  "status": "gate_fail",
+  "adopted": false,
+  "model_version_unchanged": "l3-small-0.1",
+  "official_test_used": false,
+  "n_frozen_test_held_out": 55,
+  "n": 9017,
+  "n_proteins": 127,
+  "n_pos": 1255,
+  "seed": 20261201,
+  "n_boot": 200,
+  "denoise_status": null,
+  "baseline": "volume_rule",
+  "volume_rule": {
+    "n": 9017,
+    "n_pos": 1255,
+    "n_neg": 7762,
+    "auroc": 0.5998901071827094,
+    "auprc": 0.1905503277373727
+  },
+  "label_repair": {
+    "A_train_keep": {
+      "n_keep": 8978,
+      "n_drop": 39,
+      "n_drop_assay_straddle": 8,
+      "n_drop_cross_type": 31,
+      "n_relabel_vs_original": 0,
+      "n_assay_straddle_groups": 4,
+      "n_mut_mol_cross_type": 14
+    },
+    "clean_subset": {
+      "n_keep": 7505,
+      "n_drop": 1512,
+      "n_pos_keep": 687,
+      "n_neg_keep": 6818,
+      "frac_keep": 0.8323167350560053,
+      "drop_reasons": {
+        "edge_5_20x": 1032,
+        "mut_mol_conflict": 39,
+        "assay_straddle": 8,
+        "not_single_protein": 330,
+        "per_doc_straddle": 29,
+        "high_replicate_spread": 220
+      },
+      "definition": "keep if not (5–20× edge) and not same-mut-mol y-conflict and not assay-type straddle and target_type=SINGLE PROTEIN and not per-doc straddle and not mutant replicate spread>=1"
+    },
+    "note": "Main metrics use original y on all train-fold rows. Subset is not the gate."
+  },
+  "candidates": [
+    {
+      "id": "A_clean_labels",
+      "model": "logreg",
+      "cols": [
+        "blosum62",
+        "delta_hydro",
+        "delta_volume",
+        "delta_charge",
+        "n_subs",
+        "abs_delta_volume"
+      ],
+      "fold_params": [
+        {
+          "fold": 0,
+          "params": {
+            "C": 1.0
+          }
+        },
+        {
+          "fold": 1,
+          "params": {
+            "C": 0.2
+          }
+        },
+        {
+          "fold": 2,
+          "params": {
+            "C": 0.2
+          }
+        }
+      ],
+      "metrics": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.5401033844523991,
+        "auprc": 0.15410284042268843
+      },
+      "paired_delta": {
+        "n": 9017,
+        "metric": "auprc",
+        "base": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5998901071827094,
+          "auprc": 0.1905503277373727
+        },
+        "new": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5401033844523991,
+          "auprc": 0.15410284042268843
+        },
+        "delta": -0.03644748731468428,
+        "delta_ci": [
+          -0.048142986490548885,
+          -0.02645789474437299
+        ],
+        "n_boot": 200,
+        "passed": false
+      },
+      "passed": false,
+      "subset_report": {
+        "not_for_adoption": true,
+        "metrics": {
+          "n": 7505,
+          "n_pos": 687,
+          "n_neg": 6818,
+          "auroc": 0.5448850397291526,
+          "auprc": 0.10522547068715676
+        }
+      }
+    },
+    {
+      "id": "B_regress_logfc",
+      "model": "hgbr",
+      "cols": [
+        "blosum62",
+        "delta_hydro",
+        "delta_volume",
+        "delta_charge",
+        "n_subs",
+        "abs_delta_volume"
+      ],
+      "fold_params": [
+        {
+          "fold": 0,
+          "params": {
+            "max_depth": 2,
+            "learning_rate": 0.08,
+            "max_iter": 80,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "random_state": 20261201
+          }
+        },
+        {
+          "fold": 1,
+          "params": {
+            "max_depth": 2,
+            "learning_rate": 0.08,
+            "max_iter": 80,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "random_state": 20261201
+          }
+        },
+        {
+          "fold": 2,
+          "params": {
+            "max_depth": 2,
+            "learning_rate": 0.08,
+            "max_iter": 80,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "random_state": 20261201
+          }
+        }
+      ],
+      "metrics": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.508624148086859,
+        "auprc": 0.17354049054387383
+      },
+      "paired_delta": {
+        "n": 9017,
+        "metric": "auprc",
+        "base": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5998901071827094,
+          "auprc": 0.1905503277373727
+        },
+        "new": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.508624148086859,
+          "auprc": 0.17354049054387383
+        },
+        "delta": -0.017009837193498883,
+        "delta_ci": [
+          -0.029395588398096185,
+          -0.007325444574636517
+        ],
+        "n_boot": 200,
+        "passed": false
+      },
+      "passed": false,
+      "subset_report": {
+        "not_for_adoption": true,
+        "metrics": {
+          "n": 7505,
+          "n_pos": 687,
+          "n_neg": 6818,
+          "auroc": 0.5108787083424602,
+          "auprc": 0.11948966310101652
+        }
+      }
+    },
+    {
+      "id": "C_soft_weights",
+      "model": "logreg",
+      "cols": [
+        "blosum62",
+        "delta_hydro",
+        "delta_volume",
+        "delta_charge",
+        "n_subs",
+        "abs_delta_volume"
+      ],
+      "fold_params": [
+        {
+          "fold": 0,
+          "params": {
+            "C": 0.2
+          }
+        },
+        {
+          "fold": 1,
+          "params": {
+            "C": 0.2
+          }
+        },
+        {
+          "fold": 2,
+          "params": {
+            "C": 1.0
+          }
+        }
+      ],
+      "metrics": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.5276592675933729,
+        "auprc": 0.1466945080806904
+      },
+      "paired_delta": {
+        "n": 9017,
+        "metric": "auprc",
+        "base": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5998901071827094,
+          "auprc": 0.1905503277373727
+        },
+        "new": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5276592675933729,
+          "auprc": 0.1466945080806904
+        },
+        "delta": -0.04385581965668231,
+        "delta_ci": [
+          -0.05680230731469973,
+          -0.03221141409947896
+        ],
+        "n_boot": 200,
+        "passed": false
+      },
+      "passed": false,
+      "subset_report": {
+        "not_for_adoption": true,
+        "metrics": {
+          "n": 7505,
+          "n_pos": 687,
+          "n_neg": 6818,
+          "auroc": 0.5311447606579554,
+          "auprc": 0.09859439617563559
+        }
+      }
+    },
+    {
+      "id": "D_local_chembl_median",
+      "model": "hgbr",
+      "cols": [
+        "blosum62",
+        "delta_hydro",
+        "delta_volume",
+        "delta_charge",
+        "n_subs",
+        "abs_delta_volume"
+      ],
+      "fold_params": [
+        {
+          "fold": 0,
+          "params": {
+            "max_depth": 2,
+            "learning_rate": 0.08,
+            "max_iter": 80,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "random_state": 20261201
+          }
+        },
+        {
+          "fold": 1,
+          "params": {
+            "max_depth": 2,
+            "learning_rate": 0.08,
+            "max_iter": 80,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "random_state": 20261201
+          }
+        },
+        {
+          "fold": 2,
+          "params": {
+            "max_depth": 2,
+            "learning_rate": 0.08,
+            "max_iter": 80,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "random_state": 20261201
+          }
+        }
+      ],
+      "metrics": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.5150706116528476,
+        "auprc": 0.16970724749569685
+      },
+      "paired_delta": {
+        "n": 9017,
+        "metric": "auprc",
+        "base": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5998901071827094,
+          "auprc": 0.1905503277373727
+        },
+        "new": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5150706116528476,
+          "auprc": 0.16970724749569685
+        },
+        "delta": -0.02084308024167586,
+        "delta_ci": [
+          -0.03341053905490571,
+          -0.010214117315935772
+        ],
+        "n_boot": 200,
+        "passed": false
+      },
+      "passed": false,
+      "subset_report": {
+        "not_for_adoption": true,
+        "metrics": {
+          "n": 7505,
+          "n_pos": 687,
+          "n_neg": 6818,
+          "auroc": 0.5315745246656358,
+          "auprc": 0.11863210814734741
+        }
+      }
+    },
+    {
+      "id": "E_mutation_aggregate",
+      "model": "hgbr",
+      "cols": [
+        "blosum62",
+        "delta_hydro",
+        "delta_volume",
+        "delta_charge",
+        "n_subs"
+      ],
+      "fold_params": [
+        {
+          "fold": 0,
+          "params": {
+            "max_depth": 2,
+            "learning_rate": 0.08,
+            "max_iter": 80,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "random_state": 20261201
+          }
+        },
+        {
+          "fold": 1,
+          "params": {
+            "max_depth": 2,
+            "learning_rate": 0.08,
+            "max_iter": 80,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "random_state": 20261201
+          }
+        },
+        {
+          "fold": 2,
+          "params": {
+            "max_depth": 2,
+            "learning_rate": 0.08,
+            "max_iter": 80,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "random_state": 20261201
+          }
+        }
+      ],
+      "metrics": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.5251371735423674,
+        "auprc": 0.17561194611984832
+      },
+      "paired_delta": {
+        "n": 9017,
+        "metric": "auprc",
+        "base": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5998901071827094,
+          "auprc": 0.1905503277373727
+        },
+        "new": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5251371735423674,
+          "auprc": 0.17561194611984832
+        },
+        "delta": -0.014938381617524393,
+        "delta_ci": [
+          -0.032409487365251,
+          -0.000784181627779465
+        ],
+        "n_boot": 200,
+        "passed": false
+      },
+      "passed": false,
+      "subset_report": {
+        "not_for_adoption": true,
+        "metrics": {
+          "n": 7505,
+          "n_pos": 687,
+          "n_neg": 6818,
+          "auroc": 0.5123813879093059,
+          "auprc": 0.12305522615284481
+        }
+      }
+    },
+    {
+      "id": "F_A_plus_C_plus_D_reg",
+      "model": "hgbr",
+      "cols": [
+        "blosum62",
+        "delta_hydro",
+        "delta_volume",
+        "delta_charge",
+        "n_subs",
+        "abs_delta_volume"
+      ],
+      "fold_params": [
+        {
+          "fold": 0,
+          "params": {
+            "max_depth": 2,
+            "learning_rate": 0.08,
+            "max_iter": 80,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "random_state": 20261201
+          }
+        },
+        {
+          "fold": 1,
+          "params": {
+            "max_depth": 2,
+            "learning_rate": 0.08,
+            "max_iter": 80,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "random_state": 20261201
+          }
+        },
+        {
+          "fold": 2,
+          "params": {
+            "max_depth": 2,
+            "learning_rate": 0.08,
+            "max_iter": 80,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "random_state": 20261201
+          }
+        }
+      ],
+      "metrics": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.518304519617998,
+        "auprc": 0.17053105607920666
+      },
+      "paired_delta": {
+        "n": 9017,
+        "metric": "auprc",
+        "base": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5998901071827094,
+          "auprc": 0.1905503277373727
+        },
+        "new": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.518304519617998,
+          "auprc": 0.17053105607920666
+        },
+        "delta": -0.020019271658166055,
+        "delta_ci": [
+          -0.033687387905804306,
+          -0.008784259365018053
+        ],
+        "n_boot": 200,
+        "passed": false
+      },
+      "passed": false,
+      "subset_report": {
+        "not_for_adoption": true,
+        "metrics": {
+          "n": 7505,
+          "n_pos": 687,
+          "n_neg": 6818,
+          "auroc": 0.5319091769666988,
+          "auprc": 0.1183535333951321
+        }
+      }
+    }
+  ],
+  "passed_ids": [],
+  "best_passed": null,
+  "sample_or_noise_ceiling": true,
+  "subset_report": {
+    "not_for_adoption": true,
+    "n": 7505,
+    "n_pos": 687,
+    "volume_rule": {
+      "n": 7505,
+      "n_pos": 687,
+      "n_neg": 6818,
+      "auroc": 0.6303134992867157,
+      "auprc": 0.14537459981089618
+    },
+    "candidates": {
+      "A_clean_labels": {
+        "n": 7505,
+        "n_pos": 687,
+        "n_neg": 6818,
+        "auroc": 0.5448850397291526,
+        "auprc": 0.10522547068715676
+      },
+      "B_regress_logfc": {
+        "n": 7505,
+        "n_pos": 687,
+        "n_neg": 6818,
+        "auroc": 0.5108787083424602,
+        "auprc": 0.11948966310101652
+      },
+      "C_soft_weights": {
+        "n": 7505,
+        "n_pos": 687,
+        "n_neg": 6818,
+        "auroc": 0.5311447606579554,
+        "auprc": 0.09859439617563559
+      },
+      "D_local_chembl_median": {
+        "n": 7505,
+        "n_pos": 687,
+        "n_neg": 6818,
+        "auroc": 0.5315745246656358,
+        "auprc": 0.11863210814734741
+      },
+      "E_mutation_aggregate": {
+        "n": 7505,
+        "n_pos": 687,
+        "n_neg": 6818,
+        "auroc": 0.5123813879093059,
+        "auprc": 0.12305522615284481
+      },
+      "F_A_plus_C_plus_D_reg": {
+        "n": 7505,
+        "n_pos": 687,
+        "n_neg": 6818,
+        "auroc": 0.5319091769666988,
+        "auprc": 0.1183535333951321
+      }
+    }
+  },
+  "scaffold_secondary": {
+    "note": "InChIKey-14 GroupKFold of F; not used for adoption.",
+    "metrics": {
+      "n": 9017,
+      "n_pos": 1255,
+      "n_neg": 7762,
+      "auroc": 0.6864616771255612,
+      "auprc": 0.28060420272744424
+    },
+    "paired_delta": {
+      "n": 9017,
+      "metric": "auprc",
+      "base": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.5998901071827094,
+        "auprc": 0.1905503277373727
+      },
+      "new": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.6864616771255612,
+        "auprc": 0.28060420272744424
+      },
+      "delta": 0.09005387499007153,
+      "delta_ci": [
+        0.0720226280415379,
+        0.10469529252044472
+      ],
+      "n_boot": 200,
+      "passed": true
+    },
+    "fold_params": [
+      {
+        "fold": 0,
+        "params": {
+          "max_depth": 2,
+          "learning_rate": 0.08,
+          "max_iter": 80,
+          "min_samples_leaf": 20,
+          "l2_regularization": 1.0,
+          "random_state": 20261201
+        }
+      },
+      {
+        "fold": 1,
+        "params": {
+          "max_depth": 2,
+          "learning_rate": 0.08,
+          "max_iter": 80,
+          "min_samples_leaf": 20,
+          "l2_regularization": 1.0,
+          "random_state": 20261201
+        }
+      },
+      {
+        "fold": 2,
+        "params": {
+          "max_depth": 2,
+          "learning_rate": 0.08,
+          "max_iter": 80,
+          "min_samples_leaf": 20,
+          "l2_regularization": 1.0,
+          "random_state": 20261201
+        }
+      }
+    ]
+  },
+  "leakage": {
+    "p2rank_in_features": false,
+    "fpocket_in_features": false,
+    "test_accessions_scored": false,
+    "missing_filled_with_zero": false,
+    "eval_labels_cleaned": false,
+    "bindingdb_used": false,
+    "network_download": false
+  },
+  "note": "Train accessions only. Product remains the volume rule unless a candidate passes the preregistered AUPRC gate on the original full labels. Frozen test not scored. Clean-subset numbers are not a pass."
+}

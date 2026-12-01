@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "n": 9017,
+  "stats": {
+    "n_mutant_activities": 10486,
+    "n_wt_activities": 9583,
+    "n_per_doc_groups": 9005,
+    "n_ic50_groups_with_ge2_docs": 224,
+    "n_ic50_per_doc_straddle_10x": 12,
+    "n_ic50_geom_mean_still_edge_5_20x": 22,
+    "n_rows_median_doc_delta_flips_y": 65,
+    "n_rows_multi_cell_type": 81,
+    "n_rows_multi_bao_format": 325,
+    "n_rows_multi_assay_type_letter": 66,
+    "n_rows_mixed_standard_units": 0,
+    "n_rows_salt_vs_parent": 170,
+    "n_parent_with_ge2_molregno": 10,
+    "n_parent_mut_y_mixed": 17,
+    "geom_mean_note": "pChEMBL arithmetic mean is the geometric mean of IC50. Per-doc deltas that straddle 10× stay a conflict after averaging if the mean still sits in 5–20× or if min<1≤max."
+  },
+  "n_per_doc_straddle": 29,
+  "n_high_spread": 220
+}

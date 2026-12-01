@@ -1,0 +1,111 @@
+{
+  "retrieved_at": "2026-12-01T17:25:26+00:00",
+  "official_test_used": false,
+  "n_frozen_test_held_out": 55,
+  "edge_definition": {
+    "lo_fold": 5,
+    "hi_fold": 20,
+    "lo_delta_p": 0.6989700043360189,
+    "hi_delta_p": 1.3010299956639813,
+    "label_cut": 1.0
+  },
+  "pairs": {
+    "n": 9017,
+    "n_pos": 1255,
+    "n_neg": 7762,
+    "n_edge_5_to_20x": 1032,
+    "frac_edge_5_to_20x": 0.1144504824220916,
+    "n_clear_pos_ge20x": 774,
+    "n_clear_neg_lt5x": 7211,
+    "n_below_10x": 7762,
+    "n_mutation_groups": 572,
+    "n_mutation_ge2": 334,
+    "n_mutation_y_mixed": 136,
+    "frac_mutation_mixed_of_ge2": 0.40718562874251496,
+    "n_mutation_mixed_mol_internally_consistent": 125,
+    "n_mut_mol_groups": 8788,
+    "n_mut_mol_ge2_rows": 217,
+    "n_mut_mol_y_mixed": 17,
+    "n_mut_mol_mixed_with_any_edge": 12,
+    "n_mut_mol_mixed_all_edge": 4,
+    "n_assay_groups": 9005,
+    "n_assay_ge2_rows": 12,
+    "n_assay_y_mixed": 4,
+    "n_mut_mol_multi_standard_type": 206,
+    "n_mut_mol_ki_and_ic50": 67,
+    "n_mut_mol_ki_ic50_disagree": 5,
+    "n_mut_mol_multi_doc": 44,
+    "n_scaffold_multi_molregno": 166,
+    "n_scaffold_multi_mol_y_mixed": 2,
+    "target_types": {
+      "SINGLE PROTEIN": 8687,
+      "UNCHECKED": 3,
+      "CHIMERIC PROTEIN": 298,
+      "PROTEIN COMPLEX": 21,
+      "PROTEIN-PROTEIN INTERACTION": 8
+    },
+    "note": "v2 40.7% is mixed y on the same accession+mutation across compounds. That is compound-specific SAR unless the same mut+mol also disagrees. Edge = log10 fold-change in [log10(5), log10(20)] i.e. 5–20× around the 10× cut."
+  },
+  "chembl": {
+    "status": "ok",
+    "sqlite_path": "E:\\生物信息学\\landfall\\data\\raw\\chembl_37\\chembl_37_sqlite\\chembl_37.db",
+    "stats": {
+      "n_mutant_activities": 10486,
+      "n_wt_activities": 9583,
+      "n_per_doc_groups": 9005,
+      "n_ic50_groups_with_ge2_docs": 224,
+      "n_ic50_per_doc_straddle_10x": 12,
+      "n_ic50_geom_mean_still_edge_5_20x": 22,
+      "n_rows_median_doc_delta_flips_y": 65,
+      "n_rows_multi_cell_type": 81,
+      "n_rows_multi_bao_format": 325,
+      "n_rows_multi_assay_type_letter": 66,
+      "n_rows_mixed_standard_units": 0,
+      "n_rows_salt_vs_parent": 170,
+      "n_parent_with_ge2_molregno": 10,
+      "n_parent_mut_y_mixed": 17,
+      "geom_mean_note": "pChEMBL arithmetic mean is the geometric mean of IC50. Per-doc deltas that straddle 10× stay a conflict after averaging if the mean still sits in 5–20× or if min<1≤max."
+    }
+  },
+  "clean_subset": {
+    "n_keep": 7505,
+    "n_drop": 1512,
+    "n_pos_keep": 687,
+    "n_neg_keep": 6818,
+    "frac_keep": 0.8323167350560053,
+    "drop_reasons": {
+      "edge_5_20x": 1032,
+      "mut_mol_conflict": 39,
+      "assay_straddle": 8,
+      "not_single_protein": 330,
+      "per_doc_straddle": 29,
+      "high_replicate_spread": 220
+    },
+    "definition": "keep if not (5–20× edge) and not same-mut-mol y-conflict and not assay-type straddle and target_type=SINGLE PROTEIN and not per-doc straddle and not mutant replicate spread>=1"
+  },
+  "volume_full": {
+    "n": 9017,
+    "n_pos": 1255,
+    "n_neg": 7762,
+    "auroc": 0.5998901071827094,
+    "auprc": 0.1905503277373727
+  },
+  "volume_clean": {
+    "n": 7505,
+    "n_pos": 687,
+    "n_neg": 6818,
+    "auroc": 0.6303134992867157,
+    "auprc": 0.14537459981089618
+  },
+  "candidate_A_preview": {
+    "n_keep": 8978,
+    "n_drop": 39,
+    "n_drop_assay_straddle": 8,
+    "n_drop_cross_type": 31,
+    "n_relabel_vs_original": 0,
+    "n_assay_straddle_groups": 4,
+    "n_mut_mol_cross_type": 14
+  },
+  "verdict": "Main 40.7% mixed-y is across compounds: 125/136 mixed mutations are internally consistent per compound, so mutation-only models cannot separate those rows. True same-(mut,mol) label clashes in pairs.json: 17 groups. Threshold edge (5–20×) covers 1032/9017 rows (0.114); many binary errors sit on the cut, not on unit mistakes. IC50 groups whose per-document fold-changes still straddle 10× after local pairing: 12; geom-mean still in 5–20×: 22. Ki vs IC50 disagreements: 5. Mixed cell/BAO/units: cell=81 bao=325 units=0. Clean subset n=7505 (pos=687). Label cleaning can remove edge/clash rows from training; it cannot invent compound-specific SAR. Gate remains on the original full train labels.",
+  "note": "Train accessions only. Frozen L3 test not scored. No BindingDB. No network download."
+}
