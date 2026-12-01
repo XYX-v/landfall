@@ -1,0 +1,56 @@
+{
+  "retrieved_at": "2026-12-01T11:46:32+00:00",
+  "git_commit": "6eccf9fe2098580de48fb796a72ebc7f7351dc86",
+  "preregistered_in": "docs/rule-revision-2026-12-01.md",
+  "status": "ok",
+  "adopted": false,
+  "model_version_unchanged": "l1-small-0.3",
+  "official_test_used": false,
+  "frozen_test_use_count_if_scored": 2,
+  "gate": "train OOF AUROC delta >= 0.01 and paired bootstrap 95% CI lower bound > 0 vs no mut_logratio",
+  "n": 9227,
+  "n_with_logratio": 2403,
+  "n_pos_gt_900": 2627,
+  "n_pos_gt_900_with_logratio": 1005,
+  "seq_len_max": 2663,
+  "without_column": {
+    "n": 9227,
+    "n_pos": 6816,
+    "n_neg": 2411,
+    "auroc": 0.8540755411426113,
+    "auprc": 0.9382640823231876
+  },
+  "with_column": {
+    "n": 9227,
+    "n_pos": 6816,
+    "n_neg": 2411,
+    "auroc": 0.8817780655660772,
+    "auprc": 0.9471591740739274
+  },
+  "paired_delta": {
+    "n": 9227,
+    "metric": "auroc",
+    "base": {
+      "n": 9227,
+      "n_pos": 6816,
+      "n_neg": 2411,
+      "auroc": 0.8540755411426113,
+      "auprc": 0.9382640823231876
+    },
+    "new": {
+      "n": 9227,
+      "n_pos": 6816,
+      "n_neg": 2411,
+      "auroc": 0.8817780655660772,
+      "auprc": 0.9471591740739274
+    },
+    "delta": 0.02770252442346588,
+    "delta_ci": [
+      0.024524623520780754,
+      0.030769826361121473
+    ],
+    "n_boot": 200,
+    "passed": true
+  },
+  "note": "Banded Needleman–Wunsch of training-panel homologs. AlphaMissense is not a feature. Frozen test not scored."
+}

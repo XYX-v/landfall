@@ -38,6 +38,62 @@ def auroc_auprc(y: Iterable[Any], p: Iterable[Any]) -> dict[str, float | None | 
     }
 
 
+def paired_delta_ci(
+    y: Iterable[Any],
+    p_base: Iterable[Any],
+    p_new: Iterable[Any],
+    *,
+    n_boot: int = 200,
+    seed: int = 20261201,
+    metric: str = "auroc",
+) -> dict[str, Any]:
+    """Bootstrap CI for metric(new) - metric(base) on the same rows. Rows with any missing score are dropped."""
+    yt: list[int] = []
+    a: list[float] = []
+    b: list[float] = []
+    for label, base, new in zip(y, p_base, p_new):
+        if label is None or base is None or new is None:
+            continue
+        try:
+            yt.append(int(label))
+            a.append(float(base))
+            b.append(float(new))
+        except (TypeError, ValueError):
+            continue
+    y_arr = np.asarray(yt)
+    a_arr = np.asarray(a, dtype=float)
+    b_arr = np.asarray(b, dtype=float)
+    base_m = auroc_auprc(y_arr, a_arr)
+    new_m = auroc_auprc(y_arr, b_arr)
+    key = "auroc" if metric == "auroc" else "auprc"
+    delta = None if base_m[key] is None or new_m[key] is None else float(new_m[key]) - float(base_m[key])
+    n = y_arr.size
+    rng = np.random.default_rng(seed)
+    diffs: list[float] = []
+    if n >= 8 and delta is not None:
+        for _ in range(n_boot):
+            idx = rng.integers(0, n, size=n)
+            rec_a = auroc_auprc(y_arr[idx], a_arr[idx])
+            rec_b = auroc_auprc(y_arr[idx], b_arr[idx])
+            if rec_a[key] is None or rec_b[key] is None:
+                continue
+            diffs.append(float(rec_b[key]) - float(rec_a[key]))
+    ci = None
+    if len(diffs) >= 20:
+        lo, hi = np.percentile(diffs, [2.5, 97.5])
+        ci = [float(lo), float(hi)]
+    return {
+        "n": n,
+        "metric": key,
+        "base": base_m,
+        "new": new_m,
+        "delta": delta,
+        "delta_ci": ci,
+        "n_boot": n_boot if diffs else 0,
+        "passed": bool(delta is not None and delta >= 0.01 and ci is not None and ci[0] > 0),
+    }
+
+
 def bootstrap_ci(
     y: Iterable[Any],
     p: Iterable[Any],

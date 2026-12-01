@@ -1,0 +1,38 @@
+{
+  "retrieved_at": "2026-12-01T12:00:43+00:00",
+  "git_commit": "6eccf9fe2098580de48fb796a72ebc7f7351dc86",
+  "preregistered_in": "docs/rule-revision-2026-12-01.md",
+  "model_version": "l1-nw-0.1",
+  "replaces_l1_small_0_3": false,
+  "official_test_used": true,
+  "frozen_test_use_count": 2,
+  "n_train": 9227,
+  "n_test": 3318,
+  "n_with_logratio_test": 155,
+  "test": {
+    "n": 3318,
+    "n_pos": 2229,
+    "n_neg": 1089,
+    "auroc": 0.8993684963341149,
+    "auprc": 0.9401289605553094
+  },
+  "test_ci": {
+    "auroc_ci": [
+      0.8891983474113211,
+      0.9104757959826447
+    ],
+    "auprc_ci": [
+      0.9310026862824657,
+      0.9494294292493591
+    ],
+    "n_boot": 200
+  },
+  "train_gate": {
+    "delta": 0.02770252442346588,
+    "delta_ci": [
+      0.024524623520780754,
+      0.030769826361121473
+    ]
+  },
+  "note": "Second use of the frozen L1 test clusters. Product still serves l1-small-0.3 until explicitly adopted. AlphaMissense is not a feature."
+}

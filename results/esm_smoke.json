@@ -1,0 +1,11 @@
+{
+  "retrieved_at": "2026-12-01T11:48:54+00:00",
+  "git_commit": "6eccf9fe2098580de48fb796a72ebc7f7351dc86",
+  "status": "blocked",
+  "torch": "2.11.0+cu128",
+  "cuda": true,
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "transformers": "5.24.1",
+  "error": "RuntimeError: operator torchvision::nms does not exist",
+  "note": "GPU PyTorch import works. ESM load fails because torchvision 0.24.0 expects torch 2.9.0. Do not use ESM as a feature until this import is fixed. Not an L1 result."
+}

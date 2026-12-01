@@ -524,6 +524,8 @@ export type DemoIndex = {
     };
   };
   public_reproductions?: Array<{ id?: string; summary?: string }>;
+  failed_gates?: Array<{ task?: string; status?: string; summary?: string }>;
+  external_checks?: Array<{ id?: string; summary?: string }>;
   pocket_recall_drugs?: Array<{
     label?: string | null;
     symbol?: string | null;

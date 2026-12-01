@@ -581,6 +581,22 @@ export function ModelsPage() {
           ))}
         </section>
       ) : null}
+      {index?.failed_gates?.length ? (
+        <section className="scroll-block" data-testid="failed-gates">
+          <h2>{t.failedGates}</h2>
+          {index.failed_gates.map((row) => (
+            <p key={`${row.task}-${row.summary}`} className="empty">{`${row.task ?? ""} ${row.status ?? ""} ${row.summary ?? ""}`}</p>
+          ))}
+        </section>
+      ) : null}
+      {index?.external_checks?.length ? (
+        <section className="scroll-block" data-testid="external-checks">
+          <h2>{t.externalChecks}</h2>
+          {index.external_checks.map((row) => (
+            <p key={row.id} className="empty">{`${row.id ?? ""} ${row.summary ?? ""}`}</p>
+          ))}
+        </section>
+      ) : null}
       {index?.pocket_recall_drugs?.length ? (
         <section className="scroll-block" data-testid="pocket-recall">
           <h2>{t.pocketRecallTable}</h2>

@@ -150,9 +150,25 @@ def test_edge_rbf_and_direction_dim():
     assert abs(vec[0] - 0.5) < 1e-6
 
 
+def test_paired_delta_ci_detects_lift():
+    from landfall.ml_metrics import paired_delta_ci
+
+    y = [0, 0, 0, 0, 1, 1, 1, 1] * 4
+    base = [0.2, 0.3, 0.4, 0.6, 0.4, 0.5, 0.6, 0.7] * 4
+    better = [0.1, 0.1, 0.2, 0.3, 0.8, 0.9, 0.9, 0.95] * 4
+    rec = paired_delta_ci(y, base, better, metric="auroc")
+    assert rec["delta"] is not None and rec["delta"] > 0.01
+    assert rec["delta_ci"] is not None
+
+
 def test_conservation_alignment_and_entropy():
     a, b = needleman_wunsch("ACDE", "ACDE")
     assert a == "ACDE" and b == "ACDE"
+    long_a = "A" * 50 + "CDE" + "G" * 920
+    long_b = "A" * 50 + "CDE" + "G" * 910
+    qa, qb = needleman_wunsch(long_a, long_b)
+    assert qa.replace("-", "") == long_a
+    assert qb.replace("-", "") == long_b
     assert shannon_occupancy("AAAA") == 1.0
     rec = {"n_homologs": 1, "cons": [0.8, 0.2], "wt_freq": [1.0, 0.5], "columns": ["AA", "AC"]}
     scores = site_scores(rec, 1, "A", "C")

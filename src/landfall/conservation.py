@@ -6,10 +6,23 @@ import math
 import shutil
 from typing import Any
 
+import numpy as np
+
 from landfall.structure_features import BLOSUM62, kmer_set, min_containment
 
 GAP = -8
 NW_LIMIT = 900
+FULL_NW = 900
+BAND_EXTRA = 400
+NEG = -1_000_000
+_AA = "ACDEFGHIKLMNPQRSTVWY"
+_BLOSUM_TAB = np.full((256, 256), -4, dtype=np.int16)
+for _a in _AA:
+    for _b in _AA:
+        _BLOSUM_TAB[ord(_a), ord(_b)] = int(BLOSUM62.get((_a, _b), -4))
+    _BLOSUM_TAB[ord(_a), ord("-")] = GAP
+    _BLOSUM_TAB[ord("-"), ord(_a)] = GAP
+_BLOSUM_TAB[ord("-"), ord("-")] = GAP
 
 
 def mmseqs_available() -> bool:
@@ -24,7 +37,7 @@ def conservation_method() -> dict[str, Any]:
     return {
         "tool": "panel_cluster_nw",
         "available": True,
-        "note": "MMseqs2/HMMER not on PATH. Conservation is Shannon occupancy from Needleman–Wunsch alignments of 4-mer cluster homologs in the training panel only.",
+        "note": "MMseqs2/HMMER not on PATH. Conservation is Shannon occupancy from Needleman–Wunsch of 4-mer cluster homologs in the training panel. Sequences longer than 900 use a band of 400 plus the length difference so C-terminal columns are not dropped.",
     }
 
 
@@ -34,59 +47,72 @@ def _blosum(a: str, b: str) -> int:
     return int(BLOSUM62.get((a, b), -4))
 
 
+def _band_width(n: int, m: int) -> int:
+    if max(n, m) <= FULL_NW:
+        return max(n, m)
+    return BAND_EXTRA + abs(n - m)
+
+
 def needleman_wunsch(a: str, b: str) -> tuple[str, str]:
-    """Global alignment. Long sequences are truncated so CPU training stays bounded."""
+    """Global alignment. Sequences longer than 900 use a band so C-terminal columns exist."""
     a = (a or "").replace("X", "").replace("*", "")
     b = (b or "").replace("X", "").replace("*", "")
     if not a or not b:
         return a, b
-    if len(a) > NW_LIMIT or len(b) > NW_LIMIT:
-        a, b = a[:NW_LIMIT], b[:NW_LIMIT]
     n, m = len(a), len(b)
-    score = [[0] * (m + 1) for _ in range(n + 1)]
-    ptr = [[0] * (m + 1) for _ in range(n + 1)]
+    w = _band_width(n, m)
+    score = np.full((n + 1, m + 1), NEG, dtype=np.int32)
+    ptr = np.zeros((n + 1, m + 1), dtype=np.int8)
+    score[0, 0] = 0
     for i in range(1, n + 1):
-        score[i][0] = i * GAP
-        ptr[i][0] = 1
+        if i <= w:
+            score[i, 0] = i * GAP
+            ptr[i, 0] = 1
     for j in range(1, m + 1):
-        score[0][j] = j * GAP
-        ptr[0][j] = 2
+        if j <= w:
+            score[0, j] = j * GAP
+            ptr[0, j] = 2
+    aa = np.frombuffer(a.encode("ascii"), dtype=np.uint8)
+    bb = np.frombuffer(b.encode("ascii"), dtype=np.uint8)
     for i in range(1, n + 1):
-        ai = a[i - 1]
-        row = score[i]
-        prev = score[i - 1]
-        prow = ptr[i]
-        for j in range(1, m + 1):
-            diag = prev[j - 1] + _blosum(ai, b[j - 1])
-            up = prev[j] + GAP
-            left = row[j - 1] + GAP
+        j0 = max(1, i - w)
+        j1 = min(m, i + w)
+        ai = int(aa[i - 1])
+        for j in range(j0, j1 + 1):
+            diag = int(score[i - 1, j - 1]) + int(_BLOSUM_TAB[ai, int(bb[j - 1])])
+            up = int(score[i - 1, j]) + GAP
+            left = int(score[i, j - 1]) + GAP
             if diag >= up and diag >= left:
-                row[j] = diag
-                prow[j] = 0
+                score[i, j] = diag
+                ptr[i, j] = 0
             elif up >= left:
-                row[j] = up
-                prow[j] = 1
+                score[i, j] = up
+                ptr[i, j] = 1
             else:
-                row[j] = left
-                prow[j] = 2
+                score[i, j] = left
+                ptr[i, j] = 2
     i, j = n, m
     oa: list[str] = []
     ob: list[str] = []
-    while i > 0 or j > 0:
-        move = ptr[i][j]
-        if i > 0 and j > 0 and move == 0:
+    guard = 0
+    limit = n + m + 4
+    while (i > 0 or j > 0) and guard < limit:
+        guard += 1
+        if i > 0 and j > 0 and ptr[i, j] == 0 and score[i, j] > NEG // 2:
             oa.append(a[i - 1])
             ob.append(b[j - 1])
             i -= 1
             j -= 1
-        elif i > 0 and (j == 0 or move == 1):
+        elif i > 0 and (j == 0 or ptr[i, j] == 1 or score[i, j - 1] <= NEG // 2):
             oa.append(a[i - 1])
             ob.append("-")
             i -= 1
-        else:
+        elif j > 0:
             oa.append("-")
             ob.append(b[j - 1])
             j -= 1
+        else:
+            break
     oa.reverse()
     ob.reverse()
     return "".join(oa), "".join(ob)

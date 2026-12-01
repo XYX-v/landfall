@@ -1,0 +1,33 @@
+{
+  "retrieved_at": "2026-12-01T11:43:18+00:00",
+  "git_commit": "6eccf9fe2098580de48fb796a72ebc7f7351dc86",
+  "preregistered_in": "docs/rule-revision-2026-12-01.md",
+  "model_version": "l1-small-0.3",
+  "official_test_used": false,
+  "label_note": "ClinVar 1-star missense on frozen test-cluster genes. Noisier than the ≥2-star official test.",
+  "n_test_symbols": 33,
+  "n_raw_star1": 4453,
+  "mapping": {
+    "n_input": 4453,
+    "n_mapped": 3563,
+    "n_unmapped": 181,
+    "n_aa_mismatch": 709
+  },
+  "n_scored": 3563,
+  "n_am_joined": 3563,
+  "gbdt": {
+    "n": 3563,
+    "n_pos": 1555,
+    "n_neg": 2008,
+    "auroc": 0.880788742137559,
+    "auprc": 0.846396765547684
+  },
+  "alphamissense": {
+    "n": 3563,
+    "n_pos": 1555,
+    "n_neg": 2008,
+    "auroc": 0.9442138199613124,
+    "auprc": 0.9338603090400899
+  },
+  "note": "Frozen GBDT scored once on this external slice. Does not replace the official test AUROC 0.900."
+}

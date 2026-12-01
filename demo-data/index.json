@@ -1671,5 +1671,43 @@
       "id": "gnomad_constraint_clinvar",
       "summary": "low LOEUF pathogenic fraction 0.610; high LOEUF 0.835; n_genes 107"
     }
+  ],
+  "failed_gates": [
+    {
+      "task": "L1",
+      "status": "gate_fail",
+      "summary": "column mut_logratio train OOF AUROC +0.0054 vs +0.02; kept l1-small-0.3"
+    },
+    {
+      "task": "L2",
+      "status": "gate_fail",
+      "summary": "within-protein rank train OOF AUPRC -0.0011 vs +0.03; kept l2-small-0.4; localization not reopened"
+    },
+    {
+      "task": "L3",
+      "status": "gate_fail",
+      "summary": "volume x cleft train OOF AUPRC +0.0024 vs +0.03; volume rule stays"
+    },
+    {
+      "task": "L1-nw",
+      "status": "ok",
+      "summary": "train OOF AUROC +0.0277; frozen test 2nd use AUROC 0.899 n=3318 not adopted; kept l1-small-0.3"
+    },
+    {
+      "task": "L1-extra",
+      "status": "gate_fail",
+      "summary": "141 extra genes, 4551 rows, train OOF AUROC +0.0020; frozen test unused"
+    },
+    {
+      "task": "L3-reg",
+      "status": "gate_fail",
+      "summary": "IC50 potency-loss regression vs volume AUPRC -0.0771; volume rule stays"
+    }
+  ],
+  "external_checks": [
+    {
+      "id": "l1_star1",
+      "summary": "ClinVar 1-star on frozen test-cluster genes n=3563 GBDT AUROC 0.881 AM 0.944; not the official test"
+    }
   ]
 }

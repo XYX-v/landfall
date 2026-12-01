@@ -1,0 +1,77 @@
+{
+  "retrieved_at": "2026-12-01T11:37:19+00:00",
+  "git_commit": "6eccf9fe2098580de48fb796a72ebc7f7351dc86",
+  "preregistered_in": "docs/rule-revision-2026-12-01.md",
+  "status": "gate_fail",
+  "adopted": false,
+  "test_accessions_scored": false,
+  "n_test_accessions_held_out": 55,
+  "n_rows": 6385,
+  "n_types": 1,
+  "type_counts_head": [
+    [
+      "IC50",
+      6385
+    ]
+  ],
+  "gate": "train OOF AUPRC of predicted (wt-mutant) pChEMBL vs |delta_volume|: delta >= 0.01 and paired bootstrap 95% CI lower > 0",
+  "volume": {
+    "n": 6385,
+    "n_pos": 841,
+    "n_neg": 5544,
+    "auroc": 0.5850665221949407,
+    "auprc": 0.1780007073129259
+  },
+  "regression": {
+    "n": 6385,
+    "n_pos": 841,
+    "n_neg": 5544,
+    "auroc": 0.38220117344671445,
+    "auprc": 0.10092719714868323
+  },
+  "paired_delta": {
+    "n": 6385,
+    "metric": "auprc",
+    "base": {
+      "n": 6385,
+      "n_pos": 841,
+      "n_neg": 5544,
+      "auroc": 0.5850665221949407,
+      "auprc": 0.1780007073129259
+    },
+    "new": {
+      "n": 6385,
+      "n_pos": 841,
+      "n_neg": 5544,
+      "auroc": 0.38220117344671445,
+      "auprc": 0.10092719714868323
+    },
+    "delta": -0.07707351016424266,
+    "delta_ci": [
+      -0.09354822453341992,
+      -0.06449910796722744
+    ],
+    "n_boot": 200,
+    "passed": false
+  },
+  "features": [
+    "blosum62",
+    "delta_hydro",
+    "delta_volume",
+    "delta_charge",
+    "n_subs",
+    "pos_frac",
+    "aa_mismatch",
+    "mw_freebase",
+    "alogp",
+    "hba",
+    "hbd",
+    "psa",
+    "rtb",
+    "aromatic_rings",
+    "heavy_atoms",
+    "qed_weighted",
+    "num_ro5_violations"
+  ],
+  "note": "Primary slice is IC50 only (same assay type). Target is continuous potency loss. Binary y is only used for the AUPRC comparison. Frozen 55 test proteins are not scored. pChEMBL values are not input features."
+}
