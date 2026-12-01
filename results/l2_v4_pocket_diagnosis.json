@@ -1,0 +1,310 @@
+{
+  "retrieved_at": "2026-12-01T17:31:11+00:00",
+  "git_commit": "584880b82da79b7fcd03943207df39e219946927",
+  "official_test_used": false,
+  "n_train_proteins": 116,
+  "n_residues": 31486,
+  "n_pos": 3597,
+  "n_proteins_with_ligand_centers": 116,
+  "n_ligand_centers": 556,
+  "protocol": {
+    "score": "L2 v3 best OOF residue probability (spatial+rankz+embed32+pocket2s)",
+    "clustering": "pockets_from_scores / cluster_pockets",
+    "top_frac": 0.1,
+    "cluster_link_ca_angstrom": 6.0,
+    "center_mode": "mean",
+    "center_definition": "mean of cluster residue CA coordinates in AlphaFold",
+    "ligand_centers": "ligand_centers_af (ligand heavy-atom centroids mapped onto AF)",
+    "hit": "pocket_center_hit: a top-N predicted center within 4.0 A of a ligand_centers_af point",
+    "protein_hit": "n_hit > 0",
+    "gate_top_n": 3,
+    "note": "Not DCA (any heavy). Not experimental PDB frame. Frozen 32 not scored."
+  },
+  "oracle": {
+    "cluster_true_pos_top3": {
+      "n": 116,
+      "n_hit": 18,
+      "rate": 0.15517241379310345
+    },
+    "cluster_true_pos_any": {
+      "n": 116,
+      "n_hit": 25,
+      "rate": 0.21551724137931033
+    },
+    "single_mean_all_pos": {
+      "n": 116,
+      "n_hit": 32,
+      "rate": 0.27586206896551724
+    },
+    "local_mean_8A": {
+      "n": 116,
+      "n_hit": 70,
+      "rate": 0.603448275862069
+    },
+    "local_mean_10A": {
+      "n": 116,
+      "n_hit": 70,
+      "rate": 0.603448275862069
+    },
+    "median_oracle_center_to_ligand": 5.62544251833134,
+    "median_true_pos_ca_to_ligand": 9.678172527862685,
+    "frac_oracle_min_dist_le4": 0.21551724137931033,
+    "frac_oracle_min_dist_le6": 0.5862068965517241,
+    "frac_oracle_min_dist_le8": 0.7844827586206896,
+    "frac_oracle_min_dist_le10": 0.8103448275862069
+  },
+  "criterion_too_strict": true,
+  "baseline": {
+    "this_run_oof": {
+      "hit_top1": {
+        "n": 116,
+        "n_hit": 0,
+        "rate": 0.0
+      },
+      "hit_top3": {
+        "n": 116,
+        "n_hit": 4,
+        "rate": 0.034482758620689655
+      },
+      "hit_top5": {
+        "n": 116,
+        "n_hit": 5,
+        "rate": 0.04310344827586207
+      },
+      "hit_any": {
+        "n": 116,
+        "n_hit": 12,
+        "rate": 0.10344827586206896
+      },
+      "median_min_dist_top3": 8.493384277730392,
+      "median_min_dist_any": 6.364479367222808,
+      "median_frac_pos_in_top10": 0.3521462639109698,
+      "n_pos_in_top10": 1203,
+      "n_pos": 3597
+    },
+    "results_l2_v3_pocket_train": {
+      "n_proteins": 116,
+      "n_proteins_with_center_hit": 4,
+      "center_hit_proteins": 0.034482758620689655,
+      "n_ligand_centers": 556,
+      "n_center_hits": 5,
+      "center_hit_rate": 0.008992805755395683,
+      "median_top3_recall": 0.107143
+    },
+    "results_l2_v2_pocket_train": {
+      "n_proteins": 116,
+      "n_proteins_with_center_hit": 4,
+      "center_hit_proteins": 0.034482758620689655,
+      "n_ligand_centers": 556,
+      "n_center_hits": 4,
+      "center_hit_rate": 0.007194244604316547,
+      "median_top3_recall": 0.094494
+    }
+  },
+  "failure": {
+    "n_miss_top3": 112,
+    "primary": {
+      "wrong_cluster": 8,
+      "center_offset": 93,
+      "low_score": 11
+    },
+    "flag_overlap_on_misses": {
+      "wrong_cluster": 8,
+      "low_score": 20,
+      "multi_pocket": 111,
+      "large_protein": 37,
+      "center_offset": 104
+    },
+    "strata": {
+      "all": {
+        "name": "all",
+        "n": 116,
+        "hit_top1": {
+          "n": 116,
+          "n_hit": 0,
+          "rate": 0.0
+        },
+        "hit_top3": {
+          "n": 116,
+          "n_hit": 4,
+          "rate": 0.034482758620689655
+        },
+        "hit_top5": {
+          "n": 116,
+          "n_hit": 5,
+          "rate": 0.04310344827586207
+        },
+        "hit_any": {
+          "n": 116,
+          "n_hit": 12,
+          "rate": 0.10344827586206896
+        }
+      },
+      "multi_pocket_ge2": {
+        "name": "multi_pocket_ge2",
+        "n": 115,
+        "hit_top1": {
+          "n": 115,
+          "n_hit": 0,
+          "rate": 0.0
+        },
+        "hit_top3": {
+          "n": 115,
+          "n_hit": 4,
+          "rate": 0.034782608695652174
+        },
+        "hit_top5": {
+          "n": 115,
+          "n_hit": 5,
+          "rate": 0.043478260869565216
+        },
+        "hit_any": {
+          "n": 115,
+          "n_hit": 12,
+          "rate": 0.10434782608695652
+        }
+      },
+      "single_pocket": {
+        "name": "single_pocket",
+        "n": 1,
+        "hit_top1": {
+          "n": 1,
+          "n_hit": 0,
+          "rate": 0.0
+        },
+        "hit_top3": {
+          "n": 1,
+          "n_hit": 0,
+          "rate": 0.0
+        },
+        "hit_top5": {
+          "n": 1,
+          "n_hit": 0,
+          "rate": 0.0
+        },
+        "hit_any": {
+          "n": 1,
+          "n_hit": 0,
+          "rate": 0.0
+        }
+      },
+      "large_protein": {
+        "name": "large_protein",
+        "n": 39,
+        "hit_top1": {
+          "n": 39,
+          "n_hit": 0,
+          "rate": 0.0
+        },
+        "hit_top3": {
+          "n": 39,
+          "n_hit": 2,
+          "rate": 0.05128205128205128
+        },
+        "hit_top5": {
+          "n": 39,
+          "n_hit": 2,
+          "rate": 0.05128205128205128
+        },
+        "hit_any": {
+          "n": 39,
+          "n_hit": 4,
+          "rate": 0.10256410256410256
+        }
+      },
+      "not_large": {
+        "name": "not_large",
+        "n": 77,
+        "hit_top1": {
+          "n": 77,
+          "n_hit": 0,
+          "rate": 0.0
+        },
+        "hit_top3": {
+          "n": 77,
+          "n_hit": 2,
+          "rate": 0.025974025974025976
+        },
+        "hit_top5": {
+          "n": 77,
+          "n_hit": 3,
+          "rate": 0.03896103896103896
+        },
+        "hit_any": {
+          "n": 77,
+          "n_hit": 8,
+          "rate": 0.1038961038961039
+        }
+      }
+    }
+  },
+  "external": {
+    "fpocket": {
+      "role": "external_baseline",
+      "n_proteins_with_cache": 7,
+      "metrics": {
+        "n_proteins": 7,
+        "n_proteins_with_center_hit": 2,
+        "center_hit_proteins": 0.2857142857142857,
+        "n_ligand_centers": 22,
+        "n_center_hits": 3,
+        "center_hit_rate": 0.13636363636363635,
+        "median_top3_recall": 0.040404
+      },
+      "hit_top1": {
+        "n": 7,
+        "n_hit": 2,
+        "rate": 0.2857142857142857
+      },
+      "hit_top3": {
+        "n": 7,
+        "n_hit": 2,
+        "rate": 0.2857142857142857
+      },
+      "landfall_on_same": {
+        "n_proteins": 7,
+        "n_proteins_with_center_hit": 0,
+        "center_hit_proteins": 0.0,
+        "n_ligand_centers": 22,
+        "n_center_hits": 0,
+        "center_hit_rate": 0.0,
+        "median_top3_recall": 0.069767
+      }
+    },
+    "p2rank": {
+      "role": "external_baseline",
+      "n_proteins_with_cache": 7,
+      "metrics": {
+        "n_proteins": 7,
+        "n_proteins_with_center_hit": 3,
+        "center_hit_proteins": 0.42857142857142855,
+        "n_ligand_centers": 22,
+        "n_center_hits": 4,
+        "center_hit_rate": 0.18181818181818182,
+        "median_top3_recall": 0.21875
+      },
+      "hit_top1": {
+        "n": 7,
+        "n_hit": 1,
+        "rate": 0.14285714285714285
+      },
+      "hit_top3": {
+        "n": 7,
+        "n_hit": 3,
+        "rate": 0.42857142857142855
+      },
+      "landfall_on_same": {
+        "n_proteins": 7,
+        "n_proteins_with_center_hit": 0,
+        "center_hit_proteins": 0.0,
+        "n_ligand_centers": 22,
+        "n_center_hits": 0,
+        "center_hit_rate": 0.0,
+        "median_top3_recall": 0.069767
+      }
+    },
+    "note": "Same center-hit protocol. Not features. Missing caches omitted."
+  },
+  "note": "Train proteins only. Frozen 32 not scored. Research/teaching only. Numbers from results/ or this run.",
+  "n_proteins_listed": 116
+}

@@ -1,0 +1,46 @@
+L2 v4 pocket-center diagnosis
+Train proteins only. Frozen 32 not scored. Research/teaching only.
+
+Sources
+- results/l2_v3_pocket_train.json landfall_best 4/116
+- results/l2_v2_pocket_train.json landfall_best 4/116
+- this run v3-best OOF clustering n_proteins=116 n_res=31486 n_pos=3597
+
+1) Hit protocol (unchanged; not loosened this round)
+- radius=4.0 A; top_n=3; cluster top_frac=0.1; CA link=6 A; center_mode=mean
+- predicted center = mean of cluster residue CA coordinates in AlphaFold
+- target = ligand_centers_af (ligand heavy-atom centroids mapped onto AF)
+- pocket_center_hit: a top-N predicted center within 4.0 A of a ligand_centers_af point
+- Not DCA (any heavy). Not experimental PDB frame. Frozen 32 not scored.
+
+2) Oracle (true contact residues, same clustering/center/hit)
+- cluster true positives, rank by size, top-3: 18/116 (0.1552)
+- cluster true positives, any cluster: 25/116 (0.2155)
+- single mean of all true-positive CA: 32/116 (0.2759)
+- local mean of positives within 8 A of each ligand: 70/116 (0.6034)
+- local mean of positives within 10 A of each ligand: 70/116 (0.6034)
+- median min-dist of oracle cluster center to ligand=5.6254 A
+- median true-positive CA to nearest ligand=9.6782 A
+- oracle min-dist <=4/6/8/10 A: 0.2155 / 0.5862 / 0.7845 / 0.8103
+- criterion_too_strict=true (oracle top-3 <20% or median oracle dist >4 A; hit radius not changed)
+
+3) Failure modes (this-run v3-best OOF + existing clustering)
+- protein hit top-1/top-3/top-5/any: 0/116 / 4/116 / 5/116 / 12/116
+- median min-dist top-3=8.4934 A; any-cluster=6.3645 A
+- median fraction of true positives in per-protein top 10% scores=0.3521; pooled pos in top10=1203/3597
+- misses top-3 n=112; primary class counts={"wrong_cluster": 8, "center_offset": 93, "low_score": 11}
+- overlapping flags on misses={"wrong_cluster": 8, "low_score": 20, "multi_pocket": 111, "large_protein": 37, "center_offset": 104}
+- all n=116 top1=0/116 top3=4/116 top5=5/116 any=12/116
+- multi_pocket_ge2 n=115 top1=0/115 top3=4/115 top5=5/115 any=12/115
+- single_pocket n=1 top1=0/1 top3=0/1 top5=0/1 any=0/1
+- large_protein n=39 top1=0/39 top3=2/39 top5=2/39 any=4/39
+- not_large n=77 top1=0/77 top3=2/77 top5=3/77 any=8/77
+
+4) External baselines (same protocol; not features)
+- fpocket cache n=7 top-3 protein hit=2/7; landfall on same=0/7
+- P2Rank cache n=7 top-3 protein hit=3/7; landfall on same=0/7
+
+Limits
+- Hit radius stays 4 A. Weak oracle is reported, not used to change the gate.
+- Missing geometry/score stays NaN. fpocket/P2Rank are not features.
+- Research/teaching only. Not a clinical conclusion.
