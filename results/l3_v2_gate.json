@@ -1,0 +1,1004 @@
+{
+  "retrieved_at": "2026-12-01T16:48:14+00:00",
+  "git_commit": "fa2d71b310000ba8fea51a80e93968af5acc9115",
+  "preregistered_in": "docs/l3-v2-plan.md",
+  "status": "gate_fail",
+  "adopted": false,
+  "model_version_unchanged": "l3-small-0.1",
+  "official_test_used": false,
+  "n_frozen_test_held_out": 55,
+  "n": 9017,
+  "n_proteins": 127,
+  "n_pos": 1255,
+  "seed": 20261201,
+  "n_boot": 200,
+  "rdkit_used": true,
+  "ligand_coverage": {
+    "n_proteins": 127,
+    "n_with_local_cif": 47,
+    "n_with_cocrystal_dist": 43,
+    "n_with_af_fallback": 4,
+    "n_with_any_dist": 44,
+    "n_with_pocket": 44,
+    "n_l2_overlap": 35,
+    "n_sifts": 123,
+    "n_positions": 439,
+    "n_pos_with_dist": 182,
+    "n_pos_with_pocket": 182,
+    "cif_used": [
+      {
+        "accession": "P00519",
+        "pdb_id": "5mo4"
+      },
+      {
+        "accession": "P00533",
+        "pdb_id": "4wd5"
+      },
+      {
+        "accession": "P03372",
+        "pdb_id": "2ocf"
+      },
+      {
+        "accession": "P07550",
+        "pdb_id": "8uo1"
+      },
+      {
+        "accession": "P10275",
+        "pdb_id": "1e3g"
+      },
+      {
+        "accession": "P14416",
+        "pdb_id": "6vms"
+      },
+      {
+        "accession": "P21554",
+        "pdb_id": "23iw"
+      },
+      {
+        "accession": "P28223",
+        "pdb_id": "9arz"
+      },
+      {
+        "accession": "P35462",
+        "pdb_id": "32fd"
+      },
+      {
+        "accession": "P29274",
+        "pdb_id": "2ydo"
+      },
+      {
+        "accession": "P34972",
+        "pdb_id": "12iz"
+      },
+      {
+        "accession": "P21802",
+        "pdb_id": "6v6q"
+      },
+      {
+        "accession": "O15530",
+        "pdb_id": "2r7b"
+      },
+      {
+        "accession": "P04062",
+        "pdb_id": "6t13"
+      },
+      {
+        "accession": "Q9BY41",
+        "pdb_id": "1t64"
+      },
+      {
+        "accession": "P11086",
+        "pdb_id": "1hnn"
+      },
+      {
+        "accession": "O60674",
+        "pdb_id": "4f09"
+      },
+      {
+        "accession": "P42336",
+        "pdb_id": "5sw8"
+      },
+      {
+        "accession": "P09467",
+        "pdb_id": "2fhy"
+      },
+      {
+        "accession": "P08581",
+        "pdb_id": "3vw8"
+      },
+      {
+        "accession": "P24941",
+        "pdb_id": "1aq1"
+      },
+      {
+        "accession": "P31749",
+        "pdb_id": "4ejn"
+      },
+      {
+        "accession": "P02766",
+        "pdb_id": "4n86"
+      },
+      {
+        "accession": "P50613",
+        "pdb_id": "6xbz"
+      },
+      {
+        "accession": "P30419",
+        "pdb_id": "5o9s"
+      },
+      {
+        "accession": "P18031",
+        "pdb_id": "1nny"
+      },
+      {
+        "accession": "O14965",
+        "pdb_id": "1ol6"
+      },
+      {
+        "accession": "P98170",
+        "pdb_id": "4hy0"
+      },
+      {
+        "accession": "Q00987",
+        "pdb_id": "1t4f"
+      },
+      {
+        "accession": "Q06187",
+        "pdb_id": "4ot6"
+      },
+      {
+        "accession": "P52732",
+        "pdb_id": "3hqd"
+      },
+      {
+        "accession": "Q07817",
+        "pdb_id": "3wiz"
+      },
+      {
+        "accession": "Q9UM73",
+        "pdb_id": "4fob"
+      },
+      {
+        "accession": "Q07820",
+        "pdb_id": "2kbw"
+      },
+      {
+        "accession": "P42330",
+        "pdb_id": "1ry0"
+      },
+      {
+        "accession": "P14902",
+        "pdb_id": "6azu"
+      },
+      {
+        "accession": "P35222",
+        "pdb_id": "6o9b"
+      },
+      {
+        "accession": "P61964",
+        "pdb_id": "8bb2"
+      },
+      {
+        "accession": "O60885",
+        "pdb_id": "6bn7"
+      },
+      {
+        "accession": "P25440",
+        "pdb_id": "2ydw"
+      },
+      {
+        "accession": "P51449",
+        "pdb_id": "6cn6"
+      },
+      {
+        "accession": "O75874",
+        "pdb_id": "5l57"
+      },
+      {
+        "accession": "Q15910",
+        "pdb_id": "6wkr"
+      },
+      {
+        "accession": "P01116",
+        "pdb_id": "7rov"
+      },
+      {
+        "accession": "P48735",
+        "pdb_id": "6uj9"
+      },
+      {
+        "accession": "P41182",
+        "pdb_id": "3lbz"
+      },
+      {
+        "accession": "Q86WV6",
+        "pdb_id": "7sii"
+      }
+    ],
+    "skipped_fetch": true,
+    "frac_proteins_with_dist": 0.3464566929133858,
+    "frac_positions_with_dist": 0.4145785876993166
+  },
+  "baseline": "volume_rule",
+  "volume_rule": {
+    "n": 9017,
+    "n_pos": 1255,
+    "n_neg": 7762,
+    "auroc": 0.5998901071827094,
+    "auprc": 0.1905503277373727
+  },
+  "candidates": [
+    {
+      "id": "logreg_physchem",
+      "model": "logreg",
+      "cols": [
+        "blosum62",
+        "delta_hydro",
+        "delta_volume",
+        "delta_charge",
+        "n_subs",
+        "abs_delta_volume"
+      ],
+      "fold_params": [
+        {
+          "fold": 0,
+          "params": {
+            "C": 0.2
+          }
+        },
+        {
+          "fold": 1,
+          "params": {
+            "C": 0.2
+          }
+        },
+        {
+          "fold": 2,
+          "params": {
+            "C": 0.2
+          }
+        }
+      ],
+      "metrics": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.5394632241454179,
+        "auprc": 0.1539213753983919
+      },
+      "paired_delta": {
+        "n": 9017,
+        "metric": "auprc",
+        "base": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5998901071827094,
+          "auprc": 0.1905503277373727
+        },
+        "new": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5394632241454179,
+          "auprc": 0.1539213753983919
+        },
+        "delta": -0.03662895233898081,
+        "delta_ci": [
+          -0.04834759996191368,
+          -0.02662611526880102
+        ],
+        "n_boot": 200,
+        "passed": false
+      },
+      "passed": false
+    },
+    {
+      "id": "tree_physchem",
+      "model": "tree",
+      "cols": [
+        "blosum62",
+        "delta_hydro",
+        "delta_volume",
+        "delta_charge",
+        "n_subs",
+        "abs_delta_volume"
+      ],
+      "fold_params": [
+        {
+          "fold": 0,
+          "params": {
+            "max_depth": 2,
+            "min_samples_leaf": 50,
+            "l2_regularization": 5.0,
+            "max_iter": 80,
+            "learning_rate": 0.05
+          }
+        },
+        {
+          "fold": 1,
+          "params": {
+            "max_depth": 1,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "max_iter": 80,
+            "learning_rate": 0.08
+          }
+        },
+        {
+          "fold": 2,
+          "params": {
+            "max_depth": 1,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "max_iter": 80,
+            "learning_rate": 0.08
+          }
+        }
+      ],
+      "metrics": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.43543147687528677,
+        "auprc": 0.12383021072982119
+      },
+      "paired_delta": {
+        "n": 9017,
+        "metric": "auprc",
+        "base": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5998901071827094,
+          "auprc": 0.1905503277373727
+        },
+        "new": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.43543147687528677,
+          "auprc": 0.12383021072982119
+        },
+        "delta": -0.06672011700755152,
+        "delta_ci": [
+          -0.08156468566685503,
+          -0.053101387134896184
+        ],
+        "n_boot": 200,
+        "passed": false
+      },
+      "passed": false
+    },
+    {
+      "id": "struct_dist+logreg",
+      "model": "logreg",
+      "cols": [
+        "blosum62",
+        "delta_hydro",
+        "delta_volume",
+        "delta_charge",
+        "n_subs",
+        "abs_delta_volume",
+        "lig_min_dist",
+        "lig_dist_missing",
+        "in_pocket",
+        "pocket_missing",
+        "lig_source_cocrystal",
+        "lig_source_af"
+      ],
+      "fold_params": [
+        {
+          "fold": 0,
+          "params": {
+            "C": 1.0
+          }
+        },
+        {
+          "fold": 1,
+          "params": {
+            "C": 0.2
+          }
+        },
+        {
+          "fold": 2,
+          "params": {
+            "C": 0.2
+          }
+        }
+      ],
+      "metrics": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.4988561600031207,
+        "auprc": 0.14678461558593137
+      },
+      "paired_delta": {
+        "n": 9017,
+        "metric": "auprc",
+        "base": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5998901071827094,
+          "auprc": 0.1905503277373727
+        },
+        "new": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.4988561600031207,
+          "auprc": 0.14678461558593137
+        },
+        "delta": -0.043765712151441344,
+        "delta_ci": [
+          -0.055959958479823074,
+          -0.03291119471622101
+        ],
+        "n_boot": 200,
+        "passed": false
+      },
+      "passed": false
+    },
+    {
+      "id": "interact+logreg",
+      "model": "logreg",
+      "cols": [
+        "blosum62",
+        "delta_hydro",
+        "delta_volume",
+        "delta_charge",
+        "n_subs",
+        "abs_delta_volume",
+        "mw_freebase",
+        "alogp",
+        "hba",
+        "hbd",
+        "psa",
+        "rtb",
+        "aromatic_rings",
+        "heavy_atoms",
+        "qed_weighted",
+        "num_ro5_violations",
+        "rdkit_mw",
+        "rdkit_logp",
+        "rdkit_hbd",
+        "rdkit_hba",
+        "rdkit_missing",
+        "vol_x_alogp",
+        "vol_x_mw",
+        "hydro_x_alogp",
+        "charge_x_hba",
+        "vol_x_hbd",
+        "blosum_x_qed"
+      ],
+      "fold_params": [
+        {
+          "fold": 0,
+          "params": {
+            "C": 1.0
+          }
+        },
+        {
+          "fold": 1,
+          "params": {
+            "C": 0.2
+          }
+        },
+        {
+          "fold": 2,
+          "params": {
+            "C": 1.0
+          }
+        }
+      ],
+      "metrics": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.5614908056513959,
+        "auprc": 0.1666307157700297
+      },
+      "paired_delta": {
+        "n": 9017,
+        "metric": "auprc",
+        "base": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5998901071827094,
+          "auprc": 0.1905503277373727
+        },
+        "new": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5614908056513959,
+          "auprc": 0.1666307157700297
+        },
+        "delta": -0.02391961196734302,
+        "delta_ci": [
+          -0.03762133531554857,
+          -0.012984408193205382
+        ],
+        "n_boot": 200,
+        "passed": false
+      },
+      "passed": false
+    },
+    {
+      "id": "rank+logreg",
+      "model": "logreg",
+      "cols": [
+        "blosum62",
+        "delta_hydro",
+        "delta_volume",
+        "delta_charge",
+        "n_subs",
+        "abs_delta_volume",
+        "delta_volume_z",
+        "blosum62_z",
+        "delta_hydro_z",
+        "delta_charge_z"
+      ],
+      "fold_params": [
+        {
+          "fold": 0,
+          "params": {
+            "C": 0.2
+          }
+        },
+        {
+          "fold": 1,
+          "params": {
+            "C": 0.2
+          }
+        },
+        {
+          "fold": 2,
+          "params": {
+            "C": 0.2
+          }
+        }
+      ],
+      "metrics": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.559161755451782,
+        "auprc": 0.1812615748961508
+      },
+      "paired_delta": {
+        "n": 9017,
+        "metric": "auprc",
+        "base": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5998901071827094,
+          "auprc": 0.1905503277373727
+        },
+        "new": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.559161755451782,
+          "auprc": 0.1812615748961508
+        },
+        "delta": -0.009288752841221909,
+        "delta_ci": [
+          -0.024883557274071783,
+          0.005848701944258091
+        ],
+        "n_boot": 200,
+        "passed": false
+      },
+      "passed": false
+    },
+    {
+      "id": "hotspot+logreg",
+      "model": "logreg",
+      "cols": [
+        "blosum62",
+        "delta_hydro",
+        "delta_volume",
+        "delta_charge",
+        "n_subs",
+        "abs_delta_volume",
+        "hotspot_aa_rate",
+        "hotspot_aa_missing",
+        "hotspot_posfrac_rate",
+        "hotspot_posfrac_missing"
+      ],
+      "fold_params": [
+        {
+          "fold": 0,
+          "params": {
+            "C": 1.0
+          }
+        },
+        {
+          "fold": 1,
+          "params": {
+            "C": 1.0
+          }
+        },
+        {
+          "fold": 2,
+          "params": {
+            "C": 0.2
+          }
+        }
+      ],
+      "metrics": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.5927579042243805,
+        "auprc": 0.2000328023725232
+      },
+      "paired_delta": {
+        "n": 9017,
+        "metric": "auprc",
+        "base": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5998901071827094,
+          "auprc": 0.1905503277373727
+        },
+        "new": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5927579042243805,
+          "auprc": 0.2000328023725232
+        },
+        "delta": 0.009482474635150479,
+        "delta_ci": [
+          -0.006025286804993542,
+          0.02469051097772994
+        ],
+        "n_boot": 200,
+        "passed": false
+      },
+      "passed": false
+    },
+    {
+      "id": "all_small",
+      "model": "logreg",
+      "cols": [
+        "blosum62",
+        "delta_hydro",
+        "delta_volume",
+        "delta_charge",
+        "n_subs",
+        "abs_delta_volume",
+        "lig_min_dist",
+        "lig_dist_missing",
+        "in_pocket",
+        "pocket_missing",
+        "lig_source_cocrystal",
+        "lig_source_af",
+        "mw_freebase",
+        "alogp",
+        "hba",
+        "hbd",
+        "psa",
+        "rtb",
+        "aromatic_rings",
+        "heavy_atoms",
+        "qed_weighted",
+        "num_ro5_violations",
+        "rdkit_mw",
+        "rdkit_logp",
+        "rdkit_hbd",
+        "rdkit_hba",
+        "rdkit_missing",
+        "vol_x_alogp",
+        "vol_x_mw",
+        "hydro_x_alogp",
+        "charge_x_hba",
+        "vol_x_hbd",
+        "blosum_x_qed",
+        "delta_volume_z",
+        "blosum62_z",
+        "delta_hydro_z",
+        "delta_charge_z",
+        "hotspot_aa_rate",
+        "hotspot_aa_missing",
+        "hotspot_posfrac_rate",
+        "hotspot_posfrac_missing"
+      ],
+      "fold_params": [
+        {
+          "fold": 0,
+          "params": {
+            "C": 0.2
+          }
+        },
+        {
+          "fold": 1,
+          "params": {
+            "C": 0.2
+          }
+        },
+        {
+          "fold": 2,
+          "params": {
+            "C": 0.2
+          }
+        }
+      ],
+      "metrics": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.6013087048867145,
+        "auprc": 0.2060040333109362
+      },
+      "paired_delta": {
+        "n": 9017,
+        "metric": "auprc",
+        "base": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5998901071827094,
+          "auprc": 0.1905503277373727
+        },
+        "new": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.6013087048867145,
+          "auprc": 0.2060040333109362
+        },
+        "delta": 0.015453705573563487,
+        "delta_ci": [
+          -0.0007210397816703944,
+          0.03262179742397305
+        ],
+        "n_boot": 200,
+        "passed": false
+      },
+      "passed": false
+    },
+    {
+      "id": "all_small_tree",
+      "model": "tree",
+      "cols": [
+        "blosum62",
+        "delta_hydro",
+        "delta_volume",
+        "delta_charge",
+        "n_subs",
+        "abs_delta_volume",
+        "lig_min_dist",
+        "lig_dist_missing",
+        "in_pocket",
+        "pocket_missing",
+        "lig_source_cocrystal",
+        "lig_source_af",
+        "mw_freebase",
+        "alogp",
+        "hba",
+        "hbd",
+        "psa",
+        "rtb",
+        "aromatic_rings",
+        "heavy_atoms",
+        "qed_weighted",
+        "num_ro5_violations",
+        "rdkit_mw",
+        "rdkit_logp",
+        "rdkit_hbd",
+        "rdkit_hba",
+        "rdkit_missing",
+        "vol_x_alogp",
+        "vol_x_mw",
+        "hydro_x_alogp",
+        "charge_x_hba",
+        "vol_x_hbd",
+        "blosum_x_qed",
+        "delta_volume_z",
+        "blosum62_z",
+        "delta_hydro_z",
+        "delta_charge_z",
+        "hotspot_aa_rate",
+        "hotspot_aa_missing",
+        "hotspot_posfrac_rate",
+        "hotspot_posfrac_missing"
+      ],
+      "fold_params": [
+        {
+          "fold": 0,
+          "params": {
+            "max_depth": 2,
+            "min_samples_leaf": 50,
+            "l2_regularization": 5.0,
+            "max_iter": 80,
+            "learning_rate": 0.05
+          }
+        },
+        {
+          "fold": 1,
+          "params": {
+            "max_depth": 1,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "max_iter": 80,
+            "learning_rate": 0.08
+          }
+        },
+        {
+          "fold": 2,
+          "params": {
+            "max_depth": 1,
+            "min_samples_leaf": 20,
+            "l2_regularization": 1.0,
+            "max_iter": 80,
+            "learning_rate": 0.08
+          }
+        }
+      ],
+      "metrics": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.5827031990563898,
+        "auprc": 0.20054034788076022
+      },
+      "paired_delta": {
+        "n": 9017,
+        "metric": "auprc",
+        "base": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5998901071827094,
+          "auprc": 0.1905503277373727
+        },
+        "new": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5827031990563898,
+          "auprc": 0.20054034788076022
+        },
+        "delta": 0.009990020143387512,
+        "delta_ci": [
+          -0.006937806632250058,
+          0.027171166188680103
+        ],
+        "n_boot": 200,
+        "passed": false
+      },
+      "passed": false
+    },
+    {
+      "id": "stack_volume",
+      "model": "blend",
+      "cols": [
+        "abs_delta_volume",
+        "p_logreg_physchem"
+      ],
+      "fold_params": [
+        {
+          "fold": 0,
+          "w": 0.7,
+          "train_auprc": 0.192170438368354
+        },
+        {
+          "fold": 1,
+          "w": 0.9,
+          "train_auprc": 0.20578085532952262
+        },
+        {
+          "fold": 2,
+          "w": 0.7,
+          "train_auprc": 0.1742861898620484
+        }
+      ],
+      "metrics": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.5911962046172435,
+        "auprc": 0.18518297116439864
+      },
+      "paired_delta": {
+        "n": 9017,
+        "metric": "auprc",
+        "base": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5998901071827094,
+          "auprc": 0.1905503277373727
+        },
+        "new": {
+          "n": 9017,
+          "n_pos": 1255,
+          "n_neg": 7762,
+          "auroc": 0.5911962046172435,
+          "auprc": 0.18518297116439864
+        },
+        "delta": -0.005367356572974075,
+        "delta_ci": [
+          -0.007917714797118966,
+          -0.002920164923829691
+        ],
+        "n_boot": 200,
+        "passed": false
+      },
+      "passed": false
+    }
+  ],
+  "passed_ids": [],
+  "best_passed": null,
+  "scaffold_secondary": {
+    "note": "InChIKey-14 GroupKFold; not used for adoption.",
+    "logreg_physchem": {
+      "n": 9017,
+      "n_pos": 1255,
+      "n_neg": 7762,
+      "auroc": 0.6212996506630012,
+      "auprc": 0.1976015314915348
+    },
+    "paired_delta": {
+      "n": 9017,
+      "metric": "auprc",
+      "base": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.5998901071827094,
+        "auprc": 0.1905503277373727
+      },
+      "new": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.6212996506630012,
+        "auprc": 0.1976015314915348
+      },
+      "delta": 0.0070512037541621,
+      "delta_ci": [
+        0.0007228580046842919,
+        0.013272502571359089
+      ],
+      "n_boot": 200,
+      "passed": false
+    },
+    "fold_params": [
+      {
+        "fold": 0,
+        "params": {
+          "C": 1.0
+        }
+      },
+      {
+        "fold": 1,
+        "params": {
+          "C": 1.0
+        }
+      },
+      {
+        "fold": 2,
+        "params": {
+          "C": 0.2
+        }
+      }
+    ]
+  },
+  "leakage": {
+    "p2rank_in_features": false,
+    "fpocket_in_features": false,
+    "test_accessions_scored": false,
+    "missing_filled_with_zero": false,
+    "hotspot_from_test_or_external_list": false
+  },
+  "note": "Train accessions only. Product remains the volume rule unless a candidate passes the preregistered AUPRC gate. Frozen test not scored."
+}

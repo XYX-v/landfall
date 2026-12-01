@@ -1,0 +1,209 @@
+{
+  "coverage": {
+    "n_proteins": 127,
+    "n_with_local_cif": 47,
+    "n_with_cocrystal_dist": 43,
+    "n_with_af_fallback": 4,
+    "n_with_any_dist": 44,
+    "n_with_pocket": 44,
+    "n_l2_overlap": 35,
+    "n_sifts": 123,
+    "n_positions": 439,
+    "n_pos_with_dist": 182,
+    "n_pos_with_pocket": 182,
+    "cif_used": [
+      {
+        "accession": "P00519",
+        "pdb_id": "5mo4"
+      },
+      {
+        "accession": "P00533",
+        "pdb_id": "4wd5"
+      },
+      {
+        "accession": "P03372",
+        "pdb_id": "2ocf"
+      },
+      {
+        "accession": "P07550",
+        "pdb_id": "8uo1"
+      },
+      {
+        "accession": "P10275",
+        "pdb_id": "1e3g"
+      },
+      {
+        "accession": "P14416",
+        "pdb_id": "6vms"
+      },
+      {
+        "accession": "P21554",
+        "pdb_id": "23iw"
+      },
+      {
+        "accession": "P28223",
+        "pdb_id": "9arz"
+      },
+      {
+        "accession": "P35462",
+        "pdb_id": "32fd"
+      },
+      {
+        "accession": "P29274",
+        "pdb_id": "2ydo"
+      },
+      {
+        "accession": "P34972",
+        "pdb_id": "12iz"
+      },
+      {
+        "accession": "P21802",
+        "pdb_id": "6v6q"
+      },
+      {
+        "accession": "O15530",
+        "pdb_id": "2r7b"
+      },
+      {
+        "accession": "P04062",
+        "pdb_id": "6t13"
+      },
+      {
+        "accession": "Q9BY41",
+        "pdb_id": "1t64"
+      },
+      {
+        "accession": "P11086",
+        "pdb_id": "1hnn"
+      },
+      {
+        "accession": "O60674",
+        "pdb_id": "4f09"
+      },
+      {
+        "accession": "P42336",
+        "pdb_id": "5sw8"
+      },
+      {
+        "accession": "P09467",
+        "pdb_id": "2fhy"
+      },
+      {
+        "accession": "P08581",
+        "pdb_id": "3vw8"
+      },
+      {
+        "accession": "P24941",
+        "pdb_id": "1aq1"
+      },
+      {
+        "accession": "P31749",
+        "pdb_id": "4ejn"
+      },
+      {
+        "accession": "P02766",
+        "pdb_id": "4n86"
+      },
+      {
+        "accession": "P50613",
+        "pdb_id": "6xbz"
+      },
+      {
+        "accession": "P30419",
+        "pdb_id": "5o9s"
+      },
+      {
+        "accession": "P18031",
+        "pdb_id": "1nny"
+      },
+      {
+        "accession": "O14965",
+        "pdb_id": "1ol6"
+      },
+      {
+        "accession": "P98170",
+        "pdb_id": "4hy0"
+      },
+      {
+        "accession": "Q00987",
+        "pdb_id": "1t4f"
+      },
+      {
+        "accession": "Q06187",
+        "pdb_id": "4ot6"
+      },
+      {
+        "accession": "P52732",
+        "pdb_id": "3hqd"
+      },
+      {
+        "accession": "Q07817",
+        "pdb_id": "3wiz"
+      },
+      {
+        "accession": "Q9UM73",
+        "pdb_id": "4fob"
+      },
+      {
+        "accession": "Q07820",
+        "pdb_id": "2kbw"
+      },
+      {
+        "accession": "P42330",
+        "pdb_id": "1ry0"
+      },
+      {
+        "accession": "P14902",
+        "pdb_id": "6azu"
+      },
+      {
+        "accession": "P35222",
+        "pdb_id": "6o9b"
+      },
+      {
+        "accession": "P61964",
+        "pdb_id": "8bb2"
+      },
+      {
+        "accession": "O60885",
+        "pdb_id": "6bn7"
+      },
+      {
+        "accession": "P25440",
+        "pdb_id": "2ydw"
+      },
+      {
+        "accession": "P51449",
+        "pdb_id": "6cn6"
+      },
+      {
+        "accession": "O75874",
+        "pdb_id": "5l57"
+      },
+      {
+        "accession": "Q15910",
+        "pdb_id": "6wkr"
+      },
+      {
+        "accession": "P01116",
+        "pdb_id": "7rov"
+      },
+      {
+        "accession": "P48735",
+        "pdb_id": "6uj9"
+      },
+      {
+        "accession": "P41182",
+        "pdb_id": "3lbz"
+      },
+      {
+        "accession": "Q86WV6",
+        "pdb_id": "7sii"
+      }
+    ],
+    "skipped_fetch": true,
+    "frac_proteins_with_dist": 0.3464566929133858,
+    "frac_positions_with_dist": 0.4145785876993166
+  },
+  "n_acc": 127
+}

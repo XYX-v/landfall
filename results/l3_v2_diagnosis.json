@@ -1,0 +1,837 @@
+{
+  "retrieved_at": "2026-12-01T16:48:43+00:00",
+  "official_test_used": false,
+  "n_frozen_test_held_out": 55,
+  "counts": {
+    "n": 9017,
+    "n_pos": 1255,
+    "n_neg": 7762,
+    "prevalence": 0.13918154596872573,
+    "n_proteins": 127,
+    "n_molregno": 5575,
+    "n_scaffolds": 5376,
+    "n_mutations": 572,
+    "n_docs": 753,
+    "n_standard_types": {
+      "Kd": 1185,
+      "IC50": 6385,
+      "Ki": 762,
+      "EC50": 411,
+      "Potency": 17,
+      "AC50": 257
+    },
+    "grouping": "official product = UniProt accession hold-out; scaffold = InChIKey-14",
+    "top_proteins": [
+      {
+        "accession": "P00533",
+        "n": 2146,
+        "n_pos": 196,
+        "frac": 0.23799489852500832
+      },
+      {
+        "accession": "P00519",
+        "n": 883,
+        "n_pos": 173,
+        "frac": 0.09792613951425086
+      },
+      {
+        "accession": "Q9UM73",
+        "n": 783,
+        "n_pos": 97,
+        "frac": 0.08683597648885438
+      },
+      {
+        "accession": "Q5S007",
+        "n": 664,
+        "n_pos": 4,
+        "frac": 0.07363868248863259
+      },
+      {
+        "accession": "P36888",
+        "n": 436,
+        "n_pos": 43,
+        "frac": 0.048353110790728626
+      },
+      {
+        "accession": "O75874",
+        "n": 420,
+        "n_pos": 1,
+        "frac": 0.04657868470666519
+      },
+      {
+        "accession": "P07949",
+        "n": 393,
+        "n_pos": 48,
+        "frac": 0.04358434068980814
+      },
+      {
+        "accession": "Q15910",
+        "n": 365,
+        "n_pos": 19,
+        "frac": 0.04047909504269713
+      }
+    ],
+    "frac_rows_top3_proteins": 0.42275701452811354
+  },
+  "label_noise": {
+    "n_mutation_groups": 572,
+    "n_mutation_with_ge2_pairs": 334,
+    "n_mutation_y_mixed_across_compounds": 136,
+    "frac_multi_compound_mutations_mixed": 0.40718562874251496,
+    "n_same_mut_mol_y_mixed": 17,
+    "n_mutation_ge4_pairs": 198,
+    "n_mutation_ge4_with_mid_rate": 49,
+    "note": "Mixed y on the same accession+mutation across compounds is compound-specific signal and also a ceiling for mutation-only models."
+  },
+  "chembl_replicates": {
+    "status": "ok",
+    "n_mutant_groups_train": 19378,
+    "n_groups_with_replicate": 1788,
+    "n_spread_ge_0.3": 1005,
+    "n_spread_ge_1.0": 420,
+    "frac_replicate_spread_ge_1": 0.2348993288590604,
+    "median_spread": 0.39999999999999947,
+    "p90_spread": 1.6199999999999992,
+    "note": "Same accession+mutation+molregno+standard_type+doc_id; pChEMBL max-min on the mutant side before averaging."
+  },
+  "stratified": {
+    "overall": {
+      "stratum": "overall",
+      "volume": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.5998901071827094,
+        "auprc": 0.1905503277373727
+      },
+      "gbdt": {
+        "n": 9017,
+        "n_pos": 1255,
+        "n_neg": 7762,
+        "auroc": 0.5334929798969543,
+        "auprc": 0.15085917819781525
+      },
+      "delta_auprc_gbdt_minus_volume": -0.03969114953955746
+    },
+    "proteins_n_ge20": {
+      "n_proteins_scored": 31,
+      "n_volume_wins": 10,
+      "n_gbdt_wins": 9,
+      "n_tie": 12,
+      "head": [
+        {
+          "stratum": "P00533",
+          "volume": {
+            "n": 2146,
+            "n_pos": 196,
+            "n_neg": 1950,
+            "auroc": 0.6064259549973836,
+            "auprc": 0.12202872939511966
+          },
+          "gbdt": {
+            "n": 2146,
+            "n_pos": 196,
+            "n_neg": 1950,
+            "auroc": 0.5566928309785453,
+            "auprc": 0.1139954393677121
+          },
+          "delta_auprc_gbdt_minus_volume": -0.00803329002740756,
+          "n": 2146,
+          "n_pos": 196
+        },
+        {
+          "stratum": "P00519",
+          "volume": {
+            "n": 883,
+            "n_pos": 173,
+            "n_neg": 710,
+            "auroc": 0.6851339249369046,
+            "auprc": 0.29505930759466686
+          },
+          "gbdt": {
+            "n": 883,
+            "n_pos": 173,
+            "n_neg": 710,
+            "auroc": 0.6768786127167631,
+            "auprc": 0.29894112344093327
+          },
+          "delta_auprc_gbdt_minus_volume": 0.003881815846266401,
+          "n": 883,
+          "n_pos": 173
+        },
+        {
+          "stratum": "Q9UM73",
+          "volume": {
+            "n": 783,
+            "n_pos": 97,
+            "n_neg": 686,
+            "auroc": 0.48968320759820866,
+            "auprc": 0.12223267062991067
+          },
+          "gbdt": {
+            "n": 783,
+            "n_pos": 97,
+            "n_neg": 686,
+            "auroc": 0.461467945057257,
+            "auprc": 0.11497088023490663
+          },
+          "delta_auprc_gbdt_minus_volume": -0.0072617903950040336,
+          "n": 783,
+          "n_pos": 97
+        },
+        {
+          "stratum": "Q5S007",
+          "volume": {
+            "n": 664,
+            "n_pos": 4,
+            "n_neg": 660,
+            "auroc": 0.37878787878787884,
+            "auprc": 0.25340574651137515
+          },
+          "gbdt": {
+            "n": 664,
+            "n_pos": 4,
+            "n_neg": 660,
+            "auroc": 0.8708333333333333,
+            "auprc": 0.4098393574297189
+          },
+          "delta_auprc_gbdt_minus_volume": 0.15643361091834374,
+          "n": 664,
+          "n_pos": 4
+        },
+        {
+          "stratum": "P36888",
+          "volume": {
+            "n": 436,
+            "n_pos": 43,
+            "n_neg": 393,
+            "auroc": 0.49156754837564354,
+            "auprc": 0.09757332045264513
+          },
+          "gbdt": {
+            "n": 436,
+            "n_pos": 43,
+            "n_neg": 393,
+            "auroc": 0.5119237824723357,
+            "auprc": 0.10827766688762841
+          },
+          "delta_auprc_gbdt_minus_volume": 0.010704346434983275,
+          "n": 436,
+          "n_pos": 43
+        },
+        {
+          "stratum": "P07949",
+          "volume": {
+            "n": 393,
+            "n_pos": 48,
+            "n_neg": 345,
+            "auroc": 0.6724335748792271,
+            "auprc": 0.29683640303358616
+          },
+          "gbdt": {
+            "n": 393,
+            "n_pos": 48,
+            "n_neg": 345,
+            "auroc": 0.7072765700483092,
+            "auprc": 0.30142435762128
+          },
+          "delta_auprc_gbdt_minus_volume": 0.004587954587693843,
+          "n": 393,
+          "n_pos": 48
+        },
+        {
+          "stratum": "Q15910",
+          "volume": {
+            "n": 365,
+            "n_pos": 19,
+            "n_neg": 346,
+            "auroc": 0.6959233343474293,
+            "auprc": 0.10579462354516428
+          },
+          "gbdt": {
+            "n": 365,
+            "n_pos": 19,
+            "n_neg": 346,
+            "auroc": 0.6731061758442348,
+            "auprc": 0.08816593644279297
+          },
+          "delta_auprc_gbdt_minus_volume": -0.01762868710237131,
+          "n": 365,
+          "n_pos": 19
+        },
+        {
+          "stratum": "P10721",
+          "volume": {
+            "n": 304,
+            "n_pos": 98,
+            "n_neg": 206,
+            "auroc": 0.5569397661977412,
+            "auprc": 0.3696805663869369
+          },
+          "gbdt": {
+            "n": 304,
+            "n_pos": 98,
+            "n_neg": 206,
+            "auroc": 0.6191054091539528,
+            "auprc": 0.40310796459418896
+          },
+          "delta_auprc_gbdt_minus_volume": 0.033427398207252046,
+          "n": 304,
+          "n_pos": 98
+        },
+        {
+          "stratum": "P30613",
+          "volume": {
+            "n": 255,
+            "n_pos": 48,
+            "n_neg": 207,
+            "auroc": 0.2463768115942029,
+            "auprc": 0.17519452225334578
+          },
+          "gbdt": {
+            "n": 255,
+            "n_pos": 48,
+            "n_neg": 207,
+            "auroc": 0.7536231884057971,
+            "auprc": 0.32853451458102617
+          },
+          "delta_auprc_gbdt_minus_volume": 0.1533399923276804,
+          "n": 255,
+          "n_pos": 48
+        },
+        {
+          "stratum": "P10275",
+          "volume": {
+            "n": 224,
+            "n_pos": 18,
+            "n_neg": 206,
+            "auroc": 0.8117583603020495,
+            "auprc": 0.3397492712986725
+          },
+          "gbdt": {
+            "n": 224,
+            "n_pos": 18,
+            "n_neg": 206,
+            "auroc": 0.5803667745415318,
+            "auprc": 0.12598544973544973
+          },
+          "delta_auprc_gbdt_minus_volume": -0.21376382156322277,
+          "n": 224,
+          "n_pos": 18
+        },
+        {
+          "stratum": "Q86WV6",
+          "volume": {
+            "n": 191,
+            "n_pos": 19,
+            "n_neg": 172,
+            "auroc": 0.8156364749082007,
+            "auprc": 0.24035288910349267
+          },
+          "gbdt": {
+            "n": 191,
+            "n_pos": 19,
+            "n_neg": 172,
+            "auroc": 0.6650856793145655,
+            "auprc": 0.21672063010930467
+          },
+          "delta_auprc_gbdt_minus_volume": -0.023632258994188,
+          "n": 191,
+          "n_pos": 19
+        },
+        {
+          "stratum": "P08581",
+          "volume": {
+            "n": 171,
+            "n_pos": 43,
+            "n_neg": 128,
+            "auroc": 0.4741097383720931,
+            "auprc": 0.26896669053787603
+          },
+          "gbdt": {
+            "n": 171,
+            "n_pos": 43,
+            "n_neg": 128,
+            "auroc": 0.5403343023255813,
+            "auprc": 0.40638334955116434
+          },
+          "delta_auprc_gbdt_minus_volume": 0.1374166590132883,
+          "n": 171,
+          "n_pos": 43
+        }
+      ]
+    },
+    "by_standard_type": [
+      {
+        "stratum": "AC50",
+        "volume": {
+          "n": 257,
+          "n_pos": 48,
+          "n_neg": 209,
+          "auroc": 0.24401913875598086,
+          "auprc": 0.1738103923476005
+        },
+        "gbdt": {
+          "n": 257,
+          "n_pos": 48,
+          "n_neg": 209,
+          "auroc": 0.7551834130781498,
+          "auprc": 0.3284095302040733
+        },
+        "delta_auprc_gbdt_minus_volume": 0.1545991378564728
+      },
+      {
+        "stratum": "EC50",
+        "volume": {
+          "n": 411,
+          "n_pos": 57,
+          "n_neg": 354,
+          "auroc": 0.6358162355040142,
+          "auprc": 0.21994961826023754
+        },
+        "gbdt": {
+          "n": 411,
+          "n_pos": 57,
+          "n_neg": 354,
+          "auroc": 0.545470314203588,
+          "auprc": 0.14978022663192223
+        },
+        "delta_auprc_gbdt_minus_volume": -0.07016939162831531
+      },
+      {
+        "stratum": "IC50",
+        "volume": {
+          "n": 6385,
+          "n_pos": 841,
+          "n_neg": 5544,
+          "auroc": 0.5850665221949407,
+          "auprc": 0.1780007073129259
+        },
+        "gbdt": {
+          "n": 6385,
+          "n_pos": 841,
+          "n_neg": 5544,
+          "auroc": 0.5343651179709443,
+          "auprc": 0.1489047389995318
+        },
+        "delta_auprc_gbdt_minus_volume": -0.02909596831339409
+      },
+      {
+        "stratum": "Kd",
+        "volume": {
+          "n": 1185,
+          "n_pos": 125,
+          "n_neg": 1060,
+          "auroc": 0.5797660377358491,
+          "auprc": 0.17130363990069847
+        },
+        "gbdt": {
+          "n": 1185,
+          "n_pos": 125,
+          "n_neg": 1060,
+          "auroc": 0.5648716981132075,
+          "auprc": 0.1345662795471978
+        },
+        "delta_auprc_gbdt_minus_volume": -0.03673736035350067
+      },
+      {
+        "stratum": "Ki",
+        "volume": {
+          "n": 762,
+          "n_pos": 183,
+          "n_neg": 579,
+          "auroc": 0.6878545070169975,
+          "auprc": 0.42308378792263973
+        },
+        "gbdt": {
+          "n": 762,
+          "n_pos": 183,
+          "n_neg": 579,
+          "auroc": 0.49486112290834966,
+          "auprc": 0.24168628788207588
+        },
+        "delta_auprc_gbdt_minus_volume": -0.18139750004056385
+      }
+    ],
+    "drugs_n_ge15": {
+      "n": 25,
+      "n_volume_wins": 6,
+      "n_gbdt_wins": 17
+    },
+    "by_mutation_pos_bin": [
+      {
+        "stratum": "pos_0_200",
+        "volume": {
+          "n": 1064,
+          "n_pos": 161,
+          "n_neg": 903,
+          "auroc": 0.5213264274364953,
+          "auprc": 0.20942647436381628
+        },
+        "gbdt": {
+          "n": 1064,
+          "n_pos": 161,
+          "n_neg": 903,
+          "auroc": 0.45061320787162185,
+          "auprc": 0.15562903723900473
+        },
+        "delta_auprc_gbdt_minus_volume": -0.053797437124811553
+      },
+      {
+        "stratum": "pos_200_400",
+        "volume": {
+          "n": 1623,
+          "n_pos": 319,
+          "n_neg": 1304,
+          "auroc": 0.6241117275996692,
+          "auprc": 0.256392195082138
+        },
+        "gbdt": {
+          "n": 1623,
+          "n_pos": 319,
+          "n_neg": 1304,
+          "auroc": 0.625610612150701,
+          "auprc": 0.2740068780755696
+        },
+        "delta_auprc_gbdt_minus_volume": 0.017614682993431607
+      },
+      {
+        "stratum": "pos_400_600",
+        "volume": {
+          "n": 737,
+          "n_pos": 163,
+          "n_neg": 574,
+          "auroc": 0.3885658707594964,
+          "auprc": 0.18555378952516535
+        },
+        "gbdt": {
+          "n": 737,
+          "n_pos": 163,
+          "n_neg": 574,
+          "auroc": 0.5409407665505227,
+          "auprc": 0.2625983927283527
+        },
+        "delta_auprc_gbdt_minus_volume": 0.07704460320318737
+      },
+      {
+        "stratum": "pos_600_900",
+        "volume": {
+          "n": 3782,
+          "n_pos": 459,
+          "n_neg": 3323,
+          "auroc": 0.6661483933527267,
+          "auprc": 0.2082714939112318
+        },
+        "gbdt": {
+          "n": 3782,
+          "n_pos": 459,
+          "n_neg": 3323,
+          "auroc": 0.53055616201073,
+          "auprc": 0.13091506186943558
+        },
+        "delta_auprc_gbdt_minus_volume": -0.07735643204179621
+      },
+      {
+        "stratum": "pos_900_10000",
+        "volume": {
+          "n": 1811,
+          "n_pos": 153,
+          "n_neg": 1658,
+          "auroc": 0.46367187807974014,
+          "auprc": 0.09920744624186208
+        },
+        "gbdt": {
+          "n": 1811,
+          "n_pos": 153,
+          "n_neg": 1658,
+          "auroc": 0.5406900194738129,
+          "auprc": 0.1037888830238584
+        },
+        "delta_auprc_gbdt_minus_volume": 0.004581436781996323
+      }
+    ]
+  },
+  "mutation_only_gbdt_oof": {
+    "n": 9017,
+    "n_pos": 1255,
+    "n_neg": 7762,
+    "auroc": 0.5600662025949282,
+    "auprc": 0.19442185808222603
+  },
+  "volume_rule": {
+    "n": 9017,
+    "n_pos": 1255,
+    "n_neg": 7762,
+    "auroc": 0.5998901071827094,
+    "auprc": 0.1905503277373727
+  },
+  "learning_curve": {
+    "seed": 20261201,
+    "points": [
+      {
+        "frac_proteins": 0.2,
+        "n_proteins": 25,
+        "n_rows": 3452,
+        "n_pos": 375,
+        "volume_auprc": 0.14686912799418345,
+        "gbdt_mut_oof_auprc": 0.11122462945825726,
+        "delta": -0.03564449853592619
+      },
+      {
+        "frac_proteins": 0.4,
+        "n_proteins": 51,
+        "n_rows": 5270,
+        "n_pos": 621,
+        "volume_auprc": 0.15357679330357638,
+        "gbdt_mut_oof_auprc": 0.10732442849407377,
+        "delta": -0.04625236480950261
+      },
+      {
+        "frac_proteins": 0.6,
+        "n_proteins": 76,
+        "n_rows": 5744,
+        "n_pos": 730,
+        "volume_auprc": 0.17435404895041695,
+        "gbdt_mut_oof_auprc": 0.15738341872697395,
+        "delta": -0.016970630223443
+      },
+      {
+        "frac_proteins": 0.8,
+        "n_proteins": 102,
+        "n_rows": 6515,
+        "n_pos": 997,
+        "volume_auprc": 0.19258025078469634,
+        "gbdt_mut_oof_auprc": 0.2053349462679097,
+        "delta": 0.012754695483213369
+      },
+      {
+        "frac_proteins": 1.0,
+        "n_proteins": 127,
+        "n_rows": 9017,
+        "n_pos": 1255,
+        "volume_auprc": 0.1905503277373727,
+        "gbdt_mut_oof_auprc": 0.19442185808222603,
+        "delta": 0.0038715303448533245
+      }
+    ],
+    "sample_size_estimate": {
+      "status": "estimate",
+      "linear_slope_delta_per_protein": 0.0005412586776879233,
+      "intercept": -0.05769216478798073,
+      "last_delta_gbdt_minus_volume": 0.0038715303448533245,
+      "peak_delta": 0.012754695483213369,
+      "last_two_point_slope": -0.00035532660553440175,
+      "unstable_nonmonotonic": true,
+      "sample_or_noise_ceiling": true,
+      "n_proteins_for_plus_0.01_over_volume": null,
+      "note": "Estimate only: linear fit of (mutation-only GBDT OOF AUPRC − volume AUPRC) vs n_proteins. Last-two-point slope ≤0 means no finite n of this sampling regime is projected to pass Δ≥0.01."
+    }
+  },
+  "ligand_distance": {
+    "n_proteins": 127,
+    "n_with_local_cif": 47,
+    "n_with_cocrystal_dist": 43,
+    "n_with_af_fallback": 4,
+    "n_with_any_dist": 44,
+    "n_with_pocket": 44,
+    "n_l2_overlap": 35,
+    "n_sifts": 123,
+    "n_positions": 439,
+    "n_pos_with_dist": 182,
+    "n_pos_with_pocket": 182,
+    "cif_used": [
+      {
+        "accession": "P00519",
+        "pdb_id": "5mo4"
+      },
+      {
+        "accession": "P00533",
+        "pdb_id": "4wd5"
+      },
+      {
+        "accession": "P03372",
+        "pdb_id": "2ocf"
+      },
+      {
+        "accession": "P07550",
+        "pdb_id": "8uo1"
+      },
+      {
+        "accession": "P10275",
+        "pdb_id": "1e3g"
+      },
+      {
+        "accession": "P14416",
+        "pdb_id": "6vms"
+      },
+      {
+        "accession": "P21554",
+        "pdb_id": "23iw"
+      },
+      {
+        "accession": "P28223",
+        "pdb_id": "9arz"
+      },
+      {
+        "accession": "P35462",
+        "pdb_id": "32fd"
+      },
+      {
+        "accession": "P29274",
+        "pdb_id": "2ydo"
+      },
+      {
+        "accession": "P34972",
+        "pdb_id": "12iz"
+      },
+      {
+        "accession": "P21802",
+        "pdb_id": "6v6q"
+      },
+      {
+        "accession": "O15530",
+        "pdb_id": "2r7b"
+      },
+      {
+        "accession": "P04062",
+        "pdb_id": "6t13"
+      },
+      {
+        "accession": "Q9BY41",
+        "pdb_id": "1t64"
+      },
+      {
+        "accession": "P11086",
+        "pdb_id": "1hnn"
+      },
+      {
+        "accession": "O60674",
+        "pdb_id": "4f09"
+      },
+      {
+        "accession": "P42336",
+        "pdb_id": "5sw8"
+      },
+      {
+        "accession": "P09467",
+        "pdb_id": "2fhy"
+      },
+      {
+        "accession": "P08581",
+        "pdb_id": "3vw8"
+      },
+      {
+        "accession": "P24941",
+        "pdb_id": "1aq1"
+      },
+      {
+        "accession": "P31749",
+        "pdb_id": "4ejn"
+      },
+      {
+        "accession": "P02766",
+        "pdb_id": "4n86"
+      },
+      {
+        "accession": "P50613",
+        "pdb_id": "6xbz"
+      },
+      {
+        "accession": "P30419",
+        "pdb_id": "5o9s"
+      },
+      {
+        "accession": "P18031",
+        "pdb_id": "1nny"
+      },
+      {
+        "accession": "O14965",
+        "pdb_id": "1ol6"
+      },
+      {
+        "accession": "P98170",
+        "pdb_id": "4hy0"
+      },
+      {
+        "accession": "Q00987",
+        "pdb_id": "1t4f"
+      },
+      {
+        "accession": "Q06187",
+        "pdb_id": "4ot6"
+      },
+      {
+        "accession": "P52732",
+        "pdb_id": "3hqd"
+      },
+      {
+        "accession": "Q07817",
+        "pdb_id": "3wiz"
+      },
+      {
+        "accession": "Q9UM73",
+        "pdb_id": "4fob"
+      },
+      {
+        "accession": "Q07820",
+        "pdb_id": "2kbw"
+      },
+      {
+        "accession": "P42330",
+        "pdb_id": "1ry0"
+      },
+      {
+        "accession": "P14902",
+        "pdb_id": "6azu"
+      },
+      {
+        "accession": "P35222",
+        "pdb_id": "6o9b"
+      },
+      {
+        "accession": "P61964",
+        "pdb_id": "8bb2"
+      },
+      {
+        "accession": "O60885",
+        "pdb_id": "6bn7"
+      },
+      {
+        "accession": "P25440",
+        "pdb_id": "2ydw"
+      },
+      {
+        "accession": "P51449",
+        "pdb_id": "6cn6"
+      },
+      {
+        "accession": "O75874",
+        "pdb_id": "5l57"
+      },
+      {
+        "accession": "Q15910",
+        "pdb_id": "6wkr"
+      },
+      {
+        "accession": "P01116",
+        "pdb_id": "7rov"
+      },
+      {
+        "accession": "P48735",
+        "pdb_id": "6uj9"
+      },
+      {
+        "accession": "P41182",
+        "pdb_id": "3lbz"
+      },
+      {
+        "accession": "Q86WV6",
+        "pdb_id": "7sii"
+      }
+    ],
+    "skipped_fetch": true,
+    "frac_proteins_with_dist": 0.3464566929133858,
+    "frac_positions_with_dist": 0.4145785876993166
+  },
+  "note": "Train accessions only. Product remains the volume rule unless the v2 gate passes. Frozen L3 test not scored."
+}
