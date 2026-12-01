@@ -1,0 +1,663 @@
+{
+  "retrieved_at": "2026-12-01T15:52:12+00:00",
+  "git_commit": "a6b5be583a7f701c29aa1b5ac0c09c6bff585d72",
+  "plan": "docs/l2-v2-plan.md",
+  "status": "ok",
+  "adopted": false,
+  "official_test_used": false,
+  "model_version_unchanged": "l2-evo-0.1",
+  "n": 31486,
+  "n_proteins": 116,
+  "n_pos": 3597,
+  "skipped_frozen_label_rows": 32,
+  "frozen_test_symbols": [
+    "O14965",
+    "O43570",
+    "O60674",
+    "O95989",
+    "P00915",
+    "P00918",
+    "P02766",
+    "P04629",
+    "P06730",
+    "P07550",
+    "P10415",
+    "P15121",
+    "P19793",
+    "P22102",
+    "P28074",
+    "P30405",
+    "P41182",
+    "P48730",
+    "P49759",
+    "P50120",
+    "P51449",
+    "P52333",
+    "P53355",
+    "P63000",
+    "Q07699",
+    "Q08345",
+    "Q460N3",
+    "Q8IXJ6",
+    "Q92835",
+    "Q99436",
+    "Q9UNA4",
+    "Q9Y253"
+  ],
+  "train_symbols": [
+    "ABL1",
+    "BRAF",
+    "EGFR",
+    "HRAS",
+    "IDH1",
+    "KRAS",
+    "O14757",
+    "O15178",
+    "O15530",
+    "O43924",
+    "O75164",
+    "O75469",
+    "P00338",
+    "P00742",
+    "P01850",
+    "P01911",
+    "P03372",
+    "P04181",
+    "P04746",
+    "P05413",
+    "P06239",
+    "P06746",
+    "P07711",
+    "P09211",
+    "P09467",
+    "P0C024",
+    "P11086",
+    "P11309",
+    "P11473",
+    "P12004",
+    "P14174",
+    "P14867",
+    "P15090",
+    "P16083",
+    "P16442",
+    "P17612",
+    "P18031",
+    "P18507",
+    "P19784",
+    "P21802",
+    "P22455",
+    "P23946",
+    "P24941",
+    "P25774",
+    "P27707",
+    "P28072",
+    "P28223",
+    "P28482",
+    "P28845",
+    "P28907",
+    "P29274",
+    "P29373",
+    "P30419",
+    "P31153",
+    "P31749",
+    "P31947",
+    "P35372",
+    "P35998",
+    "P37231",
+    "P37840",
+    "P39900",
+    "P40337",
+    "P42330",
+    "P43220",
+    "P43235",
+    "P43686",
+    "P45452",
+    "P49773",
+    "P50579",
+    "P50613",
+    "P52732",
+    "P53779",
+    "P55201",
+    "P60709",
+    "P61964",
+    "P62195",
+    "P62333",
+    "P62826",
+    "P63096",
+    "P68363",
+    "P68400",
+    "P68871",
+    "P69905",
+    "P98170",
+    "Q02750",
+    "Q03181",
+    "Q06187",
+    "Q06609",
+    "Q07817",
+    "Q12866",
+    "Q15119",
+    "Q15562",
+    "Q16539",
+    "Q6P988",
+    "Q7RTV0",
+    "Q7Z4V5",
+    "Q8N6T7",
+    "Q92731",
+    "Q92769",
+    "Q92918",
+    "Q95460",
+    "Q96MU7",
+    "Q9BY41",
+    "Q9GZT9",
+    "Q9H2K2",
+    "Q9H7B4",
+    "Q9H7Z6",
+    "Q9H999",
+    "Q9NYV4",
+    "Q9NZQ7",
+    "Q9UKK9",
+    "Q9Y230",
+    "Q9Y233",
+    "Q9Y265",
+    "Q9Y6E0",
+    "TP53"
+  ],
+  "gbdt_params_frozen": {
+    "max_depth": 2,
+    "learning_rate": 0.08,
+    "max_iter": 80,
+    "seed": 20261119
+  },
+  "gbdt_grid": [
+    {
+      "max_depth": 2,
+      "learning_rate": 0.08,
+      "max_iter": 80
+    },
+    {
+      "max_depth": 3,
+      "learning_rate": 0.08,
+      "max_iter": 120
+    },
+    {
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "max_iter": 160
+    }
+  ],
+  "baseline": {
+    "id": "l2-evo-0.1",
+    "features": [
+      "plddt_z",
+      "burial_z",
+      "exposure_z",
+      "cleft_z",
+      "dist_centroid_z",
+      "n_ca_10_z",
+      "hydro_z",
+      "convexity_z",
+      "ss_H",
+      "ss_E",
+      "ss_C",
+      "charge",
+      "ss_boundary",
+      "plddt_low",
+      "sasa_proxy",
+      "win_plddt_z",
+      "win_burial_z",
+      "win_hydro_z",
+      "win_cleft_z",
+      "nb_charge_z",
+      "nb_polar_z",
+      "cb_dx",
+      "cb_dy",
+      "cb_dz",
+      "cons",
+      "cons_missing",
+      "wt_freq",
+      "sasa_z",
+      "ligsite_z",
+      "hemisphere_z",
+      "pocketness_z",
+      "win_ligsite_z",
+      "sasa_missing",
+      "esm_wt_logp",
+      "esm_missing",
+      "msa_depth"
+    ],
+    "n_features": 36,
+    "search": false,
+    "metrics": {
+      "n": 31486,
+      "n_pos": 3597,
+      "n_neg": 27889,
+      "auroc": 0.6821408249010662,
+      "auprc": 0.23483440600829644
+    }
+  },
+  "candidates": [
+    {
+      "id": "seq",
+      "n_features": 44,
+      "search": false,
+      "fold_params": [],
+      "metrics": {
+        "n": 31486,
+        "n_pos": 3597,
+        "n_neg": 27889,
+        "auroc": 0.6840165837537793,
+        "auprc": 0.24017649098602137
+      },
+      "paired_delta": {
+        "n": 31486,
+        "metric": "auprc",
+        "delta": 0.005342084977724926,
+        "delta_ci": [
+          0.0033253495293195587,
+          0.007365905268083514
+        ],
+        "n_boot": 200,
+        "passed": false,
+        "base": {
+          "n": 31486,
+          "n_pos": 3597,
+          "n_neg": 27889,
+          "auroc": 0.6821408249010662,
+          "auprc": 0.23483440600829644
+        },
+        "new": {
+          "n": 31486,
+          "n_pos": 3597,
+          "n_neg": 27889,
+          "auroc": 0.6840165837537793,
+          "auprc": 0.24017649098602137
+        }
+      },
+      "passed": false
+    },
+    {
+      "id": "struct",
+      "n_features": 40,
+      "search": false,
+      "fold_params": [],
+      "metrics": {
+        "n": 31486,
+        "n_pos": 3597,
+        "n_neg": 27889,
+        "auroc": 0.6829666891165604,
+        "auprc": 0.23344331122294398
+      },
+      "paired_delta": {
+        "n": 31486,
+        "metric": "auprc",
+        "delta": -0.0013910947853524591,
+        "delta_ci": [
+          -0.005070286755385477,
+          0.0019376174175358587
+        ],
+        "n_boot": 200,
+        "passed": false,
+        "base": {
+          "n": 31486,
+          "n_pos": 3597,
+          "n_neg": 27889,
+          "auroc": 0.6821408249010662,
+          "auprc": 0.23483440600829644
+        },
+        "new": {
+          "n": 31486,
+          "n_pos": 3597,
+          "n_neg": 27889,
+          "auroc": 0.6829666891165604,
+          "auprc": 0.23344331122294398
+        }
+      },
+      "passed": false
+    },
+    {
+      "id": "zscore",
+      "n_features": 38,
+      "search": false,
+      "fold_params": [],
+      "metrics": {
+        "n": 31486,
+        "n_pos": 3597,
+        "n_neg": 27889,
+        "auroc": 0.6883457269287268,
+        "auprc": 0.24501653333281706
+      },
+      "paired_delta": {
+        "n": 31486,
+        "metric": "auprc",
+        "delta": 0.010182127324520618,
+        "delta_ci": [
+          0.005551788320868315,
+          0.01574291948692826
+        ],
+        "n_boot": 200,
+        "passed": true,
+        "base": {
+          "n": 31486,
+          "n_pos": 3597,
+          "n_neg": 27889,
+          "auroc": 0.6821408249010662,
+          "auprc": 0.23483440600829644
+        },
+        "new": {
+          "n": 31486,
+          "n_pos": 3597,
+          "n_neg": 27889,
+          "auroc": 0.6883457269287268,
+          "auprc": 0.24501653333281706
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "search",
+      "n_features": 36,
+      "search": true,
+      "fold_params": [
+        {
+          "fold": 0,
+          "params": {
+            "max_depth": 3,
+            "learning_rate": 0.08,
+            "max_iter": 120,
+            "seed": 20261119
+          }
+        },
+        {
+          "fold": 1,
+          "params": {
+            "max_depth": 2,
+            "learning_rate": 0.08,
+            "max_iter": 80,
+            "seed": 20261119
+          }
+        },
+        {
+          "fold": 2,
+          "params": {
+            "max_depth": 3,
+            "learning_rate": 0.05,
+            "max_iter": 160,
+            "seed": 20261119
+          }
+        }
+      ],
+      "metrics": {
+        "n": 31486,
+        "n_pos": 3597,
+        "n_neg": 27889,
+        "auroc": 0.681853858817352,
+        "auprc": 0.23844760869865966
+      },
+      "paired_delta": {
+        "n": 31486,
+        "metric": "auprc",
+        "delta": 0.003613202690363221,
+        "delta_ci": [
+          0.0002477505836603862,
+          0.006937453615894054
+        ],
+        "n_boot": 200,
+        "passed": false,
+        "base": {
+          "n": 31486,
+          "n_pos": 3597,
+          "n_neg": 27889,
+          "auroc": 0.6821408249010662,
+          "auprc": 0.23483440600829644
+        },
+        "new": {
+          "n": 31486,
+          "n_pos": 3597,
+          "n_neg": 27889,
+          "auroc": 0.681853858817352,
+          "auprc": 0.23844760869865966
+        }
+      },
+      "passed": false
+    },
+    {
+      "id": "seq+struct",
+      "n_features": 48,
+      "search": false,
+      "fold_params": [],
+      "metrics": {
+        "n": 31486,
+        "n_pos": 3597,
+        "n_neg": 27889,
+        "auroc": 0.6849805106791107,
+        "auprc": 0.2397520045016998
+      },
+      "paired_delta": {
+        "n": 31486,
+        "metric": "auprc",
+        "delta": 0.004917598493403369,
+        "delta_ci": [
+          0.0011472703435882491,
+          0.008719992072516832
+        ],
+        "n_boot": 200,
+        "passed": false,
+        "base": {
+          "n": 31486,
+          "n_pos": 3597,
+          "n_neg": 27889,
+          "auroc": 0.6821408249010662,
+          "auprc": 0.23483440600829644
+        },
+        "new": {
+          "n": 31486,
+          "n_pos": 3597,
+          "n_neg": 27889,
+          "auroc": 0.6849805106791107,
+          "auprc": 0.2397520045016998
+        }
+      },
+      "passed": false
+    },
+    {
+      "id": "seq+zscore",
+      "n_features": 46,
+      "search": false,
+      "fold_params": [],
+      "metrics": {
+        "n": 31486,
+        "n_pos": 3597,
+        "n_neg": 27889,
+        "auroc": 0.6894473128426142,
+        "auprc": 0.24591650900509263
+      },
+      "paired_delta": {
+        "n": 31486,
+        "metric": "auprc",
+        "delta": 0.011082102996796184,
+        "delta_ci": [
+          0.005972738430192306,
+          0.017238111390306225
+        ],
+        "n_boot": 200,
+        "passed": true,
+        "base": {
+          "n": 31486,
+          "n_pos": 3597,
+          "n_neg": 27889,
+          "auroc": 0.6821408249010662,
+          "auprc": 0.23483440600829644
+        },
+        "new": {
+          "n": 31486,
+          "n_pos": 3597,
+          "n_neg": 27889,
+          "auroc": 0.6894473128426142,
+          "auprc": 0.24591650900509263
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "struct+zscore",
+      "n_features": 42,
+      "search": false,
+      "fold_params": [],
+      "metrics": {
+        "n": 31486,
+        "n_pos": 3597,
+        "n_neg": 27889,
+        "auroc": 0.6935745654715451,
+        "auprc": 0.25150804442959973
+      },
+      "paired_delta": {
+        "n": 31486,
+        "metric": "auprc",
+        "delta": 0.01667363842130329,
+        "delta_ci": [
+          0.010601209156483268,
+          0.022345400169539453
+        ],
+        "n_boot": 200,
+        "passed": true,
+        "base": {
+          "n": 31486,
+          "n_pos": 3597,
+          "n_neg": 27889,
+          "auroc": 0.6821408249010662,
+          "auprc": 0.23483440600829644
+        },
+        "new": {
+          "n": 31486,
+          "n_pos": 3597,
+          "n_neg": 27889,
+          "auroc": 0.6935745654715451,
+          "auprc": 0.25150804442959973
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "seq+struct+zscore",
+      "n_features": 50,
+      "search": false,
+      "fold_params": [],
+      "metrics": {
+        "n": 31486,
+        "n_pos": 3597,
+        "n_neg": 27889,
+        "auroc": 0.6925850495948667,
+        "auprc": 0.2507547197313642
+      },
+      "paired_delta": {
+        "n": 31486,
+        "metric": "auprc",
+        "delta": 0.015920313723067764,
+        "delta_ci": [
+          0.010002157927278077,
+          0.021851306112662713
+        ],
+        "n_boot": 200,
+        "passed": true,
+        "base": {
+          "n": 31486,
+          "n_pos": 3597,
+          "n_neg": 27889,
+          "auroc": 0.6821408249010662,
+          "auprc": 0.23483440600829644
+        },
+        "new": {
+          "n": 31486,
+          "n_pos": 3597,
+          "n_neg": 27889,
+          "auroc": 0.6925850495948667,
+          "auprc": 0.2507547197313642
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "seq+struct+zscore+search",
+      "n_features": 50,
+      "search": true,
+      "fold_params": [
+        {
+          "fold": 0,
+          "params": {
+            "max_depth": 3,
+            "learning_rate": 0.05,
+            "max_iter": 160,
+            "seed": 20261119
+          }
+        },
+        {
+          "fold": 1,
+          "params": {
+            "max_depth": 3,
+            "learning_rate": 0.05,
+            "max_iter": 160,
+            "seed": 20261119
+          }
+        },
+        {
+          "fold": 2,
+          "params": {
+            "max_depth": 2,
+            "learning_rate": 0.08,
+            "max_iter": 80,
+            "seed": 20261119
+          }
+        }
+      ],
+      "metrics": {
+        "n": 31486,
+        "n_pos": 3597,
+        "n_neg": 27889,
+        "auroc": 0.6944460153023525,
+        "auprc": 0.2549976269170474
+      },
+      "paired_delta": {
+        "n": 31486,
+        "metric": "auprc",
+        "delta": 0.020163220908750973,
+        "delta_ci": [
+          0.0133029735426292,
+          0.02722330648749764
+        ],
+        "n_boot": 200,
+        "passed": true,
+        "base": {
+          "n": 31486,
+          "n_pos": 3597,
+          "n_neg": 27889,
+          "auroc": 0.6821408249010662,
+          "auprc": 0.23483440600829644
+        },
+        "new": {
+          "n": 31486,
+          "n_pos": 3597,
+          "n_neg": 27889,
+          "auroc": 0.6944460153023525,
+          "auprc": 0.2549976269170474
+        }
+      },
+      "passed": true
+    }
+  ],
+  "best_id": "seq+struct+zscore+search",
+  "best_passed": true,
+  "gate": {
+    "metric": "auprc",
+    "delta_min": 0.01,
+    "ci_lower_must_be_positive": true,
+    "seed": 20261201,
+    "n_boot": 200
+  },
+  "coverage": {
+    "msa": 0.9995553579368608,
+    "esm": 1.0,
+    "esm_z": 1.0,
+    "cons_z": 0.9995553579368608
+  },
+  "note": "Train proteins only; split.test_symbols excluded by symbol or uniprot. Missing features left as NaN. fpocket/P2Rank are not features. Frozen 32 not scored."
+}

@@ -1,0 +1,99 @@
+{
+  "retrieved_at": "2026-12-01T15:52:12+00:00",
+  "git_commit": "a6b5be583a7f701c29aa1b5ac0c09c6bff585d72",
+  "official_test_used": false,
+  "n_train_proteins": 116,
+  "best_candidate": "seq+struct+zscore+search",
+  "best_passed": true,
+  "protocol": {
+    "score": "train-fold OOF residue probability",
+    "pockets": "pockets_from_scores / cluster_pockets (Landfall own pockets)",
+    "top_frac": 0.1,
+    "center_mode": "mean",
+    "center_hit_radius_angstrom": 4.0,
+    "top_n": 3,
+    "aligned_to": "pipeline/diagnose_l2_geometry.py pocketness_mean + l2-small-0.4 train_l2 defaults",
+    "note": "fpocket/P2Rank are external baselines from existing slices cache only; not features and not Landfall pockets."
+  },
+  "landfall_l2_evo_0_1": {
+    "n_proteins": 116,
+    "n_proteins_with_center_hit": 5,
+    "center_hit_proteins": 0.04310344827586207,
+    "n_ligand_centers": 556,
+    "n_center_hits": 5,
+    "center_hit_rate": 0.008992805755395683,
+    "median_top3_recall": 0.08893300000000001
+  },
+  "landfall_best": {
+    "n_proteins": 116,
+    "n_proteins_with_center_hit": 4,
+    "center_hit_proteins": 0.034482758620689655,
+    "n_ligand_centers": 556,
+    "n_center_hits": 4,
+    "center_hit_rate": 0.007194244604316547,
+    "median_top3_recall": 0.094494
+  },
+  "external_fpocket": {
+    "role": "external_baseline",
+    "n_proteins_with_cache": 7,
+    "metrics": {
+      "n_proteins": 7,
+      "n_proteins_with_center_hit": 2,
+      "center_hit_proteins": 0.2857142857142857,
+      "n_ligand_centers": 22,
+      "n_center_hits": 3,
+      "center_hit_rate": 0.13636363636363635,
+      "median_top3_recall": 0.040404
+    },
+    "landfall_evo_on_same": {
+      "n_proteins": 7,
+      "n_proteins_with_center_hit": 1,
+      "center_hit_proteins": 0.14285714285714285,
+      "n_ligand_centers": 22,
+      "n_center_hits": 1,
+      "center_hit_rate": 0.045454545454545456,
+      "median_top3_recall": 0.093023
+    },
+    "landfall_best_on_same": {
+      "n_proteins": 7,
+      "n_proteins_with_center_hit": 0,
+      "center_hit_proteins": 0.0,
+      "n_ligand_centers": 22,
+      "n_center_hits": 0,
+      "center_hit_rate": 0.0,
+      "median_top3_recall": 0.069767
+    }
+  },
+  "external_p2rank": {
+    "role": "external_baseline",
+    "n_proteins_with_cache": 7,
+    "metrics": {
+      "n_proteins": 7,
+      "n_proteins_with_center_hit": 3,
+      "center_hit_proteins": 0.42857142857142855,
+      "n_ligand_centers": 22,
+      "n_center_hits": 4,
+      "center_hit_rate": 0.18181818181818182,
+      "median_top3_recall": 0.21875
+    },
+    "landfall_evo_on_same": {
+      "n_proteins": 7,
+      "n_proteins_with_center_hit": 1,
+      "center_hit_proteins": 0.14285714285714285,
+      "n_ligand_centers": 22,
+      "n_center_hits": 1,
+      "center_hit_rate": 0.045454545454545456,
+      "median_top3_recall": 0.093023
+    },
+    "landfall_best_on_same": {
+      "n_proteins": 7,
+      "n_proteins_with_center_hit": 0,
+      "center_hit_proteins": 0.0,
+      "n_ligand_centers": 22,
+      "n_center_hits": 0,
+      "center_hit_rate": 0.0,
+      "median_top3_recall": 0.069767
+    }
+  },
+  "note": "Train proteins only. Frozen 32 not scored. Missing tool caches omitted. Research/teaching only."
+}
