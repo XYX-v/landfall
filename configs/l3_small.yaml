@@ -1,0 +1,19 @@
+{
+  "task": "L3",
+  "config_name": "l3_small",
+  "model_version": "l3-small-0.1",
+  "seed": 20261120,
+  "test_group_fraction": 0.3,
+  "log10_fold": 1.0,
+  "same_doc": true,
+  "tax_id": 9606,
+  "fp_dim": 64,
+  "hidden": 32,
+  "tower_epochs": 25,
+  "tower_patience": 6,
+  "tower_lr": 0.001,
+  "tower_batch": 256,
+  "dropout": 0.1,
+  "bootstrap": 200,
+  "notes": "Human same-document WT/mutant/compound pChEMBL pairs. Label is ≥10× potency loss. Compound side is hashed SMILES 3-grams plus ChEMBL compound_properties; no RDKit graph, no P2Rank, no AlphaMissense. Hyperparams stay inside train groups."
+}

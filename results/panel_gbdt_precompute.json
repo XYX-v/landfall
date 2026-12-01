@@ -1,0 +1,1189 @@
+{
+  "retrieved_at": "2026-12-01T11:10:36+00:00",
+  "model_version": "l1-small-0.3",
+  "genes": [
+    {
+      "symbol": "BRCA1",
+      "status": "already_present"
+    },
+    {
+      "symbol": "BRCA2",
+      "status": "already_present"
+    },
+    {
+      "symbol": "USH2A",
+      "status": "ok",
+      "n": 29374
+    },
+    {
+      "symbol": "MSH2",
+      "status": "ok",
+      "n": 17746
+    },
+    {
+      "symbol": "TP53",
+      "status": "already_present"
+    },
+    {
+      "symbol": "MECP2",
+      "status": "ok",
+      "n": 9234
+    },
+    {
+      "symbol": "TSC2",
+      "status": "ok",
+      "n": 34333
+    },
+    {
+      "symbol": "CDKL5",
+      "status": "ok",
+      "n": 18240
+    },
+    {
+      "symbol": "MSH6",
+      "status": "no_af"
+    },
+    {
+      "symbol": "NOTCH3",
+      "status": "ok",
+      "n": 44099
+    },
+    {
+      "symbol": "RYR1",
+      "status": "no_af"
+    },
+    {
+      "symbol": "ENG",
+      "status": "ok",
+      "n": 12502
+    },
+    {
+      "symbol": "COL7A1",
+      "status": "no_af"
+    },
+    {
+      "symbol": "DYNC1H1",
+      "status": "no_af"
+    },
+    {
+      "symbol": "NSD1",
+      "status": "ok",
+      "n": 51224
+    },
+    {
+      "symbol": "PKD1",
+      "status": "no_af"
+    },
+    {
+      "symbol": "FANCA",
+      "status": "ok",
+      "n": 27645
+    },
+    {
+      "symbol": "PMS2",
+      "status": "ok",
+      "n": 16378
+    },
+    {
+      "symbol": "GRIN2A",
+      "status": "ok",
+      "n": 27816
+    },
+    {
+      "symbol": "MLH1",
+      "status": "ok",
+      "n": 14364
+    },
+    {
+      "symbol": "CDH23",
+      "status": "ok",
+      "n": 20501
+    },
+    {
+      "symbol": "ATM",
+      "status": "no_af"
+    },
+    {
+      "symbol": "HNF1A",
+      "status": "ok",
+      "n": 11989
+    },
+    {
+      "symbol": "RUNX1",
+      "status": "ok",
+      "n": 8607
+    },
+    {
+      "symbol": "FOXG1",
+      "status": "ok",
+      "n": 9291
+    },
+    {
+      "symbol": "CACNA1A",
+      "status": "ok",
+      "n": 47614
+    },
+    {
+      "symbol": "RPGR",
+      "status": "ok",
+      "n": 19380
+    },
+    {
+      "symbol": "PKHD1",
+      "status": "no_af"
+    },
+    {
+      "symbol": "CREBBP",
+      "status": "ok",
+      "n": 46398
+    },
+    {
+      "symbol": "RS1",
+      "status": "ok",
+      "n": 4256
+    },
+    {
+      "symbol": "COL4A5",
+      "status": "ok",
+      "n": 32015
+    },
+    {
+      "symbol": "VWF",
+      "status": "ok",
+      "n": 6669
+    },
+    {
+      "symbol": "FGFR3",
+      "status": "ok",
+      "n": 15314
+    },
+    {
+      "symbol": "KCNT1",
+      "status": "ok",
+      "n": 23370
+    },
+    {
+      "symbol": "GFAP",
+      "status": "ok",
+      "n": 8208
+    },
+    {
+      "symbol": "KCNB1",
+      "status": "ok",
+      "n": 16302
+    },
+    {
+      "symbol": "IDUA",
+      "status": "ok",
+      "n": 12407
+    },
+    {
+      "symbol": "SMARCA2",
+      "status": "ok",
+      "n": 30210
+    },
+    {
+      "symbol": "GRIN2B",
+      "status": "ok",
+      "n": 28196
+    },
+    {
+      "symbol": "ABCC6",
+      "status": "ok",
+      "n": 28557
+    },
+    {
+      "symbol": "DYSF",
+      "status": "ok",
+      "n": 39520
+    },
+    {
+      "symbol": "COL6A2",
+      "status": "ok",
+      "n": 19361
+    },
+    {
+      "symbol": "ABCD1",
+      "status": "ok",
+      "n": 14155
+    },
+    {
+      "symbol": "MYOC",
+      "status": "ok",
+      "n": 9576
+    },
+    {
+      "symbol": "SOS1",
+      "status": "ok",
+      "n": 25327
+    },
+    {
+      "symbol": "TCF4",
+      "status": "ok",
+      "n": 12673
+    },
+    {
+      "symbol": "SCN1A",
+      "status": "ok",
+      "n": 38171
+    },
+    {
+      "symbol": "DYNC2H1",
+      "status": "ok",
+      "n": 17480
+    },
+    {
+      "symbol": "KMT2D",
+      "status": "no_af"
+    },
+    {
+      "symbol": "MYO15A",
+      "status": "ok",
+      "n": 15143
+    },
+    {
+      "symbol": "NF1",
+      "status": "ok",
+      "n": 11267
+    },
+    {
+      "symbol": "GNAS",
+      "status": "ok",
+      "n": 11894
+    },
+    {
+      "symbol": "RYR2",
+      "status": "no_af"
+    },
+    {
+      "symbol": "LRRC56",
+      "status": "ok",
+      "n": 10298
+    },
+    {
+      "symbol": "RB1",
+      "status": "ok",
+      "n": 17632
+    },
+    {
+      "symbol": "FBN1",
+      "status": "no_af"
+    },
+    {
+      "symbol": "MYH9",
+      "status": "ok",
+      "n": 37240
+    },
+    {
+      "symbol": "F8",
+      "status": "already_present"
+    },
+    {
+      "symbol": "CACNA1C",
+      "status": "ok",
+      "n": 42199
+    },
+    {
+      "symbol": "SGSH",
+      "status": "ok",
+      "n": 9538
+    },
+    {
+      "symbol": "SLC6A8",
+      "status": "ok",
+      "n": 12065
+    },
+    {
+      "symbol": "COL4A3",
+      "status": "ok",
+      "n": 31730
+    },
+    {
+      "symbol": "CDKN2A",
+      "status": "ok",
+      "n": 2964
+    },
+    {
+      "symbol": "HRAS",
+      "status": "already_present"
+    },
+    {
+      "symbol": "DICER1",
+      "status": "ok",
+      "n": 36518
+    },
+    {
+      "symbol": "GAA",
+      "status": "ok",
+      "n": 18088
+    },
+    {
+      "symbol": "COL6A1",
+      "status": "ok",
+      "n": 19532
+    },
+    {
+      "symbol": "IDS",
+      "status": "ok",
+      "n": 10450
+    },
+    {
+      "symbol": "MTOR",
+      "status": "ok",
+      "n": 48431
+    },
+    {
+      "symbol": "COL4A4",
+      "status": "ok",
+      "n": 32110
+    },
+    {
+      "symbol": "WFS1",
+      "status": "ok",
+      "n": 16910
+    },
+    {
+      "symbol": "TRPV4",
+      "status": "ok",
+      "n": 16549
+    },
+    {
+      "symbol": "COL1A1",
+      "status": "ok",
+      "n": 27816
+    },
+    {
+      "symbol": "OTOF",
+      "status": "ok",
+      "n": 37943
+    },
+    {
+      "symbol": "BMPR2",
+      "status": "ok",
+      "n": 19722
+    },
+    {
+      "symbol": "MFF-DT",
+      "status": "no_uniprot"
+    },
+    {
+      "symbol": "NIPBL",
+      "status": "ok",
+      "n": 20919
+    },
+    {
+      "symbol": "SACS",
+      "status": "no_af"
+    },
+    {
+      "symbol": "COL4A1",
+      "status": "ok",
+      "n": 31711
+    },
+    {
+      "symbol": "INF2",
+      "status": "ok",
+      "n": 23731
+    },
+    {
+      "symbol": "MAN2B1",
+      "status": "ok",
+      "n": 19209
+    },
+    {
+      "symbol": "CHD7",
+      "status": "ok",
+      "n": 18012
+    },
+    {
+      "symbol": "PTEN",
+      "status": "already_present"
+    },
+    {
+      "symbol": "MYBPC3",
+      "status": "no_af"
+    },
+    {
+      "symbol": "SDHD",
+      "status": "no_af"
+    },
+    {
+      "symbol": "GUCY2D",
+      "status": "no_af"
+    },
+    {
+      "symbol": "SCN4A",
+      "status": "no_af"
+    },
+    {
+      "symbol": "ABCA4",
+      "status": "no_af"
+    },
+    {
+      "symbol": "NTRK1",
+      "status": "no_af"
+    },
+    {
+      "symbol": "SDHC",
+      "status": "no_af"
+    },
+    {
+      "symbol": "SCN5A",
+      "status": "no_af"
+    },
+    {
+      "symbol": "DNAH5",
+      "status": "no_af"
+    },
+    {
+      "symbol": "EYS",
+      "status": "no_af"
+    },
+    {
+      "symbol": "CDK13",
+      "status": "no_af"
+    },
+    {
+      "symbol": "KCNH2",
+      "status": "no_af"
+    },
+    {
+      "symbol": "PTCH1",
+      "status": "no_af"
+    },
+    {
+      "symbol": "ADAMTS13",
+      "status": "no_af"
+    },
+    {
+      "symbol": "CHAT",
+      "status": "no_af"
+    },
+    {
+      "symbol": "MYO7A",
+      "status": "no_af"
+    },
+    {
+      "symbol": "RAF1",
+      "status": "no_af"
+    },
+    {
+      "symbol": "SMPD1",
+      "status": "no_af"
+    },
+    {
+      "symbol": "IGHMBP2",
+      "status": "no_af"
+    },
+    {
+      "symbol": "COL2A1",
+      "status": "no_af"
+    },
+    {
+      "symbol": "CDH1",
+      "status": "no_af"
+    },
+    {
+      "symbol": "KCNQ2",
+      "status": "no_af"
+    },
+    {
+      "symbol": "ATRX",
+      "status": "no_af"
+    },
+    {
+      "symbol": "AVPR2",
+      "status": "no_af"
+    },
+    {
+      "symbol": "SCN2A",
+      "status": "no_af"
+    },
+    {
+      "symbol": "ZBTB20",
+      "status": "no_af"
+    },
+    {
+      "symbol": "SLC26A1",
+      "status": "no_af"
+    },
+    {
+      "symbol": "APC",
+      "status": "no_af"
+    },
+    {
+      "symbol": "LOC102723566",
+      "status": "no_uniprot"
+    },
+    {
+      "symbol": "GAMT",
+      "status": "no_af"
+    },
+    {
+      "symbol": "JAK3",
+      "status": "no_af"
+    },
+    {
+      "symbol": "MED12",
+      "status": "no_af"
+    },
+    {
+      "symbol": "MUTYH",
+      "status": "no_af"
+    },
+    {
+      "symbol": "SCN1A-AS1",
+      "status": "no_uniprot"
+    },
+    {
+      "symbol": "COL3A1",
+      "status": "no_af"
+    },
+    {
+      "symbol": "ABCA12",
+      "status": "ok",
+      "n": 49305
+    },
+    {
+      "symbol": "PEX6",
+      "status": "ok",
+      "n": 18620
+    },
+    {
+      "symbol": "SLC26A4",
+      "status": "ok",
+      "n": 14820
+    },
+    {
+      "symbol": "POMT1",
+      "status": "ok",
+      "n": 14193
+    },
+    {
+      "symbol": "OCA2",
+      "status": "ok",
+      "n": 15922
+    },
+    {
+      "symbol": "LDLR",
+      "status": "already_present"
+    },
+    {
+      "symbol": "HUWE1",
+      "status": "no_af"
+    },
+    {
+      "symbol": "PCDH19",
+      "status": "ok",
+      "n": 21812
+    },
+    {
+      "symbol": "LOC106050102",
+      "status": "no_uniprot"
+    },
+    {
+      "symbol": "L1CAM",
+      "status": "ok",
+      "n": 23883
+    },
+    {
+      "symbol": "SKI",
+      "status": "ok",
+      "n": 13832
+    },
+    {
+      "symbol": "PIK3CD",
+      "status": "ok",
+      "n": 19836
+    },
+    {
+      "symbol": "CLCNKB",
+      "status": "ok",
+      "n": 13053
+    },
+    {
+      "symbol": "LOC106501713",
+      "status": "no_uniprot"
+    },
+    {
+      "symbol": "COL6A3",
+      "status": "ok",
+      "n": 23503
+    },
+    {
+      "symbol": "FOXP1",
+      "status": "ok",
+      "n": 12863
+    },
+    {
+      "symbol": "RET",
+      "status": "ok",
+      "n": 21166
+    },
+    {
+      "symbol": "RAG1",
+      "status": "ok",
+      "n": 19817
+    },
+    {
+      "symbol": "BEST1",
+      "status": "ok",
+      "n": 11115
+    },
+    {
+      "symbol": "MYH7",
+      "status": "ok",
+      "n": 36765
+    },
+    {
+      "symbol": "GPHN",
+      "status": "ok",
+      "n": 13984
+    },
+    {
+      "symbol": "AIPL1",
+      "status": "ok",
+      "n": 7296
+    },
+    {
+      "symbol": "NPC1",
+      "status": "ok",
+      "n": 24282
+    },
+    {
+      "symbol": "PRNP",
+      "status": "ok",
+      "n": 4807
+    },
+    {
+      "symbol": "F9",
+      "status": "ok",
+      "n": 8759
+    },
+    {
+      "symbol": "PLXNB3-AS1",
+      "status": "no_uniprot"
+    },
+    {
+      "symbol": "CRB1",
+      "status": "ok",
+      "n": 26714
+    },
+    {
+      "symbol": "ZEB2",
+      "status": "ok",
+      "n": 23066
+    },
+    {
+      "symbol": "SCN3A",
+      "status": "ok",
+      "n": 38000
+    },
+    {
+      "symbol": "LOC102724058",
+      "status": "no_uniprot"
+    },
+    {
+      "symbol": "CTLA4",
+      "status": "ok",
+      "n": 4237
+    },
+    {
+      "symbol": "SMARCAL1",
+      "status": "ok",
+      "n": 18126
+    },
+    {
+      "symbol": "ITPR1",
+      "status": "ok",
+      "n": 51205
+    },
+    {
+      "symbol": "VHL",
+      "status": "ok",
+      "n": 4047
+    },
+    {
+      "symbol": "SLC6A1",
+      "status": "ok",
+      "n": 11381
+    },
+    {
+      "symbol": "PDE6B",
+      "status": "ok",
+      "n": 16226
+    },
+    {
+      "symbol": "CPLANE1",
+      "status": "no_af"
+    },
+    {
+      "symbol": "FBN2",
+      "status": "ok",
+      "n": 27987
+    },
+    {
+      "symbol": "SYNGAP1",
+      "status": "ok",
+      "n": 25517
+    },
+    {
+      "symbol": "COL1A2",
+      "status": "ok",
+      "n": 25954
+    },
+    {
+      "symbol": "ABL1",
+      "status": "already_present"
+    },
+    {
+      "symbol": "SCN8A",
+      "status": "ok",
+      "n": 37620
+    },
+    {
+      "symbol": "KRT5",
+      "status": "ok",
+      "n": 11210
+    },
+    {
+      "symbol": "ATP7B",
+      "status": "ok",
+      "n": 27835
+    },
+    {
+      "symbol": "DUOX2",
+      "status": "ok",
+      "n": 29412
+    },
+    {
+      "symbol": "GNAO1",
+      "status": "ok",
+      "n": 6726
+    },
+    {
+      "symbol": "CHD3",
+      "status": "ok",
+      "n": 38000
+    },
+    {
+      "symbol": "GH-LCR",
+      "status": "no_uniprot"
+    },
+    {
+      "symbol": "ATP8B1",
+      "status": "ok",
+      "n": 23769
+    },
+    {
+      "symbol": "STXBP2",
+      "status": "ok",
+      "n": 11267
+    },
+    {
+      "symbol": "NPHS1",
+      "status": "ok",
+      "n": 23579
+    },
+    {
+      "symbol": "DYRK1A",
+      "status": "ok",
+      "n": 14497
+    },
+    {
+      "symbol": "PDHA1",
+      "status": "ok",
+      "n": 7410
+    },
+    {
+      "symbol": "IL2RG",
+      "status": "ok",
+      "n": 7011
+    },
+    {
+      "symbol": "RANBP2",
+      "status": "no_af"
+    },
+    {
+      "symbol": "ABCB11",
+      "status": "ok",
+      "n": 25099
+    },
+    {
+      "symbol": "HECW2",
+      "status": "ok",
+      "n": 29868
+    },
+    {
+      "symbol": "SATB2",
+      "status": "ok",
+      "n": 13927
+    },
+    {
+      "symbol": "AGXT",
+      "status": "ok",
+      "n": 7448
+    },
+    {
+      "symbol": "GBE1",
+      "status": "ok",
+      "n": 13338
+    },
+    {
+      "symbol": "TRIO",
+      "status": "ok",
+      "n": 48697
+    },
+    {
+      "symbol": "HSD17B4",
+      "status": "ok",
+      "n": 13984
+    },
+    {
+      "symbol": "CSF1R",
+      "status": "ok",
+      "n": 18468
+    },
+    {
+      "symbol": "ALDH5A1",
+      "status": "ok",
+      "n": 10165
+    },
+    {
+      "symbol": "SYNGAP1-AS1",
+      "status": "no_uniprot"
+    },
+    {
+      "symbol": "GCK",
+      "status": "ok",
+      "n": 8835
+    },
+    {
+      "symbol": "ASAH1",
+      "status": "ok",
+      "n": 7505
+    },
+    {
+      "symbol": "STXBP1",
+      "status": "ok",
+      "n": 11286
+    },
+    {
+      "symbol": "DNM1",
+      "status": "ok",
+      "n": 16416
+    },
+    {
+      "symbol": "DCLRE1C",
+      "status": "ok",
+      "n": 13148
+    },
+    {
+      "symbol": "KCNQ1",
+      "status": "ok",
+      "n": 12844
+    },
+    {
+      "symbol": "LRP5",
+      "status": "ok",
+      "n": 30685
+    },
+    {
+      "symbol": "KMT2A",
+      "status": "no_af"
+    },
+    {
+      "symbol": "CBL",
+      "status": "ok",
+      "n": 17214
+    },
+    {
+      "symbol": "CEP290",
+      "status": "ok",
+      "n": 47101
+    },
+    {
+      "symbol": "POLG",
+      "status": "ok",
+      "n": 23541
+    },
+    {
+      "symbol": "CLN3",
+      "status": "ok",
+      "n": 8322
+    },
+    {
+      "symbol": "SLC12A3",
+      "status": "ok",
+      "n": 19399
+    },
+    {
+      "symbol": "PIEZO1",
+      "status": "ok",
+      "n": 47899
+    },
+    {
+      "symbol": "ITGB3",
+      "status": "ok",
+      "n": 14972
+    },
+    {
+      "symbol": "DNM2",
+      "status": "ok",
+      "n": 16530
+    },
+    {
+      "symbol": "HNF4A",
+      "status": "ok",
+      "n": 9006
+    },
+    {
+      "symbol": "SLC2A10",
+      "status": "ok",
+      "n": 10279
+    },
+    {
+      "symbol": "TRMU",
+      "status": "ok",
+      "n": 7999
+    },
+    {
+      "symbol": "PHKA2",
+      "status": "ok",
+      "n": 23465
+    },
+    {
+      "symbol": "KDM5C",
+      "status": "ok",
+      "n": 29640
+    },
+    {
+      "symbol": "FMO3",
+      "status": "ok",
+      "n": 10108
+    },
+    {
+      "symbol": "SPAST",
+      "status": "ok",
+      "n": 11704
+    },
+    {
+      "symbol": "SCN9A",
+      "status": "ok",
+      "n": 37772
+    },
+    {
+      "symbol": "TTN",
+      "status": "no_af"
+    },
+    {
+      "symbol": "GLB1",
+      "status": "ok",
+      "n": 12863
+    },
+    {
+      "symbol": "FLNB",
+      "status": "ok",
+      "n": 49438
+    },
+    {
+      "symbol": "HEXB",
+      "status": "ok",
+      "n": 10564
+    },
+    {
+      "symbol": "SH3TC2",
+      "status": "ok",
+      "n": 24472
+    },
+    {
+      "symbol": "GABRB2",
+      "status": "ok",
+      "n": 9728
+    },
+    {
+      "symbol": "PNPLA1",
+      "status": "ok",
+      "n": 10108
+    },
+    {
+      "symbol": "GARS1",
+      "status": "ok",
+      "n": 14041
+    },
+    {
+      "symbol": "PEX1",
+      "status": "ok",
+      "n": 24377
+    },
+    {
+      "symbol": "SAMD9",
+      "status": "ok",
+      "n": 30191
+    },
+    {
+      "symbol": "GLDC",
+      "status": "ok",
+      "n": 19380
+    },
+    {
+      "symbol": "TEK",
+      "status": "ok",
+      "n": 21356
+    },
+    {
+      "symbol": "BICD2",
+      "status": "ok",
+      "n": 15656
+    },
+    {
+      "symbol": "HPS1",
+      "status": "ok",
+      "n": 13300
+    },
+    {
+      "symbol": "RBM20",
+      "status": "ok",
+      "n": 23313
+    },
+    {
+      "symbol": "DEAF1",
+      "status": "ok",
+      "n": 10735
+    },
+    {
+      "symbol": "ACVRL1",
+      "status": "ok",
+      "n": 9557
+    },
+    {
+      "symbol": "MED13L",
+      "status": "ok",
+      "n": 41990
+    },
+    {
+      "symbol": "ZFYVE26",
+      "status": "ok",
+      "n": 48241
+    },
+    {
+      "symbol": "GALC",
+      "status": "ok",
+      "n": 13015
+    },
+    {
+      "symbol": "CAPN3",
+      "status": "ok",
+      "n": 15599
+    },
+    {
+      "symbol": "CHD2",
+      "status": "ok",
+      "n": 34732
+    },
+    {
+      "symbol": "GALNS",
+      "status": "ok",
+      "n": 9918
+    },
+    {
+      "symbol": "ITGA2B",
+      "status": "ok",
+      "n": 19741
+    },
+    {
+      "symbol": "MAPT",
+      "status": "ok",
+      "n": 14402
+    },
+    {
+      "symbol": "PEPD",
+      "status": "ok",
+      "n": 9367
+    },
+    {
+      "symbol": "JAG1",
+      "status": "ok",
+      "n": 23142
+    },
+    {
+      "symbol": "DMD",
+      "status": "ok",
+      "n": 9975
+    },
+    {
+      "symbol": "ATP7A",
+      "status": "ok",
+      "n": 28500
+    },
+    {
+      "symbol": "OCRL",
+      "status": "ok",
+      "n": 17119
+    },
+    {
+      "symbol": "FLNA",
+      "status": "ok",
+      "n": 50293
+    },
+    {
+      "symbol": "LMNA",
+      "status": "ok",
+      "n": 12616
+    },
+    {
+      "symbol": "SERPINC1",
+      "status": "ok",
+      "n": 8816
+    },
+    {
+      "symbol": "TPO",
+      "status": "ok",
+      "n": 17727
+    },
+    {
+      "symbol": "CYP1B1",
+      "status": "ok",
+      "n": 10317
+    },
+    {
+      "symbol": "CPS1",
+      "status": "ok",
+      "n": 28500
+    },
+    {
+      "symbol": "BAP1",
+      "status": "ok",
+      "n": 13851
+    },
+    {
+      "symbol": "CASR",
+      "status": "ok",
+      "n": 20482
+    },
+    {
+      "symbol": "NPHP3-ACAD11",
+      "status": "no_uniprot"
+    },
+    {
+      "symbol": "GFM1",
+      "status": "ok",
+      "n": 14269
+    },
+    {
+      "symbol": "OPA1",
+      "status": "ok",
+      "n": 18240
+    },
+    {
+      "symbol": "TERT",
+      "status": "ok",
+      "n": 21508
+    },
+    {
+      "symbol": "EPM2A",
+      "status": "ok",
+      "n": 6289
+    }
+  ]
+}

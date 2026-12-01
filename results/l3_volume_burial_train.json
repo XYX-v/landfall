@@ -1,0 +1,33 @@
+{
+  "retrieved_at": "2026-12-01T09:54:10+00:00",
+  "status": "gate_fail",
+  "adopted": false,
+  "model_version": null,
+  "test_accessions_scored": false,
+  "n_test_accessions_held_out": 55,
+  "n_rows": 9017,
+  "gate": "train OOF AUPRC must beat |delta_volume| by at least 0.03",
+  "folds_chose": [
+    "volume_cleft",
+    "volume_cleft",
+    "volume_cleft"
+  ],
+  "metrics": {
+    "volume": {
+      "n": 9017,
+      "n_pos": 1255,
+      "n_neg": 7762,
+      "auroc": 0.5998901071827094,
+      "auprc": 0.1905503277373727
+    },
+    "chosen_rule": {
+      "n": 9017,
+      "n_pos": 1255,
+      "n_neg": 7762,
+      "auroc": 0.6021745021973431,
+      "auprc": 0.1929907756747977
+    }
+  },
+  "delta_auprc": 0.0024404479374249832,
+  "note": "Each fold chooses volume, volume*burial, or volume*cleft on the other train proteins. Burial and cleft are ligand-free. The 55 test proteins are not scored."
+}

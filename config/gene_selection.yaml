@@ -1,0 +1,153 @@
+assembly: GRCh38
+purpose: >
+  Reproducible gene sets for Landfall. Gold genes are the product demo.
+  The wider panel is the existing ClinVar training list, not an invented 250.
+rules:
+  clinvar: ">=2 star missense with both P/LP and B/LB classes, at least 5 each"
+  uniprot: "human Swiss-Prot accession stored on the panel record"
+  structure: "AlphaFold F1 model on disk or at least one PDB via SIFTS"
+  priority: "kinases, tumor drivers, Mendelian disease genes already in the panel"
+gold_min_genes: 12
+gold_genes:
+  - {symbol: BRAF, uniprot: P15056}
+  - {symbol: EGFR, uniprot: P00533}
+  - {symbol: KRAS, uniprot: P01116}
+  - {symbol: TP53, uniprot: P04637}
+  - {symbol: PIK3CA, uniprot: P42336}
+  - {symbol: ABL1, uniprot: P00519}
+  - {symbol: CFTR, uniprot: P13569}
+  - {symbol: HRAS, uniprot: P01112}
+  - {symbol: MET, uniprot: P08581}
+  - {symbol: ALK, uniprot: Q9UM73}
+  - {symbol: PTEN, uniprot: P60484}
+  - {symbol: IDH1, uniprot: O75874}
+extended_candidates_file: results/gene_panel_250.json
+extended_n: 250
+extended_n_with_uniprot: 240
+extended_note: >
+  Same ClinVar rule as the 120-gene panel, ranked by the smaller class count.
+  UniProt is present only when that accession is already on the panel.
+  These extra genes are not scored and are not a second standard.
+panel_file: config/train_panel.json
+panel_n: 120
+panel_accessions:
+  - {symbol: BRAF, uniprot: P15056}
+  - {symbol: EGFR, uniprot: P00533}
+  - {symbol: KRAS, uniprot: P01116}
+  - {symbol: HRAS, uniprot: P01112}
+  - {symbol: TP53, uniprot: P04637}
+  - {symbol: PIK3CA, uniprot: P42336}
+  - {symbol: ABL1, uniprot: P00519}
+  - {symbol: CFTR, uniprot: P13569}
+  - {symbol: BRCA1, uniprot: P38398}
+  - {symbol: MET, uniprot: P08581}
+  - {symbol: ALK, uniprot: Q9UM73}
+  - {symbol: PTEN, uniprot: P60484}
+  - {symbol: IDH1, uniprot: O75874}
+  - {symbol: SOD1, uniprot: P00441}
+  - {symbol: GBA, uniprot: P04062}
+  - {symbol: FBN1, uniprot: P35555}
+  - {symbol: LDLR, uniprot: P01130}
+  - {symbol: GCK, uniprot: P35557}
+  - {symbol: TTN, uniprot: Q8WZ42}
+  - {symbol: ABCA4, uniprot: P78363}
+  - {symbol: BRCA2, uniprot: P51587}
+  - {symbol: NF1, uniprot: P21359}
+  - {symbol: KMT2D, uniprot: O14686}
+  - {symbol: COL4A5, uniprot: P29400}
+  - {symbol: USH2A, uniprot: O75445}
+  - {symbol: ALPL, uniprot: P05186}
+  - {symbol: COL1A2, uniprot: P08123}
+  - {symbol: MSH2, uniprot: P43246}
+  - {symbol: CDKL5, uniprot: O76039}
+  - {symbol: MECP2, uniprot: P51608}
+  - {symbol: GAA, uniprot: P10253}
+  - {symbol: RYR1, uniprot: P21817}
+  - {symbol: MLH1, uniprot: P40692}
+  - {symbol: TSC2, uniprot: P49815}
+  - {symbol: COL1A1, uniprot: P02452}
+  - {symbol: SCN1A, uniprot: P35498}
+  - {symbol: COL7A1, uniprot: Q02388}
+  - {symbol: NOTCH3, uniprot: Q9UM47}
+  - {symbol: COL3A1, uniprot: P02461}
+  - {symbol: COL2A1, uniprot: P02458}
+  - {symbol: HNF1A, uniprot: P20823}
+  - {symbol: DMD, uniprot: P11532}
+  - {symbol: COL4A3, uniprot: Q01955}
+  - {symbol: MYH7, uniprot: P12883}
+  - {symbol: KCNQ1, uniprot: P51787}
+  - {symbol: KCNQ2, uniprot: O43526}
+  - {symbol: PKD1, uniprot: P98161}
+  - {symbol: ATP7B, uniprot: P35670}
+  - {symbol: BEST1, uniprot: O76090}
+  - {symbol: ANKRD11, uniprot: Q6UB99}
+  - {symbol: F8, uniprot: P00451}
+  - {symbol: DNAH11, uniprot: Q96DT5}
+  - {symbol: NSD1, uniprot: Q96L73}
+  - {symbol: SCN2A, uniprot: Q99250}
+  - {symbol: CACNA1E, uniprot: Q15878}
+  - {symbol: IDS, uniprot: P22304}
+  - {symbol: SLC26A4, uniprot: O43511}
+  - {symbol: VWF, uniprot: P04275}
+  - {symbol: NPC1, uniprot: O15118}
+  - {symbol: KMT2B, uniprot: Q9UMN6}
+  - {symbol: ABCD1, uniprot: P33897}
+  - {symbol: ACVRL1, uniprot: P37023}
+  - {symbol: DYSF, uniprot: O75923}
+  - {symbol: ATM, uniprot: Q13315}
+  - {symbol: PTPN11, uniprot: Q06124}
+  - {symbol: RPE65, uniprot: Q16518}
+  - {symbol: COL4A4, uniprot: P53420}
+  - {symbol: MSH6, uniprot: P52701}
+  - {symbol: SLC12A3, uniprot: P55017}
+  - {symbol: EHMT1, uniprot: Q9H9B1}
+  - {symbol: PKHD1, uniprot: P08F94}
+  - {symbol: IDUA, uniprot: P35475}
+  - {symbol: CHD7, uniprot: Q9P2D1}
+  - {symbol: DICER1, uniprot: Q9UPY3}
+  - {symbol: KCNH2, uniprot: Q12809}
+  - {symbol: EP300, uniprot: Q09472}
+  - {symbol: LMNA, uniprot: P02545}
+  - {symbol: MYO7A, uniprot: Q13402}
+  - {symbol: NEB, uniprot: P20929}
+  - {symbol: SETBP1, uniprot: Q9Y6X0}
+  - {symbol: CDH1, uniprot: P12830}
+  - {symbol: DYNC1H1, uniprot: Q14204}
+  - {symbol: ARSA, uniprot: P15289}
+  - {symbol: CACNA1A, uniprot: O00555}
+  - {symbol: CREBBP, uniprot: Q92793}
+  - {symbol: ENG, uniprot: P17813}
+  - {symbol: CRB1, uniprot: P82279}
+  - {symbol: SCN8A, uniprot: Q9UQD0}
+  - {symbol: CAPN3, uniprot: P20807}
+  - {symbol: FLNA, uniprot: P21333}
+  - {symbol: RPGR, uniprot: Q92834}
+  - {symbol: SMPD1, uniprot: P17405}
+  - {symbol: GLB1, uniprot: P16278}
+  - {symbol: GJB2, uniprot: P29033}
+  - {symbol: FOXG1, uniprot: P55316}
+  - {symbol: FANCA, uniprot: O15360}
+  - {symbol: ITGA2B, uniprot: P08514}
+  - {symbol: DNAH5, uniprot: Q8TE73}
+  - {symbol: MED13L, uniprot: Q71F56}
+  - {symbol: MEN1, uniprot: O00255}
+  - {symbol: RUNX1, uniprot: Q01196}
+  - {symbol: ATRX, uniprot: P46100}
+  - {symbol: GRIN2B, uniprot: Q13224}
+  - {symbol: RYR2, uniprot: Q92736}
+  - {symbol: SCN5A, uniprot: Q14524}
+  - {symbol: GRIN2A, uniprot: Q12879}
+  - {symbol: ARID1A, uniprot: O14497}
+  - {symbol: F9, uniprot: P00740}
+  - {symbol: KCNT1, uniprot: Q5JUK3}
+  - {symbol: CDH23, uniprot: Q9H251}
+  - {symbol: KMT2A, uniprot: Q03164}
+  - {symbol: CASR, uniprot: P41180}
+  - {symbol: PTCH1, uniprot: Q13635}
+  - {symbol: SPAST, uniprot: Q9UBP0}
+  - {symbol: COL4A1, uniprot: P02462}
+  - {symbol: INF2, uniprot: Q27J81}
+  - {symbol: MYOC, uniprot: Q99972}
+  - {symbol: POLG, uniprot: P54098}
+  - {symbol: ACADVL, uniprot: P49748}
+  - {symbol: CLCN1, uniprot: P35523}

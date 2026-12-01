@@ -1,0 +1,37 @@
+{
+  "retrieved_at": "2026-11-20T15:57:43+00:00",
+  "attached": [
+    {
+      "symbol": "BRAF",
+      "split": "test",
+      "n_impacts": 16,
+      "n_experiment": 12
+    },
+    {
+      "symbol": "EGFR",
+      "split": "train",
+      "n_impacts": 32,
+      "n_experiment": 24
+    },
+    {
+      "symbol": "KRAS",
+      "split": "train",
+      "n_impacts": 16,
+      "n_experiment": 12
+    }
+  ],
+  "n_examples": 2,
+  "l3": {
+    "model_version": "l3-small-0.1",
+    "n_labelled": 10650,
+    "n_targets": 182,
+    "n_scaffolds": 6137,
+    "target_rule_auroc": 0.7175158668299745,
+    "target_rule_auprc": 0.34219783678481774,
+    "target_gbdt_auroc": 0.5039416546041644,
+    "target_gbdt_auprc": 0.21335207217009594,
+    "scaffold_gbdt_auroc": 0.8062675684854792,
+    "scaffold_gbdt_auprc": 0.4933855520220217,
+    "note": "Official numbers are the target-holdout test metrics, reported once. Scaffold hold-out is a second protocol with its own train/test groups and its own inner search."
+  }
+}

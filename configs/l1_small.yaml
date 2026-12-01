@@ -1,0 +1,23 @@
+{
+  "task": "L1",
+  "config_name": "l1_small",
+  "model_version": "l1-small-0.3",
+  "seed": 20261119,
+  "min_stars": 2,
+  "cluster_k": 4,
+  "cluster_containment": 0.12,
+  "test_cluster_fraction": 0.3,
+  "radius_angstrom": 10.0,
+  "min_neighbors": 12,
+  "hidden": 32,
+  "gnn_epochs": 20,
+  "gnn_patience": 6,
+  "gnn_layers": 2,
+  "gnn_seeds": 1,
+  "gnn_lr": 0.001,
+  "gnn_batch": 24,
+  "dropout": 0.1,
+  "n_repeats": 5,
+  "bootstrap": 200,
+  "notes": "Expanded panel + window/3D/conservation features. AlphaMissense is baseline B and optional ensemble only; not a C/GNN feature. GNN uses inner-cluster early stopping. repeated_gbdt is a stability check, not the official test number."
+}

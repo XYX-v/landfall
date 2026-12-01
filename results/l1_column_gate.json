@@ -1,0 +1,26 @@
+{
+  "retrieved_at": "2026-12-01T10:10:56+00:00",
+  "status": "gate_fail",
+  "adopted": false,
+  "model_version_unchanged": "l1-small-0.3",
+  "official_test_used": false,
+  "gate": "train OOF AUROC must beat the same model without mut_logratio by at least 0.02",
+  "n": 9227,
+  "n_with_logratio": 2403,
+  "without_column": {
+    "n": 9227,
+    "n_pos": 6816,
+    "n_neg": 2411,
+    "auroc": 0.8540755411426113,
+    "auprc": 0.9382640823231876
+  },
+  "with_column": {
+    "n": 9227,
+    "n_pos": 6816,
+    "n_neg": 2411,
+    "auroc": 0.8595054966185889,
+    "auprc": 0.9407084765759489
+  },
+  "delta_auroc": 0.005429955475977577,
+  "note": "Columns come from pairwise alignments of training-panel homologs. AlphaMissense is not a feature. The frozen test clusters are not scored."
+}

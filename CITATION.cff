@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: Landfall
+message: If you use this software, please cite it as below.
+type: software
+authors:
+  - family-names: Landfall contributors
+version: 0.0.0-m0
+date-released: "2026-11-17"
+license: MIT
+abstract: >
+  Landfall maps a single human variant onto isoforms, protein coordinates,
+  experimental and AlphaFold structures, pockets, ligands, and compound
+  activity in one linked workspace. Research and teaching only.

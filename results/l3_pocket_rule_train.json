@@ -1,0 +1,35 @@
+{
+  "retrieved_at": "2026-11-20T16:15:38+00:00",
+  "model_version": "l3-small-0.1",
+  "split": "train GroupKFold OOF only",
+  "source": "results/l3_geom_train.json",
+  "leakage": {
+    "test_accessions_used": false,
+    "p2rank_in_features": false,
+    "compound_fingerprints_in_candidate": false,
+    "pchembl_in_features": false
+  },
+  "test_accessions_scored": false,
+  "volume_rule": {
+    "n": 9017,
+    "n_pos": 1255,
+    "n_neg": 7762,
+    "auroc": 0.5998901071827094,
+    "auprc": 0.1905503277373727
+  },
+  "ligsite_rule": {
+    "n": 9017,
+    "n_pos": 1255,
+    "n_neg": 7762,
+    "auroc": 0.5020917104578337,
+    "auprc": 0.13899585601000708
+  },
+  "pocketness_rule": {
+    "n": 9017,
+    "n_pos": 1255,
+    "n_neg": 7762,
+    "auroc": 0.48582315930814235,
+    "auprc": 0.13379445086141284
+  },
+  "note": "Spec baseline 'mutation in pocket → potency drop' is represented by ligsite/pocketness rules on the 127 train proteins. Frozen test UniProts were not scored."
+}

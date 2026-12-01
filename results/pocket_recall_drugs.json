@@ -1,0 +1,94 @@
+{
+  "retrieved_at": "2026-12-01T10:16:07+00:00",
+  "pockets": [
+    {
+      "label": "EGFR ATP",
+      "symbol": "EGFR",
+      "uniprot": "P00533",
+      "pdb_id": "4wd5",
+      "n_experimental": 18,
+      "status": "ok",
+      "landfall_recall": 0.16666666666666666,
+      "fpocket_recall": 0.9444444444444444,
+      "p2rank_recall": 0.4444444444444444
+    },
+    {
+      "label": "BRAF ATP",
+      "symbol": "BRAF",
+      "uniprot": "P15056",
+      "pdb_id": "1uwh",
+      "n_experimental": 26,
+      "status": "ok",
+      "landfall_recall": 0.38461538461538464,
+      "fpocket_recall": 0.7692307692307693,
+      "p2rank_recall": 0.4230769230769231
+    },
+    {
+      "label": "ABL1 ATP",
+      "symbol": "ABL1",
+      "uniprot": "P00519",
+      "pdb_id": "5mo4",
+      "n_experimental": 53,
+      "status": "ok",
+      "landfall_recall": 0.07547169811320754,
+      "fpocket_recall": 0.6792452830188679,
+      "p2rank_recall": 0.20754716981132076
+    },
+    {
+      "label": "KRAS switch II",
+      "symbol": "KRAS",
+      "uniprot": "P01116",
+      "pdb_id": "7rov",
+      "n_experimental": 29,
+      "status": "ok",
+      "landfall_recall": 0.3448275862068966,
+      "fpocket_recall": 0.8275862068965517,
+      "p2rank_recall": 0.3103448275862069
+    },
+    {
+      "label": "HRAS",
+      "symbol": "HRAS",
+      "uniprot": "P01112",
+      "pdb_id": "8elr",
+      "n_experimental": 31,
+      "status": "ok",
+      "landfall_recall": 0.25806451612903225,
+      "fpocket_recall": 0.7096774193548387,
+      "p2rank_recall": 0.22580645161290322
+    },
+    {
+      "label": "TP53",
+      "symbol": "TP53",
+      "uniprot": "P04637",
+      "pdb_id": "2vuk",
+      "n_experimental": 14,
+      "status": "ok",
+      "landfall_recall": 0.2857142857142857,
+      "fpocket_recall": 0.5714285714285714,
+      "p2rank_recall": 0.14285714285714285
+    },
+    {
+      "label": "IDH1",
+      "symbol": "IDH1",
+      "uniprot": "O75874",
+      "pdb_id": "5l57",
+      "n_experimental": 43,
+      "status": "ok",
+      "landfall_recall": 0.3023255813953488,
+      "fpocket_recall": 0.3953488372093023,
+      "p2rank_recall": 0.4418604651162791
+    },
+    {
+      "label": "ABL1 imatinib",
+      "symbol": "ABL1",
+      "uniprot": "P00519",
+      "pdb_id": "2fo0",
+      "n_experimental": 53,
+      "status": "ok",
+      "landfall_recall": 0.2641509433962264,
+      "fpocket_recall": 0.9433962264150944,
+      "p2rank_recall": 0.4716981132075472
+    }
+  ],
+  "note": "Recall is residue overlap with the drug-like ligand 5 Å set in that local mmCIF. A null tool recall means that tool has no residue list for the gene."
+}

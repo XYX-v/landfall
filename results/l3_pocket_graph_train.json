@@ -1,0 +1,50 @@
+{
+  "retrieved_at": "2026-11-30T08:50:26+00:00",
+  "status": "gate_fail",
+  "label": "探索",
+  "model_version": null,
+  "not_l3_small_0_2": true,
+  "test_accessions_scored": false,
+  "n_test_accessions_held_out": 55,
+  "n_rows": 9017,
+  "graph": {
+    "n": 9017,
+    "n_pos": 1255,
+    "n_neg": 7762,
+    "auroc": 0.42518624291804696,
+    "auprc": 0.13697777197756944
+  },
+  "volume_same_rows": {
+    "n": 9017,
+    "n_pos": 1255,
+    "n_neg": 7762,
+    "auroc": 0.5998901071827094,
+    "auprc": 0.1905503277373727
+  },
+  "delta_auprc": -0.05357255575980327,
+  "gate": "OOF AUPRC must beat the volume rule by at least 0.03",
+  "folds": [
+    {
+      "n": 3006,
+      "n_pos": 387,
+      "n_neg": 2619,
+      "auroc": 0.42949258696881165,
+      "auprc": 0.1353914386038846
+    },
+    {
+      "n": 3006,
+      "n_pos": 470,
+      "n_neg": 2536,
+      "auroc": 0.4562978220014766,
+      "auprc": 0.1616052304840801
+    },
+    {
+      "n": 3005,
+      "n_pos": 398,
+      "n_neg": 2607,
+      "auroc": 0.46482990325621204,
+      "auprc": 0.16848212192478154
+    }
+  ],
+  "note": "Nodes are ligand-free site geometries already stored per accession. fpocket and P2Rank are not features. A failed gate is recorded and not applied to the 55 test proteins."
+}

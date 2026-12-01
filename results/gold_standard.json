@@ -1,0 +1,1252 @@
+{
+  "retrieved_at": "2026-12-01T09:54:07+00:00",
+  "gtf": "E:\\生物信息学\\overnight_raw\\gencode\\gencode.v47.annotation.gtf.gz",
+  "cds": "E:\\生物信息学\\landfall\\data\\raw\\Homo_sapiens.GRCh38.cds.all.fa.gz",
+  "n_queries": 22,
+  "n_mapped": 21,
+  "rows": [
+    {
+      "symbol": "BRAF",
+      "mutation": "V600E",
+      "transcript": "ENST00000646891",
+      "drugs_in_local_chembl_slice": [
+        "SB590885",
+        "ENCORAFENIB",
+        "XP-102",
+        "RAF-265",
+        "DABRAFENIB"
+      ],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "7",
+      "pos": 140753336,
+      "ref": "A",
+      "alt": "T",
+      "hgvs_c": "ENST00000646891:c.1799T>A",
+      "hgvs_p": "p.Val600Glu",
+      "protein_pos": 600,
+      "so_term": "missense_variant",
+      "uniprot": "P15056",
+      "structure_ids": [
+        "1uwh",
+        "3ii5"
+      ],
+      "structure_note": null,
+      "chembl_pairs": [
+        {
+          "molregno": 250,
+          "doc_id": 48311,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL10",
+          "pref_name": "SB-203580",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 19081,
+          "doc_id": 48311,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL278041",
+          "pref_name": "SB-202190",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 71663,
+          "doc_id": 59286,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL296468",
+          "pref_name": "BMS-387032",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 276734,
+          "doc_id": 48311,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL1336",
+          "pref_name": "SORAFENIB",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 358459,
+          "doc_id": 48743,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL212964",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        }
+      ],
+      "drug_source": "demo-data chembl activities",
+      "manual_check": "mapped"
+    },
+    {
+      "symbol": "BRAF",
+      "mutation": "V600K",
+      "transcript": "ENST00000646891",
+      "drugs_in_local_chembl_slice": [
+        "SB590885",
+        "ENCORAFENIB",
+        "XP-102",
+        "RAF-265",
+        "DABRAFENIB"
+      ],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "no_single_snv",
+      "note": "no single-nucleotide change on ENST00000646891 yields V600K",
+      "uniprot": "P15056",
+      "structure_ids": [
+        "1uwh",
+        "3ii5"
+      ],
+      "structure_note": null,
+      "chembl_pairs": [],
+      "drug_source": "demo-data chembl activities",
+      "manual_check": "no_single_snv"
+    },
+    {
+      "symbol": "EGFR",
+      "mutation": "L858R",
+      "transcript": "ENST00000275493",
+      "drugs_in_local_chembl_slice": [
+        "MOBOCERTINIB",
+        "NERATINIB",
+        "OSIMERTINIB",
+        "AFATINIB",
+        "ERLOTINIB"
+      ],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "7",
+      "pos": 55191822,
+      "ref": "T",
+      "alt": "G",
+      "hgvs_c": "ENST00000275493:c.2573T>G",
+      "hgvs_p": "p.Leu858Arg",
+      "protein_pos": 858,
+      "so_term": "missense_variant",
+      "uniprot": "P00533",
+      "structure_ids": [
+        "4wd5",
+        "5zwj"
+      ],
+      "structure_note": null,
+      "chembl_pairs": [
+        {
+          "molregno": 14785,
+          "doc_id": 89694,
+          "standard_type": "Ki",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL553",
+          "pref_name": "ERLOTINIB",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 62111,
+          "doc_id": 59286,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL288441",
+          "pref_name": "BOSUTINIB",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 88232,
+          "doc_id": 51887,
+          "standard_type": "Potency",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL939",
+          "pref_name": "GEFITINIB",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 157660,
+          "doc_id": 51887,
+          "standard_type": "Potency",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL100473",
+          "pref_name": "U-0126",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 180312,
+          "doc_id": 104476,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL321494",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        }
+      ],
+      "drug_source": "demo-data chembl activities",
+      "manual_check": "mapped"
+    },
+    {
+      "symbol": "EGFR",
+      "mutation": "T790M",
+      "transcript": "ENST00000275493",
+      "drugs_in_local_chembl_slice": [
+        "MOBOCERTINIB",
+        "NERATINIB",
+        "OSIMERTINIB",
+        "AFATINIB",
+        "ERLOTINIB"
+      ],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "7",
+      "pos": 55181378,
+      "ref": "C",
+      "alt": "T",
+      "hgvs_c": "ENST00000275493:c.2369C>T",
+      "hgvs_p": "p.Thr790Met",
+      "protein_pos": 790,
+      "so_term": "missense_variant",
+      "uniprot": "P00533",
+      "structure_ids": [
+        "4wd5",
+        "5zwj"
+      ],
+      "structure_note": null,
+      "chembl_pairs": [
+        {
+          "molregno": 62111,
+          "doc_id": 52613,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL288441",
+          "pref_name": "BOSUTINIB",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 62111,
+          "doc_id": 59286,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL288441",
+          "pref_name": "BOSUTINIB",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 88232,
+          "doc_id": 51887,
+          "standard_type": "Potency",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL939",
+          "pref_name": "GEFITINIB",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 144959,
+          "doc_id": 59286,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL91829",
+          "pref_name": "RUBOXISTAURIN",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 157660,
+          "doc_id": 51887,
+          "standard_type": "Potency",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL100473",
+          "pref_name": "U-0126",
+          "name_source": "local molecule_dictionary"
+        }
+      ],
+      "drug_source": "demo-data chembl activities",
+      "manual_check": "mapped"
+    },
+    {
+      "symbol": "KRAS",
+      "mutation": "G12C",
+      "transcript": "ENST00000311936",
+      "drugs_in_local_chembl_slice": [
+        "GLECIRASIB",
+        "ADAGRASIB",
+        "SOTORASIB",
+        "OPNURASIB",
+        "BAY-293"
+      ],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "12",
+      "pos": 25245351,
+      "ref": "C",
+      "alt": "A",
+      "hgvs_c": "ENST00000311936:c.34G>T",
+      "hgvs_p": "p.Gly12Cys",
+      "protein_pos": 12,
+      "so_term": "missense_variant",
+      "uniprot": "P01116",
+      "structure_ids": [
+        "7rov",
+        "7vvb"
+      ],
+      "structure_note": null,
+      "chembl_pairs": [
+        {
+          "molregno": 2200863,
+          "doc_id": 104784,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL4060952",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 2201929,
+          "doc_id": 104784,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL4062018",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 2203740,
+          "doc_id": 104784,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL4063829",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 2210568,
+          "doc_id": 104784,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL4070657",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 2212206,
+          "doc_id": 104784,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL4072295",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        }
+      ],
+      "drug_source": "demo-data chembl activities",
+      "manual_check": "mapped"
+    },
+    {
+      "symbol": "KRAS",
+      "mutation": "G12D",
+      "transcript": "ENST00000311936",
+      "drugs_in_local_chembl_slice": [
+        "GLECIRASIB",
+        "ADAGRASIB",
+        "SOTORASIB",
+        "OPNURASIB",
+        "BAY-293"
+      ],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "12",
+      "pos": 25245350,
+      "ref": "C",
+      "alt": "T",
+      "hgvs_c": "ENST00000311936:c.35G>A",
+      "hgvs_p": "p.Gly12Asp",
+      "protein_pos": 12,
+      "so_term": "missense_variant",
+      "uniprot": "P01116",
+      "structure_ids": [
+        "7rov",
+        "7vvb"
+      ],
+      "structure_note": null,
+      "chembl_pairs": [
+        {
+          "molregno": 2200863,
+          "doc_id": 104784,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL4060952",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 2201929,
+          "doc_id": 104784,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL4062018",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 2203740,
+          "doc_id": 104784,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL4063829",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 2210568,
+          "doc_id": 104784,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL4070657",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 2212206,
+          "doc_id": 104784,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL4072295",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        }
+      ],
+      "drug_source": "demo-data chembl activities",
+      "manual_check": "mapped"
+    },
+    {
+      "symbol": "KRAS",
+      "mutation": "G12V",
+      "transcript": "ENST00000311936",
+      "drugs_in_local_chembl_slice": [
+        "GLECIRASIB",
+        "ADAGRASIB",
+        "SOTORASIB",
+        "OPNURASIB",
+        "BAY-293"
+      ],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "12",
+      "pos": 25245350,
+      "ref": "C",
+      "alt": "A",
+      "hgvs_c": "ENST00000311936:c.35G>T",
+      "hgvs_p": "p.Gly12Val",
+      "protein_pos": 12,
+      "so_term": "missense_variant",
+      "uniprot": "P01116",
+      "structure_ids": [
+        "7rov",
+        "7vvb"
+      ],
+      "structure_note": null,
+      "chembl_pairs": [
+        {
+          "molregno": 2544910,
+          "doc_id": 121337,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL4851139",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 3306402,
+          "doc_id": 137417,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL6161358",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 3307615,
+          "doc_id": 137417,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL6162571",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        }
+      ],
+      "drug_source": "demo-data chembl activities",
+      "manual_check": "mapped"
+    },
+    {
+      "symbol": "TP53",
+      "mutation": "R175H",
+      "transcript": "ENST00000269305",
+      "drugs_in_local_chembl_slice": [],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "17",
+      "pos": 7675088,
+      "ref": "C",
+      "alt": "T",
+      "hgvs_c": "ENST00000269305:c.524G>A",
+      "hgvs_p": "p.Arg175His",
+      "protein_pos": 175,
+      "so_term": "missense_variant",
+      "uniprot": "P04637",
+      "structure_ids": [
+        "2vuk",
+        "2x0u"
+      ],
+      "structure_note": null,
+      "chembl_pairs": [],
+      "drug_source": "no local ChEMBL pair for this mutation",
+      "manual_check": "mapped"
+    },
+    {
+      "symbol": "TP53",
+      "mutation": "R248Q",
+      "transcript": "ENST00000269305",
+      "drugs_in_local_chembl_slice": [],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "17",
+      "pos": 7674220,
+      "ref": "C",
+      "alt": "T",
+      "hgvs_c": "ENST00000269305:c.743G>A",
+      "hgvs_p": "p.Arg248Gln",
+      "protein_pos": 248,
+      "so_term": "missense_variant",
+      "uniprot": "P04637",
+      "structure_ids": [
+        "2vuk",
+        "2x0u"
+      ],
+      "structure_note": null,
+      "chembl_pairs": [],
+      "drug_source": "no local ChEMBL pair for this mutation",
+      "manual_check": "mapped"
+    },
+    {
+      "symbol": "TP53",
+      "mutation": "R273H",
+      "transcript": "ENST00000269305",
+      "drugs_in_local_chembl_slice": [],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "17",
+      "pos": 7673802,
+      "ref": "C",
+      "alt": "T",
+      "hgvs_c": "ENST00000269305:c.818G>A",
+      "hgvs_p": "p.Arg273His",
+      "protein_pos": 273,
+      "so_term": "missense_variant",
+      "uniprot": "P04637",
+      "structure_ids": [
+        "2vuk",
+        "2x0u"
+      ],
+      "structure_note": null,
+      "chembl_pairs": [],
+      "drug_source": "no local ChEMBL pair for this mutation",
+      "manual_check": "mapped"
+    },
+    {
+      "symbol": "PIK3CA",
+      "mutation": "H1047R",
+      "transcript": "ENST00000263967",
+      "drugs_in_local_chembl_slice": [],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "3",
+      "pos": 179234297,
+      "ref": "A",
+      "alt": "G",
+      "hgvs_c": "ENST00000263967:c.3140A>G",
+      "hgvs_p": "p.His1047Arg",
+      "protein_pos": 1047,
+      "so_term": "missense_variant",
+      "uniprot": "P42336",
+      "structure_ids": [],
+      "structure_note": "no local mmCIF in the L2 label list",
+      "chembl_pairs": [
+        {
+          "molregno": 407131,
+          "doc_id": 109824,
+          "standard_type": "EC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL241814",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 470511,
+          "doc_id": 45195,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL521851",
+          "pref_name": "PICTILISIB",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 528559,
+          "doc_id": 109824,
+          "standard_type": "EC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL586702",
+          "pref_name": "ZSTK-474",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 596528,
+          "doc_id": 49709,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL592445",
+          "pref_name": "GEDATOLISIB",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 616017,
+          "doc_id": 109824,
+          "standard_type": "EC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL1093382",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        }
+      ],
+      "drug_source": "l3 pairs molregno+doc_id; pref_name not in that file",
+      "manual_check": "mapped"
+    },
+    {
+      "symbol": "PIK3CA",
+      "mutation": "E545K",
+      "transcript": "ENST00000263967",
+      "drugs_in_local_chembl_slice": [],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "3",
+      "pos": 179218303,
+      "ref": "G",
+      "alt": "A",
+      "hgvs_c": "ENST00000263967:c.1633G>A",
+      "hgvs_p": "p.Glu545Lys",
+      "protein_pos": 545,
+      "so_term": "missense_variant",
+      "uniprot": "P42336",
+      "structure_ids": [],
+      "structure_note": "no local mmCIF in the L2 label list",
+      "chembl_pairs": [
+        {
+          "molregno": 387990,
+          "doc_id": 59286,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL230011",
+          "pref_name": "TG100-115",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 470511,
+          "doc_id": 45195,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL521851",
+          "pref_name": "PICTILISIB",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 470511,
+          "doc_id": 59286,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL521851",
+          "pref_name": "PICTILISIB",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 568342,
+          "doc_id": 48311,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL573339",
+          "pref_name": "PI-103",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 596528,
+          "doc_id": 49709,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL592445",
+          "pref_name": "GEDATOLISIB",
+          "name_source": "local molecule_dictionary"
+        }
+      ],
+      "drug_source": "l3 pairs molregno+doc_id; pref_name not in that file",
+      "manual_check": "mapped"
+    },
+    {
+      "symbol": "ABL1",
+      "mutation": "T315I",
+      "transcript": "ENST00000318560",
+      "drugs_in_local_chembl_slice": [],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "9",
+      "pos": 130872896,
+      "ref": "C",
+      "alt": "T",
+      "hgvs_c": "ENST00000318560:c.944C>T",
+      "hgvs_p": "p.Thr315Ile",
+      "protein_pos": 315,
+      "so_term": "missense_variant",
+      "uniprot": "P00519",
+      "structure_ids": [
+        "5mo4",
+        "2fo0"
+      ],
+      "structure_note": null,
+      "chembl_pairs": [
+        {
+          "molregno": 13048,
+          "doc_id": 30300,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL535",
+          "pref_name": "SUNITINIB",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 14785,
+          "doc_id": 30300,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL553",
+          "pref_name": "ERLOTINIB",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 33576,
+          "doc_id": 30300,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL24828",
+          "pref_name": "VANDETANIB",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 41764,
+          "doc_id": 30300,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL31965",
+          "pref_name": "CANERTINIB",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 62111,
+          "doc_id": 59286,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL288441",
+          "pref_name": "BOSUTINIB",
+          "name_source": "local molecule_dictionary"
+        }
+      ],
+      "drug_source": "l3 pairs molregno+doc_id; pref_name not in that file",
+      "manual_check": "mapped"
+    },
+    {
+      "symbol": "IDH1",
+      "mutation": "R132H",
+      "transcript": "ENST00000345146",
+      "drugs_in_local_chembl_slice": [],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "2",
+      "pos": 208248388,
+      "ref": "C",
+      "alt": "T",
+      "hgvs_c": "ENST00000345146:c.395G>A",
+      "hgvs_p": "p.Arg132His",
+      "protein_pos": 132,
+      "so_term": "missense_variant",
+      "uniprot": "O75874",
+      "structure_ids": [
+        "5l57",
+        "9yhb"
+      ],
+      "structure_note": null,
+      "chembl_pairs": [
+        {
+          "molregno": 1369462,
+          "doc_id": 112785,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL2095003",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 1441545,
+          "doc_id": 127375,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL2180727",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 1441548,
+          "doc_id": 66738,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL2180730",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 1441556,
+          "doc_id": 66738,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL2180738",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 1441557,
+          "doc_id": 66738,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL2180739",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        }
+      ],
+      "drug_source": "l3 pairs molregno+doc_id; pref_name not in that file",
+      "manual_check": "mapped"
+    },
+    {
+      "symbol": "IDH1",
+      "mutation": "R132C",
+      "transcript": "ENST00000345146",
+      "drugs_in_local_chembl_slice": [],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "2",
+      "pos": 208248389,
+      "ref": "G",
+      "alt": "A",
+      "hgvs_c": "ENST00000345146:c.394C>T",
+      "hgvs_p": "p.Arg132Cys",
+      "protein_pos": 132,
+      "so_term": "missense_variant",
+      "uniprot": "O75874",
+      "structure_ids": [
+        "5l57",
+        "9yhb"
+      ],
+      "structure_note": null,
+      "chembl_pairs": [
+        {
+          "molregno": 1369462,
+          "doc_id": 112785,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL2095003",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 1441548,
+          "doc_id": 66738,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL2180730",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 1441556,
+          "doc_id": 66738,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL2180738",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 1441557,
+          "doc_id": 66738,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL2180739",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 1441558,
+          "doc_id": 66738,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL2180740",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        }
+      ],
+      "drug_source": "l3 pairs molregno+doc_id; pref_name not in that file",
+      "manual_check": "mapped"
+    },
+    {
+      "symbol": "CFTR",
+      "mutation": "G551D",
+      "transcript": "ENST00000003084",
+      "drugs_in_local_chembl_slice": [],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "7",
+      "pos": 117587806,
+      "ref": "G",
+      "alt": "A",
+      "hgvs_c": "ENST00000003084:c.1652G>A",
+      "hgvs_p": "p.Gly551Asp",
+      "protein_pos": 551,
+      "so_term": "missense_variant",
+      "uniprot": "P13569",
+      "structure_ids": [],
+      "structure_note": "no local mmCIF in the L2 label list",
+      "chembl_pairs": [
+        {
+          "molregno": 289566,
+          "doc_id": 17693,
+          "standard_type": "EC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL174255",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 289969,
+          "doc_id": 17693,
+          "standard_type": "EC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL173487",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 289970,
+          "doc_id": 17693,
+          "standard_type": "EC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL173488",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 292529,
+          "doc_id": 17693,
+          "standard_type": "EC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL176333",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 293645,
+          "doc_id": 17693,
+          "standard_type": "EC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL177257",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        }
+      ],
+      "drug_source": "l3 pairs molregno+doc_id; pref_name not in that file",
+      "manual_check": "mapped"
+    },
+    {
+      "symbol": "HRAS",
+      "mutation": "G12V",
+      "transcript": "ENST00000311189",
+      "drugs_in_local_chembl_slice": [],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "11",
+      "pos": 534288,
+      "ref": "C",
+      "alt": "A",
+      "hgvs_c": "ENST00000311189:c.35G>T",
+      "hgvs_p": "p.Gly12Val",
+      "protein_pos": 12,
+      "so_term": "missense_variant",
+      "uniprot": "P01112",
+      "structure_ids": [
+        "8elr",
+        "4q21"
+      ],
+      "structure_note": null,
+      "chembl_pairs": [],
+      "drug_source": "no local ChEMBL pair for this mutation",
+      "manual_check": "mapped"
+    },
+    {
+      "symbol": "MET",
+      "mutation": "Y1230C",
+      "transcript": "ENST00000397752",
+      "drugs_in_local_chembl_slice": [],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "7",
+      "pos": 116783360,
+      "ref": "A",
+      "alt": "G",
+      "hgvs_c": "ENST00000397752:c.3689A>G",
+      "hgvs_p": "p.Tyr1230Cys",
+      "protein_pos": 1230,
+      "so_term": "missense_variant",
+      "uniprot": "P08581",
+      "structure_ids": [],
+      "structure_note": "no local mmCIF in the L2 label list",
+      "chembl_pairs": [
+        {
+          "molregno": 1172876,
+          "doc_id": 58210,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL1822792",
+          "pref_name": "MK-2461",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 1517937,
+          "doc_id": 72147,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL2323775",
+          "pref_name": "MK-8033",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 1569417,
+          "doc_id": 74237,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL2401832",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 2956359,
+          "doc_id": 131248,
+          "standard_type": "Ki",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL5722973",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 2956402,
+          "doc_id": 131248,
+          "standard_type": "Ki",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL5723016",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        }
+      ],
+      "drug_source": "l3 pairs molregno+doc_id; pref_name not in that file",
+      "manual_check": "mapped"
+    },
+    {
+      "symbol": "ALK",
+      "mutation": "L1196M",
+      "transcript": "ENST00000389048",
+      "drugs_in_local_chembl_slice": [],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "2",
+      "pos": 29220765,
+      "ref": "G",
+      "alt": "T",
+      "hgvs_c": "ENST00000389048:c.3586C>A",
+      "hgvs_p": "p.Leu1196Met",
+      "protein_pos": 1196,
+      "so_term": "missense_variant",
+      "uniprot": "Q9UM73",
+      "structure_ids": [],
+      "structure_note": "no local mmCIF in the L2 label list",
+      "chembl_pairs": [
+        {
+          "molregno": 1577520,
+          "doc_id": 74621,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL2418746",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 1577521,
+          "doc_id": 74621,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL2418747",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 1577522,
+          "doc_id": 74621,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL2418748",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 1577523,
+          "doc_id": 74621,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL2418749",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 1577524,
+          "doc_id": 74621,
+          "standard_type": "IC50",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL2418750",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        }
+      ],
+      "drug_source": "l3 pairs molregno+doc_id; pref_name not in that file",
+      "manual_check": "mapped"
+    },
+    {
+      "symbol": "PTEN",
+      "mutation": "R130G",
+      "transcript": "ENST00000371953",
+      "drugs_in_local_chembl_slice": [],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "10",
+      "pos": 87933147,
+      "ref": "C",
+      "alt": "G",
+      "hgvs_c": "ENST00000371953:c.388C>G",
+      "hgvs_p": "p.Arg130Gly",
+      "protein_pos": 130,
+      "so_term": "missense_variant",
+      "uniprot": "P60484",
+      "structure_ids": [],
+      "structure_note": "no local mmCIF in the L2 label list",
+      "chembl_pairs": [],
+      "drug_source": "no local ChEMBL pair for this mutation",
+      "manual_check": "mapped"
+    },
+    {
+      "symbol": "PTEN",
+      "mutation": "R130Q",
+      "transcript": "ENST00000371953",
+      "drugs_in_local_chembl_slice": [],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "10",
+      "pos": 87933148,
+      "ref": "G",
+      "alt": "A",
+      "hgvs_c": "ENST00000371953:c.389G>A",
+      "hgvs_p": "p.Arg130Gln",
+      "protein_pos": 130,
+      "so_term": "missense_variant",
+      "uniprot": "P60484",
+      "structure_ids": [],
+      "structure_note": "no local mmCIF in the L2 label list",
+      "chembl_pairs": [],
+      "drug_source": "no local ChEMBL pair for this mutation",
+      "manual_check": "mapped"
+    },
+    {
+      "symbol": "EGFR",
+      "mutation": "G719S",
+      "transcript": "ENST00000275493",
+      "drugs_in_local_chembl_slice": [
+        "MOBOCERTINIB",
+        "NERATINIB",
+        "OSIMERTINIB",
+        "AFATINIB",
+        "ERLOTINIB"
+      ],
+      "drug_note": "names only when present in demo-data chembl activities; otherwise empty",
+      "status": "mapped",
+      "chrom": "7",
+      "pos": 55174014,
+      "ref": "G",
+      "alt": "A",
+      "hgvs_c": "ENST00000275493:c.2155G>A",
+      "hgvs_p": "p.Gly719Ser",
+      "protein_pos": 719,
+      "so_term": "missense_variant",
+      "uniprot": "P00533",
+      "structure_ids": [
+        "4wd5",
+        "5zwj"
+      ],
+      "structure_note": null,
+      "chembl_pairs": [
+        {
+          "molregno": 62111,
+          "doc_id": 59286,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL288441",
+          "pref_name": "BOSUTINIB",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 167995,
+          "doc_id": 48311,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL103667",
+          "pref_name": "DORAMAPIMOD",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 205165,
+          "doc_id": 48311,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL124660",
+          "pref_name": "TANDUTINIB",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 299120,
+          "doc_id": 59286,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL180022",
+          "pref_name": "NERATINIB",
+          "name_source": "local molecule_dictionary"
+        },
+        {
+          "molregno": 359195,
+          "doc_id": 59286,
+          "standard_type": "Kd",
+          "source": "data/slices/l3/pairs.json",
+          "chembl_id": "CHEMBL386051",
+          "pref_name": null,
+          "name_source": "local molecule_dictionary"
+        }
+      ],
+      "drug_source": "demo-data chembl activities",
+      "manual_check": "mapped"
+    }
+  ],
+  "note": "Coordinates come from GENCODE MANE + Ensembl CDS. Unmapped rows are kept."
+}

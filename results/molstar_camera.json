@@ -1,0 +1,8 @@
+{
+  "retrieved_at": "2026-11-30T09:02:00+00:00",
+  "status": "exported",
+  "method": "pdbe-molstar canvas.toDataURL on the live structure page",
+  "png_bytes_base64_length": 24650,
+  "saved_png": false,
+  "session_export": "reproduce.sh still does not store a camera file"
+}

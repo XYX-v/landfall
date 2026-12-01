@@ -1,0 +1,32 @@
+{
+  "retrieved_at": "2026-11-17T18:28:58+00:00",
+  "source": "AlphaMissense_aa_substitutions.tsv.gz",
+  "source_bytes": 1207278510,
+  "tsv_header_license": "Licensed under CC BY-NC-SA 4.0 license",
+  "license_followed": "CC BY 4.0 (github.com/google-deepmind/alphamissense, 2024-03)",
+  "sorted_uniprot": true,
+  "n_rows_kept": 41135,
+  "genes": [
+    {
+      "symbol": "BRAF",
+      "uniprot": "P15056",
+      "n_cells": 14554,
+      "length": 766,
+      "n_rows": 14554
+    },
+    {
+      "symbol": "EGFR",
+      "uniprot": "P00533",
+      "n_cells": 22990,
+      "length": 1210,
+      "n_rows": 22990
+    },
+    {
+      "symbol": "KRAS",
+      "uniprot": "P01116",
+      "n_cells": 3591,
+      "length": 189,
+      "n_rows": 3591
+    }
+  ]
+}

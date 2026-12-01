@@ -1,0 +1,89 @@
+{
+  "retrieved_at": "2026-12-01T10:00:26+00:00",
+  "genes": [
+    {
+      "symbol": "BRAF",
+      "status": "already_present"
+    },
+    {
+      "symbol": "EGFR",
+      "status": "already_present"
+    },
+    {
+      "symbol": "KRAS",
+      "status": "already_present"
+    },
+    {
+      "symbol": "TP53",
+      "status": "already_present"
+    },
+    {
+      "symbol": "PIK3CA",
+      "status": "already_present"
+    },
+    {
+      "symbol": "ABL1",
+      "status": "already_present"
+    },
+    {
+      "symbol": "CFTR",
+      "status": "already_present"
+    },
+    {
+      "symbol": "HRAS",
+      "status": "already_present"
+    },
+    {
+      "symbol": "MET",
+      "status": "already_present"
+    },
+    {
+      "symbol": "ALK",
+      "status": "already_present"
+    },
+    {
+      "symbol": "PTEN",
+      "status": "already_present"
+    },
+    {
+      "symbol": "IDH1",
+      "status": "already_present"
+    },
+    {
+      "symbol": "BRCA1",
+      "status": "ok",
+      "n": 35397,
+      "path": "E:\\生物信息学\\landfall\\demo-data\\scores\\l1_BRCA1.json"
+    },
+    {
+      "symbol": "BRCA2",
+      "status": "ok",
+      "n": 26600,
+      "path": "E:\\生物信息学\\landfall\\demo-data\\scores\\l1_BRCA2.json"
+    },
+    {
+      "symbol": "SOD1",
+      "status": "ok",
+      "n": 2926,
+      "path": "E:\\生物信息学\\landfall\\demo-data\\scores\\l1_SOD1.json"
+    },
+    {
+      "symbol": "GBA",
+      "status": "ok",
+      "n": 10184,
+      "path": "E:\\生物信息学\\landfall\\demo-data\\scores\\l1_GBA.json"
+    },
+    {
+      "symbol": "LDLR",
+      "status": "ok",
+      "n": 16340,
+      "path": "E:\\生物信息学\\landfall\\demo-data\\scores\\l1_LDLR.json"
+    },
+    {
+      "symbol": "F8",
+      "status": "ok",
+      "n": 44669,
+      "path": "E:\\生物信息学\\landfall\\demo-data\\scores\\l1_F8.json"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "retrieved_at": "2026-11-30T08:23:44+00:00",
+  "status": "ok",
+  "label": "探索",
+  "model_version": null,
+  "not_l3_small_0_2": true,
+  "test_accessions_scored": false,
+  "n_test_accessions_held_out": 55,
+  "n_train_accessions": 127,
+  "n_train_rows": 8979,
+  "n_smiles_unparsed": 38,
+  "epochs_cap": 6,
+  "folds": [
+    {
+      "fold": 0,
+      "n_val": 2993,
+      "best_inner_auprc": 0.1402481147410116
+    },
+    {
+      "fold": 1,
+      "n_val": 2993,
+      "best_inner_auprc": 0.15334881934261263
+    },
+    {
+      "fold": 2,
+      "n_val": 2993,
+      "best_inner_auprc": 0.23648569966693928
+    }
+  ],
+  "oof": {
+    "n": 8979,
+    "n_pos": 1255,
+    "n_neg": 7724,
+    "auroc": 0.5633939642775351,
+    "auprc": 0.15690053875024668
+  },
+  "volume_rule_same_rows": {
+    "n": 8979,
+    "n_pos": 1255,
+    "n_neg": 7724,
+    "auroc": 0.598031437172078,
+    "auprc": 0.19056815321623455
+  },
+  "note": "GroupKFold on L3 train accessions only. The 55 target-holdout test accessions were not scored. This does not replace l3-small-0.1."
+}

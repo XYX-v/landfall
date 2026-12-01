@@ -1,0 +1,57 @@
+{
+  "retrieved_at": "2026-11-17T17:43:17+00:00",
+  "dataset": "gnomad_r4",
+  "url": "https://gnomad.broadinstitute.org/api",
+  "queries": [
+    {
+      "query": "BRAF V600E",
+      "variant_id": "7-140753336-A-T",
+      "found": true,
+      "chosen": "exome",
+      "ac": 2,
+      "an": 1460618,
+      "af": 1.369283412911521e-06,
+      "error": null
+    },
+    {
+      "query": "EGFR L858R",
+      "variant_id": "7-55191822-T-G",
+      "found": false,
+      "chosen": null,
+      "ac": null,
+      "an": null,
+      "af": null,
+      "error": "Variant not found"
+    },
+    {
+      "query": "KRAS G12C",
+      "variant_id": "12-25245351-C-A",
+      "found": false,
+      "chosen": null,
+      "ac": null,
+      "an": null,
+      "af": null,
+      "error": "Variant not found"
+    }
+  ],
+  "genes": [
+    {
+      "symbol": "BRAF",
+      "found": true,
+      "oe_lof_upper": 0.23234095358685583,
+      "pLI": 0.999999999999986
+    },
+    {
+      "symbol": "EGFR",
+      "found": true,
+      "oe_lof_upper": 0.504692914125459,
+      "pLI": 0.3890693445792952
+    },
+    {
+      "symbol": "KRAS",
+      "found": true,
+      "oe_lof_upper": 0.22640258841339422,
+      "pLI": 0.9998110879093616
+    }
+  ]
+}

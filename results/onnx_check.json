@@ -1,0 +1,33 @@
+{
+  "retrieved_at": "2026-11-30T08:50:18+00:00",
+  "threshold": 0.001,
+  "models": [
+    {
+      "model": "l1",
+      "n_in": 26,
+      "file": "E:\\\u751f\u7269\u4fe1\u606f\u5b66\\landfall\\results\\models\\l1\\gbdt.onnx",
+      "max_abs_diff_before": 1.3528165804244097e-07,
+      "reconverted": true,
+      "max_abs_diff": 1.3528165804244097e-07,
+      "status": "ok"
+    },
+    {
+      "model": "l2",
+      "n_in": 33,
+      "file": "E:\\\u751f\u7269\u4fe1\u606f\u5b66\\landfall\\results\\models\\l2\\gbdt.onnx",
+      "max_abs_diff_before": 7.313013028475979e-08,
+      "reconverted": true,
+      "max_abs_diff": 7.313013028475979e-08,
+      "status": "ok"
+    },
+    {
+      "model": "l3",
+      "n_in": 81,
+      "file": "E:\\\u751f\u7269\u4fe1\u606f\u5b66\\landfall\\results\\models\\l3\\gbdt.onnx",
+      "max_abs_diff_before": 1.9203413648138934e-07,
+      "reconverted": true,
+      "max_abs_diff": 1.9203413648138934e-07,
+      "status": "ok"
+    }
+  ]
+}

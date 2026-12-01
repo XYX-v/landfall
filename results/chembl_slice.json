@@ -1,0 +1,44 @@
+{
+  "retrieved_at": "2026-11-17T17:31:40+00:00",
+  "sqlite_path": "E:\\生物信息学\\landfall\\data\\raw\\chembl_37\\chembl_37_sqlite\\chembl_37.db",
+  "genes": [
+    {
+      "symbol": "BRAF",
+      "uniprot": "P15056",
+      "mutation": "V600E",
+      "primary": "CHEMBL5145",
+      "target_type": "SINGLE PROTEIN",
+      "n_activities": 80,
+      "n_pairs": 30,
+      "n_other_targets": 5,
+      "release": "ChEMBL_37"
+    },
+    {
+      "symbol": "EGFR",
+      "uniprot": "P00533",
+      "mutation": "L858R",
+      "primary": "CHEMBL203",
+      "target_type": "SINGLE PROTEIN",
+      "n_activities": 80,
+      "n_pairs": 30,
+      "n_other_targets": 15,
+      "release": "ChEMBL_37"
+    },
+    {
+      "symbol": "KRAS",
+      "uniprot": "P01116",
+      "mutation": "G12C",
+      "primary": "CHEMBL2189121",
+      "target_type": "SINGLE PROTEIN",
+      "n_activities": 80,
+      "n_pairs": 30,
+      "n_other_targets": 8,
+      "release": "ChEMBL_37"
+    }
+  ],
+  "l3_gate": {
+    "n_triplets": 47716,
+    "result": "pass",
+    "rule": "comparable wild-type/mutant/compound triplets >= 500"
+  }
+}

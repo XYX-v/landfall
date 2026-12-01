@@ -1,0 +1,1658 @@
+{
+  "retrieved_at": "2026-11-30T08:46:30+00:00",
+  "rule": "ClinVar >=2 star missense, both classes, at least 5 each, ranked by the smaller class count",
+  "n": 250,
+  "n_with_uniprot": 240,
+  "genes": [
+    {
+      "symbol": "BRCA1",
+      "uniprot": "P38398",
+      "n_pathogenic": 170,
+      "n_benign": 204
+    },
+    {
+      "symbol": "BRCA2",
+      "uniprot": "P51587",
+      "n_pathogenic": 99,
+      "n_benign": 214
+    },
+    {
+      "symbol": "USH2A",
+      "uniprot": "O75445",
+      "n_pathogenic": 143,
+      "n_benign": 86
+    },
+    {
+      "symbol": "MSH2",
+      "uniprot": "P43246",
+      "n_pathogenic": 132,
+      "n_benign": 80
+    },
+    {
+      "symbol": "TP53",
+      "uniprot": "P04637",
+      "n_pathogenic": 214,
+      "n_benign": 79
+    },
+    {
+      "symbol": "MECP2",
+      "uniprot": "P51608",
+      "n_pathogenic": 76,
+      "n_benign": 131
+    },
+    {
+      "symbol": "TSC2",
+      "uniprot": "P49815",
+      "n_pathogenic": 74,
+      "n_benign": 106
+    },
+    {
+      "symbol": "CDKL5",
+      "uniprot": "O76039",
+      "n_pathogenic": 141,
+      "n_benign": 70
+    },
+    {
+      "symbol": "MSH6",
+      "uniprot": "P52701",
+      "n_pathogenic": 51,
+      "n_benign": 59
+    },
+    {
+      "symbol": "NOTCH3",
+      "uniprot": "Q9UM47",
+      "n_pathogenic": 118,
+      "n_benign": 49
+    },
+    {
+      "symbol": "RYR1",
+      "uniprot": "P21817",
+      "n_pathogenic": 139,
+      "n_benign": 48
+    },
+    {
+      "symbol": "ENG",
+      "uniprot": "P17813",
+      "n_pathogenic": 44,
+      "n_benign": 46
+    },
+    {
+      "symbol": "COL7A1",
+      "uniprot": "Q02388",
+      "n_pathogenic": 125,
+      "n_benign": 41
+    },
+    {
+      "symbol": "DYNC1H1",
+      "uniprot": "Q14204",
+      "n_pathogenic": 38,
+      "n_benign": 53
+    },
+    {
+      "symbol": "NSD1",
+      "uniprot": "Q96L73",
+      "n_pathogenic": 37,
+      "n_benign": 96
+    },
+    {
+      "symbol": "PKD1",
+      "uniprot": "P98161",
+      "n_pathogenic": 36,
+      "n_benign": 110
+    },
+    {
+      "symbol": "FANCA",
+      "uniprot": "O15360",
+      "n_pathogenic": 36,
+      "n_benign": 47
+    },
+    {
+      "symbol": "PMS2",
+      "uniprot": "P54278",
+      "n_pathogenic": 35,
+      "n_benign": 36,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "GRIN2A",
+      "uniprot": "Q12879",
+      "n_pathogenic": 43,
+      "n_benign": 35
+    },
+    {
+      "symbol": "MLH1",
+      "uniprot": "P40692",
+      "n_pathogenic": 143,
+      "n_benign": 34
+    },
+    {
+      "symbol": "CDH23",
+      "uniprot": "Q9H251",
+      "n_pathogenic": 34,
+      "n_benign": 49
+    },
+    {
+      "symbol": "ATM",
+      "uniprot": "Q13315",
+      "n_pathogenic": 78,
+      "n_benign": 34
+    },
+    {
+      "symbol": "HNF1A",
+      "uniprot": "P20823",
+      "n_pathogenic": 125,
+      "n_benign": 34
+    },
+    {
+      "symbol": "RUNX1",
+      "uniprot": "Q01196",
+      "n_pathogenic": 46,
+      "n_benign": 34
+    },
+    {
+      "symbol": "FOXG1",
+      "uniprot": "P55316",
+      "n_pathogenic": 51,
+      "n_benign": 33
+    },
+    {
+      "symbol": "CACNA1A",
+      "uniprot": "O00555",
+      "n_pathogenic": 57,
+      "n_benign": 33
+    },
+    {
+      "symbol": "RPGR",
+      "uniprot": "Q92834",
+      "n_pathogenic": 32,
+      "n_benign": 57
+    },
+    {
+      "symbol": "PKHD1",
+      "uniprot": "P08F94",
+      "n_pathogenic": 80,
+      "n_benign": 31
+    },
+    {
+      "symbol": "CREBBP",
+      "uniprot": "Q92793",
+      "n_pathogenic": 31,
+      "n_benign": 59
+    },
+    {
+      "symbol": "RS1",
+      "uniprot": "O15537",
+      "n_pathogenic": 105,
+      "n_benign": 31,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "COL4A5",
+      "uniprot": "P29400",
+      "n_pathogenic": 257,
+      "n_benign": 31
+    },
+    {
+      "symbol": "VWF",
+      "uniprot": "P04275",
+      "n_pathogenic": 91,
+      "n_benign": 30
+    },
+    {
+      "symbol": "FGFR3",
+      "uniprot": "P22607",
+      "n_pathogenic": 35,
+      "n_benign": 29,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "KCNT1",
+      "uniprot": "Q5JUK3",
+      "n_pathogenic": 29,
+      "n_benign": 48
+    },
+    {
+      "symbol": "GFAP",
+      "uniprot": "P14136",
+      "n_pathogenic": 29,
+      "n_benign": 39,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "KCNB1",
+      "uniprot": "Q14721",
+      "n_pathogenic": 33,
+      "n_benign": 29,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "IDUA",
+      "uniprot": "P35475",
+      "n_pathogenic": 74,
+      "n_benign": 28
+    },
+    {
+      "symbol": "SMARCA2",
+      "uniprot": "P51531",
+      "n_pathogenic": 28,
+      "n_benign": 37,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "GRIN2B",
+      "uniprot": "Q13224",
+      "n_pathogenic": 51,
+      "n_benign": 28
+    },
+    {
+      "symbol": "ABCC6",
+      "uniprot": "O95255",
+      "n_pathogenic": 36,
+      "n_benign": 28,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "DYSF",
+      "uniprot": "O75923",
+      "n_pathogenic": 86,
+      "n_benign": 27
+    },
+    {
+      "symbol": "COL6A2",
+      "uniprot": "P12110",
+      "n_pathogenic": 29,
+      "n_benign": 26,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "ABCD1",
+      "uniprot": "P33897",
+      "n_pathogenic": 87,
+      "n_benign": 26
+    },
+    {
+      "symbol": "MYOC",
+      "uniprot": "Q99972",
+      "n_pathogenic": 46,
+      "n_benign": 25
+    },
+    {
+      "symbol": "SOS1",
+      "uniprot": "Q07889",
+      "n_pathogenic": 36,
+      "n_benign": 25,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "TCF4",
+      "uniprot": "P15884",
+      "n_pathogenic": 25,
+      "n_benign": 27,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SCN1A",
+      "uniprot": "P35498",
+      "n_pathogenic": 294,
+      "n_benign": 24
+    },
+    {
+      "symbol": "DYNC2H1",
+      "uniprot": "Q8NCM8",
+      "n_pathogenic": 24,
+      "n_benign": 24,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "KMT2D",
+      "uniprot": "O14686",
+      "n_pathogenic": 24,
+      "n_benign": 272
+    },
+    {
+      "symbol": "MYO15A",
+      "uniprot": "Q9UKN7",
+      "n_pathogenic": 34,
+      "n_benign": 24,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "NF1",
+      "uniprot": "P21359",
+      "n_pathogenic": 295,
+      "n_benign": 24
+    },
+    {
+      "symbol": "GNAS",
+      "uniprot": "P84996",
+      "n_pathogenic": 31,
+      "n_benign": 23,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "RYR2",
+      "uniprot": "Q92736",
+      "n_pathogenic": 66,
+      "n_benign": 22
+    },
+    {
+      "symbol": "LRRC56",
+      "uniprot": "Q8IYG6",
+      "n_pathogenic": 22,
+      "n_benign": 38,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "RB1",
+      "uniprot": "P06400",
+      "n_pathogenic": 22,
+      "n_benign": 36,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "FBN1",
+      "uniprot": "P35555",
+      "n_pathogenic": 613,
+      "n_benign": 22
+    },
+    {
+      "symbol": "MYH9",
+      "uniprot": "P35579",
+      "n_pathogenic": 22,
+      "n_benign": 23,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "F8",
+      "uniprot": "P00451",
+      "n_pathogenic": 116,
+      "n_benign": 22
+    },
+    {
+      "symbol": "CACNA1C",
+      "uniprot": "Q13936",
+      "n_pathogenic": 21,
+      "n_benign": 29,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SGSH",
+      "uniprot": "P51688",
+      "n_pathogenic": 41,
+      "n_benign": 21,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SLC6A8",
+      "uniprot": "P48029",
+      "n_pathogenic": 21,
+      "n_benign": 32,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "COL4A3",
+      "uniprot": "Q01955",
+      "n_pathogenic": 129,
+      "n_benign": 20
+    },
+    {
+      "symbol": "CDKN2A",
+      "uniprot": "P42771",
+      "n_pathogenic": 38,
+      "n_benign": 20,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "HRAS",
+      "uniprot": "P01112",
+      "n_pathogenic": 22,
+      "n_benign": 20
+    },
+    {
+      "symbol": "DICER1",
+      "uniprot": "Q9UPY3",
+      "n_pathogenic": 20,
+      "n_benign": 79
+    },
+    {
+      "symbol": "GAA",
+      "uniprot": "P10253",
+      "n_pathogenic": 167,
+      "n_benign": 20
+    },
+    {
+      "symbol": "COL6A1",
+      "uniprot": "P12109",
+      "n_pathogenic": 28,
+      "n_benign": 20,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "IDS",
+      "uniprot": "P22304",
+      "n_pathogenic": 106,
+      "n_benign": 20
+    },
+    {
+      "symbol": "MTOR",
+      "uniprot": "P42345",
+      "n_pathogenic": 19,
+      "n_benign": 40,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "COL4A4",
+      "uniprot": "P53420",
+      "n_pathogenic": 90,
+      "n_benign": 19
+    },
+    {
+      "symbol": "WFS1",
+      "uniprot": "O76024",
+      "n_pathogenic": 40,
+      "n_benign": 19,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "TRPV4",
+      "uniprot": "Q9HBA0",
+      "n_pathogenic": 19,
+      "n_benign": 19,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "COL1A1",
+      "uniprot": "P02452",
+      "n_pathogenic": 149,
+      "n_benign": 19
+    },
+    {
+      "symbol": "OTOF",
+      "uniprot": "Q9HC10",
+      "n_pathogenic": 18,
+      "n_benign": 19,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "BMPR2",
+      "uniprot": "Q13873",
+      "n_pathogenic": 27,
+      "n_benign": 18,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "MFF-DT",
+      "uniprot": null,
+      "n_pathogenic": 126,
+      "n_benign": 18
+    },
+    {
+      "symbol": "NIPBL",
+      "uniprot": "Q6KC79",
+      "n_pathogenic": 18,
+      "n_benign": 24,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SACS",
+      "uniprot": "Q9NZJ4",
+      "n_pathogenic": 18,
+      "n_benign": 19,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "COL4A1",
+      "uniprot": "P02462",
+      "n_pathogenic": 54,
+      "n_benign": 18
+    },
+    {
+      "symbol": "INF2",
+      "uniprot": "Q27J81",
+      "n_pathogenic": 18,
+      "n_benign": 54
+    },
+    {
+      "symbol": "MAN2B1",
+      "uniprot": "O00754",
+      "n_pathogenic": 19,
+      "n_benign": 18,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "CHD7",
+      "uniprot": "Q9P2D1",
+      "n_pathogenic": 17,
+      "n_benign": 82
+    },
+    {
+      "symbol": "PTEN",
+      "uniprot": "P60484",
+      "n_pathogenic": 197,
+      "n_benign": 17
+    },
+    {
+      "symbol": "MYBPC3",
+      "uniprot": "Q14896",
+      "n_pathogenic": 17,
+      "n_benign": 22,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SDHD",
+      "uniprot": "O14521",
+      "n_pathogenic": 23,
+      "n_benign": 17,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "GUCY2D",
+      "uniprot": "Q02846",
+      "n_pathogenic": 38,
+      "n_benign": 17,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SCN4A",
+      "uniprot": "P35499",
+      "n_pathogenic": 60,
+      "n_benign": 17,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "ABCA4",
+      "uniprot": "P78363",
+      "n_pathogenic": 319,
+      "n_benign": 16
+    },
+    {
+      "symbol": "NTRK1",
+      "uniprot": "P04629",
+      "n_pathogenic": 19,
+      "n_benign": 16,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SDHC",
+      "uniprot": "Q99643",
+      "n_pathogenic": 16,
+      "n_benign": 22,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SCN5A",
+      "uniprot": "Q14524",
+      "n_pathogenic": 65,
+      "n_benign": 16
+    },
+    {
+      "symbol": "DNAH5",
+      "uniprot": "Q8TE73",
+      "n_pathogenic": 16,
+      "n_benign": 65
+    },
+    {
+      "symbol": "EYS",
+      "uniprot": "Q5T1H1",
+      "n_pathogenic": 16,
+      "n_benign": 35,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "CDK13",
+      "uniprot": "Q14004",
+      "n_pathogenic": 16,
+      "n_benign": 46,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "KCNH2",
+      "uniprot": "Q12809",
+      "n_pathogenic": 83,
+      "n_benign": 16
+    },
+    {
+      "symbol": "PTCH1",
+      "uniprot": "Q13635",
+      "n_pathogenic": 16,
+      "n_benign": 82
+    },
+    {
+      "symbol": "ADAMTS13",
+      "uniprot": "Q76LX8",
+      "n_pathogenic": 16,
+      "n_benign": 23,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "CHAT",
+      "uniprot": "P28329",
+      "n_pathogenic": 16,
+      "n_benign": 16,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "MYO7A",
+      "uniprot": "Q13402",
+      "n_pathogenic": 81,
+      "n_benign": 16
+    },
+    {
+      "symbol": "RAF1",
+      "uniprot": "P04049",
+      "n_pathogenic": 36,
+      "n_benign": 15,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SMPD1",
+      "uniprot": "P17405",
+      "n_pathogenic": 74,
+      "n_benign": 15
+    },
+    {
+      "symbol": "IGHMBP2",
+      "uniprot": "P38935",
+      "n_pathogenic": 19,
+      "n_benign": 15,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "COL2A1",
+      "uniprot": "P02458",
+      "n_pathogenic": 144,
+      "n_benign": 15
+    },
+    {
+      "symbol": "CDH1",
+      "uniprot": "P12830",
+      "n_pathogenic": 15,
+      "n_benign": 76
+    },
+    {
+      "symbol": "KCNQ2",
+      "uniprot": "O43526",
+      "n_pathogenic": 133,
+      "n_benign": 15
+    },
+    {
+      "symbol": "ATRX",
+      "uniprot": "P46100",
+      "n_pathogenic": 15,
+      "n_benign": 64
+    },
+    {
+      "symbol": "AVPR2",
+      "uniprot": "P30518",
+      "n_pathogenic": 17,
+      "n_benign": 15,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SCN2A",
+      "uniprot": "Q99250",
+      "n_pathogenic": 117,
+      "n_benign": 14
+    },
+    {
+      "symbol": "ZBTB20",
+      "uniprot": "Q9HC78",
+      "n_pathogenic": 14,
+      "n_benign": 14,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SLC26A1",
+      "uniprot": "Q9H2B4",
+      "n_pathogenic": 14,
+      "n_benign": 17,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "APC",
+      "uniprot": "P25054",
+      "n_pathogenic": 14,
+      "n_benign": 48,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "LOC102723566",
+      "uniprot": null,
+      "n_pathogenic": 14,
+      "n_benign": 14
+    },
+    {
+      "symbol": "GAMT",
+      "uniprot": "Q14353",
+      "n_pathogenic": 34,
+      "n_benign": 14,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "JAK3",
+      "uniprot": "P52333",
+      "n_pathogenic": 14,
+      "n_benign": 14,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "MED12",
+      "uniprot": "Q93074",
+      "n_pathogenic": 14,
+      "n_benign": 29,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "MUTYH",
+      "uniprot": "Q9UIF7",
+      "n_pathogenic": 31,
+      "n_benign": 13,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SCN1A-AS1",
+      "uniprot": null,
+      "n_pathogenic": 13,
+      "n_benign": 18
+    },
+    {
+      "symbol": "COL3A1",
+      "uniprot": "P02461",
+      "n_pathogenic": 149,
+      "n_benign": 13
+    },
+    {
+      "symbol": "ABCA12",
+      "uniprot": "Q86UK0",
+      "n_pathogenic": 13,
+      "n_benign": 29,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "PEX6",
+      "uniprot": "Q13608",
+      "n_pathogenic": 13,
+      "n_benign": 15,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SLC26A4",
+      "uniprot": "O43511",
+      "n_pathogenic": 121,
+      "n_benign": 13
+    },
+    {
+      "symbol": "POMT1",
+      "uniprot": "Q9Y6A1",
+      "n_pathogenic": 13,
+      "n_benign": 16,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "OCA2",
+      "uniprot": "Q04671",
+      "n_pathogenic": 48,
+      "n_benign": 13,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "LDLR",
+      "uniprot": "P01130",
+      "n_pathogenic": 510,
+      "n_benign": 13
+    },
+    {
+      "symbol": "HUWE1",
+      "uniprot": "Q7Z6Z7",
+      "n_pathogenic": 13,
+      "n_benign": 30,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "PCDH19",
+      "uniprot": "Q8TAB3",
+      "n_pathogenic": 34,
+      "n_benign": 13,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "LOC106050102",
+      "uniprot": null,
+      "n_pathogenic": 50,
+      "n_benign": 13
+    },
+    {
+      "symbol": "L1CAM",
+      "uniprot": "P32004",
+      "n_pathogenic": 13,
+      "n_benign": 28,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SKI",
+      "uniprot": "P12755",
+      "n_pathogenic": 12,
+      "n_benign": 12,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "PIK3CD",
+      "uniprot": "O00329",
+      "n_pathogenic": 12,
+      "n_benign": 22,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "CLCNKB",
+      "uniprot": "P51801",
+      "n_pathogenic": 12,
+      "n_benign": 19,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "LOC106501713",
+      "uniprot": null,
+      "n_pathogenic": 12,
+      "n_benign": 18
+    },
+    {
+      "symbol": "COL6A3",
+      "uniprot": "P12111",
+      "n_pathogenic": 12,
+      "n_benign": 47,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "FOXP1",
+      "uniprot": "Q9H334",
+      "n_pathogenic": 12,
+      "n_benign": 19,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "RET",
+      "uniprot": "P07949",
+      "n_pathogenic": 53,
+      "n_benign": 12,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "RAG1",
+      "uniprot": "P15918",
+      "n_pathogenic": 44,
+      "n_benign": 12,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "BEST1",
+      "uniprot": "O76090",
+      "n_pathogenic": 131,
+      "n_benign": 12
+    },
+    {
+      "symbol": "MYH7",
+      "uniprot": "P12883",
+      "n_pathogenic": 193,
+      "n_benign": 12
+    },
+    {
+      "symbol": "GPHN",
+      "uniprot": "Q9NQX3",
+      "n_pathogenic": 40,
+      "n_benign": 12,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "AIPL1",
+      "uniprot": "Q9NZN9",
+      "n_pathogenic": 16,
+      "n_benign": 12,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "NPC1",
+      "uniprot": "O15118",
+      "n_pathogenic": 104,
+      "n_benign": 12
+    },
+    {
+      "symbol": "PRNP",
+      "uniprot": "P04156",
+      "n_pathogenic": 12,
+      "n_benign": 12,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "F9",
+      "uniprot": "P00740",
+      "n_pathogenic": 65,
+      "n_benign": 12
+    },
+    {
+      "symbol": "PLXNB3-AS1",
+      "uniprot": null,
+      "n_pathogenic": 39,
+      "n_benign": 12
+    },
+    {
+      "symbol": "CRB1",
+      "uniprot": "P82279",
+      "n_pathogenic": 78,
+      "n_benign": 11
+    },
+    {
+      "symbol": "ZEB2",
+      "uniprot": "O60315",
+      "n_pathogenic": 11,
+      "n_benign": 37,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SCN3A",
+      "uniprot": "Q9NY46",
+      "n_pathogenic": 11,
+      "n_benign": 19,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "LOC102724058",
+      "uniprot": null,
+      "n_pathogenic": 140,
+      "n_benign": 11
+    },
+    {
+      "symbol": "CTLA4",
+      "uniprot": "P16410",
+      "n_pathogenic": 11,
+      "n_benign": 12,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SMARCAL1",
+      "uniprot": "Q9NZC9",
+      "n_pathogenic": 11,
+      "n_benign": 11,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "ITPR1",
+      "uniprot": "Q14643",
+      "n_pathogenic": 24,
+      "n_benign": 11,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "VHL",
+      "uniprot": "P40337",
+      "n_pathogenic": 107,
+      "n_benign": 11,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SLC6A1",
+      "uniprot": "P30531",
+      "n_pathogenic": 23,
+      "n_benign": 11,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "PDE6B",
+      "uniprot": "P35913",
+      "n_pathogenic": 20,
+      "n_benign": 11,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "CPLANE1",
+      "uniprot": "Q9H799",
+      "n_pathogenic": 11,
+      "n_benign": 28,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "FBN2",
+      "uniprot": "P35556",
+      "n_pathogenic": 11,
+      "n_benign": 50,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SYNGAP1",
+      "uniprot": "Q96PV0",
+      "n_pathogenic": 11,
+      "n_benign": 25,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "COL1A2",
+      "uniprot": "P08123",
+      "n_pathogenic": 204,
+      "n_benign": 11
+    },
+    {
+      "symbol": "ABL1",
+      "uniprot": "P00519",
+      "n_pathogenic": 11,
+      "n_benign": 49
+    },
+    {
+      "symbol": "SCN8A",
+      "uniprot": "Q9UQD0",
+      "n_pathogenic": 78,
+      "n_benign": 11
+    },
+    {
+      "symbol": "KRT5",
+      "uniprot": "P13647",
+      "n_pathogenic": 28,
+      "n_benign": 11,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "ATP7B",
+      "uniprot": "P35670",
+      "n_pathogenic": 132,
+      "n_benign": 11
+    },
+    {
+      "symbol": "DUOX2",
+      "uniprot": "Q9NRD8",
+      "n_pathogenic": 11,
+      "n_benign": 14,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "GNAO1",
+      "uniprot": "P09471",
+      "n_pathogenic": 25,
+      "n_benign": 11,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "CHD3",
+      "uniprot": "Q12873",
+      "n_pathogenic": 20,
+      "n_benign": 11,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "GH-LCR",
+      "uniprot": null,
+      "n_pathogenic": 50,
+      "n_benign": 11
+    },
+    {
+      "symbol": "ATP8B1",
+      "uniprot": "O43520",
+      "n_pathogenic": 11,
+      "n_benign": 11,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "STXBP2",
+      "uniprot": "Q15833",
+      "n_pathogenic": 11,
+      "n_benign": 13,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "NPHS1",
+      "uniprot": "O60500",
+      "n_pathogenic": 34,
+      "n_benign": 11,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "DYRK1A",
+      "uniprot": "Q13627",
+      "n_pathogenic": 11,
+      "n_benign": 28,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "PDHA1",
+      "uniprot": "P08559",
+      "n_pathogenic": 26,
+      "n_benign": 11,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "IL2RG",
+      "uniprot": "P31785",
+      "n_pathogenic": 17,
+      "n_benign": 11,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "RANBP2",
+      "uniprot": "P49792",
+      "n_pathogenic": 10,
+      "n_benign": 44,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "ABCB11",
+      "uniprot": "O95342",
+      "n_pathogenic": 45,
+      "n_benign": 10,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "HECW2",
+      "uniprot": "Q9P2P5",
+      "n_pathogenic": 10,
+      "n_benign": 25,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SATB2",
+      "uniprot": "Q9UPW6",
+      "n_pathogenic": 17,
+      "n_benign": 10,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "AGXT",
+      "uniprot": "P21549",
+      "n_pathogenic": 45,
+      "n_benign": 10,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "GBE1",
+      "uniprot": "Q04446",
+      "n_pathogenic": 15,
+      "n_benign": 10,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "TRIO",
+      "uniprot": "O75962",
+      "n_pathogenic": 10,
+      "n_benign": 45,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "HSD17B4",
+      "uniprot": "P51659",
+      "n_pathogenic": 15,
+      "n_benign": 10,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "CSF1R",
+      "uniprot": "P07333",
+      "n_pathogenic": 10,
+      "n_benign": 24,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "ALDH5A1",
+      "uniprot": "P51649",
+      "n_pathogenic": 17,
+      "n_benign": 10,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SYNGAP1-AS1",
+      "uniprot": null,
+      "n_pathogenic": 10,
+      "n_benign": 23
+    },
+    {
+      "symbol": "GCK",
+      "uniprot": "P35557",
+      "n_pathogenic": 333,
+      "n_benign": 10
+    },
+    {
+      "symbol": "ASAH1",
+      "uniprot": "Q13510",
+      "n_pathogenic": 15,
+      "n_benign": 10,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "STXBP1",
+      "uniprot": "P61764",
+      "n_pathogenic": 41,
+      "n_benign": 10,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "DNM1",
+      "uniprot": "Q05193",
+      "n_pathogenic": 14,
+      "n_benign": 10,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "DCLRE1C",
+      "uniprot": "Q96SD1",
+      "n_pathogenic": 10,
+      "n_benign": 12,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "KCNQ1",
+      "uniprot": "P51787",
+      "n_pathogenic": 138,
+      "n_benign": 10
+    },
+    {
+      "symbol": "LRP5",
+      "uniprot": "O75197",
+      "n_pathogenic": 21,
+      "n_benign": 10,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "KMT2A",
+      "uniprot": "Q03164",
+      "n_pathogenic": 10,
+      "n_benign": 66
+    },
+    {
+      "symbol": "CBL",
+      "uniprot": "P22681",
+      "n_pathogenic": 10,
+      "n_benign": 13,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "CEP290",
+      "uniprot": "O15078",
+      "n_pathogenic": 10,
+      "n_benign": 13,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "POLG",
+      "uniprot": "P54098",
+      "n_pathogenic": 63,
+      "n_benign": 10
+    },
+    {
+      "symbol": "CLN3",
+      "uniprot": "Q13286",
+      "n_pathogenic": 15,
+      "n_benign": 10,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SLC12A3",
+      "uniprot": "P55017",
+      "n_pathogenic": 101,
+      "n_benign": 10
+    },
+    {
+      "symbol": "PIEZO1",
+      "uniprot": "Q92508",
+      "n_pathogenic": 10,
+      "n_benign": 49,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "ITGB3",
+      "uniprot": "P05106",
+      "n_pathogenic": 61,
+      "n_benign": 10,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "DNM2",
+      "uniprot": "P50570",
+      "n_pathogenic": 20,
+      "n_benign": 10,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "HNF4A",
+      "uniprot": "P41235",
+      "n_pathogenic": 59,
+      "n_benign": 10,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SLC2A10",
+      "uniprot": "O95528",
+      "n_pathogenic": 10,
+      "n_benign": 10,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "TRMU",
+      "uniprot": "O75648",
+      "n_pathogenic": 10,
+      "n_benign": 12,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "PHKA2",
+      "uniprot": "P46019",
+      "n_pathogenic": 10,
+      "n_benign": 25,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "KDM5C",
+      "uniprot": "P41229",
+      "n_pathogenic": 11,
+      "n_benign": 10,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "FMO3",
+      "uniprot": "P31513",
+      "n_pathogenic": 9,
+      "n_benign": 10,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SPAST",
+      "uniprot": "Q9UBP0",
+      "n_pathogenic": 64,
+      "n_benign": 9
+    },
+    {
+      "symbol": "SCN9A",
+      "uniprot": "Q15858",
+      "n_pathogenic": 9,
+      "n_benign": 21,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "TTN",
+      "uniprot": "Q8WZ42",
+      "n_pathogenic": 9,
+      "n_benign": 383
+    },
+    {
+      "symbol": "GLB1",
+      "uniprot": "P16278",
+      "n_pathogenic": 77,
+      "n_benign": 9
+    },
+    {
+      "symbol": "FLNB",
+      "uniprot": "O75369",
+      "n_pathogenic": 9,
+      "n_benign": 40,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "HEXB",
+      "uniprot": "P07686",
+      "n_pathogenic": 14,
+      "n_benign": 9,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SH3TC2",
+      "uniprot": "Q8TF17",
+      "n_pathogenic": 9,
+      "n_benign": 9,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "GABRB2",
+      "uniprot": "P47870",
+      "n_pathogenic": 12,
+      "n_benign": 9,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "PNPLA1",
+      "uniprot": "Q8N8W4",
+      "n_pathogenic": 10,
+      "n_benign": 9,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "GARS1",
+      "uniprot": "P41250",
+      "n_pathogenic": 9,
+      "n_benign": 12,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "PEX1",
+      "uniprot": "O43933",
+      "n_pathogenic": 10,
+      "n_benign": 9,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "SAMD9",
+      "uniprot": "Q5K651",
+      "n_pathogenic": 9,
+      "n_benign": 21,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "GLDC",
+      "uniprot": "P23378",
+      "n_pathogenic": 49,
+      "n_benign": 9,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "TEK",
+      "uniprot": "Q02763",
+      "n_pathogenic": 9,
+      "n_benign": 14,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "BICD2",
+      "uniprot": "Q8TD16",
+      "n_pathogenic": 9,
+      "n_benign": 38,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "HPS1",
+      "uniprot": "Q92902",
+      "n_pathogenic": 9,
+      "n_benign": 21,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "RBM20",
+      "uniprot": "Q5T481",
+      "n_pathogenic": 9,
+      "n_benign": 19,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "DEAF1",
+      "uniprot": "O75398",
+      "n_pathogenic": 10,
+      "n_benign": 9,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "ACVRL1",
+      "uniprot": "P37023",
+      "n_pathogenic": 104,
+      "n_benign": 9
+    },
+    {
+      "symbol": "MED13L",
+      "uniprot": "Q71F56",
+      "n_pathogenic": 9,
+      "n_benign": 72
+    },
+    {
+      "symbol": "ZFYVE26",
+      "uniprot": "Q68DK2",
+      "n_pathogenic": 9,
+      "n_benign": 19,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "GALC",
+      "uniprot": "P54803",
+      "n_pathogenic": 47,
+      "n_benign": 9,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "CAPN3",
+      "uniprot": "P20807",
+      "n_pathogenic": 79,
+      "n_benign": 9
+    },
+    {
+      "symbol": "CHD2",
+      "uniprot": "O14647",
+      "n_pathogenic": 9,
+      "n_benign": 26,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "GALNS",
+      "uniprot": "P34059",
+      "n_pathogenic": 58,
+      "n_benign": 9,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "ITGA2B",
+      "uniprot": "P08514",
+      "n_pathogenic": 73,
+      "n_benign": 9
+    },
+    {
+      "symbol": "MAPT",
+      "uniprot": "P10636",
+      "n_pathogenic": 9,
+      "n_benign": 16,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "PEPD",
+      "uniprot": "P12955",
+      "n_pathogenic": 9,
+      "n_benign": 9,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "JAG1",
+      "uniprot": "P78504",
+      "n_pathogenic": 9,
+      "n_benign": 18,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "DMD",
+      "uniprot": "P11532",
+      "n_pathogenic": 9,
+      "n_benign": 144
+    },
+    {
+      "symbol": "ATP7A",
+      "uniprot": "Q04656",
+      "n_pathogenic": 9,
+      "n_benign": 49,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "OCRL",
+      "uniprot": "Q01968",
+      "n_pathogenic": 9,
+      "n_benign": 15,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "FLNA",
+      "uniprot": "P21333",
+      "n_pathogenic": 9,
+      "n_benign": 79
+    },
+    {
+      "symbol": "LMNA",
+      "uniprot": "P02545",
+      "n_pathogenic": 90,
+      "n_benign": 8
+    },
+    {
+      "symbol": "SERPINC1",
+      "uniprot": "P01008",
+      "n_pathogenic": 34,
+      "n_benign": 8,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "TPO",
+      "uniprot": "P07202",
+      "n_pathogenic": 8,
+      "n_benign": 11,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "CYP1B1",
+      "uniprot": "Q16678",
+      "n_pathogenic": 30,
+      "n_benign": 8,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "CPS1",
+      "uniprot": "P31327",
+      "n_pathogenic": 24,
+      "n_benign": 8,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "BAP1",
+      "uniprot": "Q92560",
+      "n_pathogenic": 11,
+      "n_benign": 8,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "CASR",
+      "uniprot": "P41180",
+      "n_pathogenic": 65,
+      "n_benign": 8
+    },
+    {
+      "symbol": "NPHP3-ACAD11",
+      "uniprot": null,
+      "n_pathogenic": 8,
+      "n_benign": 8
+    },
+    {
+      "symbol": "GFM1",
+      "uniprot": "Q96RP9",
+      "n_pathogenic": 8,
+      "n_benign": 14,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "OPA1",
+      "uniprot": "O60313",
+      "n_pathogenic": 17,
+      "n_benign": 8,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "TERT",
+      "uniprot": "O14746",
+      "n_pathogenic": 13,
+      "n_benign": 8,
+      "uniprot_source": "uniprot_search_reviewed"
+    },
+    {
+      "symbol": "EPM2A",
+      "uniprot": "O95278",
+      "n_pathogenic": 8,
+      "n_benign": 14,
+      "uniprot_source": "uniprot_search_reviewed"
+    }
+  ],
+  "note": "UniProt is filled only when the accession is already in config/train_panel.json. Missing accessions are not invented. No structures were downloaded.",
+  "idmapping_retrieved_at": "2026-12-01T10:10:03+00:00",
+  "idmapping_errors": []
+}

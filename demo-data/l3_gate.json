@@ -1,0 +1,6 @@
+{
+  "retrieved_at": "2026-11-17T17:25:40+00:00",
+  "n_triplets": 47716,
+  "result": "pass",
+  "rule": "comparable wild-type/mutant/compound triplets >= 500"
+}

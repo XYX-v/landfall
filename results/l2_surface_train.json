@@ -1,0 +1,352 @@
+{
+  "retrieved_at": "2026-11-20T09:08:42+00:00",
+  "note": "Train-only native surface-point diagnostic on frozen l2-small-0.4 train proteins. Test proteins were not used.",
+  "n_train_proteins": 116,
+  "n_points": 679629,
+  "n_pos_points": 14984,
+  "features": [
+    "n_heavy_6",
+    "n_heavy_8",
+    "n_heavy_10",
+    "enclose",
+    "ray_hit",
+    "ray_mean",
+    "ray_min",
+    "dist_protein",
+    "local_hydro",
+    "local_arom",
+    "local_polar",
+    "local_charge",
+    "nb5_enclose",
+    "nb5_ray_hit",
+    "plddt",
+    "hydro",
+    "ligsite",
+    "pocketness"
+  ],
+  "oracle": {
+    "4": {
+      "n_proteins": 116,
+      "n_proteins_with_center_hit": 81,
+      "center_hit_proteins": 0.6982758620689655,
+      "n_ligand_centers": 556,
+      "n_center_hits": 119,
+      "center_hit_rate": 0.21402877697841727,
+      "median_top3_recall": 0.0579835
+    },
+    "6": {
+      "n_proteins": 116,
+      "n_proteins_with_center_hit": 104,
+      "center_hit_proteins": 0.896551724137931,
+      "n_ligand_centers": 556,
+      "n_center_hits": 187,
+      "center_hit_rate": 0.3363309352517986,
+      "median_top3_recall": 0.0579835
+    },
+    "8": {
+      "n_proteins": 116,
+      "n_proteins_with_center_hit": 113,
+      "center_hit_proteins": 0.9741379310344828,
+      "n_ligand_centers": 556,
+      "n_center_hits": 225,
+      "center_hit_rate": 0.40467625899280574,
+      "median_top3_recall": 0.0579835
+    }
+  },
+  "ligsite_grid": {
+    "n_proteins": 116,
+    "n_proteins_with_center_hit": 17,
+    "center_hit_proteins": 0.14655172413793102,
+    "n_ligand_centers": 556,
+    "n_center_hits": 23,
+    "center_hit_rate": 0.04136690647482014,
+    "median_top3_recall": 0.08
+  },
+  "residue_pocketness": {
+    "n_proteins": 116,
+    "n_proteins_with_center_hit": 3,
+    "center_hit_proteins": 0.02586206896551724,
+    "n_ligand_centers": 556,
+    "n_center_hits": 4,
+    "center_hit_rate": 0.007194244604316547,
+    "median_top3_recall": 0.0
+  },
+  "surface_oof": {
+    "n_proteins": 116,
+    "n_proteins_with_center_hit": 24,
+    "center_hit_proteins": 0.20689655172413793,
+    "n_ligand_centers": 556,
+    "n_center_hits": 32,
+    "center_hit_rate": 0.05755395683453238,
+    "median_top3_recall": 0.125
+  },
+  "point_cv": {
+    "n": 132628,
+    "n_pos": 14984,
+    "n_neg": 117644,
+    "auroc": 0.7594225205127624,
+    "auprc": 0.3464841837650197
+  },
+  "diagnose": {
+    "n_genes_auroc": 116,
+    "median_gene_auroc": 0.800660812785952,
+    "top10_median_min_dist": 14.947035559141371,
+    "pos_median_min_dist": 5.767237143071717,
+    "selected": {
+      "quantile": 0.8,
+      "cluster_r": 5.0,
+      "top3": {
+        "n_proteins": 116,
+        "n_proteins_with_center_hit": 24,
+        "center_hit_proteins": 0.20689655172413793,
+        "n_ligand_centers": 556,
+        "n_center_hits": 32,
+        "center_hit_rate": 0.05755395683453238,
+        "median_top3_recall": 0.125
+      },
+      "top5": {
+        "n_proteins": 116,
+        "n_proteins_with_center_hit": 26,
+        "center_hit_proteins": 0.22413793103448276,
+        "n_ligand_centers": 556,
+        "n_center_hits": 36,
+        "center_hit_rate": 0.06474820143884892,
+        "median_top3_recall": 0.174676
+      }
+    },
+    "search": [
+      {
+        "quantile": 0.8,
+        "cluster_r": 5.0,
+        "top3": {
+          "n_proteins": 116,
+          "n_proteins_with_center_hit": 24,
+          "center_hit_proteins": 0.20689655172413793,
+          "n_ligand_centers": 556,
+          "n_center_hits": 32,
+          "center_hit_rate": 0.05755395683453238,
+          "median_top3_recall": 0.125
+        },
+        "top5": {
+          "n_proteins": 116,
+          "n_proteins_with_center_hit": 26,
+          "center_hit_proteins": 0.22413793103448276,
+          "n_ligand_centers": 556,
+          "n_center_hits": 36,
+          "center_hit_rate": 0.06474820143884892,
+          "median_top3_recall": 0.174676
+        }
+      },
+      {
+        "quantile": 0.8,
+        "cluster_r": 6.0,
+        "top3": {
+          "n_proteins": 116,
+          "n_proteins_with_center_hit": 23,
+          "center_hit_proteins": 0.19827586206896552,
+          "n_ligand_centers": 556,
+          "n_center_hits": 31,
+          "center_hit_rate": 0.05575539568345324,
+          "median_top3_recall": 0.12701600000000002
+        },
+        "top5": {
+          "n_proteins": 116,
+          "n_proteins_with_center_hit": 27,
+          "center_hit_proteins": 0.23275862068965517,
+          "n_ligand_centers": 556,
+          "n_center_hits": 36,
+          "center_hit_rate": 0.06474820143884892,
+          "median_top3_recall": 0.1827455
+        }
+      },
+      {
+        "quantile": 0.8,
+        "cluster_r": 8.0,
+        "top3": {
+          "n_proteins": 116,
+          "n_proteins_with_center_hit": 20,
+          "center_hit_proteins": 0.1724137931034483,
+          "n_ligand_centers": 556,
+          "n_center_hits": 28,
+          "center_hit_rate": 0.050359712230215826,
+          "median_top3_recall": 0.142857
+        },
+        "top5": {
+          "n_proteins": 116,
+          "n_proteins_with_center_hit": 20,
+          "center_hit_proteins": 0.1724137931034483,
+          "n_ligand_centers": 556,
+          "n_center_hits": 29,
+          "center_hit_rate": 0.052158273381294966,
+          "median_top3_recall": 0.214286
+        }
+      },
+      {
+        "quantile": 0.88,
+        "cluster_r": 5.0,
+        "top3": {
+          "n_proteins": 116,
+          "n_proteins_with_center_hit": 24,
+          "center_hit_proteins": 0.20689655172413793,
+          "n_ligand_centers": 556,
+          "n_center_hits": 32,
+          "center_hit_rate": 0.05755395683453238,
+          "median_top3_recall": 0.125
+        },
+        "top5": {
+          "n_proteins": 116,
+          "n_proteins_with_center_hit": 26,
+          "center_hit_proteins": 0.22413793103448276,
+          "n_ligand_centers": 556,
+          "n_center_hits": 36,
+          "center_hit_rate": 0.06474820143884892,
+          "median_top3_recall": 0.174676
+        }
+      },
+      {
+        "quantile": 0.88,
+        "cluster_r": 6.0,
+        "top3": {
+          "n_proteins": 116,
+          "n_proteins_with_center_hit": 23,
+          "center_hit_proteins": 0.19827586206896552,
+          "n_ligand_centers": 556,
+          "n_center_hits": 31,
+          "center_hit_rate": 0.05575539568345324,
+          "median_top3_recall": 0.12701600000000002
+        },
+        "top5": {
+          "n_proteins": 116,
+          "n_proteins_with_center_hit": 27,
+          "center_hit_proteins": 0.23275862068965517,
+          "n_ligand_centers": 556,
+          "n_center_hits": 36,
+          "center_hit_rate": 0.06474820143884892,
+          "median_top3_recall": 0.181818
+        }
+      },
+      {
+        "quantile": 0.88,
+        "cluster_r": 8.0,
+        "top3": {
+          "n_proteins": 116,
+          "n_proteins_with_center_hit": 20,
+          "center_hit_proteins": 0.1724137931034483,
+          "n_ligand_centers": 556,
+          "n_center_hits": 28,
+          "center_hit_rate": 0.050359712230215826,
+          "median_top3_recall": 0.142857
+        },
+        "top5": {
+          "n_proteins": 116,
+          "n_proteins_with_center_hit": 20,
+          "center_hit_proteins": 0.1724137931034483,
+          "n_ligand_centers": 556,
+          "n_center_hits": 29,
+          "center_hit_rate": 0.052158273381294966,
+          "median_top3_recall": 0.21370050000000002
+        }
+      },
+      {
+        "quantile": 0.94,
+        "cluster_r": 5.0,
+        "top3": {
+          "n_proteins": 116,
+          "n_proteins_with_center_hit": 24,
+          "center_hit_proteins": 0.20689655172413793,
+          "n_ligand_centers": 556,
+          "n_center_hits": 32,
+          "center_hit_rate": 0.05755395683453238,
+          "median_top3_recall": 0.125
+        },
+        "top5": {
+          "n_proteins": 116,
+          "n_proteins_with_center_hit": 26,
+          "center_hit_proteins": 0.22413793103448276,
+          "n_ligand_centers": 556,
+          "n_center_hits": 36,
+          "center_hit_rate": 0.06474820143884892,
+          "median_top3_recall": 0.174676
+        }
+      },
+      {
+        "quantile": 0.94,
+        "cluster_r": 6.0,
+        "top3": {
+          "n_proteins": 116,
+          "n_proteins_with_center_hit": 23,
+          "center_hit_proteins": 0.19827586206896552,
+          "n_ligand_centers": 556,
+          "n_center_hits": 31,
+          "center_hit_rate": 0.05575539568345324,
+          "median_top3_recall": 0.12701600000000002
+        },
+        "top5": {
+          "n_proteins": 116,
+          "n_proteins_with_center_hit": 27,
+          "center_hit_proteins": 0.23275862068965517,
+          "n_ligand_centers": 556,
+          "n_center_hits": 36,
+          "center_hit_rate": 0.06474820143884892,
+          "median_top3_recall": 0.1827455
+        }
+      },
+      {
+        "quantile": 0.94,
+        "cluster_r": 8.0,
+        "top3": {
+          "n_proteins": 116,
+          "n_proteins_with_center_hit": 20,
+          "center_hit_proteins": 0.1724137931034483,
+          "n_ligand_centers": 556,
+          "n_center_hits": 28,
+          "center_hit_rate": 0.050359712230215826,
+          "median_top3_recall": 0.1371475
+        },
+        "top5": {
+          "n_proteins": 116,
+          "n_proteins_with_center_hit": 20,
+          "center_hit_proteins": 0.1724137931034483,
+          "n_ligand_centers": 556,
+          "n_center_hits": 28,
+          "center_hit_rate": 0.050359712230215826,
+          "median_top3_recall": 0.1907485
+        }
+      }
+    ]
+  },
+  "held_out_test_symbols": [
+    "O14965",
+    "O43570",
+    "O60674",
+    "O95989",
+    "P00915",
+    "P00918",
+    "P02766",
+    "P04629",
+    "P06730",
+    "P07550",
+    "P10415",
+    "P15121",
+    "P19793",
+    "P22102",
+    "P28074",
+    "P30405",
+    "P41182",
+    "P48730",
+    "P49759",
+    "P50120",
+    "P51449",
+    "P52333",
+    "P53355",
+    "P63000",
+    "Q07699",
+    "Q08345",
+    "Q460N3",
+    "Q8IXJ6",
+    "Q92835",
+    "Q99436",
+    "Q9UNA4",
+    "Q9Y253"
+  ]
+}

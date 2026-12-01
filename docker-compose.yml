@@ -1,0 +1,22 @@
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./web/dist:/usr/share/nginx/html:ro
+    # M0: run `npm run build` in web/ first.
+  fpocket:
+    image: fpocket/fpocket:latest
+    profiles: ["tools"]
+    volumes:
+      - ./:/work
+    working_dir: /work
+    entrypoint: ["fpocket"]
+  p2rank:
+    image: eclipse-temurin:17-jre-jammy
+    profiles: ["tools"]
+    volumes:
+      - ./:/work
+    working_dir: /work
+    entrypoint: ["bash", "/work/vendor/p2rank_2.5.1/prank"]

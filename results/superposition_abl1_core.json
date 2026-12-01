@@ -1,0 +1,101 @@
+{
+  "retrieved_at": "2026-12-01T09:54:13+00:00",
+  "full_length_rmsd_ca": 21.168184499135148,
+  "kinase_domain_rmsd_ca": 17.264440692027115,
+  "kinase_domain_range": [
+    242,
+    493
+  ],
+  "subregions": [
+    {
+      "pdb_a": "5mo4",
+      "pdb_b": "2fo0",
+      "status": "ok",
+      "n_pairs": 232,
+      "rmsd_ca": 17.264440692027115,
+      "type": "Domain",
+      "description": "Protein kinase",
+      "begin": 242,
+      "end": 493
+    },
+    {
+      "pdb_a": "5mo4",
+      "pdb_b": "2fo0",
+      "status": "ok",
+      "n_pairs": 21,
+      "rmsd_ca": 8.85932379692218,
+      "type": "Motif",
+      "description": "Kinase activation loop",
+      "begin": 381,
+      "end": 405
+    },
+    {
+      "pdb_a": "5mo4",
+      "pdb_b": "2fo0",
+      "status": "ok",
+      "n_pairs": 9,
+      "rmsd_ca": 3.095009932403432,
+      "type": "Binding site",
+      "description": "",
+      "begin": 248,
+      "end": 256
+    },
+    {
+      "pdb_a": "5mo4",
+      "pdb_b": "2fo0",
+      "status": "ok",
+      "n_pairs": 8,
+      "rmsd_ca": 2.77004100232983,
+      "type": "Beta strand",
+      "description": "",
+      "begin": 254,
+      "end": 261
+    },
+    {
+      "pdb_a": "5mo4",
+      "pdb_b": "2fo0",
+      "status": "ok",
+      "n_pairs": 11,
+      "rmsd_ca": 4.5738892844003916,
+      "type": "Helix",
+      "description": "",
+      "begin": 280,
+      "end": 290
+    },
+    {
+      "pdb_a": "5mo4",
+      "pdb_b": "2fo0",
+      "status": "ok",
+      "n_pairs": 20,
+      "rmsd_ca": 5.4632597408607735,
+      "type": "Helix",
+      "description": "",
+      "begin": 337,
+      "end": 356
+    },
+    {
+      "pdb_a": "5mo4",
+      "pdb_b": "2fo0",
+      "status": "ok",
+      "n_pairs": 14,
+      "rmsd_ca": 4.032675921377062,
+      "type": "Helix",
+      "description": "",
+      "begin": 418,
+      "end": 433
+    },
+    {
+      "pdb_a": "5mo4",
+      "pdb_b": "2fo0",
+      "status": "ok",
+      "n_pairs": 10,
+      "rmsd_ca": 1.9952053449907754,
+      "type": "Helix",
+      "description": "",
+      "begin": 466,
+      "end": 475
+    }
+  ],
+  "reading": "局部螺旋可以叠上，整段激酶域未对齐",
+  "note": "Full-length and kinase-domain RMSD values are unchanged. A sub-region is reported only when it is a UniProt feature inside 242-493."
+}

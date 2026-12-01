@@ -1,0 +1,68 @@
+{
+  "started_at": "2026-11-17T16:59:46+00:00",
+  "steps": [
+    {
+      "id": "ensembl_rest",
+      "ok": true,
+      "base": "https://rest.ensembl.org"
+    },
+    {
+      "id": "uniprot_rest",
+      "ok": true,
+      "base": "https://rest.uniprot.org"
+    },
+    {
+      "id": "fetch_genes",
+      "ok": true,
+      "genes": [
+        "BRAF",
+        "EGFR",
+        "KRAS"
+      ]
+    },
+    {
+      "id": "gtex",
+      "ok": true,
+      "entry": "reused_slice"
+    },
+    {
+      "id": "clinvar",
+      "ok": true,
+      "entry": "reused_slice"
+    },
+    {
+      "id": "build_demo",
+      "ok": true,
+      "index": {
+        "assembly": "GRCh38",
+        "built_at": "2026-11-17T17:00:13+00:00",
+        "genes": [
+          "BRAF",
+          "EGFR",
+          "KRAS"
+        ],
+        "queries": [
+          "BRAF V600E",
+          "EGFR L858R",
+          "KRAS G12C"
+        ]
+      },
+      "query_status": [
+        "resolved",
+        "resolved",
+        "resolved"
+      ]
+    },
+    {
+      "id": "chembl_probe",
+      "ok": true,
+      "filename": "chembl_37_sqlite.tar.gz"
+    },
+    {
+      "id": "l3_feasibility",
+      "status": "blocked",
+      "gate": null
+    }
+  ],
+  "finished_at": "2026-11-17T17:02:09+00:00"
+}

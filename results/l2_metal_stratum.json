@@ -1,0 +1,396 @@
+{
+  "retrieved_at": "2026-11-20T16:21:27+00:00",
+  "model_version": "l2-small-0.4",
+  "split": "frozen test proteins, local mmCIF only",
+  "n_test_genes": 32,
+  "n_genes_with_metal_contacts": 7,
+  "n_cif_used": 62,
+  "n_cif_missing": 0,
+  "n_construct_residues": 8374,
+  "n_metal_residues": 79,
+  "genes": [
+    {
+      "symbol": "P00918",
+      "uniprot": "P00918",
+      "n_construct": 256,
+      "n_druglike": 18,
+      "n_metal": 13,
+      "n_overlap_druglike": 8,
+      "pdb_ids_used": [
+        "1cnw",
+        "1cnx"
+      ]
+    },
+    {
+      "symbol": "P02766",
+      "uniprot": "P02766",
+      "n_construct": 115,
+      "n_druglike": 13,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "4n86",
+        "4pwf"
+      ]
+    },
+    {
+      "symbol": "P41182",
+      "uniprot": "P41182",
+      "n_construct": 122,
+      "n_druglike": 52,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "3lbz",
+        "6xmx"
+      ]
+    },
+    {
+      "symbol": "Q9Y253",
+      "uniprot": "Q9Y253",
+      "n_construct": 429,
+      "n_druglike": 24,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "6mxo",
+        "3jaa"
+      ]
+    },
+    {
+      "symbol": "O14965",
+      "uniprot": "O14965",
+      "n_construct": 253,
+      "n_druglike": 25,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "1ol6",
+        "1muo"
+      ]
+    },
+    {
+      "symbol": "P15121",
+      "uniprot": "P15121",
+      "n_construct": 316,
+      "n_druglike": 45,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "1el3",
+        "1iei"
+      ]
+    },
+    {
+      "symbol": "O60674",
+      "uniprot": "O60674",
+      "n_construct": 291,
+      "n_druglike": 32,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "4f09",
+        "4gfm"
+      ]
+    },
+    {
+      "symbol": "P51449",
+      "uniprot": "P51449",
+      "n_construct": 231,
+      "n_druglike": 31,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "6cn6",
+        "6cn5"
+      ]
+    },
+    {
+      "symbol": "Q99436",
+      "uniprot": "Q99436",
+      "n_construct": 198,
+      "n_druglike": 22,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "5a0q"
+      ]
+    },
+    {
+      "symbol": "P07550",
+      "uniprot": "P07550",
+      "n_construct": 285,
+      "n_druglike": 18,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "8uo1",
+        "7dhr"
+      ]
+    },
+    {
+      "symbol": "P28074",
+      "uniprot": "P28074",
+      "n_construct": 192,
+      "n_druglike": 16,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "5a0q"
+      ]
+    },
+    {
+      "symbol": "P19793",
+      "uniprot": "P19793",
+      "n_construct": 291,
+      "n_druglike": 25,
+      "n_metal": 20,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "3dzu",
+        "3e00"
+      ]
+    },
+    {
+      "symbol": "Q8IXJ6",
+      "uniprot": "Q8IXJ6",
+      "n_construct": 301,
+      "n_druglike": 33,
+      "n_metal": 11,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "9dpi",
+        "3zgv"
+      ]
+    },
+    {
+      "symbol": "P50120",
+      "uniprot": "P50120",
+      "n_construct": 134,
+      "n_druglike": 30,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "6bth",
+        "6bti"
+      ]
+    },
+    {
+      "symbol": "Q92835",
+      "uniprot": "Q92835",
+      "n_construct": 460,
+      "n_druglike": 17,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "5rw2",
+        "5rw3"
+      ]
+    },
+    {
+      "symbol": "P30405",
+      "uniprot": "P30405",
+      "n_construct": 164,
+      "n_druglike": 28,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "3r4g",
+        "3r56"
+      ]
+    },
+    {
+      "symbol": "P63000",
+      "uniprot": "P63000",
+      "n_construct": 177,
+      "n_druglike": 20,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "1i4d",
+        "1i4l"
+      ]
+    },
+    {
+      "symbol": "P04629",
+      "uniprot": "P04629",
+      "n_construct": 312,
+      "n_druglike": 44,
+      "n_metal": 11,
+      "n_overlap_druglike": 1,
+      "pdb_ids_used": [
+        "4aoj",
+        "5h3q"
+      ]
+    },
+    {
+      "symbol": "P53355",
+      "uniprot": "P53355",
+      "n_construct": 301,
+      "n_druglike": 24,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "2xuu",
+        "2w4k"
+      ]
+    },
+    {
+      "symbol": "P00915",
+      "uniprot": "P00915",
+      "n_construct": 257,
+      "n_druglike": 36,
+      "n_metal": 11,
+      "n_overlap_druglike": 6,
+      "pdb_ids_used": [
+        "5gmm",
+        "6evr"
+      ]
+    },
+    {
+      "symbol": "O43570",
+      "uniprot": "O43570",
+      "n_construct": 261,
+      "n_druglike": 21,
+      "n_metal": 6,
+      "n_overlap_druglike": 6,
+      "pdb_ids_used": [
+        "1jd0",
+        "29sv"
+      ]
+    },
+    {
+      "symbol": "P48730",
+      "uniprot": "P48730",
+      "n_construct": 293,
+      "n_druglike": 28,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "4kbc",
+        "4kb8"
+      ]
+    },
+    {
+      "symbol": "P52333",
+      "uniprot": "P52333",
+      "n_construct": 281,
+      "n_druglike": 24,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "3lxk",
+        "3lxl"
+      ]
+    },
+    {
+      "symbol": "Q460N3",
+      "uniprot": "Q460N3",
+      "n_construct": 198,
+      "n_druglike": 21,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "3gey",
+        "4f0e"
+      ]
+    },
+    {
+      "symbol": "P06730",
+      "uniprot": "P06730",
+      "n_construct": 191,
+      "n_druglike": 21,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "1ipb",
+        "1ipc"
+      ]
+    },
+    {
+      "symbol": "Q07699",
+      "uniprot": "Q07699",
+      "n_construct": 173,
+      "n_druglike": 10,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "7w9k",
+        "7w9l"
+      ]
+    },
+    {
+      "symbol": "P49759",
+      "uniprot": "P49759",
+      "n_construct": 333,
+      "n_druglike": 25,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "6khd",
+        "1z57"
+      ]
+    },
+    {
+      "symbol": "Q9UNA4",
+      "uniprot": "Q9UNA4",
+      "n_construct": 379,
+      "n_druglike": 14,
+      "n_metal": 7,
+      "n_overlap_druglike": 7,
+      "pdb_ids_used": [
+        "5kt4",
+        "5kt5"
+      ]
+    },
+    {
+      "symbol": "O95989",
+      "uniprot": "O95989",
+      "n_construct": 135,
+      "n_druglike": 18,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "2fvv",
+        "2q9p"
+      ]
+    },
+    {
+      "symbol": "P22102",
+      "uniprot": "P22102",
+      "n_construct": 624,
+      "n_druglike": 40,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "2qk4",
+        "1njs"
+      ]
+    },
+    {
+      "symbol": "P10415",
+      "uniprot": "P10415",
+      "n_construct": 140,
+      "n_druglike": 26,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "7lhb",
+        "8htr"
+      ]
+    },
+    {
+      "symbol": "Q08345",
+      "uniprot": "Q08345",
+      "n_construct": 281,
+      "n_druglike": 29,
+      "n_metal": 0,
+      "n_overlap_druglike": 0,
+      "pdb_ids_used": [
+        "6brj",
+        "6bsd"
+      ]
+    }
+  ],
+  "note": "Metal contacts are a separate stratum. Main L2 labels still exclude metals. No Landfall test AUROC is replaced."
+}

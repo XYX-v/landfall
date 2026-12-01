@@ -1,0 +1,26 @@
+{
+  "retrieved_at": "2026-12-01T10:16:44+00:00",
+  "status": "gate_fail",
+  "adopted": false,
+  "model_version_unchanged": "l2-small-0.4",
+  "official_test_used": false,
+  "gate": "train OOF AUPRC must rise by at least 0.03 after within-protein ranking",
+  "n": 39860,
+  "n_proteins": 148,
+  "raw": {
+    "n": 39860,
+    "n_pos": 4427,
+    "n_neg": 35433,
+    "auroc": 0.6844073204498089,
+    "auprc": 0.20725103497573816
+  },
+  "within_protein": {
+    "n": 39860,
+    "n_pos": 4427,
+    "n_neg": 35433,
+    "auroc": 0.6838107606391153,
+    "auprc": 0.20619023183225202
+  },
+  "delta_auprc": -0.0010608031434861387,
+  "note": "Test proteins are excluded. fpocket and P2Rank are not features. Pocket-center localization is not reopened."
+}

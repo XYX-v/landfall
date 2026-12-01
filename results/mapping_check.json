@@ -1,0 +1,40 @@
+{
+  "rows": [
+    {
+      "query": "BRAF V600E",
+      "status": "resolved",
+      "mapping_note": "ensembl_map_codon_contains_snv",
+      "coord_lock": {
+        "genome": "chr7:140753336 A>T",
+        "cdna": "ENST00000646891:c.1799T>A",
+        "uniprot": "P15056 p.V600E",
+        "structure": "AF-P15056-F1 res 600 · 1uwh A auth 599 label 153"
+      },
+      "n_consequences": 16
+    },
+    {
+      "query": "EGFR L858R",
+      "status": "resolved",
+      "mapping_note": "ensembl_map_codon_contains_snv",
+      "coord_lock": {
+        "genome": "chr7:55191822 T>G",
+        "cdna": "ENST00000275493:c.2573T>G",
+        "uniprot": "P00533 p.L858R",
+        "structure": "AF-P00533-F1 res 858 · 4wd5 A auth 858 label 167"
+      },
+      "n_consequences": 15
+    },
+    {
+      "query": "KRAS G12C",
+      "status": "resolved",
+      "mapping_note": "ensembl_map_codon_contains_snv",
+      "coord_lock": {
+        "genome": "chr12:25245351 C>A",
+        "cdna": "ENST00000311936:c.34G>T",
+        "uniprot": "P01116 p.G12C",
+        "structure": "AF-P01116-F1 res 12 · 7kyz A auth 12 label 12"
+      },
+      "n_consequences": 20
+    }
+  ]
+}

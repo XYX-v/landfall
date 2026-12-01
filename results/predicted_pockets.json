@@ -1,0 +1,118 @@
+{
+  "retrieved_at": "2026-12-01T10:11:11+00:00",
+  "fpocket_image": "fpocket/fpocket:latest",
+  "p2rank": "E:\\生物信息学\\landfall\\vendor\\p2rank_2.5.1",
+  "java_image": "eclipse-temurin:17-jre-jammy",
+  "genes": [
+    {
+      "symbol": "BRAF",
+      "accession": "P15056",
+      "status": "already_present"
+    },
+    {
+      "symbol": "EGFR",
+      "accession": "P00533",
+      "status": "already_present"
+    },
+    {
+      "symbol": "KRAS",
+      "accession": "P01116",
+      "status": "already_present"
+    },
+    {
+      "symbol": "TP53",
+      "accession": "P04637",
+      "status": "already_present"
+    },
+    {
+      "symbol": "PIK3CA",
+      "accession": "P42336",
+      "status": "already_present"
+    },
+    {
+      "symbol": "ABL1",
+      "accession": "P00519",
+      "status": "already_present"
+    },
+    {
+      "symbol": "CFTR",
+      "accession": "P13569",
+      "status": "already_present"
+    },
+    {
+      "symbol": "HRAS",
+      "accession": "P01112",
+      "status": "already_present"
+    },
+    {
+      "symbol": "MET",
+      "accession": "P08581",
+      "status": "already_present"
+    },
+    {
+      "symbol": "ALK",
+      "accession": "Q9UM73",
+      "status": "already_present"
+    },
+    {
+      "symbol": "PTEN",
+      "accession": "P60484",
+      "status": "already_present"
+    },
+    {
+      "symbol": "IDH1",
+      "accession": "O75874",
+      "status": "already_present"
+    },
+    {
+      "symbol": "BRCA1",
+      "accession": "P38398",
+      "status": "already_present"
+    },
+    {
+      "symbol": "BRCA2",
+      "accession": "P51587",
+      "fpocket_n": 55,
+      "fpocket_recall": null,
+      "p2rank_n": 6,
+      "p2rank_recall": null,
+      "status": "ok"
+    },
+    {
+      "symbol": "SOD1",
+      "accession": "P00441",
+      "fpocket_n": 11,
+      "fpocket_recall": 0.285714,
+      "p2rank_n": 1,
+      "p2rank_recall": 0.0,
+      "status": "ok"
+    },
+    {
+      "symbol": "GBA",
+      "accession": "P04062",
+      "fpocket_n": 27,
+      "fpocket_recall": 0.142857,
+      "p2rank_n": 6,
+      "p2rank_recall": 0.285714,
+      "status": "ok"
+    },
+    {
+      "symbol": "LDLR",
+      "accession": "P01130",
+      "fpocket_n": 63,
+      "fpocket_recall": null,
+      "p2rank_n": 14,
+      "p2rank_recall": null,
+      "status": "ok"
+    },
+    {
+      "symbol": "F8",
+      "accession": "P00451",
+      "fpocket_n": 155,
+      "fpocket_recall": 0.0,
+      "p2rank_n": 34,
+      "p2rank_recall": 0.0,
+      "status": "ok"
+    }
+  ]
+}

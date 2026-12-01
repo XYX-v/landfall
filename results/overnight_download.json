@@ -1,0 +1,86 @@
+{
+  "retrieved_at": "2026-11-17T20:50:04+00:00",
+  "current": "done",
+  "jobs": [
+    {
+      "id": "alphafold_human_proteome",
+      "ok": true,
+      "bytes": 5177506304,
+      "md5": "5bc6bf3812832ceb6fe8f7c9d64fd6be",
+      "path": "E:\\生物信息学\\landfall\\data\\raw\\UP000005640_9606_HUMAN_v6.tar",
+      "error": null,
+      "why": "Landfall 250 genes / L2 structures",
+      "tbi_ok": null
+    },
+    {
+      "id": "gtex_v8_transcript_tpm",
+      "ok": true,
+      "bytes": 3653212123,
+      "md5": "988570c56fdc40b39831d91c753c3fd7",
+      "path": "E:\\生物信息学\\landfall\\data\\raw\\GTEx_Analysis_2017-06-05_v8_RSEMv1.3.0_transcript_tpm.gct.gz",
+      "error": null,
+      "why": "Landfall isoform median TPM (open bulk file)",
+      "tbi_ok": null
+    },
+    {
+      "id": "hprc_mc_grch38_wave_vcf",
+      "ok": true,
+      "bytes": 2291014302,
+      "md5": "63cc82deb0e010ab98719a9e31dfa352",
+      "path": "E:\\生物信息学\\overnight_raw\\hprc\\hprc-v2.1-mc-grch38.wave.vcf.gz",
+      "error": null,
+      "why": "PanLoom later linear contrast (same graph, not independent short-read VCF)",
+      "tbi_ok": true
+    },
+    {
+      "id": "hprc_mc_grch38_sv_gfa",
+      "ok": true,
+      "bytes": 841185082,
+      "md5": "8fc1817bcb1892a5c3f05c6ae298b990",
+      "path": "E:\\生物信息学\\overnight_raw\\hprc\\hprc-v2.1-mc-grch38.sv.gfa.gz",
+      "error": null,
+      "why": "PanLoom default SV rGFA, not 64GB base GFA",
+      "tbi_ok": null
+    },
+    {
+      "id": "gnomad_v4_1_constraint_tsv",
+      "ok": true,
+      "bytes": 95546041,
+      "md5": "14df4b2acb581fcbbb2a82a3a555fd35",
+      "path": "E:\\生物信息学\\landfall\\data\\raw\\gnomad.v4.1.constraint_metrics.tsv",
+      "error": null,
+      "why": "Landfall gene constraint table, not a VCF",
+      "tbi_ok": null
+    },
+    {
+      "id": "gencode_v47_gtf",
+      "ok": true,
+      "bytes": 58953903,
+      "md5": "2459f58694fd330740627a8c371fed6a",
+      "path": "E:\\生物信息学\\overnight_raw\\gencode\\gencode.v47.annotation.gtf.gz",
+      "error": null,
+      "why": "PanLoom gene-on-graph later",
+      "tbi_ok": null
+    },
+    {
+      "id": "gtex_v8_sample_attributes",
+      "ok": true,
+      "bytes": 11512258,
+      "md5": "3a863b00db00a0a08a5c7900d44ea119",
+      "path": "E:\\生物信息学\\landfall\\data\\raw\\GTEx_Analysis_v8_Annotations_SampleAttributesDS.txt",
+      "error": null,
+      "why": "Needed to compute GTEx tissue medians from transcript TPM",
+      "tbi_ok": null
+    },
+    {
+      "id": "sifts_pdb_chain_uniprot",
+      "ok": true,
+      "bytes": 6266735,
+      "md5": "b58b2454e4445382722747ef92ed5517",
+      "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb_chain_uniprot.tsv.gz",
+      "error": null,
+      "why": "Landfall PDB↔UniProt residue mapping",
+      "tbi_ok": null
+    }
+  ]
+}

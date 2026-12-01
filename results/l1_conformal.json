@@ -1,0 +1,72 @@
+{
+  "retrieved_at": "2026-11-30T08:25:52+00:00",
+  "model_version_unchanged": "l1-small-0.3",
+  "official_test_used": false,
+  "n_official_test_excluded": 3318,
+  "params": {
+    "max_depth": 3,
+    "learning_rate": 0.08,
+    "max_iter": 120,
+    "seed": 20261119
+  },
+  "alpha": 0.1,
+  "mut_logratio": "missing when conservation.json has no alignment columns",
+  "n_fit": 5558,
+  "n_cal": 1612,
+  "n_eval": 2057,
+  "q": 0.7830078794405263,
+  "eval_coverage": 0.9421487603305785,
+  "nominal": 0.9,
+  "status": "uncalibrated",
+  "show_rule": "eval coverage >= 0.85, q < 0.5, and both inner folds have at least 200 rows",
+  "demo": [
+    {
+      "symbol": "BRAF",
+      "status": "uncalibrated"
+    },
+    {
+      "symbol": "EGFR",
+      "status": "uncalibrated"
+    },
+    {
+      "symbol": "KRAS",
+      "status": "uncalibrated"
+    },
+    {
+      "symbol": "TP53",
+      "status": "no_bundle"
+    },
+    {
+      "symbol": "PIK3CA",
+      "status": "no_bundle"
+    },
+    {
+      "symbol": "ABL1",
+      "status": "no_bundle"
+    },
+    {
+      "symbol": "CFTR",
+      "status": "no_bundle"
+    },
+    {
+      "symbol": "HRAS",
+      "status": "no_bundle"
+    },
+    {
+      "symbol": "MET",
+      "status": "no_bundle"
+    },
+    {
+      "symbol": "ALK",
+      "status": "no_bundle"
+    },
+    {
+      "symbol": "PTEN",
+      "status": "no_bundle"
+    },
+    {
+      "symbol": "IDH1",
+      "status": "no_bundle"
+    }
+  ]
+}

@@ -1,0 +1,1020 @@
+{
+  "retrieved_at": "2026-11-20T12:26:01+00:00",
+  "model_version": "l3-small-0.1",
+  "data_version": "473c7c6128495bac",
+  "git_commit": null,
+  "config": {
+    "task": "L3",
+    "config_name": "l3_small",
+    "model_version": "l3-small-0.1",
+    "seed": 20261120,
+    "test_group_fraction": 0.3,
+    "log10_fold": 1.0,
+    "same_doc": true,
+    "tax_id": 9606,
+    "fp_dim": 64,
+    "hidden": 32,
+    "tower_epochs": 25,
+    "tower_patience": 6,
+    "tower_lr": 0.001,
+    "tower_batch": 256,
+    "dropout": 0.1,
+    "bootstrap": 200,
+    "notes": "Human same-document WT/mutant/compound pChEMBL pairs. Label is ≥10× potency loss. Compound side is hashed SMILES 3-grams plus ChEMBL compound_properties; no RDKit graph, no P2Rank, no AlphaMissense. Hyperparams stay inside train groups."
+  },
+  "n_labelled": 10650,
+  "extract": {
+    "counts": {
+      "n_sql_same_doc": 10650,
+      "n_unparseable_mutation": 0,
+      "n_pairs": 10650,
+      "n_pos": 1605,
+      "n_targets": 182,
+      "n_tids": 191,
+      "n_mols": 6349,
+      "n_scaffolds": 6137,
+      "n_docs": 904,
+      "standard_types": {
+        "IC50": 7478,
+        "Kd": 1292,
+        "Ki": 1019,
+        "EC50": 587,
+        "AC50": 257,
+        "Potency": 17
+      },
+      "target_types": {
+        "SINGLE PROTEIN": 10319,
+        "UNCHECKED": 3,
+        "CHIMERIC PROTEIN": 298,
+        "PROTEIN COMPLEX": 22,
+        "PROTEIN-PROTEIN INTERACTION": 8
+      }
+    },
+    "label": "y=1 if wt_pchembl - mutant_pchembl >= 1 (10-fold potency loss)",
+    "pairing": "same tid + molregno + standard_type + doc_id; human variant_sequences.tax_id=9606; pchembl_value averaged within side",
+    "pairs_path": "E:\\生物信息学\\landfall\\data\\slices\\l3\\pairs.json"
+  },
+  "feature_c": [
+    "blosum62",
+    "delta_hydro",
+    "delta_volume",
+    "delta_charge",
+    "n_subs",
+    "pos_frac",
+    "aa_mismatch",
+    "mw_freebase",
+    "alogp",
+    "hba",
+    "hbd",
+    "psa",
+    "rtb",
+    "aromatic_rings",
+    "heavy_atoms",
+    "qed_weighted",
+    "num_ro5_violations",
+    "fp_0",
+    "fp_1",
+    "fp_2",
+    "fp_3",
+    "fp_4",
+    "fp_5",
+    "fp_6",
+    "fp_7",
+    "fp_8",
+    "fp_9",
+    "fp_10",
+    "fp_11",
+    "fp_12",
+    "fp_13",
+    "fp_14",
+    "fp_15",
+    "fp_16",
+    "fp_17",
+    "fp_18",
+    "fp_19",
+    "fp_20",
+    "fp_21",
+    "fp_22",
+    "fp_23",
+    "fp_24",
+    "fp_25",
+    "fp_26",
+    "fp_27",
+    "fp_28",
+    "fp_29",
+    "fp_30",
+    "fp_31",
+    "fp_32",
+    "fp_33",
+    "fp_34",
+    "fp_35",
+    "fp_36",
+    "fp_37",
+    "fp_38",
+    "fp_39",
+    "fp_40",
+    "fp_41",
+    "fp_42",
+    "fp_43",
+    "fp_44",
+    "fp_45",
+    "fp_46",
+    "fp_47",
+    "fp_48",
+    "fp_49",
+    "fp_50",
+    "fp_51",
+    "fp_52",
+    "fp_53",
+    "fp_54",
+    "fp_55",
+    "fp_56",
+    "fp_57",
+    "fp_58",
+    "fp_59",
+    "fp_60",
+    "fp_61",
+    "fp_62",
+    "fp_63"
+  ],
+  "leakage": {
+    "pchembl_in_features": false,
+    "p2rank_in_features": false,
+    "alphamissense_in_features": false,
+    "split_units": [
+      "accession",
+      "scaffold_inchikey14"
+    ]
+  },
+  "protocols": {
+    "target_holdout": {
+      "protocol": "target_holdout",
+      "group_key": "accession",
+      "n_train": 9017,
+      "n_test": 1633,
+      "n_pos_train": 1255,
+      "n_pos_test": 350,
+      "n_train_groups": 127,
+      "n_test_groups": 55,
+      "train_test_group_overlap": [],
+      "rule": {
+        "kind": "volume",
+        "train": {
+          "kind": "volume",
+          "train_auprc": 0.1905503277373727,
+          "train_auroc": 0.5998901071827094
+        },
+        "search": [
+          {
+            "kind": "charge",
+            "n": 9017,
+            "n_pos": 1255,
+            "n_neg": 7762,
+            "auroc": 0.507809421936064,
+            "auprc": 0.148398031768819
+          },
+          {
+            "kind": "volume",
+            "n": 9017,
+            "n_pos": 1255,
+            "n_neg": 7762,
+            "auroc": 0.5998901071827094,
+            "auprc": 0.1905503277373727
+          },
+          {
+            "kind": "blosum",
+            "n": 9017,
+            "n_pos": 1255,
+            "n_neg": 7762,
+            "auroc": 0.504592657455722,
+            "auprc": 0.14493639675357456
+          }
+        ]
+      },
+      "gbdt_search": {
+        "params": {
+          "max_depth": 3,
+          "learning_rate": 0.08,
+          "max_iter": 120,
+          "seed": 20261120
+        },
+        "inner_auprc": 0.1573015116772235,
+        "search": [
+          {
+            "params": {
+              "max_depth": 2,
+              "learning_rate": 0.08,
+              "max_iter": 80
+            },
+            "inner_auprc_mean": 0.15256253713949355,
+            "n_folds_used": 3
+          },
+          {
+            "params": {
+              "max_depth": 3,
+              "learning_rate": 0.08,
+              "max_iter": 120
+            },
+            "inner_auprc_mean": 0.1573015116772235,
+            "n_folds_used": 3
+          },
+          {
+            "params": {
+              "max_depth": 3,
+              "learning_rate": 0.05,
+              "max_iter": 160
+            },
+            "inner_auprc_mean": 0.1549522295658193,
+            "n_folds_used": 3
+          }
+        ]
+      },
+      "tower": {
+        "inner_auprc": 0.29665423519926026,
+        "epochs": 7
+      },
+      "test": {
+        "prevalence": 0.21432945499081446,
+        "rule": {
+          "n": 1633,
+          "n_pos": 350,
+          "n_neg": 1283,
+          "auroc": 0.7175158668299745,
+          "auprc": 0.34219783678481774,
+          "auroc_ci": [
+            0.6932449246719778,
+            0.7466167211190029
+          ],
+          "auprc_ci": [
+            0.3035463324549985,
+            0.383361231834864
+          ],
+          "n_boot": 200,
+          "brier": 3255.7099738041784
+        },
+        "logreg": {
+          "n": 1633,
+          "n_pos": 350,
+          "n_neg": 1283,
+          "auroc": 0.5565794454960472,
+          "auprc": 0.23842864645519324,
+          "auroc_ci": [
+            0.5291639859273427,
+            0.5860409008190469
+          ],
+          "auprc_ci": [
+            0.21073842857846642,
+            0.2728116637057311
+          ],
+          "n_boot": 200,
+          "brier": 0.2655162237165977
+        },
+        "gbdt": {
+          "n": 1633,
+          "n_pos": 350,
+          "n_neg": 1283,
+          "auroc": 0.5039416546041644,
+          "auprc": 0.21335207217009594,
+          "auroc_ci": [
+            0.469019640276021,
+            0.5392372293958834
+          ],
+          "auprc_ci": [
+            0.18831275693394547,
+            0.24459671872808078
+          ],
+          "n_boot": 200,
+          "brier": 0.19484569298062188
+        },
+        "tower": {
+          "n": 1633,
+          "n_pos": 350,
+          "n_neg": 1283,
+          "auroc": 0.4229428794120922,
+          "auprc": 0.20359166653209412,
+          "auroc_ci": [
+            0.38517992612244584,
+            0.4614561933887459
+          ],
+          "auprc_ci": [
+            0.17822653318215428,
+            0.23695196776515948
+          ],
+          "n_boot": 200,
+          "brier": 0.2191804467193872
+        },
+        "gbdt_no_mutation": {
+          "n": 1633,
+          "n_pos": 350,
+          "n_neg": 1283,
+          "auroc": 0.388050328471217,
+          "auprc": 0.17108391388070165,
+          "auroc_ci": [
+            0.36019122243099794,
+            0.4206445102059793
+          ],
+          "auprc_ci": [
+            0.1533427047815118,
+            0.19366090152535242
+          ],
+          "n_boot": 200,
+          "brier": 0.1911568667009348
+        },
+        "gbdt_no_compound": {
+          "n": 1633,
+          "n_pos": 350,
+          "n_neg": 1283,
+          "auroc": 0.6030709275136399,
+          "auprc": 0.25396066933871914,
+          "auroc_ci": [
+            0.5774037925855059,
+            0.6370098694363697
+          ],
+          "auprc_ci": [
+            0.23085758619693864,
+            0.2898531308434077
+          ],
+          "n_boot": 200,
+          "brier": 0.17940251222411616
+        }
+      },
+      "fail_cases": [
+        {
+          "symbol": "P32245",
+          "uniprot": "P32245",
+          "protein_pos": 271,
+          "aa_ref": "C",
+          "aa_alt": "R",
+          "clinvar_id": "C271R",
+          "y": 1,
+          "p": 0.02413028185408801,
+          "error": 0.975869718145912,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P32245",
+          "uniprot": "P32245",
+          "protein_pos": 106,
+          "aa_ref": "L",
+          "aa_alt": "P",
+          "clinvar_id": "L106P",
+          "y": 1,
+          "p": 0.024443166572470754,
+          "error": 0.9755568334275293,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P32245",
+          "uniprot": "P32245",
+          "protein_pos": 106,
+          "aa_ref": "L",
+          "aa_alt": "P",
+          "clinvar_id": "L106P",
+          "y": 1,
+          "p": 0.024443166572470754,
+          "error": 0.9755568334275293,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P32245",
+          "uniprot": "P32245",
+          "protein_pos": 106,
+          "aa_ref": "L",
+          "aa_alt": "P",
+          "clinvar_id": "L106P",
+          "y": 1,
+          "p": 0.024565983861482524,
+          "error": 0.9754340161385174,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P32245",
+          "uniprot": "P32245",
+          "protein_pos": 106,
+          "aa_ref": "L",
+          "aa_alt": "P",
+          "clinvar_id": "L106P",
+          "y": 1,
+          "p": 0.02465887011738896,
+          "error": 0.975341129882611,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P32245",
+          "uniprot": "P32245",
+          "protein_pos": 106,
+          "aa_ref": "L",
+          "aa_alt": "P",
+          "clinvar_id": "L106P",
+          "y": 1,
+          "p": 0.02493789968236121,
+          "error": 0.9750621003176387,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P32245",
+          "uniprot": "P32245",
+          "protein_pos": 106,
+          "aa_ref": "L",
+          "aa_alt": "P",
+          "clinvar_id": "L106P",
+          "y": 1,
+          "p": 0.02493789968236121,
+          "error": 0.9750621003176387,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P32245",
+          "uniprot": "P32245",
+          "protein_pos": 106,
+          "aa_ref": "L",
+          "aa_alt": "P",
+          "clinvar_id": "L106P",
+          "y": 1,
+          "p": 0.025288621888762887,
+          "error": 0.9747113781112371,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P32245",
+          "uniprot": "P32245",
+          "protein_pos": 106,
+          "aa_ref": "L",
+          "aa_alt": "P",
+          "clinvar_id": "L106P",
+          "y": 1,
+          "p": 0.02539109277385515,
+          "error": 0.9746089072261448,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P32245",
+          "uniprot": "P32245",
+          "protein_pos": 106,
+          "aa_ref": "L",
+          "aa_alt": "P",
+          "clinvar_id": "L106P",
+          "y": 1,
+          "p": 0.026293374906426435,
+          "error": 0.9737066250935735,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P32245",
+          "uniprot": "P32245",
+          "protein_pos": 106,
+          "aa_ref": "L",
+          "aa_alt": "P",
+          "clinvar_id": "L106P",
+          "y": 1,
+          "p": 0.026293374906426435,
+          "error": 0.9737066250935735,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P32245",
+          "uniprot": "P32245",
+          "protein_pos": 106,
+          "aa_ref": "L",
+          "aa_alt": "P",
+          "clinvar_id": "L106P",
+          "y": 1,
+          "p": 0.0269796876927032,
+          "error": 0.9730203123072968,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P32245",
+          "uniprot": "P32245",
+          "protein_pos": 106,
+          "aa_ref": "L",
+          "aa_alt": "P",
+          "clinvar_id": "L106P",
+          "y": 1,
+          "p": 0.0269796876927032,
+          "error": 0.9730203123072968,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P32245",
+          "uniprot": "P32245",
+          "protein_pos": 106,
+          "aa_ref": "L",
+          "aa_alt": "P",
+          "clinvar_id": "L106P",
+          "y": 1,
+          "p": 0.027150121011309033,
+          "error": 0.972849878988691,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P32245",
+          "uniprot": "P32245",
+          "protein_pos": 106,
+          "aa_ref": "L",
+          "aa_alt": "P",
+          "clinvar_id": "L106P",
+          "y": 1,
+          "p": 0.0278623116637446,
+          "error": 0.9721376883362554,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P32245",
+          "uniprot": "P32245",
+          "protein_pos": 106,
+          "aa_ref": "L",
+          "aa_alt": "P",
+          "clinvar_id": "L106P",
+          "y": 1,
+          "p": 0.028611915223297087,
+          "error": 0.9713880847767029,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P32245",
+          "uniprot": "P32245",
+          "protein_pos": 106,
+          "aa_ref": "L",
+          "aa_alt": "P",
+          "clinvar_id": "L106P",
+          "y": 1,
+          "p": 0.02915546124924118,
+          "error": 0.9708445387507588,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P32245",
+          "uniprot": "P32245",
+          "protein_pos": 106,
+          "aa_ref": "L",
+          "aa_alt": "P",
+          "clinvar_id": "L106P",
+          "y": 1,
+          "p": 0.02915546124924118,
+          "error": 0.9708445387507588,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P32245",
+          "uniprot": "P32245",
+          "protein_pos": 271,
+          "aa_ref": "C",
+          "aa_alt": "R",
+          "clinvar_id": "C271R",
+          "y": 1,
+          "p": 0.029193691366082748,
+          "error": 0.9708063086339173,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P32245",
+          "uniprot": "P32245",
+          "protein_pos": 106,
+          "aa_ref": "L",
+          "aa_alt": "P",
+          "clinvar_id": "L106P",
+          "y": 1,
+          "p": 0.029570241234798293,
+          "error": 0.9704297587652017,
+          "kind": "fn"
+        }
+      ]
+    },
+    "scaffold_holdout": {
+      "protocol": "scaffold_holdout",
+      "group_key": "scaffold",
+      "n_train": 7331,
+      "n_test": 3319,
+      "n_pos_train": 1116,
+      "n_pos_test": 489,
+      "n_train_groups": 4296,
+      "n_test_groups": 1841,
+      "train_test_group_overlap": [],
+      "rule": {
+        "kind": "volume",
+        "train": {
+          "kind": "volume",
+          "train_auprc": 0.22125598843725974,
+          "train_auroc": 0.6340351848487733
+        },
+        "search": [
+          {
+            "kind": "charge",
+            "n": 7331,
+            "n_pos": 1116,
+            "n_neg": 6215,
+            "auroc": 0.4904335965997399,
+            "auprc": 0.15542863156497105
+          },
+          {
+            "kind": "volume",
+            "n": 7331,
+            "n_pos": 1116,
+            "n_neg": 6215,
+            "auroc": 0.6340351848487733,
+            "auprc": 0.22125598843725974
+          },
+          {
+            "kind": "blosum",
+            "n": 7331,
+            "n_pos": 1116,
+            "n_neg": 6215,
+            "auroc": 0.5265891140926825,
+            "auprc": 0.1650675868258473
+          }
+        ]
+      },
+      "gbdt_search": {
+        "params": {
+          "max_depth": 3,
+          "learning_rate": 0.08,
+          "max_iter": 120,
+          "seed": 20261120
+        },
+        "inner_auprc": 0.4868639178431704,
+        "search": [
+          {
+            "params": {
+              "max_depth": 2,
+              "learning_rate": 0.08,
+              "max_iter": 80
+            },
+            "inner_auprc_mean": 0.426411455348134,
+            "n_folds_used": 3
+          },
+          {
+            "params": {
+              "max_depth": 3,
+              "learning_rate": 0.08,
+              "max_iter": 120
+            },
+            "inner_auprc_mean": 0.4868639178431704,
+            "n_folds_used": 3
+          },
+          {
+            "params": {
+              "max_depth": 3,
+              "learning_rate": 0.05,
+              "max_iter": 160
+            },
+            "inner_auprc_mean": 0.48535707495070834,
+            "n_folds_used": 3
+          }
+        ]
+      },
+      "tower": {
+        "inner_auprc": 0.2792127778042906,
+        "epochs": 7
+      },
+      "test": {
+        "prevalence": 0.1473335341970473,
+        "rule": {
+          "n": 3319,
+          "n_pos": 489,
+          "n_neg": 2830,
+          "auroc": 0.6230769508696626,
+          "auprc": 0.21273248465468003,
+          "auroc_ci": [
+            0.59586425733147,
+            0.6532431318236913
+          ],
+          "auprc_ci": [
+            0.18728329191717727,
+            0.24068906336176596
+          ],
+          "n_boot": 200,
+          "brier": 2089.419372384588
+        },
+        "logreg": {
+          "n": 3319,
+          "n_pos": 489,
+          "n_neg": 2830,
+          "auroc": 0.6202168556295028,
+          "auprc": 0.26038818690483667,
+          "auroc_ci": [
+            0.5922869126926397,
+            0.649276491558864
+          ],
+          "auprc_ci": [
+            0.23308761012377555,
+            0.29857962059140586
+          ],
+          "n_boot": 200,
+          "brier": 0.233215099847659
+        },
+        "gbdt": {
+          "n": 3319,
+          "n_pos": 489,
+          "n_neg": 2830,
+          "auroc": 0.8062675684854792,
+          "auprc": 0.4933855520220217,
+          "auroc_ci": [
+            0.7841140824274533,
+            0.8256986717349045
+          ],
+          "auprc_ci": [
+            0.4532810051550459,
+            0.5323670444215488
+          ],
+          "n_boot": 200,
+          "brier": 0.1005176396659546
+        },
+        "tower": {
+          "n": 3319,
+          "n_pos": 489,
+          "n_neg": 2830,
+          "auroc": 0.6079328260602513,
+          "auprc": 0.22621002914509067,
+          "auroc_ci": [
+            0.5775492578683908,
+            0.637705151562195
+          ],
+          "auprc_ci": [
+            0.19461494346374306,
+            0.2569679890491691
+          ],
+          "n_boot": 200,
+          "brier": 0.6025844441406331
+        },
+        "gbdt_no_mutation": {
+          "n": 3319,
+          "n_pos": 489,
+          "n_neg": 2830,
+          "auroc": 0.7580621734700513,
+          "auprc": 0.4579632921402409,
+          "auroc_ci": [
+            0.7317572865879847,
+            0.7790257503173179
+          ],
+          "auprc_ci": [
+            0.41996863171344206,
+            0.4949296528182764
+          ],
+          "n_boot": 200,
+          "brier": 0.10618906178524337
+        },
+        "gbdt_no_compound": {
+          "n": 3319,
+          "n_pos": 489,
+          "n_neg": 2830,
+          "auroc": 0.7777153923417662,
+          "auprc": 0.4034377336008684,
+          "auroc_ci": [
+            0.7567868288961562,
+            0.7977651126911227
+          ],
+          "auprc_ci": [
+            0.36455918614785726,
+            0.44941609246459724
+          ],
+          "n_boot": 200,
+          "brier": 0.10678549037200494
+        }
+      },
+      "fail_cases": [
+        {
+          "symbol": "P00533",
+          "uniprot": "P00533",
+          "protein_pos": 858,
+          "aa_ref": "L",
+          "aa_alt": "R",
+          "clinvar_id": "L858R",
+          "y": 1,
+          "p": 0.008898001620187517,
+          "error": 0.9911019983798125,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P00533",
+          "uniprot": "P00533",
+          "protein_pos": 858,
+          "aa_ref": "L",
+          "aa_alt": "R",
+          "clinvar_id": "L858R",
+          "y": 1,
+          "p": 0.02164129232359911,
+          "error": 0.9783587076764009,
+          "kind": "fn"
+        },
+        {
+          "symbol": "Q9UM73",
+          "uniprot": "Q9UM73",
+          "protein_pos": 1152,
+          "aa_ref": "L",
+          "aa_alt": "R",
+          "clinvar_id": "L1152R",
+          "y": 1,
+          "p": 0.02318101857490612,
+          "error": 0.9768189814250938,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P00533",
+          "uniprot": "P00533",
+          "protein_pos": 858,
+          "aa_ref": "L",
+          "aa_alt": "R",
+          "clinvar_id": "L858R,T790M",
+          "y": 1,
+          "p": 0.029746832839797722,
+          "error": 0.9702531671602023,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P00533",
+          "uniprot": "P00533",
+          "protein_pos": 858,
+          "aa_ref": "L",
+          "aa_alt": "R",
+          "clinvar_id": "L858R",
+          "y": 1,
+          "p": 0.02985638127312892,
+          "error": 0.970143618726871,
+          "kind": "fn"
+        },
+        {
+          "symbol": "Q9UM73",
+          "uniprot": "Q9UM73",
+          "protein_pos": 1152,
+          "aa_ref": "L",
+          "aa_alt": "R",
+          "clinvar_id": "L1152R",
+          "y": 1,
+          "p": 0.03220602436740176,
+          "error": 0.9677939756325983,
+          "kind": "fn"
+        },
+        {
+          "symbol": "Q9UM73",
+          "uniprot": "Q9UM73",
+          "protein_pos": 1152,
+          "aa_ref": "L",
+          "aa_alt": "R",
+          "clinvar_id": "L1152R",
+          "y": 1,
+          "p": 0.036027513445482905,
+          "error": 0.9639724865545171,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P00533",
+          "uniprot": "P00533",
+          "protein_pos": 858,
+          "aa_ref": "L",
+          "aa_alt": "R",
+          "clinvar_id": "L858R,T790M",
+          "y": 1,
+          "p": 0.04210455542083419,
+          "error": 0.9578954445791659,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P00533",
+          "uniprot": "P00533",
+          "protein_pos": 858,
+          "aa_ref": "L",
+          "aa_alt": "R",
+          "clinvar_id": "L858R,T790M",
+          "y": 1,
+          "p": 0.04450028469098473,
+          "error": 0.9554997153090152,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P04629",
+          "uniprot": "P04629",
+          "protein_pos": 589,
+          "aa_ref": "F",
+          "aa_alt": "L",
+          "clinvar_id": "F589L",
+          "y": 1,
+          "p": 0.047469896760536534,
+          "error": 0.9525301032394635,
+          "kind": "fn"
+        },
+        {
+          "symbol": "Q9UM73",
+          "uniprot": "Q9UM73",
+          "protein_pos": 1152,
+          "aa_ref": "L",
+          "aa_alt": "R",
+          "clinvar_id": "L1152R",
+          "y": 1,
+          "p": 0.048815586121804415,
+          "error": 0.9511844138781956,
+          "kind": "fn"
+        },
+        {
+          "symbol": "Q15910",
+          "uniprot": "Q15910",
+          "protein_pos": 677,
+          "aa_ref": "A",
+          "aa_alt": "G",
+          "clinvar_id": "A677G",
+          "y": 1,
+          "p": 0.052922523752124744,
+          "error": 0.9470774762478753,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P00533",
+          "uniprot": "P00533",
+          "protein_pos": 858,
+          "aa_ref": "L",
+          "aa_alt": "R",
+          "clinvar_id": "L858R",
+          "y": 1,
+          "p": 0.05417702633258627,
+          "error": 0.9458229736674137,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P00533",
+          "uniprot": "P00533",
+          "protein_pos": 858,
+          "aa_ref": "L",
+          "aa_alt": "R",
+          "clinvar_id": "L858R",
+          "y": 1,
+          "p": 0.054634317873969884,
+          "error": 0.9453656821260301,
+          "kind": "fn"
+        },
+        {
+          "symbol": "Q15910",
+          "uniprot": "Q15910",
+          "protein_pos": 641,
+          "aa_ref": "Y",
+          "aa_alt": "F",
+          "clinvar_id": "Y641F",
+          "y": 1,
+          "p": 0.055736690332113994,
+          "error": 0.944263309667886,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P07949",
+          "uniprot": "P07949",
+          "protein_pos": 804,
+          "aa_ref": "V",
+          "aa_alt": "L",
+          "clinvar_id": "V804L",
+          "y": 1,
+          "p": 0.05793534764712867,
+          "error": 0.9420646523528713,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P00491",
+          "uniprot": "P00491",
+          "protein_pos": 257,
+          "aa_ref": "H",
+          "aa_alt": "G",
+          "clinvar_id": "H257G",
+          "y": 1,
+          "p": 0.05807756714925278,
+          "error": 0.9419224328507472,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P00533",
+          "uniprot": "P00533",
+          "protein_pos": 858,
+          "aa_ref": "L",
+          "aa_alt": "R",
+          "clinvar_id": "L858R,T790M",
+          "y": 1,
+          "p": 0.06095617807461067,
+          "error": 0.9390438219253894,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P36888",
+          "uniprot": "P36888",
+          "protein_pos": 663,
+          "aa_ref": "K",
+          "aa_alt": "Q",
+          "clinvar_id": "K663Q",
+          "y": 1,
+          "p": 0.061584276802455366,
+          "error": 0.9384157231975446,
+          "kind": "fn"
+        },
+        {
+          "symbol": "P00533",
+          "uniprot": "P00533",
+          "protein_pos": 858,
+          "aa_ref": "L",
+          "aa_alt": "R",
+          "clinvar_id": "L858R,T790M",
+          "y": 1,
+          "p": 0.061931537533653096,
+          "error": 0.9380684624663469,
+          "kind": "fn"
+        }
+      ]
+    }
+  },
+  "note": "Official numbers are the target-holdout test metrics, reported once. Scaffold hold-out is a second protocol with its own train/test groups and its own inner search."
+}

@@ -1,0 +1,38 @@
+{
+  "retrieved_at": "2026-11-18T15:59:41+00:00",
+  "ensembl_rest": "https://rest.ensembl.org",
+  "vep_endpoint": "/vep/human/region",
+  "clinvar": "E:\\生物信息学\\landfall\\data\\raw\\clinvar.vcf.gz",
+  "seed": 20261118,
+  "n_requested": 2000,
+  "n_sampled": 2000,
+  "n_compared": 2000,
+  "n_unevaluable": 0,
+  "n_concordant": 2000,
+  "concordance": 1.0,
+  "target": 0.995,
+  "pass": true,
+  "rule": "All evaluable ClinVar missense/nonsense SNVs vs the VEP MANE/canonical transcript. Concordant if SO + HGVS c. + HGVS p. match after stripping transcript versions. Non-coding: missing HGVS on both sides counts as a match. VEP splice_region conjunction allowed if missense/stop_gained present.",
+  "vep_coding": {
+    "definition": "VEP consequence on the chosen MANE/canonical transcript includes missense_variant or stop_gained",
+    "n_compared": 1844,
+    "n_concordant": 1844,
+    "concordance": 1.0,
+    "target": 0.995,
+    "pass": true
+  },
+  "scan": {
+    "n_scanned": 4620758,
+    "n_eligible": 2694899,
+    "n_missense_pool": 2594338,
+    "n_nonsense_pool": 100561
+  },
+  "n_transcripts_fetched": 1556,
+  "counts_by_class": {
+    "missense": 1700,
+    "nonsense": 300
+  },
+  "disagreement_reasons": {},
+  "n_disagreements": 0,
+  "disagreement_examples": []
+}

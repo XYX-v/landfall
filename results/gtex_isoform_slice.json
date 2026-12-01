@@ -1,0 +1,35 @@
+{
+  "retrieved_at": "2026-11-18T08:28:16+00:00",
+  "source": "E:\\生物信息学\\landfall\\data\\raw\\GTEx_Analysis_2017-06-05_v8_RSEMv1.3.0_transcript_tpm.gct.gz",
+  "sample_attributes": "E:\\生物信息学\\landfall\\data\\raw\\GTEx_Analysis_v8_Annotations_SampleAttributesDS.txt",
+  "note": "Isoform medians are statistics.median of per-sample RSEM TPM grouped by SMTSD. Not the gene-median RNA-SeQC file.",
+  "version_line": "#1.2",
+  "dims": "199324\t17382",
+  "n_gct_samples": 17382,
+  "n_samples_with_tissue": 17382,
+  "n_scanned": 199324,
+  "n_kept": 20,
+  "genes": [
+    {
+      "symbol": "BRAF",
+      "n_gct_rows_for_gene": 5,
+      "n_ensembl_found": 3,
+      "n_ensembl_missing": 13,
+      "n_isoforms": 18
+    },
+    {
+      "symbol": "EGFR",
+      "n_gct_rows_for_gene": 11,
+      "n_ensembl_found": 6,
+      "n_ensembl_missing": 9,
+      "n_isoforms": 20
+    },
+    {
+      "symbol": "KRAS",
+      "n_gct_rows_for_gene": 4,
+      "n_ensembl_found": 4,
+      "n_ensembl_missing": 16,
+      "n_isoforms": 20
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+"""Site conservation from homologs. Never invent scores; missing homologs stay None."""
+
+from __future__ import annotations
+
+import math
+import shutil
+from typing import Any
+
+from landfall.structure_features import BLOSUM62, kmer_set, min_containment
+
+GAP = -8
+NW_LIMIT = 900
+
+
+def mmseqs_available() -> bool:
+    return shutil.which("mmseqs") is not None or shutil.which("hmmsearch") is not None
+
+
+def conservation_method() -> dict[str, Any]:
+    if shutil.which("mmseqs"):
+        return {"tool": "mmseqs", "available": True}
+    if shutil.which("hmmsearch"):
+        return {"tool": "hmmsearch", "available": True}
+    return {
+        "tool": "panel_cluster_nw",
+        "available": True,
+        "note": "MMseqs2/HMMER not on PATH. Conservation is Shannon occupancy from Needleman–Wunsch alignments of 4-mer cluster homologs in the training panel only.",
+    }
+
+
+def _blosum(a: str, b: str) -> int:
+    if a == "-" or b == "-":
+        return GAP
+    return int(BLOSUM62.get((a, b), -4))
+
+
+def needleman_wunsch(a: str, b: str) -> tuple[str, str]:
+    """Global alignment. Long sequences are truncated so CPU training stays bounded."""
+    a = (a or "").replace("X", "").replace("*", "")
+    b = (b or "").replace("X", "").replace("*", "")
+    if not a or not b:
+        return a, b
+    if len(a) > NW_LIMIT or len(b) > NW_LIMIT:
+        a, b = a[:NW_LIMIT], b[:NW_LIMIT]
+    n, m = len(a), len(b)
+    score = [[0] * (m + 1) for _ in range(n + 1)]
+    ptr = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):
+        score[i][0] = i * GAP
+        ptr[i][0] = 1
+    for j in range(1, m + 1):
+        score[0][j] = j * GAP
+        ptr[0][j] = 2
+    for i in range(1, n + 1):
+        ai = a[i - 1]
+        row = score[i]
+        prev = score[i - 1]
+        prow = ptr[i]
+        for j in range(1, m + 1):
+            diag = prev[j - 1] + _blosum(ai, b[j - 1])
+            up = prev[j] + GAP
+            left = row[j - 1] + GAP
+            if diag >= up and diag >= left:
+                row[j] = diag
+                prow[j] = 0
+            elif up >= left:
+                row[j] = up
+                prow[j] = 1
+            else:
+                row[j] = left
+                prow[j] = 2
+    i, j = n, m
+    oa: list[str] = []
+    ob: list[str] = []
+    while i > 0 or j > 0:
+        move = ptr[i][j]
+        if i > 0 and j > 0 and move == 0:
+            oa.append(a[i - 1])
+            ob.append(b[j - 1])
+            i -= 1
+            j -= 1
+        elif i > 0 and (j == 0 or move == 1):
+            oa.append(a[i - 1])
+            ob.append("-")
+            i -= 1
+        else:
+            oa.append("-")
+            ob.append(b[j - 1])
+            j -= 1
+    oa.reverse()
+    ob.reverse()
+    return "".join(oa), "".join(ob)
+
+
+def shannon_occupancy(column: str) -> float:
+    """1 - normalized Shannon entropy over amino acids (gaps ignored)."""
+    counts: dict[str, int] = {}
+    n = 0
+    for ch in column:
+        if ch in {"-", "X", "*", "."}:
+            continue
+        counts[ch] = counts.get(ch, 0) + 1
+        n += 1
+    if n < 2:
+        return 0.0 if n == 0 else 1.0
+    ent = 0.0
+    for c in counts.values():
+        p = c / n
+        ent -= p * math.log(p, 2)
+    return max(0.0, min(1.0, 1.0 - ent / math.log(20, 2)))
+
+
+def wt_frequency(column: str, wt: str) -> float | None:
+    n = 0
+    k = 0
+    for ch in column:
+        if ch in {"-", "X", "*", "."}:
+            continue
+        n += 1
+        if ch == wt:
+            k += 1
+    if n == 0:
+        return None
+    return k / n
+
+
+def mut_logratio(column: str, wt: str, mut: str) -> float | None:
+    """log((f_wt + eps) / (f_mut + eps)). Positive means the wild type is more common."""
+    n = 0
+    n_wt = 0
+    n_mut = 0
+    for ch in column:
+        if ch in {"-", "X", "*", "."}:
+            continue
+        n += 1
+        if ch == wt:
+            n_wt += 1
+        if ch == mut:
+            n_mut += 1
+    if n == 0:
+        return None
+    eps = 0.5 / n
+    return math.log((n_wt / n + eps) / (n_mut / n + eps))
+
+
+def cluster_homologs(seqs: dict[str, str], cluster_of: dict[str, str], *, min_containment_k: float = 0.12) -> dict[str, list[str]]:
+    kmers = {sid: kmer_set(seq, 4) for sid, seq in seqs.items()}
+    out: dict[str, list[str]] = {sid: [] for sid in seqs}
+    ids = sorted(seqs)
+    for i, a in enumerate(ids):
+        ca = cluster_of.get(a)
+        for b in ids[i + 1 :]:
+            if cluster_of.get(b) != ca:
+                continue
+            if min_containment(kmers[a], kmers[b]) < min_containment_k:
+                continue
+            out[a].append(b)
+            out[b].append(a)
+    return out
+
+
+def per_site_conservation(seqs: dict[str, str], cluster_of: dict[str, str], *, max_homologs: int = 8) -> dict[str, dict[str, Any]]:
+    """Query-centric pairwise alignments against cluster homologs."""
+    homologs = cluster_homologs(seqs, cluster_of)
+    payload: dict[str, dict[str, Any]] = {}
+    for sid, seq in seqs.items():
+        length = len(seq)
+        cols = [[seq[i]] for i in range(length)]
+        n_hom = 0
+        for hid in (homologs.get(sid) or [])[: max(0, int(max_homologs))]:
+            other = seqs.get(hid) or ""
+            if not other:
+                continue
+            qa, qb = needleman_wunsch(seq, other)
+            qi = 0
+            for ca, cb in zip(qa, qb):
+                if ca == "-":
+                    continue
+                if qi < length:
+                    cols[qi].append(cb)
+                qi += 1
+            n_hom += 1
+        cons = []
+        wt_freq = []
+        for i, col in enumerate(cols):
+            text = "".join(col)
+            if n_hom == 0:
+                cons.append(None)
+                wt_freq.append(None)
+            else:
+                cons.append(round(shannon_occupancy(text), 6))
+                wt_freq.append(wt_frequency(text, seq[i] if i < length else "X"))
+        payload[sid] = {
+            "n_homologs": n_hom,
+            "cons": cons,
+            "wt_freq": wt_freq,
+            "columns": None if n_hom == 0 else ["".join(c) for c in cols],
+        }
+        # drop bulky columns after we still need them for mut_logratio at variant time
+        if n_hom == 0:
+            payload[sid]["columns"] = None
+    return payload
+
+
+def site_scores(rec: dict[str, Any] | None, pos: int, wt: str, mut: str) -> dict[str, float | None]:
+    if not rec:
+        return {"cons": None, "wt_freq": None, "mut_logratio": None, "cons_missing": 1.0}
+    idx = pos - 1
+    cons = rec.get("cons") or []
+    wt_freq = rec.get("wt_freq") or []
+    columns = rec.get("columns")
+    c = cons[idx] if 0 <= idx < len(cons) else None
+    f = wt_freq[idx] if 0 <= idx < len(wt_freq) else None
+    lr = None
+    if columns and 0 <= idx < len(columns):
+        lr = mut_logratio(columns[idx], wt, mut)
+    missing = 1.0 if c is None else 0.0
+    return {"cons": c, "wt_freq": f, "mut_logratio": lr, "cons_missing": missing}

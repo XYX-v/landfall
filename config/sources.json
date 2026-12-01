@@ -1,0 +1,138 @@
+{
+  "notes": "Candidate URLs only. Runtime probe writes the URL that actually responded into DATA_MANIFEST.json. Do not treat this file as a checksum source.",
+  "ensembl_rest": {
+    "bases": ["https://rest.ensembl.org", "https://useast.ensembl.org"]
+  },
+  "p2rank_release": {
+    "urls": ["https://github.com/rdk/p2rank/releases/download/2.5.1/p2rank_2.5.1.tar.gz"],
+    "note": "P2Rank 2.5.1 tarball. MIT. Run inside Docker Temurin 17. Not a genome VCF."
+  },
+  "temurin17_jre_windows": {
+    "urls": [
+      "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jre/x64/windows/OpenJDK17U-jre_x64_windows_hotspot_17.0.21_9.zip"
+    ],
+    "bytes": 43830000,
+    "note": "Temurin 17 JRE zip for local P2Rank. Installed under vendor/ on E:."
+  },
+  "ensembl_grch38_cds_fasta": {
+    "urls": ["https://ftp.ensembl.org/pub/current_fasta/homo_sapiens/cds/Homo_sapiens.GRCh38.cds.all.fa.gz"],
+    "bytes": 36943537,
+    "note": "All human CDS sequences. Used when REST /sequence is unreachable. Not a genome VCF."
+  },
+  "uniprot_rest": {
+    "bases": ["https://rest.uniprot.org"]
+  },
+  "clinvar_grch38_vcf": {
+    "urls": ["https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/clinvar.vcf.gz"],
+    "md5_urls": ["https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/clinvar.vcf.gz.md5"],
+    "tbi_urls": ["https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/clinvar.vcf.gz.tbi"]
+  },
+  "gtex_v8_gene_median_tpm": {
+    "urls": [
+      "https://storage.googleapis.com/adult-gtex/bulk-gex/v8/rna-seq/GTEx_Analysis_2017-06-05_v8_RNASeQCv1.1.9_gene_median_tpm.gct.gz",
+      "https://storage.googleapis.com/gtex_analysis_v8/rna_seq_data/GTEx_Analysis_2017-06-05_v8_RNASeQCv1.1.9_gene_median_tpm.gct.gz"
+    ]
+  },
+  "chembl_sqlite": {
+    "listing_urls": [
+      "https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/latest/"
+    ],
+    "filename_contains": "_sqlite.tar.gz"
+  },
+  "alphafold_prediction": {
+    "urls": ["https://alphafold.ebi.ac.uk/api/prediction/{accession}"]
+  },
+  "pdbe_mmcif": {
+    "urls": [
+      "https://www.ebi.ac.uk/pdbe/entry-files/download/{pdb_id}_updated.cif",
+      "https://files.rcsb.org/download/{pdb_id_upper}.cif"
+    ]
+  },
+  "gnomad_graphql": {
+    "urls": ["https://gnomad.broadinstitute.org/api"],
+    "dataset": "gnomad_r4"
+  },
+  "gnomad_exomes_v4_1_tabix": {
+    "vcf_pattern": "https://storage.googleapis.com/gcp-public-data--gnomad/release/4.1/vcf/exomes/gnomad.exomes.v4.1.sites.chr{chrom}.vcf.bgz",
+    "tbi_pattern": "https://storage.googleapis.com/gcp-public-data--gnomad/release/4.1/vcf/exomes/gnomad.exomes.v4.1.sites.chr{chrom}.vcf.bgz.tbi",
+    "release": "4.1",
+    "note": "Gene-window HTTP Range only. Do not download a chromosome or the genome VCF."
+  },
+  "alphamissense_hg38": {
+    "urls": ["https://storage.googleapis.com/dm_alphamissense/AlphaMissense_hg38.tsv.gz"],
+    "md5": "9fd167735f16a1b87da6eb3e4c25fcb5",
+    "bytes": 642961469,
+    "license_repo": "CC BY 4.0",
+    "note": "Protein-strip position summary and demo-SNV scores."
+  },
+  "alphamissense_aa_substitutions": {
+    "urls": ["https://storage.googleapis.com/dm_alphamissense/AlphaMissense_aa_substitutions.tsv.gz"],
+    "md5": "b9ccb339e0de6cb0a8d1973ad2026576",
+    "bytes": 1207278510,
+    "license_repo": "CC BY 4.0",
+    "note": "20xL saturation map for demo UniProt accessions only. Not isoforms."
+  },
+  "pdbe_uniprot_mapping": {
+    "urls": [
+      "https://www.ebi.ac.uk/pdbe/api/mappings/{accession}",
+      "https://www.ebi.ac.uk/pdbe/api/mappings/uniprot/{accession}"
+    ]
+  },
+  "alphafold_human_proteome": {
+    "urls": ["https://ftp.ebi.ac.uk/pub/databases/alphafold/latest/UP000005640_9606_HUMAN_v6.tar"],
+    "bytes": 5177506304,
+    "note": "Human proteome mmCIF bundle v6. Not the 37 GB Swiss-Prot dump."
+  },
+  "gtex_v8_transcript_tpm": {
+    "urls": [
+      "https://storage.googleapis.com/adult-gtex/bulk-gex/v8/rna-seq/GTEx_Analysis_2017-06-05_v8_RSEMv1.3.0_transcript_tpm.gct.gz"
+    ],
+    "bytes": 3653212123,
+    "note": "Open bulk transcript TPM. Not dbGaP restricted individual-level data."
+  },
+  "gtex_v8_sample_attributes": {
+    "urls": [
+      "https://storage.googleapis.com/adult-gtex/annotations/v8/metadata-files/GTEx_Analysis_v8_Annotations_SampleAttributesDS.txt"
+    ],
+    "bytes": 11512258
+  },
+  "gnomad_v4_1_constraint_tsv": {
+    "urls": [
+      "https://storage.googleapis.com/gcp-public-data--gnomad/release/4.1/constraint/gnomad.v4.1.constraint_metrics.tsv"
+    ],
+    "bytes": 95546041,
+    "note": "Gene constraint table. Not a genome VCF."
+  },
+  "sifts_pdb_chain_uniprot": {
+    "urls": ["https://ftp.ebi.ac.uk/pub/databases/msd/sifts/flatfiles/tsv/pdb_chain_uniprot.tsv.gz"],
+    "bytes": 6266735
+  },
+  "pdb_compound_idx": {
+    "urls": ["https://files.wwpdb.org/pub/pdb/derived_data/index/compound.idx"],
+    "note": "Ligand id to PDB entry index. Used to rank L2 training proteins."
+  },
+  "temurin17_windows_x64": {
+    "urls": ["https://api.adoptium.net/v3/binary/latest/17/ga/windows/x64/jdk/hotspot/normal/eclipse?project=jdk"],
+    "note": "Local P2Rank runner. Installed under landfall/vendor on E:."
+  },
+  "gencode_v47_gtf": {
+    "urls": ["https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_47/gencode.v47.annotation.gtf.gz"],
+    "bytes": 58953903
+  },
+  "hprc_mc_grch38_sv_gfa": {
+    "urls": [
+      "https://s3-us-west-2.amazonaws.com/human-pangenomics/pangenomes/freeze/release2/minigraph-cactus/v2.1/hprc-v2.1-mc-grch38/hprc-v2.1-mc-grch38.sv.gfa.gz"
+    ],
+    "bytes": 841185082,
+    "note": "SV-resolution rGFA. Do not download the ~64 GB base-level GFA."
+  },
+  "hprc_mc_grch38_wave_vcf": {
+    "urls": [
+      "https://s3-us-west-2.amazonaws.com/human-pangenomics/pangenomes/freeze/release2/minigraph-cactus/v2.1/hprc-v2.1-mc-grch38/hprc-v2.1-mc-grch38.wave.vcf.gz"
+    ],
+    "bytes": 2291014302,
+    "tbi_urls": [
+      "https://s3-us-west-2.amazonaws.com/human-pangenomics/pangenomes/freeze/release2/minigraph-cactus/v2.1/hprc-v2.1-mc-grch38/hprc-v2.1-mc-grch38.wave.vcf.gz.tbi"
+    ]
+  }
+}

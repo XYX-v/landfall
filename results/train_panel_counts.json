@@ -1,0 +1,1093 @@
+{
+  "retrieved_at": "2026-11-18T17:55:34+00:00",
+  "n_genes": 120,
+  "n_keep": 15,
+  "n_sifts": 112,
+  "n_clinvar_genes_scanned": 7864,
+  "n_eligible": 508,
+  "min_pos": 5,
+  "min_neg": 5,
+  "max_genes": 120,
+  "genes": [
+    {
+      "symbol": "BRAF",
+      "uniprot": "P15056",
+      "n_pos": 72,
+      "n_neg": 8,
+      "n": 80,
+      "keep": true,
+      "in_sifts": true
+    },
+    {
+      "symbol": "EGFR",
+      "uniprot": "P00533",
+      "n_pos": 1,
+      "n_neg": 10,
+      "n": 11,
+      "keep": true,
+      "in_sifts": true
+    },
+    {
+      "symbol": "KRAS",
+      "uniprot": "P01116",
+      "n_pos": 39,
+      "n_neg": 1,
+      "n": 40,
+      "keep": true,
+      "in_sifts": true
+    },
+    {
+      "symbol": "HRAS",
+      "uniprot": "P01112",
+      "n_pos": 22,
+      "n_neg": 20,
+      "n": 42,
+      "keep": true,
+      "in_sifts": true
+    },
+    {
+      "symbol": "TP53",
+      "uniprot": "P04637",
+      "n_pos": 214,
+      "n_neg": 79,
+      "n": 293,
+      "keep": true,
+      "in_sifts": true
+    },
+    {
+      "symbol": "PIK3CA",
+      "uniprot": "P42336",
+      "n_pos": 50,
+      "n_neg": 3,
+      "n": 53,
+      "keep": true,
+      "in_sifts": true
+    },
+    {
+      "symbol": "ABL1",
+      "uniprot": "P00519",
+      "n_pos": 11,
+      "n_neg": 49,
+      "n": 60,
+      "keep": true,
+      "in_sifts": true
+    },
+    {
+      "symbol": "CFTR",
+      "uniprot": "P13569",
+      "n_pos": 196,
+      "n_neg": 3,
+      "n": 199,
+      "keep": true,
+      "in_sifts": true
+    },
+    {
+      "symbol": "BRCA1",
+      "uniprot": "P38398",
+      "n_pos": 170,
+      "n_neg": 204,
+      "n": 374,
+      "keep": true,
+      "in_sifts": true
+    },
+    {
+      "symbol": "MET",
+      "uniprot": "P08581",
+      "n_pos": 4,
+      "n_neg": 13,
+      "n": 17,
+      "keep": true,
+      "in_sifts": true
+    },
+    {
+      "symbol": "ALK",
+      "uniprot": "Q9UM73",
+      "n_pos": 1,
+      "n_neg": 27,
+      "n": 28,
+      "keep": true,
+      "in_sifts": true
+    },
+    {
+      "symbol": "PTEN",
+      "uniprot": "P60484",
+      "n_pos": 197,
+      "n_neg": 13,
+      "n": 210,
+      "keep": true,
+      "in_sifts": true
+    },
+    {
+      "symbol": "IDH1",
+      "uniprot": "O75874",
+      "n_pos": 2,
+      "n_neg": 3,
+      "n": 5,
+      "keep": true,
+      "in_sifts": true
+    },
+    {
+      "symbol": "SOD1",
+      "uniprot": "P00441",
+      "n_pos": 55,
+      "n_neg": 0,
+      "n": 55,
+      "keep": true,
+      "in_sifts": true
+    },
+    {
+      "symbol": "GBA",
+      "uniprot": "P04062",
+      "n_pos": 0,
+      "n_neg": 0,
+      "n": 0,
+      "keep": true,
+      "in_sifts": true
+    },
+    {
+      "symbol": "FBN1",
+      "uniprot": "P35555",
+      "n_pos": 613,
+      "n_neg": 22,
+      "n": 635,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "LDLR",
+      "uniprot": "P01130",
+      "n_pos": 510,
+      "n_neg": 13,
+      "n": 523,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "GCK",
+      "uniprot": "P35557",
+      "n_pos": 333,
+      "n_neg": 10,
+      "n": 343,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "TTN",
+      "uniprot": "Q8WZ42",
+      "n_pos": 9,
+      "n_neg": 327,
+      "n": 336,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "ABCA4",
+      "uniprot": "P78363",
+      "n_pos": 319,
+      "n_neg": 16,
+      "n": 335,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "BRCA2",
+      "uniprot": "P51587",
+      "n_pos": 99,
+      "n_neg": 214,
+      "n": 313,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "NF1",
+      "uniprot": "P21359",
+      "n_pos": 286,
+      "n_neg": 19,
+      "n": 305,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "KMT2D",
+      "uniprot": "O14686",
+      "n_pos": 24,
+      "n_neg": 272,
+      "n": 296,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "COL4A5",
+      "uniprot": "P29400",
+      "n_pos": 257,
+      "n_neg": 31,
+      "n": 288,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "USH2A",
+      "uniprot": "O75445",
+      "n_pos": 141,
+      "n_neg": 84,
+      "n": 225,
+      "keep": false,
+      "in_sifts": false
+    },
+    {
+      "symbol": "ALPL",
+      "uniprot": "P05186",
+      "n_pos": 211,
+      "n_neg": 7,
+      "n": 218,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "COL1A2",
+      "uniprot": "P08123",
+      "n_pos": 204,
+      "n_neg": 11,
+      "n": 215,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "MSH2",
+      "uniprot": "P43246",
+      "n_pos": 132,
+      "n_neg": 80,
+      "n": 212,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "CDKL5",
+      "uniprot": "O76039",
+      "n_pos": 141,
+      "n_neg": 70,
+      "n": 211,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "MECP2",
+      "uniprot": "P51608",
+      "n_pos": 72,
+      "n_neg": 130,
+      "n": 202,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "GAA",
+      "uniprot": "P10253",
+      "n_pos": 166,
+      "n_neg": 20,
+      "n": 186,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "RYR1",
+      "uniprot": "P21817",
+      "n_pos": 139,
+      "n_neg": 46,
+      "n": 185,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "MLH1",
+      "uniprot": "P40692",
+      "n_pos": 143,
+      "n_neg": 34,
+      "n": 177,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "TSC2",
+      "uniprot": "P49815",
+      "n_pos": 74,
+      "n_neg": 103,
+      "n": 177,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "COL1A1",
+      "uniprot": "P02452",
+      "n_pos": 149,
+      "n_neg": 19,
+      "n": 168,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "SCN1A",
+      "uniprot": "P35498",
+      "n_pos": 154,
+      "n_neg": 13,
+      "n": 167,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "COL7A1",
+      "uniprot": "Q02388",
+      "n_pos": 125,
+      "n_neg": 41,
+      "n": 166,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "NOTCH3",
+      "uniprot": "Q9UM47",
+      "n_pos": 116,
+      "n_neg": 49,
+      "n": 165,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "COL3A1",
+      "uniprot": "P02461",
+      "n_pos": 149,
+      "n_neg": 13,
+      "n": 162,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "COL2A1",
+      "uniprot": "P02458",
+      "n_pos": 144,
+      "n_neg": 15,
+      "n": 159,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "HNF1A",
+      "uniprot": "P20823",
+      "n_pos": 124,
+      "n_neg": 31,
+      "n": 155,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "DMD",
+      "uniprot": "P11532",
+      "n_pos": 9,
+      "n_neg": 144,
+      "n": 153,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "COL4A3",
+      "uniprot": "Q01955",
+      "n_pos": 129,
+      "n_neg": 20,
+      "n": 149,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "MYH7",
+      "uniprot": "P12883",
+      "n_pos": 141,
+      "n_neg": 8,
+      "n": 149,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "KCNQ1",
+      "uniprot": "P51787",
+      "n_pos": 138,
+      "n_neg": 10,
+      "n": 148,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "KCNQ2",
+      "uniprot": "O43526",
+      "n_pos": 133,
+      "n_neg": 15,
+      "n": 148,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "PKD1",
+      "uniprot": "P98161",
+      "n_pos": 36,
+      "n_neg": 110,
+      "n": 146,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "ATP7B",
+      "uniprot": "P35670",
+      "n_pos": 132,
+      "n_neg": 11,
+      "n": 143,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "BEST1",
+      "uniprot": "O76090",
+      "n_pos": 131,
+      "n_neg": 12,
+      "n": 143,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "ANKRD11",
+      "uniprot": "Q6UB99",
+      "n_pos": 7,
+      "n_neg": 131,
+      "n": 138,
+      "keep": false,
+      "in_sifts": false
+    },
+    {
+      "symbol": "F8",
+      "uniprot": "P00451",
+      "n_pos": 116,
+      "n_neg": 22,
+      "n": 138,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "DNAH11",
+      "uniprot": "Q96DT5",
+      "n_pos": 6,
+      "n_neg": 126,
+      "n": 132,
+      "keep": false,
+      "in_sifts": false
+    },
+    {
+      "symbol": "NSD1",
+      "uniprot": "Q96L73",
+      "n_pos": 36,
+      "n_neg": 96,
+      "n": 132,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "SCN2A",
+      "uniprot": "Q99250",
+      "n_pos": 117,
+      "n_neg": 14,
+      "n": 131,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "CACNA1E",
+      "uniprot": "Q15878",
+      "n_pos": 7,
+      "n_neg": 119,
+      "n": 126,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "IDS",
+      "uniprot": "P22304",
+      "n_pos": 106,
+      "n_neg": 20,
+      "n": 126,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "SLC26A4",
+      "uniprot": "O43511",
+      "n_pos": 112,
+      "n_neg": 11,
+      "n": 123,
+      "keep": false,
+      "in_sifts": false
+    },
+    {
+      "symbol": "VWF",
+      "uniprot": "P04275",
+      "n_pos": 91,
+      "n_neg": 30,
+      "n": 121,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "NPC1",
+      "uniprot": "O15118",
+      "n_pos": 104,
+      "n_neg": 12,
+      "n": 116,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "KMT2B",
+      "uniprot": "Q9UMN6",
+      "n_pos": 7,
+      "n_neg": 107,
+      "n": 114,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "ABCD1",
+      "uniprot": "P33897",
+      "n_pos": 87,
+      "n_neg": 26,
+      "n": 113,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "ACVRL1",
+      "uniprot": "P37023",
+      "n_pos": 104,
+      "n_neg": 9,
+      "n": 113,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "DYSF",
+      "uniprot": "O75923",
+      "n_pos": 86,
+      "n_neg": 27,
+      "n": 113,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "ATM",
+      "uniprot": "Q13315",
+      "n_pos": 78,
+      "n_neg": 34,
+      "n": 112,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "PTPN11",
+      "uniprot": "Q06124",
+      "n_pos": 102,
+      "n_neg": 8,
+      "n": 110,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "RPE65",
+      "uniprot": "Q16518",
+      "n_pos": 103,
+      "n_neg": 6,
+      "n": 109,
+      "keep": false,
+      "in_sifts": false
+    },
+    {
+      "symbol": "COL4A4",
+      "uniprot": "P53420",
+      "n_pos": 89,
+      "n_neg": 19,
+      "n": 108,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "MSH6",
+      "uniprot": "P52701",
+      "n_pos": 50,
+      "n_neg": 57,
+      "n": 107,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "SLC12A3",
+      "uniprot": "P55017",
+      "n_pos": 96,
+      "n_neg": 10,
+      "n": 106,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "EHMT1",
+      "uniprot": "Q9H9B1",
+      "n_pos": 8,
+      "n_neg": 97,
+      "n": 105,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "PKHD1",
+      "uniprot": "P08F94",
+      "n_pos": 73,
+      "n_neg": 30,
+      "n": 103,
+      "keep": false,
+      "in_sifts": false
+    },
+    {
+      "symbol": "IDUA",
+      "uniprot": "P35475",
+      "n_pos": 74,
+      "n_neg": 28,
+      "n": 102,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "CHD7",
+      "uniprot": "Q9P2D1",
+      "n_pos": 17,
+      "n_neg": 82,
+      "n": 99,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "DICER1",
+      "uniprot": "Q9UPY3",
+      "n_pos": 20,
+      "n_neg": 79,
+      "n": 99,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "KCNH2",
+      "uniprot": "Q12809",
+      "n_pos": 83,
+      "n_neg": 16,
+      "n": 99,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "EP300",
+      "uniprot": "Q09472",
+      "n_pos": 5,
+      "n_neg": 93,
+      "n": 98,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "LMNA",
+      "uniprot": "P02545",
+      "n_pos": 90,
+      "n_neg": 8,
+      "n": 98,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "MYO7A",
+      "uniprot": "Q13402",
+      "n_pos": 81,
+      "n_neg": 16,
+      "n": 97,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "NEB",
+      "uniprot": "P20929",
+      "n_pos": 7,
+      "n_neg": 87,
+      "n": 94,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "SETBP1",
+      "uniprot": "Q9Y6X0",
+      "n_pos": 8,
+      "n_neg": 85,
+      "n": 93,
+      "keep": false,
+      "in_sifts": false
+    },
+    {
+      "symbol": "CDH1",
+      "uniprot": "P12830",
+      "n_pos": 15,
+      "n_neg": 76,
+      "n": 91,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "DYNC1H1",
+      "uniprot": "Q14204",
+      "n_pos": 38,
+      "n_neg": 53,
+      "n": 91,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "ARSA",
+      "uniprot": "P15289",
+      "n_pos": 83,
+      "n_neg": 7,
+      "n": 90,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "CACNA1A",
+      "uniprot": "O00555",
+      "n_pos": 57,
+      "n_neg": 33,
+      "n": 90,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "CREBBP",
+      "uniprot": "Q92793",
+      "n_pos": 31,
+      "n_neg": 59,
+      "n": 90,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "ENG",
+      "uniprot": "P17813",
+      "n_pos": 44,
+      "n_neg": 46,
+      "n": 90,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "CRB1",
+      "uniprot": "P82279",
+      "n_pos": 78,
+      "n_neg": 11,
+      "n": 89,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "SCN8A",
+      "uniprot": "Q9UQD0",
+      "n_pos": 78,
+      "n_neg": 11,
+      "n": 89,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "CAPN3",
+      "uniprot": "P20807",
+      "n_pos": 79,
+      "n_neg": 9,
+      "n": 88,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "FLNA",
+      "uniprot": "P21333",
+      "n_pos": 9,
+      "n_neg": 79,
+      "n": 88,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "RPGR",
+      "uniprot": "Q92834",
+      "n_pos": 32,
+      "n_neg": 56,
+      "n": 88,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "SMPD1",
+      "uniprot": "P17405",
+      "n_pos": 73,
+      "n_neg": 15,
+      "n": 88,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "GLB1",
+      "uniprot": "P16278",
+      "n_pos": 77,
+      "n_neg": 9,
+      "n": 86,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "GJB2",
+      "uniprot": "P29033",
+      "n_pos": 77,
+      "n_neg": 8,
+      "n": 85,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "FOXG1",
+      "uniprot": "P55316",
+      "n_pos": 51,
+      "n_neg": 33,
+      "n": 84,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "FANCA",
+      "uniprot": "O15360",
+      "n_pos": 36,
+      "n_neg": 47,
+      "n": 83,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "ITGA2B",
+      "uniprot": "P08514",
+      "n_pos": 73,
+      "n_neg": 9,
+      "n": 82,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "DNAH5",
+      "uniprot": "Q8TE73",
+      "n_pos": 16,
+      "n_neg": 65,
+      "n": 81,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "MED13L",
+      "uniprot": "Q71F56",
+      "n_pos": 9,
+      "n_neg": 72,
+      "n": 81,
+      "keep": false,
+      "in_sifts": false
+    },
+    {
+      "symbol": "MEN1",
+      "uniprot": "O00255",
+      "n_pos": 74,
+      "n_neg": 6,
+      "n": 80,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "RUNX1",
+      "uniprot": "Q01196",
+      "n_pos": 46,
+      "n_neg": 34,
+      "n": 80,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "ATRX",
+      "uniprot": "P46100",
+      "n_pos": 15,
+      "n_neg": 64,
+      "n": 79,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "GRIN2B",
+      "uniprot": "Q13224",
+      "n_pos": 51,
+      "n_neg": 28,
+      "n": 79,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "RYR2",
+      "uniprot": "Q92736",
+      "n_pos": 59,
+      "n_neg": 20,
+      "n": 79,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "SCN5A",
+      "uniprot": "Q14524",
+      "n_pos": 64,
+      "n_neg": 15,
+      "n": 79,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "GRIN2A",
+      "uniprot": "Q12879",
+      "n_pos": 43,
+      "n_neg": 35,
+      "n": 78,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "ARID1A",
+      "uniprot": "O14497",
+      "n_pos": 7,
+      "n_neg": 70,
+      "n": 77,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "F9",
+      "uniprot": "P00740",
+      "n_pos": 65,
+      "n_neg": 12,
+      "n": 77,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "KCNT1",
+      "uniprot": "Q5JUK3",
+      "n_pos": 29,
+      "n_neg": 48,
+      "n": 77,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "CDH23",
+      "uniprot": "Q9H251",
+      "n_pos": 32,
+      "n_neg": 44,
+      "n": 76,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "KMT2A",
+      "uniprot": "Q03164",
+      "n_pos": 10,
+      "n_neg": 66,
+      "n": 76,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "CASR",
+      "uniprot": "P41180",
+      "n_pos": 65,
+      "n_neg": 8,
+      "n": 73,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "PTCH1",
+      "uniprot": "Q13635",
+      "n_pos": 14,
+      "n_neg": 59,
+      "n": 73,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "SPAST",
+      "uniprot": "Q9UBP0",
+      "n_pos": 64,
+      "n_neg": 9,
+      "n": 73,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "COL4A1",
+      "uniprot": "P02462",
+      "n_pos": 54,
+      "n_neg": 18,
+      "n": 72,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "INF2",
+      "uniprot": "Q27J81",
+      "n_pos": 18,
+      "n_neg": 54,
+      "n": 72,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "MYOC",
+      "uniprot": "Q99972",
+      "n_pos": 46,
+      "n_neg": 25,
+      "n": 71,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "POLG",
+      "uniprot": "P54098",
+      "n_pos": 63,
+      "n_neg": 8,
+      "n": 71,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "ACADVL",
+      "uniprot": "P49748",
+      "n_pos": 65,
+      "n_neg": 5,
+      "n": 70,
+      "keep": false,
+      "in_sifts": true
+    },
+    {
+      "symbol": "CLCN1",
+      "uniprot": "P35523",
+      "n_pos": 63,
+      "n_neg": 7,
+      "n": 70,
+      "keep": false,
+      "in_sifts": true
+    }
+  ]
+}

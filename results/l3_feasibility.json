@@ -1,0 +1,47 @@
+{
+  "retrieved_at": "2026-11-20T16:15:38+00:00",
+  "source": "results/l3_extract.json",
+  "sqlite_inventory": "results/l3_feasibility_sqlite.json",
+  "gate": {
+    "n_triplets_min": 500,
+    "n_targets_min": 10,
+    "n_scaffolds_min": 100,
+    "written_before_modelling": true,
+    "note": "Thresholds match 项目B §8A. Actual extract finished 2026-11-20 before l3-small-0.1."
+  },
+  "counts": {
+    "n_sql_same_doc": 10650,
+    "n_unparseable_mutation": 0,
+    "n_pairs": 10650,
+    "n_pos": 1605,
+    "n_targets": 182,
+    "n_tids": 191,
+    "n_mols": 6349,
+    "n_scaffolds": 6137,
+    "n_docs": 904,
+    "standard_types": {
+      "IC50": 7478,
+      "Kd": 1292,
+      "Ki": 1019,
+      "EC50": 587,
+      "AC50": 257,
+      "Potency": 17
+    },
+    "target_types": {
+      "SINGLE PROTEIN": 10319,
+      "UNCHECKED": 3,
+      "CHIMERIC PROTEIN": 298,
+      "PROTEIN COMPLEX": 22,
+      "PROTEIN-PROTEIN INTERACTION": 8
+    }
+  },
+  "label": "y=1 if wt_pchembl - mutant_pchembl >= 1 (10-fold potency loss)",
+  "pairing": "same tid + molregno + standard_type + doc_id; human variant_sequences.tax_id=9606; pchembl_value averaged within side",
+  "pairs_path": "E:\\生物信息学\\landfall\\data\\slices\\l3\\pairs.json",
+  "result": "pass",
+  "scheme": "paired_classification",
+  "n_triplets": 10650,
+  "n_targets": 182,
+  "n_scaffolds": 6137,
+  "pass": true
+}

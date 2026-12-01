@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-11-17T18:15:12+00:00",
+  "source": "AlphaMissense_hg38.tsv.gz",
+  "source_bytes": 642961469,
+  "tsv_header_license": "Licensed under CC BY-NC-SA 4.0 license",
+  "license_followed": "CC BY 4.0 (github.com/google-deepmind/alphamissense, 2024-03)",
+  "n_rows_kept": 14270,
+  "genes": [
+    {
+      "symbol": "BRAF",
+      "uniprot": "P15056",
+      "n_snv": 4976,
+      "n_positions": 765,
+      "mutation": "V600E",
+      "at_query_found": true,
+      "am_pathogenicity": 0.9927,
+      "am_class": "likely_pathogenic",
+      "am_transcript_id": "ENST00000646891.1"
+    },
+    {
+      "symbol": "EGFR",
+      "uniprot": "P00533",
+      "n_snv": 8041,
+      "n_positions": 1209,
+      "mutation": "L858R",
+      "at_query_found": true,
+      "am_pathogenicity": 0.9968,
+      "am_class": "likely_pathogenic",
+      "am_transcript_id": "ENST00000275493.7"
+    },
+    {
+      "symbol": "KRAS",
+      "uniprot": "P01116",
+      "n_snv": 1253,
+      "n_positions": 188,
+      "mutation": "G12C",
+      "at_query_found": true,
+      "am_pathogenicity": 0.9975,
+      "am_class": "likely_pathogenic",
+      "am_transcript_id": "ENST00000256078.9"
+    }
+  ]
+}

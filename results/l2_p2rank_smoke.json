@@ -1,0 +1,88 @@
+{
+  "retrieved_at": "2026-11-20T07:13:04+00:00",
+  "note": "External baselines on the frozen l2-small-0.4 test proteins. Unsupervised tools. Does not replace the reported Landfall test numbers.",
+  "model_version": "l2-small-0.4",
+  "java_home": "E:\\jdk17-jre",
+  "n_test_genes": 1,
+  "n_with_p2rank": 1,
+  "n_with_fpocket": 1,
+  "B1_p2rank": {
+    "n": 256,
+    "n_pos": 18,
+    "n_neg": 238,
+    "auroc": 0.5751633986928104,
+    "auprc": 0.1354955808080808,
+    "auroc_ci": [
+      0.4800455927051672,
+      0.683115287739071
+    ],
+    "auprc_ci": [
+      0.0609573694534632,
+      0.281501463174983
+    ],
+    "n_boot": 200
+  },
+  "genes": [
+    {
+      "symbol": "P00918",
+      "uniprot": "P00918",
+      "n_pos": 18,
+      "n_construct": 256,
+      "p2rank": {
+        "ok": true,
+        "n_pockets": 4,
+        "n_residues": 24,
+        "metrics": {
+          "n": 256,
+          "n_pos": 18,
+          "n_neg": 238,
+          "auroc": 0.5751633986928104,
+          "auprc": 0.1354955808080808
+        },
+        "overlap_top3": {
+          "n_experimental_residues": 18,
+          "n_predicted_residues_topn": 20,
+          "n_overlap": 4,
+          "top_n": 3,
+          "recall": 0.222222
+        },
+        "center_hit_4A": {
+          "n_ligand_centers": 2,
+          "n_pred_topn": 3,
+          "n_hit": 0,
+          "radius_angstrom": 4.0,
+          "top_n": 3,
+          "hit_rate": 0.0
+        },
+        "log": {
+          "ok": true,
+          "returncode": 0,
+          "error": null
+        }
+      },
+      "fpocket": {
+        "ok": true,
+        "n_pockets": 13,
+        "n_residues": 98,
+        "metrics": {
+          "n": 256,
+          "n_pos": 18,
+          "n_neg": 238,
+          "auroc": 0.7393790849673203,
+          "auprc": 0.40080054012345684
+        },
+        "overlap_top3": {
+          "n_experimental_residues": 18,
+          "n_predicted_residues_topn": 36,
+          "n_overlap": 11,
+          "top_n": 3,
+          "recall": 0.611111
+        },
+        "log": {
+          "ok": null,
+          "error": null
+        }
+      }
+    }
+  ]
+}

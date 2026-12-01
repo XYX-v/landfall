@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-01T11:14:31+00:00",
+  "dataset": "gnomad_r4",
+  "url": "https://gnomad.broadinstitute.org/api",
+  "model_version_unchanged": "l1-small-0.3",
+  "test_file_rewritten": false,
+  "n_labelled": 12545,
+  "n_no_coord": 0,
+  "n_not_snv": 0,
+  "n_queried_this_run": 70,
+  "n_cached": 8180,
+  "stopped": "HTTP 429 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>429</title>429 Too Many Requests",
+  "orientation": {
+    "invert": true,
+    "train_forward": {
+      "n": 2810,
+      "n_pos": 1726,
+      "n_neg": 1084,
+      "auroc": 0.09535757654795551,
+      "auprc": 0.4177321077384438
+    },
+    "train_reverse": {
+      "n": 2810,
+      "n_pos": 1726,
+      "n_neg": 1084,
+      "auroc": 0.9046424234520444,
+      "auprc": 0.9304658269763966
+    }
+  },
+  "train_with_af": 2810,
+  "train_not_found": 2052,
+  "test_with_af": 2020,
+  "test_not_found": 1298,
+  "test_not_queried": 0,
+  "test": {
+    "n": 2020,
+    "n_pos": 962,
+    "n_neg": 1058,
+    "auroc": 0.8823668986712465,
+    "auprc": 0.8683640444946458
+  },
+  "note": "Missing GraphQL variants stay missing and are dropped by the metric. They are not filled with AF=0. Orientation uses train rows that returned an allele number. A rate-limit stop means the test metric covers only the variants queried, not the full frozen test set, and does not replace l1-small-0.3."
+}

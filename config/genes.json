@@ -1,0 +1,24 @@
+{
+  "assembly": "GRCh38",
+  "demo_genes": [
+    { "symbol": "BRAF", "uniprot": "P15056" },
+    { "symbol": "EGFR", "uniprot": "P00533" },
+    { "symbol": "KRAS", "uniprot": "P01116" },
+    { "symbol": "TP53", "uniprot": "P04637" },
+    { "symbol": "PIK3CA", "uniprot": "P42336" },
+    { "symbol": "ABL1", "uniprot": "P00519" },
+    { "symbol": "CFTR", "uniprot": "P13569" },
+    { "symbol": "HRAS", "uniprot": "P01112" },
+    { "symbol": "MET", "uniprot": "P08581" },
+    { "symbol": "ALK", "uniprot": "Q9UM73" },
+    { "symbol": "PTEN", "uniprot": "P60484" },
+    { "symbol": "IDH1", "uniprot": "O75874" },
+    { "symbol": "BRCA1", "uniprot": "P38398" },
+    { "symbol": "BRCA2", "uniprot": "P51587" },
+    { "symbol": "SOD1", "uniprot": "P00441" },
+    { "symbol": "GBA", "uniprot": "P04062" },
+    { "symbol": "LDLR", "uniprot": "P01130" },
+    { "symbol": "F8", "uniprot": "P00451" }
+  ],
+  "demo_queries": ["BRAF V600E", "EGFR L858R", "KRAS G12C"]
+}

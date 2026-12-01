@@ -1,0 +1,49 @@
+{
+  "retrieved_at": "2026-11-20T16:15:42+00:00",
+  "git_commit": null,
+  "feasibility": {
+    "result": "pass",
+    "n_triplets": 10650,
+    "n_targets": 182,
+    "n_scaffolds": 6137
+  },
+  "per_target": {
+    "n_targets": 182,
+    "n_test_targets": 55
+  },
+  "l2_b1": {
+    "fpocket_auroc": 0.7471292114374785,
+    "p2rank_auroc": 0.6381483487006703,
+    "mean_pocket_recall": 0.09121709375
+  },
+  "l3_pocket_rule_train": {
+    "volume_auprc": 0.1905503277373727,
+    "ligsite_auprc": 0.13899585601000708,
+    "test_accessions_scored": false
+  },
+  "l1_query_context": [
+    {
+      "symbol": "BRAF",
+      "n_neighbors": 16,
+      "domain": "Protein kinase",
+      "predicted_binding": false,
+      "experimental_binding": false
+    },
+    {
+      "symbol": "EGFR",
+      "n_neighbors": 15,
+      "domain": "Protein kinase",
+      "predicted_binding": false,
+      "experimental_binding": false
+    },
+    {
+      "symbol": "KRAS",
+      "n_neighbors": 19,
+      "domain": null,
+      "predicted_binding": true,
+      "experimental_binding": false
+    }
+  ],
+  "index_l2_fpocket_auroc": 0.7471292114374785,
+  "index_l2_p2rank_auroc": 0.6381483487006703
+}

@@ -1,0 +1,62 @@
+{
+  "retrieved_at": "2026-11-20T04:53:05+00:00",
+  "attached": [
+    {
+      "symbol": "BRAF",
+      "l1": {
+        "protein_pos": 600,
+        "aa_ref": "V",
+        "aa_alt": "E",
+        "origin": "unlabelled",
+        "p_gbdt": 0.8527304002394628,
+        "p_gnn": 0.8483893871307373
+      },
+      "l2_n_pockets": 42
+    },
+    {
+      "symbol": "EGFR",
+      "l1": {
+        "protein_pos": 858,
+        "aa_ref": "L",
+        "aa_alt": "R",
+        "origin": "unlabelled",
+        "p_gbdt": 0.6975785391870244,
+        "p_gnn": 0.9915487766265869
+      },
+      "l2_n_pockets": 54
+    },
+    {
+      "symbol": "KRAS",
+      "l1": {
+        "protein_pos": 12,
+        "aa_ref": "G",
+        "aa_alt": "C",
+        "y": 1,
+        "p_gbdt": 0.9875469862051373,
+        "p_gnn": 0.9994750618934631,
+        "am_pathogenicity": 0.9975,
+        "origin": "train"
+      },
+      "l2_n_pockets": 11
+    }
+  ],
+  "l1": {
+    "model_version": "l1-small-0.3",
+    "n_test": 3318,
+    "gbdt_auroc": 0.9000035429131231,
+    "gbdt_auprc": 0.9431095614414695,
+    "gnn_auroc": 0.9112994622599417,
+    "gnn_auprc": 0.9503486839774538
+  },
+  "l2": {
+    "model_version": "l2-small-0.4",
+    "n_test": 8374,
+    "gbdt_auroc": 0.7004395897481762,
+    "gbdt_auprc": 0.2249247712180983,
+    "gnn_auroc": 0.693300268944282,
+    "gnn_auprc": 0.18279284515774027,
+    "fpocket_auroc": null,
+    "p2rank_auroc": null,
+    "n_test_genes": 32
+  }
+}

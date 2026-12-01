@@ -1,0 +1,76 @@
+{
+  "retrieved_at": "2026-11-20T08:14:14+00:00",
+  "note": "l2-small-0.5 GBDT scored on the frozen l2-small-0.4 test proteins. Not a new test split. No hyperparameter search.",
+  "model_version": "l2-small-0.5",
+  "frozen_from": "l2-small-0.4",
+  "n_proteins": 32,
+  "n_scored": 32,
+  "features": [
+    "plddt_z",
+    "burial_z",
+    "exposure_z",
+    "cleft_z",
+    "dist_centroid_z",
+    "n_ca_10_z",
+    "hydro_z",
+    "convexity_z",
+    "ss_H",
+    "ss_E",
+    "ss_C",
+    "charge",
+    "ss_boundary",
+    "plddt_low",
+    "sasa_proxy",
+    "win_plddt_z",
+    "win_burial_z",
+    "win_hydro_z",
+    "win_cleft_z",
+    "nb_charge_z",
+    "nb_polar_z",
+    "cb_dx",
+    "cb_dy",
+    "cb_dz",
+    "cons",
+    "cons_missing",
+    "wt_freq",
+    "sasa_z",
+    "ligsite_z",
+    "hemisphere_z",
+    "pocketness_z",
+    "win_ligsite_z",
+    "sasa_missing",
+    "nb8_sasa_z",
+    "nb8_ligsite_max_z",
+    "nb8_hydro_z",
+    "nb8_arom_z",
+    "nb8_n_z"
+  ],
+  "conservation": {
+    "tool": "panel_cluster_nw",
+    "available": true,
+    "note": "MMseqs2/HMMER not on PATH. Conservation is Shannon occupancy from Needleman–Wunsch alignments of 4-mer cluster homologs in the training panel only."
+  },
+  "B2_gbdt": {
+    "n": 8374,
+    "n_pos": 830,
+    "n_neg": 7544,
+    "auroc": 0.7104125675554817,
+    "auprc": 0.22933677432921884,
+    "auroc_ci": [
+      0.6919860256227406,
+      0.7308728763881979
+    ],
+    "auprc_ci": [
+      0.21021366913346734,
+      0.25839637848676245
+    ],
+    "n_boot": 200
+  },
+  "B2_gbdt_point": {
+    "n": 8374,
+    "n_pos": 830,
+    "n_neg": 7544,
+    "auroc": 0.7104125675554817,
+    "auprc": 0.22933677432921884
+  }
+}

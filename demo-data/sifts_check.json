@@ -1,0 +1,98 @@
+{
+  "retrieved_at": "2026-11-18T16:06:44+00:00",
+  "seed": 20261118,
+  "n_requested": 1000,
+  "n_pool": 1327,
+  "n_sampled": 1000,
+  "n_compared": 1000,
+  "n_unevaluable": 0,
+  "n_concordant": 996,
+  "concordance": 0.996,
+  "target": 0.99,
+  "pass": true,
+  "rule": "Random SIFTS-mapped residues from demo-gene experimental mmCIF. Concordant if PDB parent amino acid equals UniProt sequence at SIFTS position. Modified residues (e.g. MSE) count as match when the parent amino acid agrees. Mismatches are labelled, not dropped.",
+  "accessions": [
+    "P00533",
+    "P01116",
+    "P15056"
+  ],
+  "structures": [
+    "1uwh",
+    "4wd5",
+    "7kyz"
+  ],
+  "n_mismatches": 4,
+  "mismatch_reasons": {
+    "aa_mismatch": 4
+  },
+  "mismatch_examples": [
+    {
+      "pdb_id": "1uwh",
+      "chain": "B",
+      "auth_seq": 521,
+      "label_seq": 75,
+      "comp": "ALA",
+      "sifts_acc": "P15056",
+      "sifts_num": 522,
+      "pdb_aa": "A",
+      "uniprot_aa": "K",
+      "modified": false,
+      "match": false,
+      "unevaluable": false,
+      "reasons": [
+        "aa_mismatch"
+      ]
+    },
+    {
+      "pdb_id": "4wd5",
+      "chain": "B",
+      "auth_seq": 790,
+      "label_seq": 99,
+      "comp": "MET",
+      "sifts_acc": "P00533",
+      "sifts_num": 790,
+      "pdb_aa": "M",
+      "uniprot_aa": "T",
+      "modified": false,
+      "match": false,
+      "unevaluable": false,
+      "reasons": [
+        "aa_mismatch"
+      ]
+    },
+    {
+      "pdb_id": "4wd5",
+      "chain": "A",
+      "auth_seq": 790,
+      "label_seq": 99,
+      "comp": "MET",
+      "sifts_acc": "P00533",
+      "sifts_num": 790,
+      "pdb_aa": "M",
+      "uniprot_aa": "T",
+      "modified": false,
+      "match": false,
+      "unevaluable": false,
+      "reasons": [
+        "aa_mismatch"
+      ]
+    },
+    {
+      "pdb_id": "1uwh",
+      "chain": "A",
+      "auth_seq": 521,
+      "label_seq": 75,
+      "comp": "ALA",
+      "sifts_acc": "P15056",
+      "sifts_num": 522,
+      "pdb_aa": "A",
+      "uniprot_aa": "K",
+      "modified": false,
+      "match": false,
+      "unevaluable": false,
+      "reasons": [
+        "aa_mismatch"
+      ]
+    }
+  ]
+}

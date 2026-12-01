@@ -1,0 +1,148 @@
+{
+  "retrieved_at": "2026-11-20T11:24:03+00:00",
+  "note": "Train-only ligand-free candidate diagnosis. No new model. Candidates = LIGSITE grid (top 15) and NMS of (ray_hit+enclose)/2. DCA = pocket center within 4 Å of any mapped ligand heavy. Gate: union recall@10 protein-hit must exceed P2Rank 63/116. Test unused.",
+  "n_train_proteins": 116,
+  "distances": {
+    "median_all_sas_to_ligand": 22.449738182999745,
+    "median_random10_sas_to_ligand": 22.47366677273033,
+    "median_geom_top10_sas_to_ligand": 19.651516848503313,
+    "median_pos_sas_to_ligand": 2.4356762366308065,
+    "median_top1_ligsite_to_ligand": 15.112766635782055,
+    "median_top1_geom_to_ligand": 26.780738538576806,
+    "median_top1_union_to_ligand": 16.15660393352117,
+    "median_top1_random_to_ligand": 19.78088665040574,
+    "n_proteins": 116
+  },
+  "candidate_recall": {
+    "ligsite": {
+      "3": {
+        "n_proteins": 116,
+        "n_proteins_with_center_hit": 37,
+        "center_hit_proteins": 0.31896551724137934
+      },
+      "5": {
+        "n_proteins": 116,
+        "n_proteins_with_center_hit": 52,
+        "center_hit_proteins": 0.4482758620689655
+      },
+      "10": {
+        "n_proteins": 116,
+        "n_proteins_with_center_hit": 73,
+        "center_hit_proteins": 0.6293103448275862
+      },
+      "15": {
+        "n_proteins": 116,
+        "n_proteins_with_center_hit": 83,
+        "center_hit_proteins": 0.7155172413793104
+      }
+    },
+    "geom": {
+      "3": {
+        "n_proteins": 116,
+        "n_proteins_with_center_hit": 12,
+        "center_hit_proteins": 0.10344827586206896
+      },
+      "5": {
+        "n_proteins": 116,
+        "n_proteins_with_center_hit": 17,
+        "center_hit_proteins": 0.14655172413793102
+      },
+      "10": {
+        "n_proteins": 116,
+        "n_proteins_with_center_hit": 29,
+        "center_hit_proteins": 0.25
+      },
+      "15": {
+        "n_proteins": 116,
+        "n_proteins_with_center_hit": 40,
+        "center_hit_proteins": 0.3448275862068966
+      }
+    },
+    "union": {
+      "3": {
+        "n_proteins": 116,
+        "n_proteins_with_center_hit": 37,
+        "center_hit_proteins": 0.31896551724137934
+      },
+      "5": {
+        "n_proteins": 116,
+        "n_proteins_with_center_hit": 51,
+        "center_hit_proteins": 0.4396551724137931
+      },
+      "10": {
+        "n_proteins": 116,
+        "n_proteins_with_center_hit": 70,
+        "center_hit_proteins": 0.603448275862069
+      },
+      "15": {
+        "n_proteins": 116,
+        "n_proteins_with_center_hit": 80,
+        "center_hit_proteins": 0.6896551724137931
+      }
+    },
+    "random": {
+      "3": {
+        "n_proteins": 116,
+        "n_proteins_with_center_hit": 9,
+        "center_hit_proteins": 0.07758620689655173
+      },
+      "5": {
+        "n_proteins": 116,
+        "n_proteins_with_center_hit": 18,
+        "center_hit_proteins": 0.15517241379310345
+      },
+      "10": {
+        "n_proteins": 116,
+        "n_proteins_with_center_hit": 33,
+        "center_hit_proteins": 0.28448275862068967
+      },
+      "15": {
+        "n_proteins": 116,
+        "n_proteins_with_center_hit": 45,
+        "center_hit_proteins": 0.3879310344827586
+      }
+    }
+  },
+  "gate": {
+    "metric": "union_dca_protein_hit_at_N=10",
+    "n_hit": 70,
+    "n_proteins": 116,
+    "p2rank_dca_protein_hit_top3": "63/116",
+    "pass": true,
+    "next": "pocket-level ranker"
+  },
+  "held_out_test_symbols": [
+    "O14965",
+    "O43570",
+    "O60674",
+    "O95989",
+    "P00915",
+    "P00918",
+    "P02766",
+    "P04629",
+    "P06730",
+    "P07550",
+    "P10415",
+    "P15121",
+    "P19793",
+    "P22102",
+    "P28074",
+    "P30405",
+    "P41182",
+    "P48730",
+    "P49759",
+    "P50120",
+    "P51449",
+    "P52333",
+    "P53355",
+    "P63000",
+    "Q07699",
+    "Q08345",
+    "Q460N3",
+    "Q8IXJ6",
+    "Q92835",
+    "Q99436",
+    "Q9UNA4",
+    "Q9Y253"
+  ]
+}

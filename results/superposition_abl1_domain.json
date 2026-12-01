@@ -1,0 +1,25 @@
+{
+  "retrieved_at": "2026-11-30T08:47:57+00:00",
+  "domain_source": "cache",
+  "n_domain_residues": 252,
+  "domain_range": [
+    242,
+    493
+  ],
+  "full_length": {
+    "pdb_a": "5mo4",
+    "pdb_b": "2fo0",
+    "status": "ok",
+    "n_pairs": 409,
+    "rmsd_ca": 21.168184499135148
+  },
+  "kinase_domain": {
+    "pdb_a": "5mo4",
+    "pdb_b": "2fo0",
+    "status": "ok",
+    "n_pairs": 232,
+    "rmsd_ca": 17.264440692027115
+  },
+        "reading": "different coverage; still unaligned",
+  "note": "Full-length RMSD is kept. The domain row uses the UniProt Domain feature named Protein kinase, not the full chain."
+}
