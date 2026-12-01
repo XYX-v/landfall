@@ -1,0 +1,16 @@
+{
+  "retrieved_at": "2026-12-01T15:39:35+00:00",
+  "git_commit": "5580613da90530c11568f44c91f9caa251c0e4fb",
+  "preregistered_in": "docs/l1-v2-plan.md",
+  "status": "no_candidate_passed",
+  "message": "无候选通过",
+  "official_test_used": false,
+  "star1_l1_evo_0_1": {
+    "n": 3563,
+    "n_pos": 1555,
+    "n_neg": 2008,
+    "auroc": 0.9325421785526704,
+    "auprc": 0.9162260464661587
+  },
+  "note": "No candidate passed the train-fold gate. Threshold was not relaxed. Frozen test not scored. 1-star not used for selection."
+}
