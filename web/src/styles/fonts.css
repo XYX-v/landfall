@@ -1,0 +1,2 @@
+/* @font-face lives in public/fonts/plex.css (linked from index.html)
+   so Vite `base: "./"` keeps relative URLs next to the woff2 files. */

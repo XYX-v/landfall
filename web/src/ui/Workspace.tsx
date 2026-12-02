@@ -33,7 +33,7 @@ import {
   topTissues,
   transcriptOf,
 } from "../data/select";
-import { copy, DEMO_ENTRIES } from "../i18n";
+import { copy, MORE_ENTRIES } from "../i18n";
 import type { DemoBundle } from "../data/types";
 import {
   activeDemoQuery,
@@ -44,6 +44,7 @@ import {
   type Layout,
   type PendingVariant,
 } from "../store/workspace";
+import { LandingStage } from "./LandingStage";
 import { SplitHandle } from "./SplitHandle";
 import { AncestryBars, CompoundTable, EvidenceMetrics, GtexHeatmap, ProteinStrip, SaturationHeatmap, StructureView, TranscriptTrack } from "./views";
 
@@ -67,6 +68,15 @@ export function Workspace() {
   const patchLayout = useWorkspace((s) => s.patchLayout);
   const setEvidenceTab = useWorkspace((s) => s.setEvidenceTab);
   const setDrawerTab = useWorkspace((s) => s.setDrawerTab);
+  const page = useWorkspace((s) => s.page);
+  const demoStatus = useWorkspace((s) => s.demoStatus);
+  const notes = useWorkspace((s) => s.notes);
+  const setNotes = useWorkspace((s) => s.setNotes);
+  const timeline = useWorkspace((s) => s.timeline);
+  const focusPos = useWorkspace((s) => s.focusPos);
+  const setFocusPos = useWorkspace((s) => s.setFocusPos);
+  const poseNote = useWorkspace((s) => s.poseNote);
+  const setPoseNote = useWorkspace((s) => s.setPoseNote);
 
   const queryDoc = activeDemoQuery({ demo, activeQuery });
   const gene = activeGeneBundle({ demo, activeQuery });
@@ -85,6 +95,7 @@ export function Workspace() {
     .filter((pos): pos is number => pos != null);
   const l1Neighbors = gene?.models?.l1?.at_query?.neighbors_10A ?? [];
   const highlightL1 = evidenceTab === "eval" && l1Neighbors.length > 0;
+  const molResidue = focusPos ?? hit?.protein_pos ?? undefined;
   const molResidues = highlightL1 ? l1Neighbors : pocketSource === "experimental" ? undefined : pocketResidues;
   const pocketColor =
     pocketSource === "p2rank" ? "#b197fc" : pocketSource === "fpocket" ? "#3bc9db" : pocketSource === "landfall" ? "#ff8c69" : "#fab005";
@@ -145,27 +156,62 @@ export function Workspace() {
     log: t.emptyLog,
   };
 
-  return (
-    <div className="workspace">
-      <div className="coord-lock" data-testid="coord-lock">
-        <div className="coord">
-          <dt>{t.genome}</dt>
-          <dd data-testid="coord-genome">{lock?.genome ?? t.lockEmpty}</dd>
-        </div>
-        <div className="coord">
-          <dt>{t.cdna}</dt>
-          <dd data-testid="coord-cdna">{lock?.cdna ?? t.lockEmpty}</dd>
-        </div>
-        <div className="coord">
-          <dt>{t.uniprot}</dt>
-          <dd data-testid="coord-uniprot">{lock?.uniprot ?? t.lockEmpty}</dd>
-        </div>
-        <div className="coord">
-          <dt>{t.structure}</dt>
-          <dd data-testid="coord-structure">{lock?.structure ?? t.lockEmpty}</dd>
-        </div>
-      </div>
+  const chemTable = (
+    <div
+      className={layout.chemDock === "right" ? "chem-dock-right" : "hud-chem"}
+      style={layout.chemDock === "right" ? { width: Math.max(220, layout.rightWidth - 40) } : { height: layout.chemHeight }}
+      data-testid="view-chem"
+    >
+      <CompoundTable
+        title={t.chem}
+        caption={gene?.chembl?.release ? `${t.chemCaption} · ${gene.chembl.release}` : t.chemCaption}
+        columns={chemCols}
+        rows={chemRows}
+        rowKinds={chemKinds}
+        selectedIndex={chemIndex}
+        testIdRows={page === "investigate"}
+        onRowClick={
+          chemRows.length
+            ? (i) => {
+                setChemIndex(i);
+                const impact = impacts[i];
+                const activity = activities[i];
+                const name = String(impact?.pref_name || impact?.chembl_id || activity?.pref_name || activity?.chembl_id || "");
+                const hitPocket = expPockets.find((p) => {
+                  const hay = `${p.name ?? ""} ${p.comp_id ?? ""}`.toUpperCase();
+                  return Boolean(name) && hay.includes(name.toUpperCase());
+                });
+                if (hitPocket) {
+                  setPocketSource("experimental");
+                  setPoseNote(t.hasPose);
+                } else {
+                  setPoseNote(t.noPose);
+                }
+              }
+            : undefined
+        }
+        detail={
+          poseNote
+            ? poseNote
+            : impacts.length && chemIndex != null && impacts[chemIndex]
+              ? impacts[chemIndex].source === "experiment"
+                ? `${t.l3RowExperiment} ${impacts[chemIndex].pref_name || impacts[chemIndex].chembl_id} WT ${impacts[chemIndex].wt_pchembl ?? "—"} / mut ${impacts[chemIndex].mut_pchembl ?? "—"} · Δ ${impacts[chemIndex].delta_pchembl ?? "—"}`
+                : t.l3RowPrediction
+              : null
+        }
+      />
+      <button
+        className="chip chem-dock-btn"
+        type="button"
+        onClick={() => patchLayout({ chemDock: layout.chemDock === "right" ? "tray" : "right" })}
+      >
+        {layout.chemDock === "right" ? t.dockChemTray : t.dockChemRight}
+      </button>
+    </div>
+  );
 
+  return (
+    <div className="workspace" data-loading={demoStatus === "loading" || undefined}>
       <div className="body">
         {layout.leftCollapsed ? (
           <button
@@ -181,8 +227,8 @@ export function Workspace() {
               <div className="section">
                 <h2>{t.outline}</h2>
                 <div className="empty">{t.demoLead}</div>
-                <div className="chip-row">
-                  {DEMO_ENTRIES.map((entry) => (
+                <div className="chip-row" data-testid="more-samples">
+                  {MORE_ENTRIES.map((entry) => (
                     <button key={entry} className="chip" type="button" onClick={() => pinQuery(entry)}>
                       {entry}
                     </button>
@@ -304,7 +350,12 @@ export function Workspace() {
               </div>
               <div className="section">
                 <h2>{t.notes}</h2>
-                <p className="empty">{t.emptyNotes}</p>
+                <textarea
+                  className="notes-input"
+                  value={notes}
+                  placeholder={t.emptyNotes}
+                  onChange={(e) => setNotes(e.target.value)}
+                />
               </div>
             </aside>
             <SplitHandle
@@ -315,8 +366,86 @@ export function Workspace() {
           </>
         )}
 
-        <main className="center">
-          <div style={{ height: layout.trackHeight }} data-testid="view-track">
+        <main className="stage" data-isoform={tx?.transcript_id ?? ""}>
+          <div className="stage-mol" data-testid="view-mol">
+            <StructureView
+              title={t.mol}
+              caption={gene?.structure?.alphafold?.model_id ?? t.molCaption}
+              body={lock?.structure && lock.structure !== "pending SIFTS" ? lock.structure : t.emptyMol}
+              alphafold={{
+                url: gene?.structure?.alphafold?.public_cif ?? gene?.structure?.alphafold?.cif_url,
+                residue: molResidue,
+                label: gene?.structure?.alphafold?.model_id,
+              }}
+              experimental={
+                gene?.structure?.experimental?.public_cif
+                  ? {
+                      url: gene.structure.experimental.public_cif,
+                      residue:
+                        gene.structure.experimental.auth_seq_id ??
+                        gene.structure.experimental.label_seq_id ??
+                        undefined,
+                      chain: gene.structure.experimental.chain_id,
+                      label: gene.structure.experimental.pdb_id ?? undefined,
+                    }
+                  : undefined
+              }
+              forceModel={pocketSource === "experimental" ? undefined : "af"}
+              pocketResidues={molResidues}
+              pocketColor={molColor}
+              onResidueClick={(pos) => {
+                setFocusPos(pos);
+                setEvidenceTab("clinvar");
+              }}
+              onMakeCandidate={
+                activeQuery
+                  ? () => addCandidate(activeQuery)
+                  : undefined
+              }
+            />
+            {!activeQuery && <LandingStage />}
+            {demoStatus === "loading" && !gene && (
+              <div className="stage-skel" data-testid="skeleton-stage" aria-hidden="true">
+                <div className="skel-line skel-track" />
+                <div className="skel-line skel-protein" />
+              </div>
+            )}
+          </div>
+          <div className="hud-coords coord-lock" data-testid="coord-lock">
+            <div className="coord">
+              <dt>{t.genome}</dt>
+              <dd data-testid="coord-genome">
+                <span key={lock?.genome ?? "empty"} className="coord-value">
+                  {lock?.genome ?? t.lockEmpty}
+                </span>
+              </dd>
+            </div>
+            <div className="coord">
+              <dt>{t.cdna}</dt>
+              <dd data-testid="coord-cdna">
+                <span key={lock?.cdna ?? "empty"} className="coord-value">
+                  {lock?.cdna ?? t.lockEmpty}
+                </span>
+              </dd>
+            </div>
+            <div className="coord">
+              <dt>{t.uniprot}</dt>
+              <dd data-testid="coord-uniprot">
+                <span key={lock?.uniprot ?? "empty"} className="coord-value">
+                  {lock?.uniprot ?? t.lockEmpty}
+                </span>
+              </dd>
+            </div>
+            <div className="coord">
+              <dt>{t.structure}</dt>
+              <dd data-testid="coord-structure">
+                <span key={lock?.structure ?? "empty"} className="coord-value">
+                  {lock?.structure ?? t.lockEmpty}
+                </span>
+              </dd>
+            </div>
+          </div>
+          <div className="hud-track" style={{ height: layout.trackHeight }} data-testid="view-track">
             <TranscriptTrack
               title={t.track}
               caption={tx ? `${tx.transcript_id} · ${tx.exons.length} exons` : t.trackCaption}
@@ -327,12 +456,14 @@ export function Workspace() {
               variantPos={hit?.pos}
             />
           </div>
-          <SplitHandle
-            axis="y"
-            label="resize transcript track"
-            onDelta={(d) => patchLayout({ trackHeight: layout.trackHeight + d })}
-          />
-          <div style={{ height: layout.proteinHeight }} data-testid="view-protein">
+          <div
+            className="hud-protein"
+            style={{
+              height: layout.proteinHeight,
+              bottom: layout.chemDock === "tray" ? layout.chemHeight : 8,
+            }}
+            data-testid="view-protein"
+          >
             <ProteinStrip
               title={t.protein}
               caption={
@@ -349,64 +480,16 @@ export function Workspace() {
               lollipops={gene?.clinvar.lollipops}
               gnomadDots={gene?.gnomad?.strip?.sites}
               amStrip={gene?.alphamissense?.strip}
-              activePos={hit?.protein_pos ?? undefined}
+              activePos={molResidue}
+              onPickPos={(pos) => {
+                setFocusPos(pos);
+                setEvidenceTab("clinvar");
+              }}
             />
           </div>
-          <SplitHandle
-            axis="y"
-            label="resize protein strip"
-            onDelta={(d) => patchLayout({ proteinHeight: layout.proteinHeight + d })}
-          />
-          <div className="row">
-            <div style={{ flex: 1 }} data-testid="view-mol">
-              <StructureView
-                title={t.mol}
-                caption={gene?.structure?.alphafold?.model_id ?? t.molCaption}
-                body={lock?.structure && lock.structure !== "pending SIFTS" ? lock.structure : t.emptyMol}
-                alphafold={{
-                  url: gene?.structure?.alphafold?.public_cif ?? gene?.structure?.alphafold?.cif_url,
-                  residue: hit?.protein_pos ?? undefined,
-                  label: gene?.structure?.alphafold?.model_id,
-                }}
-                experimental={
-                  gene?.structure?.experimental?.public_cif
-                    ? {
-                        url: gene.structure.experimental.public_cif,
-                        residue:
-                          gene.structure.experimental.auth_seq_id ??
-                          gene.structure.experimental.label_seq_id ??
-                          undefined,
-                        chain: gene.structure.experimental.chain_id,
-                        label: gene.structure.experimental.pdb_id ?? undefined,
-                      }
-                    : undefined
-                }
-                forceModel={pocketSource === "experimental" ? undefined : "af"}
-                pocketResidues={molResidues}
-                pocketColor={molColor}
-              />
-            </div>
-            <div className="split-h" style={{ cursor: "default" }} />
-            <div style={{ flex: 1 }} data-testid="view-chem">
-              <CompoundTable
-                title={t.chem}
-                caption={gene?.chembl?.release ? `${t.chemCaption} · ${gene.chembl.release}` : t.chemCaption}
-                columns={chemCols}
-                rows={chemRows}
-                rowKinds={chemKinds}
-                selectedIndex={chemIndex}
-                onRowClick={impacts.length ? setChemIndex : undefined}
-                detail={
-                  impacts.length && chemIndex != null && impacts[chemIndex]
-                    ? impacts[chemIndex].source === "experiment"
-                      ? `${t.l3RowExperiment} ${impacts[chemIndex].pref_name || impacts[chemIndex].chembl_id} WT ${impacts[chemIndex].wt_pchembl ?? "—"} / mut ${impacts[chemIndex].mut_pchembl ?? "—"} · Δ ${impacts[chemIndex].delta_pchembl ?? "—"}`
-                      : t.l3RowPrediction
-                    : null
-                }
-              />
-            </div>
-          </div>
+          {layout.chemDock === "tray" ? chemTable : null}
         </main>
+        {layout.chemDock === "right" ? chemTable : null}
 
         {layout.rightCollapsed ? (
           <button
@@ -659,6 +742,7 @@ export function Workspace() {
               demo={demo}
               activeQuery={activeQuery}
               layout={layout}
+              timeline={timeline}
             />
           </>
         )}
@@ -682,6 +766,7 @@ function DrawerBody({
   demo,
   activeQuery,
   layout,
+  timeline,
 }: {
   tab: DrawerTab;
   empty: string;
@@ -690,6 +775,7 @@ function DrawerBody({
   demo: DemoBundle | null;
   activeQuery: string | null;
   layout: Layout;
+  timeline: Array<{ at: number; kind: string; detail: string }>;
 }) {
   if (tab === "compare") {
     const pair = pinned.slice(0, 2);
@@ -784,6 +870,19 @@ function DrawerBody({
         </button>
         <p className="empty">{t.exportSnapshot}</p>
       </div>
+    );
+  }
+  if (tab === "timeline") {
+    if (!timeline.length) return <p className="note">{empty}</p>;
+    return (
+      <ul className="pending" data-testid="session-timeline">
+        {timeline.slice(-20).map((row) => (
+          <li key={`${row.at}-${row.kind}-${row.detail}`}>
+            <span>{row.kind}</span>
+            <small>{row.detail}</small>
+          </li>
+        ))}
+      </ul>
     );
   }
   if (tab === "log") {

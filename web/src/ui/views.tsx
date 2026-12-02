@@ -116,6 +116,7 @@ export function ProteinStrip({
   gnomadDots,
   amStrip,
   activePos,
+  onPickPos,
 }: {
   title: string;
   caption: string;
@@ -125,6 +126,7 @@ export function ProteinStrip({
   gnomadDots?: Array<{ protein_pos: number }>;
   amStrip?: AmStripSite[];
   activePos?: number;
+  onPickPos?: (pos: number) => void;
 }) {
   const has = Boolean(length && length > 0);
   const xOf = (pos: number) => scale(pos, 1, length ?? 1, 48, 952);
@@ -135,8 +137,20 @@ export function ProteinStrip({
         <b>{title}</b>
         <em>{caption}</em>
       </div>
-      <div className="viz" aria-hidden="true">
-        <svg viewBox="0 0 1000 96" preserveAspectRatio="none">
+      <div className="viz">
+        <svg
+          viewBox="0 0 1000 96"
+          preserveAspectRatio="none"
+          data-testid="protein-svg"
+          onClick={(e) => {
+            if (!onPickPos || !has) return;
+            const svg = e.currentTarget;
+            const rect = svg.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 1000;
+            const pos = Math.round(1 + ((x - 48) / (952 - 48)) * ((length ?? 1) - 1));
+            onPickPos(Math.min(length ?? 1, Math.max(1, pos)));
+          }}
+        >
           <line x1="48" y1="58" x2="952" y2="58" stroke="var(--line-strong)" strokeWidth="8" strokeLinecap="round" />
           {has
             ? domains.slice(0, 12).map((d) => (
@@ -199,10 +213,14 @@ export function ProteinStrip({
           {(() => {
             const x = has && activePos != null ? xOf(activePos) : 500;
             return (
-              <>
-                <line x1={x} y1="8" x2={x} y2="88" stroke="var(--danger)" strokeDasharray="3 3" />
-                <circle cx={x} cy="18" r="6" fill="var(--danger)" />
-              </>
+              <g
+                className="protein-needle"
+                data-testid="protein-needle"
+                style={{ transform: `translate(${x}px, 0)` }}
+              >
+                <line x1="0" y1="8" x2="0" y2="88" stroke="var(--danger)" />
+                <circle cx="0" cy="18" r="6" fill="var(--danger)" />
+              </g>
             );
           })()}
         </svg>
@@ -222,6 +240,8 @@ export function StructureView({
   forceModel,
   pocketResidues,
   pocketColor,
+  onResidueClick,
+  onMakeCandidate,
 }: {
   title: string;
   caption: string;
@@ -233,6 +253,8 @@ export function StructureView({
   forceModel?: "pdb" | "af";
   pocketResidues?: number[];
   pocketColor?: string;
+  onResidueClick?: (pos: number) => void;
+  onMakeCandidate?: () => void;
 }) {
   const pdbUrl = experimental?.url;
   const afUrl = alphafold?.url ?? cifUrl;
@@ -258,6 +280,11 @@ export function StructureView({
             </button>
           </span>
         )}
+        {onMakeCandidate && (
+          <button className="chip" type="button" data-testid="mol-pick-residue" onClick={onMakeCandidate}>
+            residue
+          </button>
+        )}
       </div>
       <div className={activeUrl ? "mol has-viewer" : "mol"}>
         {!activeUrl && (
@@ -278,6 +305,7 @@ export function StructureView({
           pocketResidues={pocketResidues}
           pocketColor={pocketColor}
           fallback={body}
+          onResidueClick={onResidueClick}
         />
       </div>
     </div>
@@ -295,6 +323,7 @@ export function CompoundTable({
   selectedIndex,
   onRowClick,
   detail,
+  testIdRows,
 }: {
   title: string;
   caption: string;
@@ -304,6 +333,7 @@ export function CompoundTable({
   selectedIndex?: number | null;
   onRowClick?: (index: number) => void;
   detail?: string | null;
+  testIdRows?: boolean;
 }) {
   const body =
     rows && rows.length > 0
@@ -332,7 +362,7 @@ export function CompoundTable({
                   .filter(Boolean)
                   .join(" ")}
                 onClick={onRowClick ? () => onRowClick(i) : undefined}
-                data-testid={onRowClick ? `chem-row-${i}` : undefined}
+                data-testid={(testIdRows ?? Boolean(onRowClick)) ? `chem-row-${i}` : undefined}
               >
                 {columns.map((col, j) => (
                   <td key={col}>{row[j] ?? "—"}</td>

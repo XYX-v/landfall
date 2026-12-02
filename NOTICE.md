@@ -35,6 +35,10 @@ When derived tables are later produced from ChEMBL, those tables inherit
 | P2Rank | predicted pockets | MIT |
 | Ensembl VEP | *offline/REST comparison only*, not a runtime dependency | Ensembl |
 
+## Web fonts (verified download, 2026-12-03)
+
+IBM Plex Sans / Sans SC / Mono / Sans Condensed **@1.1.0** via jsDelivr npm (`@ibm/plex-*`), SIL OFL 1.1, reserved name **Plex**. Files, byte sizes, and LICENSE SHA-256 are in `web/public/fonts/NOTICE.md`. Not loaded from Google Fonts at runtime.
+
 ## Disclaimer (fixed copy)
 
 仅用于研究与教学，不用于临床决策。

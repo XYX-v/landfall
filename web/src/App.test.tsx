@@ -14,12 +14,18 @@ describe("M0 workspace", () => {
       query: "",
       paletteOpen: false,
       aboutOpen: false,
+      settingsOpen: false,
       pinned: [],
+      candidates: [],
       evidenceTab: "clinvar",
       drawerTab: "log",
       demo: null,
       activeQuery: null,
       selectedIsoform: null,
+      reducedMotion: false,
+      timeline: [],
+      focusPos: null,
+      poseNote: null,
     });
   });
 
@@ -35,6 +41,13 @@ describe("M0 workspace", () => {
     expect(screen.getByTestId("view-chem")).toBeInTheDocument();
     expect(screen.getByTestId("coord-lock")).toBeInTheDocument();
     expect(screen.getByText("仅用于研究与教学，不用于临床决策。")).toBeInTheDocument();
+  });
+
+  it("offers the three classic landings on an empty stage", () => {
+    render(<App />);
+    expect(screen.getByRole("button", { name: "BRAF V600E" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "EGFR T790M" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "ABL1 T315I" })).toBeInTheDocument();
   });
 
   it("pins a demo entry without inventing coordinates", () => {
@@ -57,10 +70,22 @@ describe("M0 workspace", () => {
     expect(screen.getByRole("dialog", { name: "命令" })).toBeInTheDocument();
   });
 
-  it("opens the scrolling structure entry from the nav", () => {
+  it("keeps investigation views mounted when opening the structure depth", () => {
+    // Theater zoom must not unmount track/protein/mol/chem; CSS may compress them.
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "结构" }));
     expect(screen.getByTestId("structure-page")).toBeInTheDocument();
-    expect(screen.queryByTestId("view-track")).not.toBeInTheDocument();
+    expect(screen.getByTestId("view-track")).toBeInTheDocument();
+    expect(screen.getByTestId("view-protein")).toBeInTheDocument();
+    expect(screen.getByTestId("view-mol")).toBeInTheDocument();
+    expect(screen.getByTestId("view-chem")).toBeInTheDocument();
+  });
+
+  it("writes the reduced-motion setting into the store", () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "设置" }));
+    fireEvent.click(screen.getByTestId("settings-reduced-motion"));
+    expect(useWorkspace.getState().reducedMotion).toBe(true);
+    expect(document.documentElement.dataset.motion).toBe("off");
   });
 });

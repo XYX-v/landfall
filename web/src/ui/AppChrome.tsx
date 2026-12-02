@@ -1,5 +1,5 @@
 import { copy } from "../i18n";
-import { useWorkspace, type Page } from "../store/workspace";
+import { activeDemoQuery, useWorkspace, type Page } from "../store/workspace";
 import { Mark } from "./Mark";
 
 const NAV: { id: Page; label: (t: (typeof copy)[keyof typeof copy]) => string }[] = [
@@ -16,12 +16,17 @@ export function AppChrome() {
   const theme = useWorkspace((s) => s.theme);
   const query = useWorkspace((s) => s.query);
   const lang = useWorkspace((s) => s.lang);
+  const demo = useWorkspace((s) => s.demo);
+  const activeQuery = useWorkspace((s) => s.activeQuery);
   const setPage = useWorkspace((s) => s.setPage);
   const setQuery = useWorkspace((s) => s.setQuery);
   const pinQuery = useWorkspace((s) => s.pinQuery);
   const setPaletteOpen = useWorkspace((s) => s.setPaletteOpen);
+  const setSettingsOpen = useWorkspace((s) => s.setSettingsOpen);
   const setLang = useWorkspace((s) => s.setLang);
   const toggleTheme = useWorkspace((s) => s.toggleTheme);
+  const q = activeDemoQuery({ demo, activeQuery });
+  const identity = q?.query ?? activeQuery ?? t.identityEmpty;
 
   return (
     <header className="chrome">
@@ -30,6 +35,9 @@ export function AppChrome() {
           <Mark />
           <span className="brand-name">{t.brand}</span>
         </button>
+        <p className="mutation-id" data-testid="mutation-identity" title={identity}>
+          {identity}
+        </p>
         <nav className="primary-nav" aria-label="main">
           {NAV.map((item) => (
             <button
@@ -47,6 +55,9 @@ export function AppChrome() {
           <span className="hint">{t.commandHint}</span>
           <button className="icon-btn" type="button" onClick={() => setPaletteOpen(true)}>
             ⌘K
+          </button>
+          <button className="icon-btn" type="button" onClick={() => setSettingsOpen(true)}>
+            {t.settings}
           </button>
           <button className="icon-btn" type="button" onClick={() => setLang(lang === "zh" ? "en" : "zh")}>
             {lang === "zh" ? "EN" : "中文"}

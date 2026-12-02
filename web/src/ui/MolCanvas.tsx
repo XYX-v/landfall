@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { useWorkspace } from "../store/workspace";
 
 const PLUGIN_JS = "https://cdn.jsdelivr.net/npm/pdbe-molstar@3.3.2/build/pdbe-molstar-plugin.js";
 const PLUGIN_CSS = "https://cdn.jsdelivr.net/npm/pdbe-molstar@3.3.2/build/pdbe-molstar-light.css";
@@ -10,6 +11,7 @@ type Plugin = {
   };
   events?: {
     loadComplete?: { subscribe: (cb: () => void) => { unsubscribe?: () => void } };
+    click?: { subscribe: (cb: (ev: Record<string, unknown>) => void) => { unsubscribe?: () => void } };
   };
 };
 
@@ -44,6 +46,7 @@ function loadPlugin(): Promise<void> {
     }
     const script = document.createElement("script");
     script.src = PLUGIN_JS;
+    script.defer = true;
     script.async = true;
     script.dataset.molstar = PLUGIN_JS;
     script.onload = () => resolve();
@@ -53,12 +56,23 @@ function loadPlugin(): Promise<void> {
   return pluginLoading;
 }
 
+function residueFromClick(ev: Record<string, unknown> | undefined): number | undefined {
+  if (!ev) return undefined;
+  const direct = ev.residueNumber ?? ev.seq_id ?? ev.auth_seq_id;
+  if (typeof direct === "number") return direct;
+  const seq = (ev.seq_id ?? ev.residue) as { seq_number?: number; auth_seq_id?: number } | undefined;
+  if (seq && typeof seq.seq_number === "number") return seq.seq_number;
+  if (seq && typeof seq.auth_seq_id === "number") return seq.auth_seq_id;
+  return undefined;
+}
+
 function selectResidue(
   plugin: Plugin,
   residue: number | undefined,
   chain: string | undefined,
   pocketResidues?: number[],
   pocketColor?: string,
+  fly = true,
 ) {
   if (!plugin.visual?.select) return;
   const data: Array<Record<string, unknown>> = [];
@@ -76,14 +90,14 @@ function selectResidue(
       struct_asym_id: chain || "A",
       start_residue_number: residue,
       end_residue_number: residue,
-      color: "#c92a2a",
-      focus: true,
+      color: "#e36d4a",
+      focus: fly,
     });
   }
   if (!data.length) return;
   plugin.visual.select({
     data,
-    nonSelectedColor: { r: 180, g: 186, b: 194 },
+    nonSelectedColor: { r: 120, g: 126, b: 134 },
   });
 }
 
@@ -95,6 +109,7 @@ export function MolCanvas({
   pocketResidues,
   pocketColor,
   fallback,
+  onResidueClick,
 }: {
   cifUrl?: string | null;
   residue?: number;
@@ -103,10 +118,14 @@ export function MolCanvas({
   pocketResidues?: number[];
   pocketColor?: string;
   fallback: string;
+  onResidueClick?: (pos: number) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const pluginRef = useRef<Plugin | null>(null);
   const loadedUrl = useRef<string | null>(null);
+  const reducedMotion = useWorkspace((s) => s.reducedMotion);
+  const onClickRef = useRef(onResidueClick);
+  onClickRef.current = onResidueClick;
 
   useEffect(() => {
     if (!cifUrl || !host.current) return;
@@ -114,8 +133,9 @@ export function MolCanvas({
     loadPlugin()
       .then(() => {
         if (cancelled || !host.current || !window.PDBeMolstarPlugin) return;
+        const fly = !useWorkspace.getState().reducedMotion;
         if (loadedUrl.current === cifUrl && pluginRef.current) {
-          selectResidue(pluginRef.current, residue, chain, pocketResidues, pocketColor);
+          selectResidue(pluginRef.current, residue, chain, pocketResidues, pocketColor, fly);
           return;
         }
         host.current.innerHTML = "";
@@ -123,17 +143,24 @@ export function MolCanvas({
         pluginRef.current = plugin;
         loadedUrl.current = cifUrl;
         const sub = plugin.events?.loadComplete?.subscribe(() => {
-          if (!cancelled) selectResidue(plugin, residue, chain, pocketResidues, pocketColor);
+          if (!cancelled) selectResidue(plugin, residue, chain, pocketResidues, pocketColor, fly);
+        });
+        const clickSub = plugin.events?.click?.subscribe((ev) => {
+          const pos = residueFromClick(ev);
+          if (pos) onClickRef.current?.(pos);
         });
         plugin.render(host.current, {
           customData: { url: cifUrl, format: "cif", binary: false },
           alphafoldView,
-          bgColor: { r: 16, g: 22, b: 28 },
+          bgColor: { r: 5, g: 7, b: 10 },
           hideControls: true,
           pdbeLink: false,
           sequencePanel: false,
         });
-        return () => sub?.unsubscribe?.();
+        return () => {
+          sub?.unsubscribe?.();
+          clickSub?.unsubscribe?.();
+        };
       })
       .catch(() => {
         /* keep fallback text; do not invent a structure */
@@ -141,7 +168,7 @@ export function MolCanvas({
     return () => {
       cancelled = true;
     };
-  }, [alphafoldView, chain, cifUrl, pocketColor, pocketResidues, residue]);
+  }, [alphafoldView, chain, cifUrl, pocketColor, pocketResidues, residue, reducedMotion]);
 
   if (!cifUrl) {
     return <p>{fallback}</p>;

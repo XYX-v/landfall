@@ -190,7 +190,7 @@ export function StructurePage() {
       </section>
       <section className="scroll-block" data-section="pockets">
         <h2>{t.secPockets}</h2>
-        <div className="chip-row" data-testid="pocket-source">
+        <div className="chip-row" data-testid="pocket-source-structure">
           {(["experimental", "fpocket", "p2rank", "landfall"] as const).map((src) => (
             <button
               key={src}

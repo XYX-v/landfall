@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { App } from "../App";
 import { DEFAULT_LAYOUT, useWorkspace } from "../store/workspace";
@@ -167,6 +167,11 @@ describe("M1 coordinate linkage", () => {
       demo: null,
       activeQuery: null,
       selectedIsoform: null,
+      reducedMotion: false,
+      settingsOpen: false,
+      timeline: [],
+      focusPos: null,
+      poseNote: null,
     });
   });
 
@@ -175,6 +180,7 @@ describe("M1 coordinate linkage", () => {
   });
 
   it("locks coordinates when a resolved query is pinned and updates on isoform switch", () => {
+    // Wall-clock isoform budget (≤300ms) is measured in docs/ui-checkpoints/perf-m2.md; jsdom only checks DOM linkage.
     useWorkspace.getState().setDemo(fixture);
     useWorkspace.getState().pinQuery("TEST V2E");
     render(<App />);
@@ -218,12 +224,14 @@ describe("M1 coordinate linkage", () => {
     useWorkspace.getState().pinQuery("TEST V2E");
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "结构" }));
-    expect(screen.getByTestId("structure-page")).toHaveTextContent("BAX");
-    expect(screen.getByTestId("structure-page")).toHaveTextContent("BAY43-9006");
-    fireEvent.click(screen.getByRole("button", { name: "fpocket" }));
-    expect(screen.getByTestId("structure-page")).toHaveTextContent("fpocket / P2Rank 尚未计算");
-    fireEvent.click(screen.getByRole("button", { name: "Landfall 模型" }));
-    expect(screen.getByTestId("structure-page")).toHaveTextContent("L2 口袋模型还没训练");
+    const structurePage = screen.getByTestId("structure-page");
+    expect(structurePage).toHaveTextContent("BAX");
+    expect(structurePage).toHaveTextContent("BAY43-9006");
+    expect(screen.getByTestId("view-track")).toBeInTheDocument();
+    fireEvent.click(within(structurePage).getByRole("button", { name: "fpocket" }));
+    expect(structurePage).toHaveTextContent("fpocket / P2Rank 尚未计算");
+    fireEvent.click(within(structurePage).getByRole("button", { name: "Landfall 模型" }));
+    expect(structurePage).toHaveTextContent("L2 口袋模型还没训练");
   });
 
   it("shows Landfall L2 pockets from the trained artifact, not a placeholder", () => {
@@ -251,7 +259,7 @@ describe("M1 coordinate linkage", () => {
     useWorkspace.getState().pinQuery("TEST V2E");
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "结构" }));
-    fireEvent.click(screen.getByRole("button", { name: "Landfall 模型" }));
+    fireEvent.click(within(screen.getByTestId("structure-page")).getByRole("button", { name: "Landfall 模型" }));
     expect(screen.getByTestId("structure-page")).toHaveTextContent("landfall_1");
     fireEvent.click(screen.getByRole("button", { name: "模型" }));
     expect(screen.getByTestId("models-page")).toHaveTextContent("0.812");
@@ -554,5 +562,46 @@ describe("M1 coordinate linkage", () => {
     render(<App />);
     fireEvent.click(screen.getByTestId("am-cell-V2E"));
     expect(screen.getByTestId("candidate-list")).toHaveTextContent("TEST V2E");
+  });
+
+  it("picks a protein-strip residue and can mint a candidate from the 3D control", () => {
+    useWorkspace.getState().setDemo(fixture);
+    useWorkspace.getState().setActiveQuery("TEST V2E");
+    useWorkspace.getState().setPage("investigate");
+    render(<App />);
+    fireEvent.click(screen.getByTestId("protein-svg"));
+    expect(screen.getByTestId("protein-needle")).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("mol-pick-residue"));
+    expect(screen.getByTestId("candidate-list")).toHaveTextContent("TEST V2E");
+  });
+
+  it("states that a compound has no PDB pose instead of inventing one", () => {
+    const demo: DemoBundle = {
+      ...fixture,
+      genes: {
+        TEST: {
+          ...fixture.genes.TEST,
+          chembl: {
+            release: "ChEMBL_37",
+            activities: [
+              {
+                chembl_id: "CHEMBL1",
+                pref_name: "NOPOSE",
+                pchembl: 8,
+                standard_type: "IC50",
+                assay_chembl_id: "A",
+                mutation: null,
+              },
+            ],
+          },
+        },
+      },
+    };
+    useWorkspace.getState().setDemo(demo);
+    useWorkspace.getState().setActiveQuery("TEST V2E");
+    useWorkspace.getState().setPage("investigate");
+    render(<App />);
+    fireEvent.click(screen.getByTestId("chem-row-0"));
+    expect(screen.getByTestId("chem-row-detail")).toHaveTextContent("没有 PDB 姿势");
   });
 });

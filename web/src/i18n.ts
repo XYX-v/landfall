@@ -217,6 +217,34 @@ const zh = {
   pocketRecallTable: "命名药物口袋：实验配体残基 vs Landfall / fpocket / P2Rank",
   superpositionMean: "实验结构间 Cα RMSD 均值",
   l1Ci: "GBDT AUROC 区间",
+  settings: "设置",
+  reduceMotion: "减少动效",
+  reduceMotionHint: "关闭针滑动、坐标淡入和相机飞入；尊重系统「减少动态效果」。",
+  landingLead: "这条突变会同时落到异构体 · 蛋白 · 结构 · 口袋",
+  moreSamples: "更多样例",
+  identityEmpty: "输入一条突变",
+  dockChemRight: "化合物停到右",
+  dockChemTray: "化合物收回底托",
+  noPose: "表中已高亮。没有 PDB 姿势，不画结合模式。",
+  hasPose: "3D 已亮对应配体/口袋。",
+  pinCurrent: "固定当前突变",
+  switchIsoform: "切换异构体",
+  pocketSourceCmd: "切换口袋源",
+  demoPlay: "演示播放",
+  demoStop: "停止演示",
+  skip: "跳过",
+  next: "下一步",
+  onboardTitle: "四步看清一条落点",
+  onboard1: "点 BRAF V600E：针落到蛋白尺，3D 对焦突变残基。",
+  onboard2: "再切一条非 MANE 异构体，看后果和轨道一起变。",
+  onboard3: "打开 AlphaMissense 饱和图，点一格生成候选。",
+  onboard4: "打开底抽屉的对照或导出，带走这次调查。",
+  siteVariants: "该位点已知变异",
+  makeCandidate: "从此残基生成候选",
+  pocketSolid: "实验口袋（实线）",
+  pocketDash: "预测口袋（虚线）",
+  pocketDot: "Landfall 口袋（点）",
+  emptyStageHint: "暗色舞台空着。从下面三颗经典落点开始，或在顶栏输入。",
 };
 
 const en: typeof zh = {
@@ -436,14 +464,40 @@ const en: typeof zh = {
   pocketRecallTable: "Named drug pockets: ligand residues vs Landfall / fpocket / P2Rank",
   superpositionMean: "Mean experimental Cα RMSD",
   l1Ci: "GBDT AUROC interval",
+  settings: "Settings",
+  reduceMotion: "Reduce motion",
+  reduceMotionHint: "Skip needle slides, coordinate fades and camera flies. Also honors prefers-reduced-motion.",
+  landingLead: "One variant lands on isoform, protein, structure and pocket at once",
+  moreSamples: "More examples",
+  identityEmpty: "Enter a variant",
+  dockChemRight: "Dock compounds right",
+  dockChemTray: "Dock compounds as tray",
+  noPose: "Row highlighted. No PDB pose — no binding mode is drawn.",
+  hasPose: "3D now lights the matching ligand / pocket.",
+  pinCurrent: "Pin current variant",
+  switchIsoform: "Switch isoform",
+  pocketSourceCmd: "Cycle pocket source",
+  demoPlay: "Play demo",
+  demoStop: "Stop demo",
+  skip: "Skip",
+  next: "Next",
+  onboardTitle: "Four steps to land one variant",
+  onboard1: "Click BRAF V600E. The needle and 3D focus the mutant residue.",
+  onboard2: "Switch to a non-MANE isoform and watch consequence + tracks update.",
+  onboard3: "Open the AlphaMissense map and click a cell to mint a candidate.",
+  onboard4: "Open Compare or Export in the bottom drawer.",
+  siteVariants: "Known variants at this residue",
+  makeCandidate: "Candidate from this residue",
+  pocketSolid: "experimental pocket (solid)",
+  pocketDash: "predicted pocket (dashed)",
+  pocketDot: "Landfall pocket (dotted)",
+  emptyStageHint: "Empty dark stage. Start with the three classic landings, or type in the omnibox.",
 };
 
 export const copy: Record<Lang, typeof zh> = { zh, en };
 
-export const DEMO_ENTRIES = [
-  "BRAF V600E",
-  "EGFR L858R",
-  "KRAS G12C",
-  "TP53 R175H",
-  "ABL1 T315I",
-] as const;
+export const LANDING_ENTRIES = ["BRAF V600E", "EGFR T790M", "ABL1 T315I"] as const;
+
+export const MORE_ENTRIES = ["EGFR L858R", "KRAS G12C", "TP53 R175H"] as const;
+
+export const DEMO_ENTRIES = [...LANDING_ENTRIES, ...MORE_ENTRIES] as const;

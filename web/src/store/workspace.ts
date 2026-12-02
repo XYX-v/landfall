@@ -8,8 +8,12 @@ export type EvidenceTab = "clinvar" | "gnomad" | "am" | "chembl" | "gtex" | "eva
 export type DrawerTab = "compare" | "timeline" | "export" | "log";
 export type Theme = "dark" | "light";
 export type Page = "investigate" | "structure" | "chemistry" | "models" | "about";
+export type ChemDock = "tray" | "right";
+export type DemoStatus = "idle" | "loading" | "ready" | "error";
 
 export const PAGES: Page[] = ["investigate", "structure", "chemistry", "models", "about"];
+export const EVIDENCE_TABS: EvidenceTab[] = ["clinvar", "gnomad", "am", "chembl", "gtex", "eval"];
+export const DRAWER_TABS: DrawerTab[] = ["compare", "timeline", "export", "log"];
 
 export type Layout = {
   leftWidth: number;
@@ -17,25 +21,35 @@ export type Layout = {
   bottomHeight: number;
   trackHeight: number;
   proteinHeight: number;
+  chemHeight: number;
   leftCollapsed: boolean;
   rightCollapsed: boolean;
   bottomCollapsed: boolean;
+  chemDock: ChemDock;
 };
 
 export const DEFAULT_LAYOUT: Layout = {
   leftWidth: 252,
   rightWidth: 300,
   bottomHeight: 176,
-  trackHeight: 128,
-  proteinHeight: 148,
+  trackHeight: 88,
+  proteinHeight: 96,
+  chemHeight: 132,
   leftCollapsed: false,
   rightCollapsed: false,
   bottomCollapsed: true,
+  chemDock: "tray",
 };
 
 export type PendingVariant = {
   query: string;
   status: "pending" | "resolved" | "unresolved";
+};
+
+export type TimelineEvent = {
+  at: number;
+  kind: string;
+  detail: string;
 };
 
 type WorkspaceState = {
@@ -46,6 +60,7 @@ type WorkspaceState = {
   query: string;
   paletteOpen: boolean;
   aboutOpen: boolean;
+  settingsOpen: boolean;
   evidenceTab: EvidenceTab;
   drawerTab: DrawerTab;
   pinned: PendingVariant[];
@@ -54,7 +69,13 @@ type WorkspaceState = {
   selectedIsoform: string | null;
   pocketSource: PocketSource;
   demo: DemoBundle | null;
+  demoStatus: DemoStatus;
   reducedMotion: boolean;
+  notes: string;
+  timeline: TimelineEvent[];
+  focusPos: number | null;
+  poseNote: string | null;
+  demoPlaying: boolean;
   setLang: (lang: Lang) => void;
   setTheme: (theme: Theme) => void;
   setPage: (page: Page) => void;
@@ -62,13 +83,21 @@ type WorkspaceState = {
   setQuery: (query: string) => void;
   setPaletteOpen: (open: boolean) => void;
   setAboutOpen: (open: boolean) => void;
+  setSettingsOpen: (open: boolean) => void;
   setEvidenceTab: (tab: EvidenceTab) => void;
   setDrawerTab: (tab: DrawerTab) => void;
+  setReducedMotion: (value: boolean) => void;
+  setNotes: (notes: string) => void;
+  setFocusPos: (pos: number | null) => void;
+  setPoseNote: (note: string | null) => void;
+  setDemoPlaying: (playing: boolean) => void;
+  pushTimeline: (kind: string, detail: string) => void;
   patchLayout: (patch: Partial<Layout>) => void;
   resetLayout: () => void;
   pinQuery: (query: string) => void;
   addCandidate: (query: string) => void;
   setDemo: (demo: DemoBundle | null) => void;
+  setDemoStatus: (status: DemoStatus) => void;
   setActiveQuery: (query: string | null) => void;
   setSelectedIsoform: (id: string | null) => void;
   setPocketSource: (source: PocketSource) => void;
@@ -99,24 +128,35 @@ function clampLayout(layout: Layout): Layout {
     leftWidth: Math.min(420, Math.max(180, layout.leftWidth)),
     rightWidth: Math.min(480, Math.max(220, layout.rightWidth)),
     bottomHeight: Math.min(360, Math.max(120, layout.bottomHeight)),
-    trackHeight: Math.min(240, Math.max(72, layout.trackHeight)),
-    proteinHeight: Math.min(260, Math.max(80, layout.proteinHeight)),
+    trackHeight: Math.min(240, Math.max(56, layout.trackHeight)),
+    proteinHeight: Math.min(260, Math.max(64, layout.proteinHeight)),
+    chemHeight: Math.min(280, Math.max(96, layout.chemHeight)),
     leftCollapsed: layout.leftCollapsed,
     rightCollapsed: layout.rightCollapsed,
     bottomCollapsed: layout.bottomCollapsed,
+    chemDock: layout.chemDock === "right" ? "right" : "tray",
   };
+}
+
+function parsePins(raw: string | null): string[] {
+  if (!raw) return [];
+  return raw
+    .split("|")
+    .map((item) => decodeURIComponent(item).trim())
+    .filter(Boolean);
 }
 
 export const useWorkspace = create<WorkspaceState>()(
   persist(
     (set, get) => ({
       lang: "zh",
-      theme: "light",
+      theme: "dark",
       page: "investigate",
       layout: { ...DEFAULT_LAYOUT },
       query: "",
       paletteOpen: false,
       aboutOpen: false,
+      settingsOpen: false,
       evidenceTab: "clinvar",
       drawerTab: "log",
       pinned: [],
@@ -125,7 +165,13 @@ export const useWorkspace = create<WorkspaceState>()(
       selectedIsoform: null,
       pocketSource: "experimental",
       demo: null,
+      demoStatus: "idle",
       reducedMotion: false,
+      notes: "",
+      timeline: [],
+      focusPos: null,
+      poseNote: null,
+      demoPlaying: false,
       setLang: (lang) => set({ lang }),
       setTheme: (theme) => set({ theme }),
       setPage: (page) => set({ page }),
@@ -133,10 +179,20 @@ export const useWorkspace = create<WorkspaceState>()(
       setQuery: (query) => set({ query }),
       setPaletteOpen: (paletteOpen) => set({ paletteOpen }),
       setAboutOpen: (aboutOpen) => set({ aboutOpen }),
+      setSettingsOpen: (settingsOpen) => set({ settingsOpen }),
       setEvidenceTab: (evidenceTab) => set({ evidenceTab }),
       setDrawerTab: (drawerTab) => set({ drawerTab }),
-      patchLayout: (patch) =>
-        set({ layout: clampLayout({ ...get().layout, ...patch }) }),
+      setReducedMotion: (reducedMotion) => set({ reducedMotion }),
+      setNotes: (notes) => set({ notes }),
+      setFocusPos: (focusPos) => set({ focusPos }),
+      setPoseNote: (poseNote) => set({ poseNote }),
+      setDemoPlaying: (demoPlaying) => set({ demoPlaying }),
+      setDemoStatus: (demoStatus) => set({ demoStatus }),
+      pushTimeline: (kind, detail) => {
+        const event: TimelineEvent = { at: Date.now(), kind, detail };
+        set({ timeline: [...get().timeline, event].slice(-80) });
+      },
+      patchLayout: (patch) => set({ layout: clampLayout({ ...get().layout, ...patch }) }),
       resetLayout: () => set({ layout: { ...DEFAULT_LAYOUT } }),
       addCandidate: (query) => {
         const text = query.trim();
@@ -144,6 +200,7 @@ export const useWorkspace = create<WorkspaceState>()(
         const prev = get().candidates;
         if (prev.includes(text)) return;
         set({ candidates: [...prev, text] });
+        get().pushTimeline("candidate", text);
       },
       pinQuery: (query) => {
         const text = query.trim();
@@ -159,7 +216,10 @@ export const useWorkspace = create<WorkspaceState>()(
           activeQuery: pin.query,
           selectedIsoform: isoform ?? null,
           query: pin.query,
+          focusPos: null,
+          poseNote: null,
         });
+        get().pushTimeline("pin", pin.query);
       },
       setDemo: (demo) => {
         const pinned = get().pinned.map((v) => resolvePin(v.query, demo));
@@ -167,6 +227,7 @@ export const useWorkspace = create<WorkspaceState>()(
         const hit = demo && activeQuery ? findQuery(demo.queries, activeQuery) : undefined;
         set({
           demo,
+          demoStatus: demo ? "ready" : get().demoStatus === "loading" ? "error" : "idle",
           pinned,
           activeQuery,
           selectedIsoform: hit?.active_transcript_id ?? get().selectedIsoform,
@@ -174,10 +235,22 @@ export const useWorkspace = create<WorkspaceState>()(
       },
       setActiveQuery: (activeQuery) => {
         const hit = get().demo && activeQuery ? findQuery(get().demo!.queries, activeQuery) : undefined;
-        set({ activeQuery, selectedIsoform: hit?.active_transcript_id ?? get().selectedIsoform });
+        set({
+          activeQuery,
+          selectedIsoform: hit?.active_transcript_id ?? get().selectedIsoform,
+          focusPos: null,
+          poseNote: null,
+        });
+        if (activeQuery) get().pushTimeline("active", activeQuery);
       },
-      setSelectedIsoform: (selectedIsoform) => set({ selectedIsoform }),
-      setPocketSource: (pocketSource) => set({ pocketSource }),
+      setSelectedIsoform: (selectedIsoform) => {
+        set({ selectedIsoform, poseNote: null });
+        if (selectedIsoform) get().pushTimeline("isoform", selectedIsoform);
+      },
+      setPocketSource: (pocketSource) => {
+        set({ pocketSource });
+        get().pushTimeline("pocket", pocketSource);
+      },
       applyUrl: (params) => {
         const patch: Partial<WorkspaceState> = {};
         const lang = params.get("lang");
@@ -192,6 +265,24 @@ export const useWorkspace = create<WorkspaceState>()(
         if (pocket === "experimental" || pocket === "fpocket" || pocket === "p2rank" || pocket === "landfall") {
           patch.pocketSource = pocket;
         }
+        const ev = params.get("ev");
+        if (ev && (EVIDENCE_TABS as string[]).includes(ev)) patch.evidenceTab = ev as EvidenceTab;
+        const drawer = params.get("drawer");
+        if (drawer && (DRAWER_TABS as string[]).includes(drawer)) {
+          patch.drawerTab = drawer as DrawerTab;
+        }
+        const iso = params.get("iso");
+        if (iso) patch.selectedIsoform = iso;
+        const q = params.get("q");
+        if (q) {
+          patch.query = q;
+          patch.activeQuery = q;
+        }
+        const pinNames = parsePins(params.get("pins"));
+        if (q && !pinNames.includes(q)) pinNames.push(q);
+        if (pinNames.length) {
+          patch.pinned = pinNames.map((name) => resolvePin(name, get().demo));
+        }
         const layout = { ...get().layout };
         const num = (key: string, fallback: number) => {
           const v = params.get(key);
@@ -203,6 +294,8 @@ export const useWorkspace = create<WorkspaceState>()(
         if (params.get("leftOff") === "1") layout.leftCollapsed = true;
         if (params.get("rightOff") === "1") layout.rightCollapsed = true;
         if (params.get("bottomOn") === "1") layout.bottomCollapsed = false;
+        if (params.get("chem") === "right") layout.chemDock = "right";
+        if (drawer && (DRAWER_TABS as string[]).includes(drawer)) layout.bottomCollapsed = false;
         patch.layout = clampLayout(layout);
         set(patch);
       },
@@ -212,6 +305,11 @@ export const useWorkspace = create<WorkspaceState>()(
         p.set("lang", s.lang);
         p.set("theme", s.theme);
         p.set("page", s.page);
+        if (s.activeQuery) p.set("q", s.activeQuery);
+        if (s.selectedIsoform) p.set("iso", s.selectedIsoform);
+        if (s.evidenceTab !== "clinvar") p.set("ev", s.evidenceTab);
+        if (s.drawerTab !== "log") p.set("drawer", s.drawerTab);
+        if (s.pinned.length) p.set("pins", s.pinned.map((v) => encodeURIComponent(v.query)).join("|"));
         if (s.pocketSource !== "experimental") p.set("pocket", s.pocketSource);
         p.set("left", String(Math.round(s.layout.leftWidth)));
         p.set("right", String(Math.round(s.layout.rightWidth)));
@@ -219,11 +317,12 @@ export const useWorkspace = create<WorkspaceState>()(
         if (s.layout.leftCollapsed) p.set("leftOff", "1");
         if (s.layout.rightCollapsed) p.set("rightOff", "1");
         if (!s.layout.bottomCollapsed) p.set("bottomOn", "1");
+        if (s.layout.chemDock === "right") p.set("chem", "right");
         return p;
       },
     }),
     {
-      name: "landfall.workspace.v5",
+      name: "landfall.workspace.v6",
       partialize: (state) => ({
         lang: state.lang,
         theme: state.theme,
@@ -235,6 +334,7 @@ export const useWorkspace = create<WorkspaceState>()(
         pinned: state.pinned,
         candidates: state.candidates,
         reducedMotion: state.reducedMotion,
+        notes: state.notes,
         activeQuery: state.activeQuery,
         selectedIsoform: state.selectedIsoform,
         pocketSource: state.pocketSource,
