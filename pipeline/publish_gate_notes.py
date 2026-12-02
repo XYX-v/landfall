@@ -143,8 +143,39 @@ def main() -> int:
                 ),
             }
         )
+    l2_v5 = RESULTS / "l2_v5_test.json"
     l2_evo = RESULTS / "l2_evo_test.json"
-    if l2_evo.exists():
+    if l2_v5.exists():
+        doc = _load(l2_v5)
+        test = doc.get("test") or {}
+        auroc = test.get("auroc")
+        auprc = test.get("auprc")
+        ext_m = {}
+        ext_path = RESULTS / "l2_external_validation.json"
+        if ext_path.exists():
+            ext_m = ((_load(ext_path).get("models") or {}).get(doc.get("model_version") or "l2-evo-0.3") or {})
+        count = doc.get("frozen_test_use_count")
+        ext_auprc = ext_m.get("auprc")
+        ext_auroc = ext_m.get("auroc")
+        adopted.append(
+            {
+                "task": "L2-evo",
+                "status": "ok" if doc.get("adopted") else doc.get("status") or "ok",
+                "model_version": doc.get("model_version"),
+                "summary": (
+                    f"frozen test {count}th use AUPRC {auprc:.4f} AUROC {auroc:.4f} n={test.get('n')}; "
+                    f"external {ext_m.get('n_proteins')} prot AUPRC {ext_auprc:.4f} AUROC {ext_auroc:.4f}; "
+                    f"demo scores use {doc.get('model_version')}; does not overwrite l2-small-0.4"
+                    if auroc is not None and auprc is not None and ext_auprc is not None and ext_auroc is not None
+                    else (
+                        f"frozen test AUPRC {auprc:.4f} AUROC {auroc:.4f} n={test.get('n')}; model {doc.get('model_version')}"
+                        if auroc is not None and auprc is not None
+                        else f"l2-evo {doc.get('model_version') or 'present'}"
+                    )
+                ),
+            }
+        )
+    elif l2_evo.exists():
         doc = _load(l2_evo)
         test = doc.get("test") or {}
         auroc = test.get("auroc")

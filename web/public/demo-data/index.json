@@ -878,10 +878,10 @@
     ]
   },
   "l2": {
-    "model_version": "l2-small-0.4",
+    "model_version": "l2-evo-0.3",
     "n_test": 8374,
-    "gbdt_auroc": 0.7004395897481762,
-    "gbdt_auprc": 0.2249247712180983,
+    "gbdt_auroc": 0.844845181361714,
+    "gbdt_auprc": 0.44841023784299516,
     "gnn_auroc": 0.693300268944282,
     "gnn_auprc": 0.18279284515774027,
     "fpocket_auroc": 0.7471292114374785,
@@ -893,7 +893,23 @@
     "b0_conservation_auroc": 0.5046853146853147,
     "b0_conservation_auprc": 0.10224537801193449,
     "metal_n_residues": 79,
-    "metal_n_genes": 7
+    "metal_n_genes": 7,
+    "frozen_test_use_count": 5,
+    "gbdt_auroc_ci": [
+      0.8308953087290064,
+      0.8574623736463046
+    ],
+    "gbdt_auprc_ci": [
+      0.41481692476864035,
+      0.4886379281396911
+    ],
+    "external_auroc": 0.8327126691108522,
+    "external_auprc": 0.3868681254310377,
+    "external_n_proteins": 30,
+    "external_n": 10933,
+    "pocket_center_hit": "l2-small-0.4 0/32; not scored this round",
+    "parent_model": "l2-small-0.4",
+    "note": "Product L2 is l2-evo-0.3. Official results/models/l2/metrics.json was not overwritten. fpocket/P2Rank are external baselines, not Landfall predicted pockets. Pocket center hit remains l2-small-0.4 0/32."
   },
   "models_attached_at": "2026-11-20T15:57:43+00:00",
   "l3": {
@@ -1724,8 +1740,8 @@
     {
       "task": "L2-evo",
       "status": "ok",
-      "model_version": "l2-evo-0.1",
-      "summary": "frozen test AUROC 0.725 n=8374; model l2-evo-0.1"
+      "model_version": "l2-evo-0.3",
+      "summary": "frozen test 5th use AUPRC 0.4484 AUROC 0.8448 n=8374; external 30 prot AUPRC 0.3869 AUROC 0.8327; demo scores use l2-evo-0.3; does not overwrite l2-small-0.4"
     }
   ],
   "l1_evo": {
@@ -2193,5 +2209,57 @@
     "mean_set_size": 1.0,
     "oof_brier": 0.06629704306031835,
     "status": "adequate"
+  },
+  "l2_evo": {
+    "model_version": "l2-evo-0.3",
+    "n": 8374,
+    "n_pos": 830,
+    "n_neg": 7544,
+    "source": "results/l2_v5_test.json",
+    "official_test_used": true,
+    "frozen_test_use_count": 5,
+    "auroc": 0.844845181361714,
+    "auprc": 0.44841023784299516,
+    "auroc_ci": [
+      0.8308953087290064,
+      0.8574623736463046
+    ],
+    "auprc_ci": [
+      0.41481692476864035,
+      0.4886379281396911
+    ],
+    "train_fold_auprc": 0.42781781092371984,
+    "train_fold_id": "C",
+    "roc": [],
+    "pr": [],
+    "status": "ok",
+    "note": "Residue ROC/PR point arrays were not stored with the frozen-test payload. Models page should use auroc/auprc. Frozen 32 use count is 5; do not treat a redraw as a new test."
+  },
+  "l2_external": {
+    "model_version": "l2-evo-0.3",
+    "source": "coach420+biolip_nr",
+    "official_test_used": false,
+    "frozen_32_scored": false,
+    "n_proteins": 30,
+    "n": 10933,
+    "n_pos": 734,
+    "auroc": 0.8327126691108522,
+    "auprc": 0.3868681254310377,
+    "auroc_ci": [
+      0.7724464090666211,
+      0.8807932078169192
+    ],
+    "auprc_ci": [
+      0.2984321494400012,
+      0.4817060745311469
+    ],
+    "mean_per_protein_auprc": 0.4744478637240947,
+    "p2rank_auroc": 0.6740157731133944,
+    "p2rank_auprc": 0.17933733191341006,
+    "fpocket_auroc": null,
+    "fpocket_auprc": null,
+    "fpocket_unavailable": true,
+    "delta_vs_frozen32_auprc": -0.06154211241195745,
+    "note": "Scored once. Official results/models/*/metrics.json not overwritten. Missing features left as NaN. PCA and normalization from saved training transforms. ESM pretraining may include homologs of these proteins. fpocket/P2Rank are external baselines, not Landfall features. Frozen 32 not scored. Product model not changed."
   }
 }
