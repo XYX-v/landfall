@@ -120,3 +120,43 @@ Performance numbers: `perf-m2.md`.
 - **缺帧**：T315I 无 1920 亮色、无 1366 暗色；T790M 无 1366 亮色。
 - **models/process/about** 仍是占位。
 - 示例条在首页下半仍偏按钮组，未完全摆脱控件感。
+
+## S1 全新网站
+
+全新工程 `landfall/site/`（Vite + React 18 + TS + HashRouter）。**未改 `web/`、`results/`、`pipeline/`、`web/public/demo-data/`。** 旧工作台由别的子代理维护，本站不继承其布局。Playwright Chromium × `vite preview` `http://127.0.0.1:4174/`。暗/亮 × 1366×768 与 1920×1080。
+
+| File | Scene |
+|---|---|
+| `s1/s1-home-{dark,light}-{1920,1366}.png` | 杂志首页首屏 |
+| `s1/s1-home-screen-{mast,hero,steps,metrics,trust}-dark-1920.png` | 首页五屏 |
+| `s1/s1-explore-{dark,light}-{1920,1366}.png` | 选突变（标本尺，非卡片墙） |
+| `s1/s1-{v600e,t790m,t315i}-{dark,light}-{1920,1366}.png` | 三条报告入口帧 |
+| `s1/s1-{v600e,t790m,t315i}-{identity,isoform,structure,pocket,chem,evidence,models}-dark-1920.png` | 三条报告各章 |
+
+性能：`perf-s1.md`。
+
+### 做了什么
+
+1. **独立站点**：HashRouter 路由 `/` `/explore` `/m/:gene/:variant` `/models` `/process` `/about` 404。`base` 可由 `LANDFALL_BASE` 配置；`site/dist` 可静态托管。demo-data 构建时从 `web/public/demo-data` 复制，源文件只读。字体复制到 `site/public/fonts`（NOTICE + OFL）。
+2. **首页**：排版为先的杂志叙事（Land**f**all 铜针字母）→ Mol* 主视觉 → 三步 → 只读数字（缺则「未写入」）→ 信任与大按钮。
+3. **选突变**：全宽 omnibox（HGVS / rsID / 基因+氨基酸；歧义列候选）。三枚标本挂在铜尺上，不是卡片墙。基因面板为等宽索引（250 文件未写入）。
+4. **报告**：sticky 3D + 七章滚动叙事；蛋白尺/异构体与 3D、证据、摘要、轨道联动；口袋四源；对照/导出弹层。
+5. **全站**：顶栏、⌘K、中/EN、主题、减少动效、引导、页脚非临床。动效 CSS/WAAPI only（未引入 Motion/GSAP）。
+6. **测试**：vitest 14/14；`npm run build` 通过。
+
+### 设计决策
+
+- 抛弃工作台与同屏五视图规格字面。每页一件事。
+- 强调色只用铜针 `#c9a46a` / 突变针 `#e36d4a`。浅色冷灰，不用奶油底。
+- 标本尺 + 杂志大字，避免 SaaS 卡片墙 / Inter / 紫渐变。
+- 动画库：CSS 体积 0；GSAP 非 OSI 不用。
+
+### 遗留问题（诚实）
+
+- **Mol* 首帧**：部分报告入口截图 3D 仍黑，章节帧才出画。CDN `pdbe-molstar@3.3.2` + CIF，自动化 600ms 不够稳。
+- **顶栏密度**：1366 上「减少动效」+ CTA 与导航争宽；手机导航收入。
+- **异构体列表**：BRAF 转录本很多，蛋白尺被推到章下半。
+- **models/process/about** 仅骨架，W2 填充，无假数字。
+- **250 面板**：`gene_panel_250.json` 不在 demo-data，标未写入；演示 18 基因索引可用。
+- **rsID**：demo queries 的 `parsed.rsid` 均为 null，omnibox 支持语法但切片里匹配不到 rs113488022。
+- **Hash 换页滚动**：已加 ScrollToTop；章节 `scroll-margin-top` 避免标题钻进顶栏。
