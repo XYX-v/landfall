@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Landfall · report</title>
+  <style>
+    @font-face { font-family: "IBM Plex Sans"; src: url("fonts/ibm-plex-sans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "IBM Plex Sans"; src: url("fonts/ibm-plex-sans-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: "IBM Plex Sans"; src: url("fonts/ibm-plex-sans-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+    @font-face { font-family: "IBM Plex Serif"; src: url("fonts/ibm-plex-serif-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+    @font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+    :root {
+      --bg: #f4f6f8; --surface: #fff; --ink: #12233a; --ink-2: #3e5166; --ink-3: #6a7d90;
+      --line: #d4dce4; --accent: #0a6b66; --accent-soft: #d7efed; --pin: #c45c1a; --focus: #0a6b66;
+      --warn: #8a5a12; --bad: #8f2d2d; --ok: #1f6b4a;
+      --nav-h: 56px; --rail: 168px; --content: 1120px; --radius: 6px;
+    }
+    [data-theme="dark"] {
+      --bg: #0f151c; --surface: #171f28; --ink: #e7eef4; --ink-2: #b3c0cd; --ink-3: #8493a3;
+      --line: #2b3642; --accent: #4db8b1; --accent-soft: #163734; --pin: #e08a4a; --focus: #4db8b1;
+      --warn: #d4a04a; --bad: #e08a8a; --ok: #6bc49a;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); }
+    body { font-family: "IBM Plex Sans", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.55; font-size: 16px; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    button { font: inherit; cursor: pointer; }
+    .top { height: var(--nav-h); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 8; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); }
+    .top-in, .shell { width: min(var(--content), calc(100% - 40px)); margin-inline: auto; }
+    .top-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .id { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
+    .id a { color: var(--ink-3); text-decoration: none; font-size: 13px; }
+    .id h1 { margin: 0; font-size: 1.2rem; letter-spacing: -0.03em; font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500; }
+    .id span { color: var(--ink-3); font-size: 13px; }
+    .tools { display: flex; gap: 4px; }
+    .tools button, .tools a { background: none; border: 0; color: var(--ink-2); padding: 8px 10px; border-radius: var(--radius); text-decoration: none; min-height: 40px; }
+    .tools button:hover, .tools a:hover { background: var(--surface); color: var(--ink); }
+    .shell { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); gap: 40px; padding: 28px 0 80px; }
+    nav.rail { position: sticky; top: calc(var(--nav-h) + 20px); align-self: start; }
+    nav.rail a { display: block; color: var(--ink-3); text-decoration: none; font-size: 13px; padding: 7px 0; border-left: 2px solid transparent; padding-left: 12px; }
+    nav.rail a[aria-current="true"], nav.rail a:hover { color: var(--ink); border-left-color: var(--accent); }
+    section { padding: 8px 0 40px; scroll-margin-top: 80px; }
+    h2 { font-family: "IBM Plex Serif", serif; font-size: 1.5rem; letter-spacing: -0.02em; margin: 0 0 8px; font-weight: 600; }
+    .sub { color: var(--ink-3); margin: 0 0 20px; font-size: 14px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .facts > div { padding: 14px 16px; border-right: 1px solid var(--line); }
+    .facts > div:last-child { border-right: 0; }
+    .cell { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+    .k { font-size: 12px; color: var(--ink-3); margin: 0 0 4px; }
+    .v { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 15px; font-variant-numeric: tabular-nums; margin: 0; }
+    .track { position: relative; height: 56px; margin: 8px 0 4px; }
+    .track-line { position: absolute; inset: 24px 0 auto; height: 2px; background: var(--line); }
+    .dom { position: absolute; top: 14px; height: 22px; border-radius: 2px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--accent); font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .pin { position: absolute; top: 0; width: 2px; height: 56px; background: var(--pin); transform: translateX(-1px); }
+    .pin::after { content: ""; position: absolute; left: 50%; top: 4px; width: 8px; height: 8px; border: 2px solid var(--pin); background: var(--surface); border-radius: 50%; transform: translateX(-50%); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--ink-3); font-weight: 500; font-size: 12px; }
+    td.num { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .note { font-size: 13px; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+    .sv { width: 100%; height: auto; display: block; }
+    .muted { color: var(--ink-3); }
+    footer { border-top: 1px solid var(--line); padding: 20px 0 40px; color: var(--ink-3); font-size: 13px; }
+    @media (max-width: 800px) { .shell { grid-template-columns: 1fr; } nav.rail { position: static; display: flex; flex-wrap: wrap; gap: 8px; } nav.rail a { border-left: 0; padding: 6px 8px; } .grid2, .facts { grid-template-columns: 1fr 1fr; } }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-in">
+      <div class="id">
+        <a href="index.html" data-i="back">返回</a>
+        <h1 id="mut">BRAF V600E</h1>
+        <span id="id-meta">p.Val600Glu</span>
+      </div>
+      <div class="tools">
+        <button type="button" id="lang">EN</button>
+        <button type="button" id="theme" aria-label="Theme">主题</button>
+      </div>
+    </div>
+  </header>
+  <div class="shell">
+    <nav class="rail" aria-label="sections">
+      <a href="#locus" data-sec="locus" data-i="n1">位置</a>
+      <a href="#structure" data-sec="structure" data-i="n2">结构</a>
+      <a href="#pocket" data-sec="pocket" data-i="n3">口袋与配体</a>
+      <a href="#chem" data-sec="chem" data-i="n4">化合物活性</a>
+      <a href="#evidence" data-sec="evidence" data-i="n5">人群与证据</a>
+      <a href="#models" data-sec="models" data-i="n6">模型与评估</a>
+    </nav>
+    <article>
+      <section id="locus">
+        <h2 data-i="h-loc">位置</h2>
+        <p class="sub" data-i="s-loc">规范异构体上的残基编号。针是示意，不是结构预测。</p>
+        <div class="cell">
+          <div class="track">
+            <div class="track-line"></div>
+            <div class="dom" id="dom">kinase</div>
+            <div class="pin" id="pin"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3);font-family:IBM Plex Mono,monospace;margin-top:4px"><span>N</span><span>C</span></div>
+        </div>
+        <div class="facts" style="margin-top:16px">
+          <div><p class="k" data-i="k-gene">基因</p><p class="v" id="gene">BRAF</p></div>
+          <div><p class="k">HGVS p.</p><p class="v" id="hgvs">p.Val600Glu</p></div>
+          <div><p class="k" data-i="k-res">残基</p><p class="v" id="res">600 / 766</p></div>
+          <div><p class="k" data-i="k-tx">转录本</p><p class="v">—</p></div>
+        </div>
+      </section>
+      <section id="structure">
+        <h2 data-i="h-st">结构</h2>
+        <p class="sub" data-i="s-st">实验结构或 AlphaFold 模型上的位点。本原型不嵌入真实 PDB 坐标。</p>
+        <div class="cell">
+          <svg class="sv" viewBox="0 0 640 220" role="img" aria-label="Kinase schematic">
+            <text x="36" y="28" font-size="11" fill="currentColor" opacity=".55" font-family="IBM Plex Mono, monospace">N-lobe</text>
+            <text x="430" y="28" font-size="11" fill="currentColor" opacity=".55" font-family="IBM Plex Mono, monospace">C-lobe</text>
+            <path d="M70 150 C 90 70, 200 50, 250 110" fill="none" stroke="currentColor" stroke-width="10" opacity=".12"/>
+            <path d="M70 150 C 90 70, 200 50, 250 110 C 280 150, 320 170, 390 130 C 470 80, 540 90, 580 140" fill="none" stroke="currentColor" stroke-width="10" opacity=".12"/>
+            <path d="M70 150 C 90 70, 200 50, 250 110 C 280 150, 320 170, 390 130 C 470 80, 540 90, 580 140" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <ellipse cx="330" cy="118" rx="42" ry="22" fill="none" stroke="currentColor" opacity=".28" stroke-dasharray="3 3"/>
+            <path d="M248 112 C 300 95, 330 95, 372 128" fill="none" stroke="#c45c1a" stroke-width="2"/>
+            <circle id="site" cx="318" cy="102" r="6" fill="none" stroke="#c45c1a" stroke-width="2"/>
+            <text x="332" y="98" font-size="12" font-family="IBM Plex Mono, monospace" fill="currentColor" id="site-lab">V600</text>
+          </svg>
+        </div>
+        <div class="facts" style="margin-top:16px;grid-template-columns:1fr 1fr">
+          <div><p class="k">PDB / AlphaFold</p><p class="v">—</p></div>
+          <div><p class="k">pLDDT / resolution</p><p class="v">—</p></div>
+        </div>
+      </section>
+      <section id="pocket">
+        <h2 data-i="h-pk">口袋与配体</h2>
+        <p class="sub" data-i="s-pk">L2 预测配体接触残基，不宣称口袋中心坐标。</p>
+        <div class="grid2">
+          <div class="cell"><p class="k" data-i="k-poc">口袋注释</p><p class="v">—</p></div>
+          <div class="cell"><p class="k" data-i="k-lig">已知配体</p><p class="v">—</p></div>
+        </div>
+        <p class="note" style="margin-top:16px" data-i="n-pk">产品模型 l2-evo-0.3 的口袋中心命中不是宣称项。页面只展示接触残基分数与来源。</p>
+      </section>
+      <section id="chem">
+        <h2 data-i="h-ch">化合物活性</h2>
+        <p class="sub" data-i="s-ch">ChEMBL 实验配对与 L3 预测分行。没有测定就留空。</p>
+        <table>
+          <thead><tr><th>Compound</th><th>ChEMBL</th><th data-i="th-exp">实验</th><th data-i="th-l3">L3 预期</th></tr></thead>
+          <tbody>
+            <tr><td>—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+            <tr><td>—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+          </tbody>
+        </table>
+        <p class="muted" style="font-size:12px;margin-top:10px" data-i="n-ch">派生表需 CC BY-SA 3.0 署名 ChEMBL。</p>
+      </section>
+      <section id="evidence">
+        <h2 data-i="h-ev">人群与证据</h2>
+        <p class="sub" data-i="s-ev">频率与临床库记录。未接入的源显示“—”。</p>
+        <div class="grid2">
+          <div class="cell"><p class="k">gnomAD AF</p><p class="v">—</p></div>
+          <div class="cell"><p class="k">ClinVar</p><p class="v">—</p></div>
+          <div class="cell"><p class="k">CIViC / OncoKB</p><p class="v">—</p></div>
+          <div class="cell"><p class="k" data-i="k-n">观测计数</p><p class="v">—</p></div>
+        </div>
+      </section>
+      <section id="models">
+        <h2 data-i="h-mo">模型结果与诚实评估</h2>
+        <p class="sub" data-i="s-mo">分数是模型输出；底栏是冻结测试集，不是这条突变的临床含义。</p>
+        <table>
+          <thead><tr><th>Model</th><th data-i="th-out">本突变输出</th><th>Test AUROC</th><th>Test AUPRC</th><th data-i="th-cave">已知限制</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>L1 evo-0.1 有害性</td>
+              <td class="num">—</td>
+              <td class="num">0.9517</td>
+              <td class="num">0.9726</td>
+              <td data-i="c1">外部 AlphaMissense 0.961 / 0.979。预训练同源可能泄漏。</td>
+            </tr>
+            <tr>
+              <td>L2 evo-0.3 配体残基</td>
+              <td class="num">—</td>
+              <td class="num">0.8448</td>
+              <td class="num">0.4484</td>
+              <td data-i="c2">外部 30 蛋白 0.8327 / 0.3869。不宣称口袋位置。</td>
+            </tr>
+            <tr>
+              <td>L3 体积规则 活性影响</td>
+              <td class="num">—</td>
+              <td class="num">0.718</td>
+              <td class="num">0.342</td>
+              <td data-i="c3">同一突变跨化合物标签混杂 40.7%。BRAF 在测试靶点。</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:16px" data-i="n-mo">非临床。缺测、缺结构、缺频率时保持“—”，不补全。</p>
+      </section>
+    </article>
+  </div>
+  <footer><div class="top-in" style="height:auto"><span data-i="ft">研究 / 教学 · 非临床</span></div></footer>
+  <script>
+    const MUT = {
+      "BRAF V600E": { gene: "BRAF", hgvs: "p.Val600Glu", pos: 600, len: 766, label: "V600E", dom: [42, 36], site: [430, 86] },
+      "EGFR T790M": { gene: "EGFR", hgvs: "p.Thr790Met", pos: 790, len: 1210, label: "T790M", dom: [52, 28], site: [500, 118] },
+      "ABL1 T315I": { gene: "ABL1", hgvs: "p.Thr315Ile", pos: 315, len: 1130, label: "T315I", dom: [18, 24], site: [210, 128] }
+    };
+    const I18N = {
+      zh: { back: "返回", n1: "位置", n2: "结构", n3: "口袋与配体", n4: "化合物活性", n5: "人群与证据", n6: "模型与评估",
+        "h-loc": "位置", "s-loc": "规范异构体上的残基编号。针是示意，不是结构预测。", "k-gene": "基因", "k-res": "残基", "k-tx": "转录本",
+        "h-st": "结构", "s-st": "实验结构或 AlphaFold 模型上的位点。本原型不嵌入真实 PDB 坐标。",
+        "h-pk": "口袋与配体", "s-pk": "L2 预测配体接触残基，不宣称口袋中心坐标。", "k-poc": "口袋注释", "k-lig": "已知配体",
+        "n-pk": "产品模型 l2-evo-0.3 的口袋中心命中不是宣称项。页面只展示接触残基分数与来源。",
+        "h-ch": "化合物活性", "s-ch": "ChEMBL 实验配对与 L3 预测分行。没有测定就留空。", "th-exp": "实验", "th-l3": "L3 预期", "n-ch": "派生表需 CC BY-SA 3.0 署名 ChEMBL。",
+        "h-ev": "人群与证据", "s-ev": "频率与临床库记录。未接入的源显示“—”。", "k-n": "观测计数",
+        "h-mo": "模型结果与诚实评估", "s-mo": "分数是模型输出；底栏是冻结测试集，不是这条突变的临床含义。",
+        "th-out": "本突变输出", "th-cave": "已知限制",
+        c1: "外部 AlphaMissense 0.961 / 0.979。预训练同源可能泄漏。",
+        c2: "外部 30 蛋白 0.8327 / 0.3869。不宣称口袋位置。",
+        c3: "同一突变跨化合物标签混杂 40.7%。BRAF 在测试靶点。",
+        "n-mo": "非临床。缺测、缺结构、缺频率时保持“—”，不补全。", ft: "研究 / 教学 · 非临床" },
+      en: { back: "Back", n1: "Locus", n2: "Structure", n3: "Pocket & ligand", n4: "Compound activity", n5: "Population & evidence", n6: "Models & evaluation",
+        "h-loc": "Locus", "s-loc": "Residue index on the canonical isoform. The pin is a sketch, not a prediction.", "k-gene": "Gene", "k-res": "Residue", "k-tx": "Transcript",
+        "h-st": "Structure", "s-st": "Site on an experimental structure or AlphaFold model. This prototype does not embed PDB coordinates.",
+        "h-pk": "Pocket and ligands", "s-pk": "L2 scores ligand-contact residues. It does not claim a pocket centroid.", "k-poc": "Pocket annotation", "k-lig": "Known ligands",
+        "n-pk": "Pocket-center hit rate is not a product claim for l2-evo-0.3. The page only shows contact-residue scores and sources.",
+        "h-ch": "Compound activity", "s-ch": "ChEMBL assay pairs and L3 predictions are separate columns. Missing assays stay blank.", "th-exp": "Assay", "th-l3": "L3 expected", "n-ch": "Derived tables must credit ChEMBL under CC BY-SA 3.0.",
+        "h-ev": "Population and evidence", "s-ev": "Frequencies and clinical-database records. Unwired sources stay as “—”.", "k-n": "Observation count",
+        "h-mo": "Model outputs and honest evaluation", "s-mo": "Outputs are model scores; footer numbers are frozen test metrics, not a clinical meaning for this variant.",
+        "th-out": "This variant", "th-cave": "Known limits",
+        c1: "External AlphaMissense 0.961 / 0.979. Pretraining homologs may leak.",
+        c2: "External 30 proteins 0.8327 / 0.3869. No pocket-location claim.",
+        c3: "Same-mutation label mix across compounds 40.7%. BRAF is a test target.",
+        "n-mo": "Non-clinical. Missing assays, structures, or frequencies stay as “—”.", ft: "Research / teaching · non-clinical" }
+    };
+    const q = new URLSearchParams(location.search).get("q") || "BRAF V600E";
+    const key = Object.keys(MUT).find((k) => k.toUpperCase() === q.trim().toUpperCase()) || "BRAF V600E";
+    const m = MUT[key];
+    const pct = (m.pos / m.len * 100).toFixed(1) + "%";
+    document.getElementById("mut").textContent = key;
+    document.getElementById("id-meta").textContent = m.hgvs;
+    document.getElementById("gene").textContent = m.gene;
+    document.getElementById("hgvs").textContent = m.hgvs;
+    document.getElementById("res").textContent = m.pos + " / " + m.len;
+    document.getElementById("pin").style.left = pct;
+    const dom = document.getElementById("dom");
+    dom.style.left = m.dom[0] + "%";
+    dom.style.width = m.dom[1] + "%";
+    document.getElementById("site-lab").textContent = m.label;
+
+    let lang = localStorage.getItem("lf-lang") || "zh";
+    let theme = localStorage.getItem("lf-theme") || "light";
+    function apply() {
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.documentElement.setAttribute("data-theme", theme);
+      const pack = I18N[lang];
+      document.querySelectorAll("[data-i]").forEach((el) => { if (pack[el.dataset.i]) el.textContent = pack[el.dataset.i]; });
+      document.getElementById("lang").textContent = lang === "zh" ? "EN" : "中文";
+    }
+    apply();
+    document.getElementById("lang").onclick = () => { lang = lang === "zh" ? "en" : "zh"; localStorage.setItem("lf-lang", lang); apply(); };
+    document.getElementById("theme").onclick = () => { theme = theme === "light" ? "dark" : "light"; localStorage.setItem("lf-theme", theme); apply(); };
+
+    const links = [...document.querySelectorAll("nav.rail a")];
+    const secs = links.map((a) => document.getElementById(a.dataset.sec));
+    const io = new IntersectionObserver((entries) => {
+      const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!vis) return;
+      links.forEach((a) => a.setAttribute("aria-current", a.dataset.sec === vis.target.id ? "true" : "false"));
+    }, { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.2, 0.5] });
+    secs.forEach((s) => io.observe(s));
+  </script>
+</body>
+</html>

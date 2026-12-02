@@ -1,0 +1,114 @@
+[
+  {
+    "id": "alphafold",
+    "ok": true,
+    "status": 200,
+    "title": "AlphaFold Protein Structure Database",
+    "finalUrl": "https://alphafold.ebi.ac.uk/",
+    "file": "alphafold.png"
+  },
+  {
+    "id": "gnomad",
+    "ok": true,
+    "status": 200,
+    "title": "gnomAD",
+    "finalUrl": "https://gnomad.broadinstitute.org/",
+    "file": "gnomad.png"
+  },
+  {
+    "id": "cbioportal",
+    "ok": true,
+    "status": 200,
+    "title": "cBioPortal for Cancer Genomics",
+    "finalUrl": "https://www.cbioportal.org/",
+    "file": "cbioportal.png"
+  },
+  {
+    "id": "mutation-mapper",
+    "ok": true,
+    "status": 403,
+    "title": "Just a moment...",
+    "finalUrl": "https://www.cbioportal.org/mutation_mapper",
+    "file": "mutation-mapper.png"
+  },
+  {
+    "id": "proteinpaint",
+    "ok": true,
+    "status": 200,
+    "title": "",
+    "finalUrl": "https://proteinpaint.stjude.org/",
+    "file": "proteinpaint.png"
+  },
+  {
+    "id": "nextstrain",
+    "ok": true,
+    "status": 200,
+    "title": "Nextstrain",
+    "finalUrl": "https://nextstrain.org/",
+    "file": "nextstrain.png"
+  },
+  {
+    "id": "owid",
+    "ok": true,
+    "status": 200,
+    "title": "Our World in Data",
+    "finalUrl": "https://ourworldindata.org/",
+    "file": "owid.png"
+  },
+  {
+    "id": "observable",
+    "ok": true,
+    "status": 200,
+    "title": "Observable",
+    "finalUrl": "https://observablehq.com/",
+    "file": "observable.png"
+  },
+  {
+    "id": "linear",
+    "ok": true,
+    "status": 200,
+    "title": "Linear – The system for product development",
+    "finalUrl": "https://linear.app/",
+    "file": "linear.png"
+  },
+  {
+    "id": "stripe",
+    "ok": true,
+    "status": 200,
+    "title": "Stripe | Financial Infrastructure to Grow Your Revenue",
+    "finalUrl": "https://stripe.com/",
+    "file": "stripe.png"
+  },
+  {
+    "id": "vercel",
+    "ok": true,
+    "status": 200,
+    "title": "Agentic Infrastructure - Vercel",
+    "finalUrl": "https://vercel.com/",
+    "file": "vercel.png"
+  },
+  {
+    "id": "apple",
+    "ok": true,
+    "status": 200,
+    "title": "Apple",
+    "finalUrl": "https://www.apple.com/",
+    "file": "apple.png"
+  },
+  {
+    "id": "apple-macbook",
+    "ok": true,
+    "status": 200,
+    "title": "MacBook Pro - Apple",
+    "finalUrl": "https://www.apple.com/macbook-pro/",
+    "file": "apple-macbook.png"
+  },
+  {
+    "id": "raycast",
+    "ok": true,
+    "status": 200,
+    "title": "Raycast - Your shortcut to everything",
+    "finalUrl": "https://www.raycast.com/",
+    "file": "raycast.png"
+  }
+]

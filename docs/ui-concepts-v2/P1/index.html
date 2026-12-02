@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Landfall</title>
+  <style>
+    @font-face { font-family: "IBM Plex Sans"; src: url("fonts/ibm-plex-sans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "IBM Plex Sans"; src: url("fonts/ibm-plex-sans-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: "IBM Plex Sans"; src: url("fonts/ibm-plex-sans-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+    @font-face { font-family: "IBM Plex Serif"; src: url("fonts/ibm-plex-serif-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "IBM Plex Serif"; src: url("fonts/ibm-plex-serif-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+    @font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+    :root {
+      --bg: #f4f6f8;
+      --bg-2: #eef2f5;
+      --surface: #ffffff;
+      --ink: #12233a;
+      --ink-2: #3e5166;
+      --ink-3: #6a7d90;
+      --line: #d4dce4;
+      --line-2: #b9c5d1;
+      --accent: #0a6b66;
+      --accent-soft: #d7efed;
+      --pin: #c45c1a;
+      --focus: #0a6b66;
+      --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+      --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 72px; --space-9: 96px;
+      --fs-display: clamp(2.125rem, 3.6vw, 3rem);
+      --fs-title: 1.375rem;
+      --fs-body: 1rem;
+      --fs-small: 0.875rem;
+      --fs-micro: 0.75rem;
+      --lh-display: 1.1;
+      --lh-body: 1.55;
+      --measure: 38rem;
+      --radius: 6px;
+      --shadow: 0 1px 0 rgba(18,35,58,.04), 0 10px 28px rgba(18,35,58,.07);
+      --nav-h: 56px;
+      --content: 1120px;
+    }
+    [data-theme="dark"] {
+      --bg: #0f151c;
+      --bg-2: #121a23;
+      --surface: #171f28;
+      --ink: #e7eef4;
+      --ink-2: #b3c0cd;
+      --ink-3: #8493a3;
+      --line: #2b3642;
+      --line-2: #3d4b5a;
+      --accent: #4db8b1;
+      --accent-soft: #163734;
+      --pin: #e08a4a;
+      --focus: #4db8b1;
+      --shadow: 0 1px 0 rgba(0,0,0,.4), 0 12px 32px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); }
+    html { font-size: 16px; }
+    body {
+      font-family: "IBM Plex Sans", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      min-height: 100dvh;
+    }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+    button, input { font: inherit; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    .skip { position: absolute; left: -999px; top: 0; }
+    .skip:focus { left: 12px; top: 12px; background: var(--surface); padding: 8px 12px; z-index: 20; }
+
+    .wrap { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+    .top {
+      height: var(--nav-h);
+      display: flex; align-items: center;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .top-inner { display: flex; align-items: center; justify-content: space-between; width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+    .mark { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 600; letter-spacing: -0.02em; }
+    .mark svg { display: block; }
+    .nav { display: flex; align-items: center; gap: 4px; }
+    .nav a, .icon-btn, .text-btn {
+      color: var(--ink-2); text-decoration: none; background: none; border: 0;
+      padding: 8px 10px; border-radius: var(--radius); cursor: pointer;
+      min-height: 40px;
+    }
+    .nav a:hover, .icon-btn:hover, .text-btn:hover { color: var(--ink); background: var(--bg-2); }
+    .icon-btn { display: grid; place-items: center; width: 40px; padding: 0; }
+    .icon-btn svg, .mark svg { stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    .hero { min-height: calc(100dvh - var(--nav-h)); padding: 56px 0 48px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 72px; align-items: center; }
+    h1 {
+      font-family: "IBM Plex Serif", "Iowan Old Style", "Times New Roman", serif;
+      font-size: var(--fs-display); font-weight: 600; line-height: var(--lh-display);
+      letter-spacing: -0.03em; margin: 0 0 16px; text-wrap: balance; max-width: 16ch;
+    }
+    .lede { margin: 0 0 28px; color: var(--ink-2); max-width: var(--measure); font-size: 1.0625rem; }
+    .composer {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+      padding: 12px; box-shadow: var(--shadow);
+    }
+    .row { display: flex; gap: 8px; }
+    .row input {
+      flex: 1; min-width: 0; height: 48px; border: 1px solid var(--line-2); border-radius: var(--radius);
+      padding: 0 14px; background: var(--bg); color: var(--ink);
+      font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 15px;
+    }
+    .row input::placeholder { color: var(--ink-3); }
+    .go {
+      height: 48px; padding: 0 18px; border: 0; border-radius: var(--radius);
+      background: var(--ink); color: var(--bg); font-weight: 500; cursor: pointer; white-space: nowrap;
+    }
+    .go:hover { background: var(--accent); color: #fff; }
+    .ex { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip {
+      border: 1px solid var(--line); background: transparent; color: var(--ink-2);
+      border-radius: 999px; padding: 6px 10px; cursor: pointer; font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 12px; min-height: 32px;
+    }
+    .chip[aria-pressed="true"], .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+    .map {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+      padding: 22px 24px 18px;
+    }
+    .map-kicker { font-size: var(--fs-micro); color: var(--ink-3); margin: 0 0 8px; }
+    .map-title { margin: 0; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; }
+    .map-meta { margin: 6px 0 22px; color: var(--ink-3); font-size: var(--fs-small); }
+    .track { position: relative; height: 64px; margin-right: 18px; }
+    .track-line { position: absolute; left: 0; right: 0; top: 28px; height: 2px; background: var(--line-2); }
+    .dom { position: absolute; top: 18px; height: 22px; border-radius: 2px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .dom span { font-size: 10px; color: var(--accent); font-family: "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.04em; }
+    .pin { position: absolute; top: 0; width: 2px; height: 64px; background: var(--pin); transform: translateX(-1px); transition: left 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+    .pin::after {
+      content: ""; position: absolute; left: 50%; top: 6px; width: 10px; height: 10px;
+      border: 2px solid var(--pin); background: var(--surface); border-radius: 50%; transform: translateX(-50%);
+    }
+    .pin-lab {
+      position: absolute; top: -22px; transform: translateX(-50%);
+      font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; color: var(--pin); white-space: nowrap;
+      transition: left 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ends { display: flex; justify-content: space-between; margin-top: 8px; color: var(--ink-3); font-size: 11px; font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .hint { margin: 16px 0 0; color: var(--ink-3); font-size: var(--fs-micro); }
+
+    .how { padding: 8px 0 80px; }
+    .how ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+    .how h2 { font-size: var(--fs-title); letter-spacing: -0.02em; margin: 0 0 28px; font-weight: 600; }
+    .step p { margin: 8px 0 0; color: var(--ink-2); font-size: var(--fs-small); max-width: 28ch; }
+    .step strong { display: block; font-size: 1rem; text-wrap: pretty; }
+    .n { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; color: var(--accent); }
+
+    .see { padding: 0 0 96px; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: start; }
+    .see h2 { font-size: var(--fs-title); margin: 0 0 12px; letter-spacing: -0.02em; }
+    .see p { margin: 0 0 16px; color: var(--ink-2); max-width: 36rem; }
+    .list { margin: 0; padding: 0; list-style: none; }
+    .list li { padding: 12px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 8.5rem 1fr; gap: 16px; font-size: var(--fs-small); }
+    .list b { font-weight: 500; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 24px; }
+    .bars { display: grid; gap: 14px; }
+    .bar-lab { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-2); }
+    .bar { height: 8px; background: var(--bg-2); border-radius: 99px; overflow: hidden; }
+    .bar > i { display: block; height: 100%; width: 38%; background: var(--accent); border-radius: inherit; }
+    .bar.ghost > i { width: 0; background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 16px); }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--ink-3); font-size: var(--fs-small); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
+      @media (max-width: 880px) {
+      .hero, .see { grid-template-columns: 1fr; gap: 32px; }
+      .how ol { grid-template-columns: 1fr; }
+      h1 { max-width: none; }
+      .hero { min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pin, .pin-lab { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#q" data-i="skip">跳到输入</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="mark" href="index.html">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5L12 4l8 12.5"/><path d="M7.5 16.5h9"/><circle cx="12" cy="16.5" r="1.2"/></svg>
+        Landfall
+      </a>
+      <nav class="nav" aria-label="primary">
+        <a href="report.html?q=BRAF%20V600E" data-i="nav-report">报告示例</a>
+        <button class="text-btn" type="button" id="lang" aria-label="Language">EN</button>
+        <button class="icon-btn" type="button" id="theme" aria-label="Theme">
+          <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <h1 data-i="h1">把一条突变放到结构上。</h1>
+        <p class="lede" data-i="lede">输入基因与氨基酸变化，查看它在转录本和蛋白上的位置、三维结构与药物口袋、化合物实验活性、人群频率与临床库证据，以及三个自训练模型的诚实评估。教学与研究用，不是临床工具。</p>
+        <form class="composer" id="form">
+          <div class="row">
+            <label class="skip" for="q">Mutation</label>
+            <input id="q" name="q" value="BRAF V600E" autocomplete="off" spellcheck="false" aria-describedby="examples">
+            <button class="go" type="submit" data-i="go">打开报告</button>
+          </div>
+          <div class="ex" id="examples">
+            <button class="chip" type="button" data-q="BRAF V600E" aria-pressed="true">BRAF V600E</button>
+            <button class="chip" type="button" data-q="EGFR T790M" aria-pressed="false">EGFR T790M</button>
+            <button class="chip" type="button" data-q="ABL1 T315I" aria-pressed="false">ABL1 T315I</button>
+          </div>
+        </form>
+      </div>
+      <aside class="map" aria-label="Protein schematic">
+        <p class="map-kicker" data-i="map-k">示意，规范异构体</p>
+        <h2 class="map-title" id="map-title">BRAF</h2>
+        <p class="map-meta" id="map-meta">p.Val600Glu，残基 600 / 766</p>
+        <div class="track" id="track">
+          <div class="track-line"></div>
+          <div class="dom" id="dom" style="left:42%; width:36%"><span id="dom-lab">kinase</span></div>
+          <div class="pin-lab" id="pin-lab" style="left:78.3%">V600E</div>
+          <div class="pin" id="pin" style="left:78.3%"></div>
+        </div>
+        <div class="ends"><span>N</span><span>C</span></div>
+        <p class="hint" data-i="map-hint">针位随所选突变移动。这是位置示意，不是结构预测。</p>
+      </aside>
+    </section>
+
+    <section class="wrap how">
+      <h2 data-i="how-h">怎么用</h2>
+      <ol>
+        <li class="step"><span class="n">1</span><strong data-i="s1t">写下或点选突变</strong><p data-i="s1d">基因符号加蛋白变化，例如 BRAF V600E。三个教学示例已预置。</p></li>
+        <li class="step"><span class="n">2</span><strong data-i="s2t">沿一条报告往下读</strong><p data-i="s2d">位置、结构、口袋与配体、化合物活性、人群与证据、模型。</p></li>
+        <li class="step"><span class="n">3</span><strong data-i="s3t">把模型当假设</strong><p data-i="s3d">L1 / L2 / L3 带测试集数字与已知失败。缺数据处显示“—”。</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap see">
+      <div>
+        <h2 data-i="see-h">一页里能对齐的东西</h2>
+        <p data-i="see-p">异构体、实验结构或 AlphaFold、口袋、配体和化合物活性通常散落在不同库。Landfall 把同一条突变钉在同一条阅读路径上。</p>
+        <ul class="list">
+          <li><b data-i="l1">位置</b><span data-i="l1d">转录本坐标、残基编号、结构域上下文</span></li>
+          <li><b data-i="l2">结构与口袋</b><span data-i="l2d">三维位点、结合口袋、已知配体</span></li>
+          <li><b data-i="l3">活性与证据</b><span data-i="l3d">化合物实验活性、人群频率、临床库记录</span></li>
+          <li><b data-i="l4">模型</b><span data-i="l4d">有害性 L1、配体残基 L2、活性影响 L3，附诚实评估</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="bars">
+          <div>
+            <div class="bar-lab"><span>L1 有害性 · 测试 AUROC</span><span>0.9517</span></div>
+            <div class="bar"><i style="width:95.17%"></i></div>
+          </div>
+          <div>
+            <div class="bar-lab"><span>L2 配体残基 · 测试 AUPRC</span><span>0.4484</span></div>
+            <div class="bar"><i style="width:44.84%"></i></div>
+          </div>
+          <div>
+            <div class="bar-lab"><span>L3 效力下降 · 体积规则 AUPRC</span><span>0.342</span></div>
+            <div class="bar"><i style="width:34.2%"></i></div>
+          </div>
+          <div>
+            <div class="bar-lab"><span data-i="bar-miss">本页不编造的频率 / 活性</span><span>—</span></div>
+            <div class="bar ghost"><i></i></div>
+          </div>
+        </div>
+        <p class="hint" data-i="bar-h">数字来自仓库冻结评估，不是这条突变的临床分数。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span data-i="ft">研究 / 教学静态站点 · 非临床 · GitHub Pages</span>
+      <span>ChEMBL 派生数据需按 CC BY-SA 3.0 署名</span>
+    </div>
+  </footer>
+
+  <script>
+    const MUT = {
+      "BRAF V600E": { gene: "BRAF", hgvs: "p.Val600Glu", pos: 600, len: 766, label: "V600E", dom: [42, 36] },
+      "EGFR T790M": { gene: "EGFR", hgvs: "p.Thr790Met", pos: 790, len: 1210, label: "T790M", dom: [52, 28] },
+      "ABL1 T315I": { gene: "ABL1", hgvs: "p.Thr315Ile", pos: 315, len: 1130, label: "T315I", dom: [18, 24] }
+    };
+    const I18N = {
+      zh: {
+        skip: "跳到输入", "nav-report": "报告示例", h1: "把一条突变放到结构上。",
+        lede: "输入基因与氨基酸变化，查看它在转录本和蛋白上的位置、三维结构与药物口袋、化合物实验活性、人群频率与临床库证据，以及三个自训练模型的诚实评估。教学与研究用，不是临床工具。",
+        go: "打开报告", "map-k": "示意，规范异构体", "map-hint": "针位随所选突变移动。这是位置示意，不是结构预测。",
+        "how-h": "怎么用", s1t: "写下或点选突变", s1d: "基因符号加蛋白变化，例如 BRAF V600E。三个教学示例已预置。",
+        s2t: "沿一条报告往下读", s2d: "位置、结构、口袋与配体、化合物活性、人群与证据、模型。",
+        s3t: "把模型当假设", s3d: "L1 / L2 / L3 带测试集数字与已知失败。缺数据处显示“—”。",
+        "see-h": "一页里能对齐的东西", "see-p": "异构体、实验结构或 AlphaFold、口袋、配体和化合物活性通常散落在不同库。Landfall 把同一条突变钉在同一条阅读路径上。",
+        l1: "位置", l1d: "转录本坐标、残基编号、结构域上下文",
+        l2: "结构与口袋", l2d: "三维位点、结合口袋、已知配体",
+        l3: "活性与证据", l3d: "化合物实验活性、人群频率、临床库记录",
+        l4: "模型", l4d: "有害性 L1、配体残基 L2、活性影响 L3，附诚实评估",
+        "bar-miss": "本页不编造的频率 / 活性", "bar-h": "数字来自仓库冻结评估，不是这条突变的临床分数。",
+        ft: "研究 / 教学静态站点 · 非临床 · GitHub Pages"
+      },
+      en: {
+        skip: "Skip to input", "nav-report": "Sample report", h1: "Put a mutation on the structure.",
+        lede: "Enter a gene amino-acid change to see transcript and protein position, 3D site, drug pocket, compound activity, population and clinical-database evidence, plus three in-house models with honest evaluation. Teaching and research only. Not for clinical use.",
+        go: "Open report", "map-k": "Schematic, canonical isoform", "map-hint": "The pin follows the selected mutation. Position sketch, not a structure prediction.",
+        "how-h": "How to use", s1t: "Type or pick a mutation", s1d: "Gene symbol plus protein change, e.g. BRAF V600E. Three teaching examples are ready.",
+        s2t: "Read one report downward", s2d: "Locus, structure, pocket and ligands, compound activity, population and evidence, models.",
+        s3t: "Treat models as hypotheses", s3d: "L1 / L2 / L3 ship with test-set numbers and known failures. Missing facts stay as “—”.",
+        "see-h": "What one page can align", "see-p": "Isoforms, experimental structures or AlphaFold, pockets, ligands and assay activity usually live in different databases. Landfall pins one mutation onto one reading path.",
+        l1: "Locus", l1d: "Transcript coordinates, residue index, domain context",
+        l2: "Structure and pocket", l2d: "3D site, binding pocket, known ligands",
+        l3: "Activity and evidence", l3d: "Compound assays, population frequency, clinical-database records",
+        l4: "Models", l4d: "Pathogenicity L1, ligand residue L2, activity effect L3, with honest evaluation",
+        "bar-miss": "Frequencies / activities not invented here", "bar-h": "Numbers are frozen repository metrics, not a clinical score for this variant.",
+        ft: "Research / teaching static site · non-clinical · GitHub Pages"
+      }
+    };
+
+    const root = document.documentElement;
+    let lang = localStorage.getItem("lf-lang") || "zh";
+    let theme = localStorage.getItem("lf-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+    function applyLang() {
+      const pack = I18N[lang] || I18N.zh;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-i]").forEach((el) => {
+        const k = el.getAttribute("data-i");
+        if (pack[k]) el.textContent = pack[k];
+      });
+      document.getElementById("lang").textContent = lang === "zh" ? "EN" : "中文";
+    }
+    function applyTheme() {
+      root.setAttribute("data-theme", theme);
+    }
+    function setMut(key) {
+      const q = document.getElementById("q");
+      q.value = key;
+      document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c.dataset.q === key ? "true" : "false"));
+      const m = MUT[key];
+      if (!m) return;
+      const pct = ((m.pos / m.len) * 100).toFixed(1) + "%";
+      document.getElementById("map-title").textContent = m.gene;
+      document.getElementById("map-meta").textContent = m.hgvs + "，" + m.pos + " / " + m.len + " aa";
+      document.getElementById("pin").style.left = pct;
+      document.getElementById("pin-lab").style.left = pct;
+      document.getElementById("pin-lab").textContent = m.label;
+      const dom = document.getElementById("dom");
+      dom.style.left = m.dom[0] + "%";
+      dom.style.width = m.dom[1] + "%";
+    }
+
+    applyTheme();
+    applyLang();
+    setMut("BRAF V600E");
+
+    document.getElementById("lang").addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      localStorage.setItem("lf-lang", lang);
+      applyLang();
+    });
+    document.getElementById("theme").addEventListener("click", () => {
+      theme = theme === "light" ? "dark" : "light";
+      localStorage.setItem("lf-theme", theme);
+      applyTheme();
+    });
+    document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => setMut(c.dataset.q)));
+    document.getElementById("q").addEventListener("input", () => {
+      const v = document.getElementById("q").value.trim().toUpperCase();
+      const hit = Object.keys(MUT).find((k) => k.toUpperCase() === v);
+      if (hit) setMut(hit);
+    });
+    document.getElementById("form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = document.getElementById("q").value.trim() || "BRAF V600E";
+      location.href = "report.html?q=" + encodeURIComponent(v);
+    });
+  </script>
+</body>
+</html>

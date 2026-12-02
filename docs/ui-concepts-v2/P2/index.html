@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Landfall</title>
+  <style>
+    @font-face { font-family: Inter; src: url("fonts/inter-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: Inter; src: url("fonts/inter-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: Inter; src: url("fonts/inter-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+    :root, [data-theme="dark"] {
+      --bg: #07080a; --elev: #101214; --elev2: #16181c; --ink: #f3f4f6; --ink-2: #9aa1ab; --ink-3: #6b7280;
+      --line: #23262b; --line-2: #2e333a; --accent: #8aa4ff; --focus: #8aa4ff; --cta: #f3f4f6; --on-cta: #07080a;
+    }
+    [data-theme="light"] {
+      --bg: #f6f6f7; --elev: #ffffff; --elev2: #f0f1f3; --ink: #111214; --ink-2: #4b515a; --ink-3: #6f7680;
+      --line: #e4e6ea; --line-2: #c9ced6; --accent: #3d5adb; --focus: #3d5adb; --cta: #111214; --on-cta: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); }
+    body { font-family: Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 15px; line-height: 1.5; min-height: 100dvh; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    button, input { font: inherit; color: inherit; }
+    kbd { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; border: 1px solid var(--line-2); border-radius: 4px; padding: 1px 5px; color: var(--ink-2); }
+    .bar { height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 1px solid var(--line); }
+    .logo { font-weight: 600; letter-spacing: -0.04em; color: inherit; text-decoration: none; }
+    .right { display: flex; gap: 6px; align-items: center; }
+    .ghost { background: none; border: 0; color: var(--ink-2); padding: 8px 10px; border-radius: 6px; cursor: pointer; min-height: 36px; }
+    .ghost:hover { color: var(--ink); background: var(--elev2); }
+    .stage { min-height: calc(100dvh - 52px); display: grid; place-items: center; padding: 48px 20px 72px; }
+    .stack { width: min(720px, 100%); }
+    h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.05; margin: 0 0 14px; text-wrap: balance; }
+    .lede { color: var(--ink-2); margin: 0 0 32px; max-width: 38rem; }
+    .cmd {
+      background: var(--elev); border: 1px solid var(--line-2); border-radius: 10px;
+      box-shadow: 0 16px 40px rgba(0,0,0,.18);
+      overflow: hidden;
+    }
+    [data-theme="light"] .cmd { box-shadow: 0 12px 32px rgba(17,18,20,.08); }
+    .cmd-row { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .cmd-row svg { flex: none; stroke: var(--ink-3); fill: none; stroke-width: 1.5; }
+    .cmd-row input { flex: 1; background: none; border: 0; outline: none; font-size: 16px; min-height: 36px; }
+    .list { padding: 6px; }
+    .hit { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 7px; cursor: pointer; border: 0; background: none; width: 100%; text-align: left; }
+    .hit:hover { background: var(--elev2); }
+    .hit[aria-selected="true"] { background: var(--elev2); box-shadow: inset 2px 0 0 var(--accent); }
+    .hit b { font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500; font-size: 13px; display: block; }
+    .hit em { color: var(--ink-3); font-size: 12px; font-style: normal; }
+    .hit i { font-style: normal; color: var(--ink-3); font-size: 12px; font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .hint { display: flex; justify-content: space-between; margin-top: 12px; color: var(--ink-3); font-size: 12px; }
+    .spec { width: min(720px, calc(100% - 40px)); margin: 0 auto 96px; }
+    .spec h2 { font-size: 13px; font-weight: 500; color: var(--ink-3); letter-spacing: 0.02em; margin: 0 0 12px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 12px 8px; border-top: 1px solid var(--line); font-size: 14px; vertical-align: top; }
+    th { color: var(--ink-3); font-weight: 500; font-size: 12px; }
+    .pal {
+      position: fixed; inset: 0; background: rgba(0,0,0,.48); display: none; place-items: start center;
+      padding-top: 14vh; z-index: 20;
+    }
+    .pal.open { display: grid; }
+    @media (prefers-reduced-motion: reduce) { .cmd { box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <a class="logo" href="index.html">Landfall</a>
+    <div class="right">
+      <button class="ghost" type="button" id="openCmd">命令 <kbd>Ctrl K</kbd></button>
+      <button class="ghost" type="button" id="lang">EN</button>
+      <button class="ghost" type="button" id="theme">主题</button>
+    </div>
+  </header>
+  <main class="stage">
+    <div class="stack">
+      <h1 data-i="h1">打开一条突变。</h1>
+      <p class="lede" data-i="lede">教学与研究用的静态报告：位置、结构、口袋、化合物活性、人群证据，以及 L1 / L2 / L3 的诚实评估。不是临床工具。</p>
+      <div class="cmd" role="combobox" aria-expanded="true">
+        <div class="cmd-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+          <input id="q" value="BRAF V600E" autocomplete="off" spellcheck="false" aria-label="Mutation">
+          <kbd>↵</kbd>
+        </div>
+        <div class="list" id="hits"></div>
+      </div>
+      <div class="hint"><span data-i="hint">点选、回车，或随时 Ctrl/⌘ K</span><span data-i="non">非临床</span></div>
+    </div>
+  </main>
+  <section class="spec">
+    <h2 data-i="spec">报告里有什么</h2>
+    <table>
+      <thead><tr><th data-i="c1">章节</th><th data-i="c2">回答的问题</th><th data-i="c3">缺数据</th></tr></thead>
+      <tbody>
+        <tr><td data-i="r1a">位置</td><td data-i="r1b">残基在哪条转录本、哪段蛋白</td><td>—</td></tr>
+        <tr><td data-i="r2a">结构</td><td data-i="r2b">三维位点落在实验结构还是 AlphaFold</td><td>—</td></tr>
+        <tr><td data-i="r3a">口袋与配体</td><td data-i="r3b">是否靠近结合残基；已知配体是谁</td><td>—</td></tr>
+        <tr><td data-i="r4a">化合物活性</td><td data-i="r4b">ChEMBL 测定 vs L3 预测，分行</td><td>—</td></tr>
+        <tr><td data-i="r5a">人群与证据</td><td data-i="r5b">频率与临床库记录</td><td>—</td></tr>
+        <tr><td data-i="r6a">模型</td><td data-i="r6b">L1 有害性、L2 配体残基、L3 活性影响与评估数字</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <div class="pal" id="pal" hidden>
+    <div class="cmd" style="width:min(560px,calc(100% - 32px))">
+      <div class="cmd-row">
+        <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+        <input id="pq" placeholder="BRAF V600E" autocomplete="off">
+      </div>
+      <div class="list" id="phits"></div>
+    </div>
+  </div>
+  <script>
+    const ITEMS = [
+      { q: "BRAF V600E", note: "kinase, 600 / 766" },
+      { q: "EGFR T790M", note: "kinase, 790 / 1210" },
+      { q: "ABL1 T315I", note: "kinase, 315 / 1130" }
+    ];
+    const I18N = {
+      zh: { h1: "打开一条突变。", lede: "教学与研究用的静态报告：位置、结构、口袋、化合物活性、人群证据，以及 L1 / L2 / L3 的诚实评估。不是临床工具。",
+        hint: "点选、回车，或随时 Ctrl/⌘ K", non: "非临床", spec: "报告里有什么", c1: "章节", c2: "回答的问题", c3: "缺数据",
+        r1a: "位置", r1b: "残基在哪条转录本、哪段蛋白", r2a: "结构", r2b: "三维位点落在实验结构还是 AlphaFold",
+        r3a: "口袋与配体", r3b: "是否靠近结合残基；已知配体是谁", r4a: "化合物活性", r4b: "ChEMBL 测定 vs L3 预测，分行",
+        r5a: "人群与证据", r5b: "频率与临床库记录", r6a: "模型", r6b: "L1 有害性、L2 配体残基、L3 活性影响与评估数字" },
+      en: { h1: "Open a mutation.", lede: "A static teaching report: locus, structure, pocket, compound activity, population evidence, and honest L1 / L2 / L3 evaluation. Not a clinical tool.",
+        hint: "Click, press Enter, or Ctrl/⌘ K anytime", non: "Non-clinical", spec: "What the report holds", c1: "Section", c2: "Question", c3: "If missing",
+        r1a: "Locus", r1b: "Which transcript and residue", r2a: "Structure", r2b: "Experimental structure or AlphaFold",
+        r3a: "Pocket & ligand", r3b: "Contact residues and known ligands", r4a: "Activity", r4b: "ChEMBL assay vs L3, in separate columns",
+        r5a: "Evidence", r5b: "Frequency and clinical-database records", r6a: "Models", r6b: "L1 pathogenicity, L2 ligand residue, L3 activity effect plus evaluation" }
+    };
+    let lang = localStorage.getItem("lf-lang") || "zh";
+    let theme = localStorage.getItem("lf-theme") || "dark";
+    let sel = 0;
+    const hits = document.getElementById("hits");
+    function renderList(el, query) {
+      const q = (query || "").trim().toUpperCase();
+      el.innerHTML = ITEMS.map((it, i) => {
+        const on = it.q.toUpperCase().includes(q) || !q;
+        if (!on) return "";
+        return `<button class="hit" type="button" data-q="${it.q}" aria-selected="${i===sel}"><span><b>${it.q}</b><em>${it.note}</em></span><i>↵</i></button>`;
+      }).join("");
+      el.querySelectorAll(".hit").forEach((b) => b.onclick = () => go(b.dataset.q));
+    }
+    function go(q) { location.href = "report.html?q=" + encodeURIComponent(q); }
+    function apply() {
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.documentElement.setAttribute("data-theme", theme);
+      const pack = I18N[lang];
+      document.querySelectorAll("[data-i]").forEach((n) => { if (pack[n.dataset.i]) n.textContent = pack[n.dataset.i]; });
+      document.getElementById("lang").textContent = lang === "zh" ? "EN" : "中文";
+    }
+    apply();
+    renderList(hits, "");
+    document.getElementById("q").addEventListener("input", (e) => { sel = 0; renderList(hits, e.target.value); });
+    document.getElementById("q").addEventListener("keydown", (e) => {
+      const buttons = [...hits.querySelectorAll(".hit")];
+      if (e.key === "ArrowDown") { e.preventDefault(); sel = Math.min(sel + 1, buttons.length - 1); renderList(hits, e.target.value); }
+      if (e.key === "ArrowUp") { e.preventDefault(); sel = Math.max(sel - 1, 0); renderList(hits, e.target.value); }
+      if (e.key === "Enter") { e.preventDefault(); go(buttons[sel] ? buttons[sel].dataset.q : e.target.value || "BRAF V600E"); }
+    });
+    document.getElementById("lang").onclick = () => { lang = lang === "zh" ? "en" : "zh"; localStorage.setItem("lf-lang", lang); apply(); };
+    document.getElementById("theme").onclick = () => { theme = theme === "dark" ? "light" : "dark"; localStorage.setItem("lf-theme", theme); apply(); };
+
+    const pal = document.getElementById("pal");
+    const pq = document.getElementById("pq");
+    function setPal(on) {
+      pal.classList.toggle("open", on);
+      pal.hidden = !on;
+      if (on) { pq.value = ""; renderList(document.getElementById("phits"), ""); pq.focus(); }
+    }
+    document.getElementById("openCmd").onclick = () => setPal(true);
+    pal.addEventListener("click", (e) => { if (e.target === pal) setPal(false); });
+    pq.addEventListener("input", () => renderList(document.getElementById("phits"), pq.value));
+    pq.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setPal(false);
+      if (e.key === "Enter") { e.preventDefault(); go(pq.value.trim() || "BRAF V600E"); }
+    });
+    window.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPal(!pal.classList.contains("open")); }
+      if (e.key === "Escape") setPal(false);
+    });
+  </script>
+</body>
+</html>
