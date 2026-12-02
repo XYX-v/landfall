@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="light" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRAF V600E · 着陆测量</title>
+<style>
+@font-face{font-family:Overpass;src:url("fonts/overpass-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Overpass;src:url("fonts/overpass-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:Overpass;src:url("fonts/overpass-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+:root{
+  --field:#D5E4DA;--ink:#143028;--water:#3E7F90;--sand:#C9B489;--flag:#E24A12;--line:#2F6B5B;--paper:#EEF3F0;--quiet:#3D5A50;
+}
+[data-theme="dark"]{
+  --field:#10211C;--ink:#D7EDE4;--water:#1C4A56;--sand:#6F5C38;--flag:#FF7A3D;--line:#8FCBB5;--paper:#0C1815;--quiet:#9BB5AB;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--field);color:var(--ink);font-family:Overpass,"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+[data-lang="en"] .zh{display:none}[data-lang="zh"] .en{display:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.frame{height:100vh;display:grid;grid-template-rows:auto 1fr auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1.2rem;background:var(--paper)}
+.brand{font-weight:800}
+.tools button{padding:.3rem .5rem;color:var(--quiet)}
+.tools button[aria-pressed="true"]{color:var(--ink);background:var(--sand)}
+.tools button:focus-visible{outline:2px solid var(--flag);outline-offset:2px}
+
+.stage{position:relative;overflow:hidden}
+.cam{width:100%;height:100%;transform-origin:50% 45%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+svg.terrain{width:100%;height:100%;display:block}
+.island{fill:var(--sand);opacity:.5}
+.water{fill:var(--water);opacity:.38}
+.contour{fill:none;stroke:var(--line);stroke-width:1.3}
+.route{fill:none;stroke:var(--flag);stroke-width:3;stroke-dasharray:8 7;stroke-dashoffset:80;animation:crawl 3s linear infinite}
+.hot{fill:transparent;cursor:pointer}
+.hot:hover,.hot:focus,.hot.active{fill:color-mix(in srgb,var(--flag) 16%,transparent);stroke:var(--flag);stroke-width:2;outline:none}
+.lab{font-size:13px;font-weight:800;fill:var(--ink);font-family:Overpass,sans-serif;pointer-events:none}
+.flagpole{stroke:var(--ink);stroke-width:3}
+.flag{fill:var(--flag)}
+
+.inset{
+  position:absolute;right:1.2rem;top:1.2rem;width:min(28rem,42vw);
+  background:var(--paper);padding:1.1rem 1.2rem 1.2rem;
+  box-shadow:8px 8px 0 color-mix(in srgb,var(--ink) 18%,transparent);
+  max-height:calc(100% - 2.4rem);overflow:auto;
+}
+.inset h1{margin:0 0 .15rem;font-size:1.05rem;font-weight:800;color:var(--flag)}
+.inset h2{margin:0 0 .6rem;font-size:1.55rem;font-weight:800;line-height:1.15}
+.inset p{margin:0 0 .7rem;line-height:1.45;color:var(--quiet)}
+.void{background:var(--sand);padding:0 .25em;font-weight:800;color:var(--ink)}
+.bars{display:grid;gap:.45rem;margin:.4rem 0 .8rem}
+.row{display:grid;grid-template-columns:7rem 1fr 2rem;gap:.5rem;align-items:center;font-size:.9rem}
+.track{height:.45rem;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.fill{height:100%;width:100%;background:repeating-linear-gradient(-45deg,var(--line),var(--line) 5px,transparent 5px,transparent 9px)}
+.fail{margin-top:.4rem;padding:.6rem .7rem;border-left:4px solid var(--flag);background:color-mix(in srgb,var(--flag) 10%,var(--paper))}
+.fail[hidden]{display:none}
+
+.nav{
+  display:flex;flex-wrap:wrap;gap:.35rem;padding:.55rem 1.2rem;background:var(--paper);border-top:3px solid var(--ink);
+}
+.nav button{
+  border:2px solid var(--ink);padding:.35rem .7rem;font-weight:800;font-size:.85rem;
+}
+.nav button[aria-current="true"]{background:var(--flag);color:#fff;border-color:var(--flag)}
+.nav button:hover{background:var(--sand)}
+.nav button:focus-visible{outline:2px solid var(--flag);outline-offset:2px}
+
+@keyframes crawl{to{stroke-dashoffset:0}}
+@media (max-width:860px){
+  .inset{position:static;width:auto;max-height:none;box-shadow:none;margin:0}
+  .frame{grid-template-rows:auto 38vh auto auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .cam{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="frame">
+  <header class="top">
+    <a class="brand" href="index.html"><span class="zh">← 测量图</span><span class="en">← Survey map</span></a>
+    <div class="tools">
+      <button type="button" data-lang-set="zh" aria-pressed="true">中</button>
+      <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      <button type="button" data-theme-toggle><span class="zh">夜测</span><span class="en">Night survey</span></button>
+    </div>
+  </header>
+  <div class="stage">
+    <div class="cam" id="cam">
+      <svg class="terrain" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+        <ellipse class="water" cx="980" cy="500" rx="300" ry="150"/>
+        <ellipse class="island" cx="540" cy="330" rx="360" ry="220"/>
+        <ellipse class="contour" cx="540" cy="330" rx="360" ry="220"/>
+        <ellipse class="contour" cx="540" cy="330" rx="280" ry="165"/>
+        <ellipse class="contour" cx="540" cy="330" rx="200" ry="112"/>
+        <ellipse class="contour" cx="540" cy="330" rx="110" ry="58"/>
+        <path class="route" d="M300 210 C380 180 480 220 540 300 S700 380 820 430 S940 500 1040 520"/>
+        <circle cx="300" cy="210" r="6" fill="var(--flag)"/>
+        <circle cx="540" cy="300" r="6" fill="var(--flag)"/>
+        <circle cx="820" cy="430" r="6" fill="var(--flag)"/>
+        <circle cx="1040" cy="520" r="6" fill="var(--flag)"/>
+        <g>
+          <line class="flagpole" x1="620" y1="292" x2="620" y2="214"/>
+          <polygon class="flag" points="620,214 672,234 620,254"/>
+        </g>
+        <text class="lab" x="250" y="150">RIDGE</text>
+        <text class="lab" x="500" y="455">BASIN</text>
+        <text class="lab" x="900" y="430">ISLES</text>
+        <text class="lab" x="430" y="80">WEATHER</text>
+        <text class="lab" x="70" y="500">STATIONS</text>
+        <rect class="hot" id="h-ridge" data-goto="ridge" x="210" y="120" width="220" height="140" tabindex="0"/>
+        <rect class="hot" id="h-fold" data-goto="fold" x="400" y="200" width="200" height="120" tabindex="0"/>
+        <rect class="hot" id="h-basin" data-goto="basin" x="470" y="310" width="210" height="130" tabindex="0"/>
+        <rect class="hot" id="h-isles" data-goto="isles" x="780" y="400" width="250" height="140" tabindex="0"/>
+        <rect class="hot" id="h-weather" data-goto="weather" x="360" y="40" width="220" height="90" tabindex="0"/>
+        <rect class="hot" id="h-stations" data-goto="stations" x="40" y="430" width="220" height="140" tabindex="0"/>
+      </svg>
+    </div>
+    <aside class="inset" id="inset" aria-live="polite"></aside>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div>
+<template id="tpl">
+  <article data-id="ridge">
+    <h1>BRAF V600E</h1>
+    <h2><span class="zh">山脊 · 转录本与蛋白</span><span class="en">Ridge · transcript and protein</span></h2>
+    <p><span class="zh">突变沿序列山脊下落。转录本 <span class="void">—</span>，蛋白位置是查询中的 600，后果 <span class="void">—</span>。</span><span class="en">The mutation drops along the sequence ridge. Transcript <span class="void">—</span>, protein site is 600 from the query, consequence <span class="void">—</span>.</span></p>
+  </article>
+  <article data-id="fold">
+    <h1>BRAF V600E</h1>
+    <h2><span class="zh">等高线 · 折叠</span><span class="en">Contours · fold</span></h2>
+    <p><span class="zh">示意等高线不是真三维。红旗标落点，坐标 <span class="void">—</span>。移动整张图，不要把它当成可拖拽工作台。</span><span class="en">Contours are schematic, not true 3D. The flag marks the landing; coordinates <span class="void">—</span>. The whole map moves; this is not a draggable workbench.</span></p>
+  </article>
+  <article data-id="basin">
+    <h1>BRAF V600E</h1>
+    <h2><span class="zh">盆地 · 口袋</span><span class="en">Basin · pocket</span></h2>
+    <p><span class="zh">口袋来自结构注释。到配体 <span class="void">—</span> Å，到口袋 <span class="void">—</span> Å。不把模型说成会画出口袋中心。</span><span class="en">Pockets come from structure notes. Distance to ligand <span class="void">—</span> Å, to pocket <span class="void">—</span> Å. Models are not claimed to draw pocket centers.</span></p>
+    <div class="bars"><div class="row"><span class="zh">近口袋</span><span class="en">near pocket</span><div class="track"><div class="fill"></div></div><span>—</span></div></div>
+  </article>
+  <article data-id="isles">
+    <h1>BRAF V600E</h1>
+    <h2><span class="zh">群岛 · 化合物</span><span class="en">Isles · compounds</span></h2>
+    <p><span class="zh">每座岛是一个相关配体的实验活性。示意名称保留，数值空着。</span><span class="en">Each islet is an assay for a related ligand. Names stay; values stay empty.</span></p>
+    <div class="bars">
+      <div class="row"><span>vemurafenib</span><div class="track"><div class="fill"></div></div><span>—</span></div>
+      <div class="row"><span>dabrafenib</span><div class="track"><div class="fill"></div></div><span>—</span></div>
+    </div>
+  </article>
+  <article data-id="weather">
+    <h1>BRAF V600E</h1>
+    <h2><span class="zh">天气 · 人群与库</span><span class="en">Weather · people and databases</span></h2>
+    <p><span class="zh">频率是这片地的气候，不是警报。gnomAD <span class="void">—</span>　ClinVar <span class="void">—</span>。</span><span class="en">Frequency is climate, not an alarm. gnomAD <span class="void">—</span>　ClinVar <span class="void">—</span>.</span></p>
+  </article>
+  <article data-id="stations">
+    <h1>BRAF V600E</h1>
+    <h2><span class="zh">测站 · L1 L2 L3</span><span class="en">Stations · L1 L2 L3</span></h2>
+    <p><span class="zh">L1 有害性 <span class="void">—</span>。L2 结合残基 <span class="void">—</span>，不报口袋坐标。L3 活性影响 <span class="void">—</span>。</span><span class="en">L1 pathogenicity <span class="void">—</span>. L2 binding residue <span class="void">—</span>, no pocket coordinates. L3 activity effect <span class="void">—</span>.</span></p>
+    <p><button type="button" id="failBtn" style="font-weight:800;box-shadow:inset 0 -3px 0 var(--flag)"><span class="zh">打开失败报</span><span class="en">Open failure log</span></button></p>
+    <div class="fail" id="fail" hidden>
+      <span class="zh">测站会报失败：若 L3 学习模型未超过体积规则，界面继续用规则，并在本站留下失败记录，避免三座测站看起来一样准。</span>
+      <span class="en">Stations report failure: if L3’s learned models did not beat the volume rule, the UI keeps the rule and logs the miss so three stations do not look equally sharp.</span>
+    </div>
+  </article>
+</template>
+<script>
+(function(){
+  const root=document.documentElement;
+  const theme=localStorage.getItem("lf-b-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  const lang=localStorage.getItem("lf-b-lang")||"zh";
+  root.setAttribute("data-theme",theme);
+  root.setAttribute("data-lang",lang);
+  root.lang=lang==="zh"?"zh-Hans":"en";
+  document.querySelectorAll("[data-lang-set]").forEach(b=>b.setAttribute("aria-pressed",b.getAttribute("data-lang-set")===lang?"true":"false"));
+  document.querySelector("[data-theme-toggle]").addEventListener("click",()=>{
+    const next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+    root.setAttribute("data-theme",next);localStorage.setItem("lf-b-theme",next);
+  });
+  document.querySelectorAll("[data-lang-set]").forEach(b=>b.addEventListener("click",()=>{
+    const l=b.getAttribute("data-lang-set");
+    root.setAttribute("data-lang",l);root.lang=l==="zh"?"zh-Hans":"en";
+    localStorage.setItem("lf-b-lang",l);
+    document.querySelectorAll("[data-lang-set]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+  }));
+
+  const pans={
+    ridge:"scale(1.55) translate(180px, 80px)",
+    fold:"scale(1.7) translate(-20px, 20px)",
+    basin:"scale(1.65) translate(-40px, -70px)",
+    isles:"scale(1.5) translate(-220px, -110px)",
+    weather:"scale(1.4) translate(40px, 140px)",
+    stations:"scale(1.45) translate(260px, -90px)"
+  };
+  const labels={
+    ridge:["山脊","Ridge"],fold:["折叠","Fold"],basin:["盆地","Basin"],
+    isles:["群岛","Isles"],weather:["天气","Weather"],stations:["测站","Stations"]
+  };
+  const tpl=document.getElementById("tpl");
+  const inset=document.getElementById("inset");
+  const nav=document.getElementById("nav");
+  const cam=document.getElementById("cam");
+  Object.keys(labels).forEach(id=>{
+    const b=document.createElement("button");
+    b.type="button";b.dataset.goto=id;
+    b.innerHTML='<span class="zh">'+labels[id][0]+'</span><span class="en">'+labels[id][1]+'</span>';
+    nav.appendChild(b);
+  });
+  function show(id){
+    const node=tpl.content.querySelector('[data-id="'+id+'"]');
+    if(!node)return;
+    inset.replaceChildren(node.cloneNode(true));
+    cam.style.transform=pans[id]||"none";
+    document.querySelectorAll(".hot").forEach(h=>h.classList.toggle("active",h.dataset.goto===id));
+    nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.goto===id?"true":"false"));
+    const failBtn=document.getElementById("failBtn");
+    if(failBtn) failBtn.addEventListener("click",()=>{
+      const el=document.getElementById("fail");if(el) el.hidden=!el.hidden;
+    });
+    history.replaceState(null,"","#"+id);
+  }
+  document.querySelectorAll(".hot").forEach(h=>{
+    h.addEventListener("click",()=>show(h.dataset.goto));
+    h.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(h.dataset.goto)}});
+  });
+  nav.addEventListener("click",e=>{
+    const b=e.target.closest("button");if(b) show(b.dataset.goto);
+  });
+  const start=(location.hash||"#ridge").slice(1);
+  show(pans[start]?start:"ridge");
+})();
+</script>
+</body>
+</html>

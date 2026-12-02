@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="light" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRAF V600E · Landfall 勘误</title>
+<style>
+@font-face{font-family:Fraunces;src:url("fonts/fraunces-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Fraunces;src:url("fonts/fraunces-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:Fraunces;src:url("fonts/fraunces-700-italic.woff2") format("woff2");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:Fraunces;src:url("fonts/fraunces-900-italic.woff2") format("woff2");font-weight:900;font-style:italic;font-display:swap}
+:root{
+  --paper:#E8EDF2;--ink:#1A2430;--red:#C81E2A;--mark:#FFE566;--quiet:#5A6573;--rule:#C5CCD4;--wash:#DDE3EA;
+}
+[data-theme="dark"]{
+  --paper:#171D26;--ink:#E7EDF3;--red:#FF6B73;--mark:#C9B23C;--quiet:#8B96A3;--rule:#2C3542;--wash:#121820;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Fraunces,"Songti SC","STSong","SimSun","Noto Serif SC",serif}
+[data-lang="en"] .zh{display:none}[data-lang="zh"] .en{display:none}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.bar{position:sticky;top:0;z-index:8;display:flex;align-items:baseline;justify-content:space-between;padding:1rem 6vw .75rem;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px)}
+.brand{font-weight:600}
+.tools{display:flex;gap:.15rem}
+.tools button{padding:.35rem .55rem;color:var(--quiet)}
+.tools button[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--mark)}
+.tools button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+.rail{
+  position:fixed;left:0;top:0;bottom:0;width:3rem;
+  padding:5.5rem 0 2rem;
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+}
+.rail a{
+  width:7px;flex:1;min-height:1.2rem;background:var(--rule);text-indent:-999px;overflow:hidden;
+}
+.rail a[aria-current="true"]{background:var(--red)}
+.rail a:hover{background:var(--ink)}
+
+main{padding:6vh 10vw 20vh;max-width:54rem}
+
+.head .gene{font-size:clamp(1.4rem,3vw,2rem);font-weight:600;margin:0}
+.head .mut{
+  font-style:italic;font-weight:900;line-height:.85;
+  font-size:clamp(5rem,16vw,11rem);margin:.2rem 0 1rem;letter-spacing:-.04em;
+}
+.head .mut s{color:var(--quiet);text-decoration:none;position:relative}
+.head .mut s::after{content:"";position:absolute;left:0;right:0;top:48%;height:.08em;background:var(--red);transform:rotate(-9deg)}
+.head .mut b{color:var(--red);font-weight:900}
+.kicker{color:var(--quiet);font-size:1.15rem;line-height:1.45;max-width:36rem}
+
+section{padding:8vh 0 2vh}
+section h2{font-size:clamp(1.8rem,4vw,2.6rem);font-style:italic;font-weight:900;margin:0 0 .8rem;line-height:1.1}
+section p{font-size:1.15rem;line-height:1.55;margin:0 0 1rem}
+.void{font-style:italic;font-weight:700;box-shadow:inset 0 -.4em 0 var(--mark)}
+
+.seq{font-size:1.2rem;line-height:1.95;word-break:break-all}
+.aa{display:inline-block;padding:0 .03em;cursor:pointer}
+.aa:hover,.aa:focus-visible{background:var(--mark);color:#1A2430;outline:none}
+.aa.mut{color:var(--red);font-weight:600;font-style:italic}
+.spot{min-height:1.5em;color:var(--quiet)}
+
+.stage{height:22rem;margin:1.2rem 0;background:var(--wash);position:relative;overflow:hidden;cursor:crosshair}
+.stage svg{width:100%;height:100%;display:block}
+.hint{position:absolute;left:1rem;bottom:.8rem;color:var(--quiet);font-size:.9rem;pointer-events:none}
+
+.bars{display:grid;gap:.7rem;margin:1.2rem 0}
+.bar-row{display:grid;grid-template-columns:8rem 1fr 3.2rem;gap:.8rem;align-items:center}
+.bar-row span{color:var(--quiet);font-size:.95rem}
+.track{height:.55rem;background:var(--rule);overflow:hidden}
+.fill{height:100%;width:0;background:var(--ink);transform-origin:left}
+.fill.unk{background:repeating-linear-gradient(-45deg,var(--rule),var(--rule) 6px,transparent 6px,transparent 11px)}
+section.in .fill{animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+section.in .fill.unk{width:100%;animation:none}
+
+.models{display:grid;gap:1.4rem}
+.model h3{margin:0 0 .3rem;font-size:1.35rem;font-weight:600}
+.fail{padding:.8rem 0 0;color:var(--quiet)}
+.hatch{
+  margin-top:.6rem;padding:.9rem 1rem;
+  background:repeating-linear-gradient(-45deg,transparent,transparent 8px,color-mix(in srgb,var(--red) 18%,transparent) 8px,color-mix(in srgb,var(--red) 18%,transparent) 9px);
+}
+.hatch[hidden]{display:none}
+.toggle{box-shadow:inset 0 -2px 0 var(--red);padding:0;font-weight:600}
+.toggle:hover{background:var(--mark);color:#1A2430}
+
+footer{margin-top:10vh;color:var(--quiet);font-size:.95rem}
+
+@keyframes grow{from{width:0}to{width:var(--w)}}
+@media (max-width:800px){.rail{display:none}main{padding-left:1.3rem;padding-right:1.3rem}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+  section.in .fill{width:var(--w)}
+}
+</style>
+</head>
+<body>
+<nav class="rail" aria-label="sections">
+  <a href="#id" aria-current="true">id</a>
+  <a href="#map">map</a>
+  <a href="#fold">fold</a>
+  <a href="#pocket">pocket</a>
+  <a href="#lig">lig</a>
+  <a href="#pop">pop</a>
+  <a href="#models">mod</a>
+</nav>
+<header class="bar">
+  <a class="brand" href="index.html"><span class="zh">← 勘误首页</span><span class="en">← Corrigendum home</span></a>
+  <div class="tools">
+    <button type="button" data-lang-set="zh" aria-pressed="true">中</button>
+    <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+    <button type="button" data-theme-toggle><span class="zh">夜读</span><span class="en">Night</span></button>
+  </div>
+</header>
+<main>
+  <header class="head" id="id">
+    <p class="gene">BRAF</p>
+    <p class="mut"><s>V</s>600<b>E</b></p>
+    <p class="kicker">
+      <span class="zh">课堂示意报告。查询本身是 BRAF V600E；其余测量写成 —，不编造。不是临床工具。</span>
+      <span class="en">Classroom schematic. The query is BRAF V600E; every other measurement is —, not invented. Not a clinical tool.</span>
+    </p>
+  </header>
+
+  <section id="map">
+    <h2><span class="zh">落在哪一段句子里</span><span class="en">Where in the sentence</span></h2>
+    <p>
+      <span class="zh">转录本、蛋白编号、后果注释来自映射流水线。这一份示意不填写具体编号。</span>
+      <span class="en">Transcript, protein numbering, and consequence come from the mapping pipeline. This schematic leaves those fields blank.</span>
+    </p>
+    <p>
+      <span class="zh">转录本 <span class="void">—</span>　蛋白位置 <span class="void">600</span>（查询）　后果 <span class="void">—</span></span>
+      <span class="en">Transcript <span class="void">—</span>　protein site <span class="void">600</span> (the query)　consequence <span class="void">—</span></span>
+    </p>
+    <p class="seq" id="seq"></p>
+    <p class="spot" id="spot">
+      <span class="zh">把指针放在残基上。红斜体是示意中的 600 位。</span>
+      <span class="en">Rest the pointer on a residue. The red italic is schematic site 600.</span>
+    </p>
+  </section>
+
+  <section id="fold">
+    <h2><span class="zh">在折叠里的位置</span><span class="en">Place in the fold</span></h2>
+    <p>
+      <span class="zh">下面是一张简化的带状示意，不是 Mol* 真结构。红点只表示“落点在这里”，坐标 —。</span>
+      <span class="en">A simplified ribbon, not a Mol* structure. The red mark means “it lands here.” Coordinates —.</span>
+    </p>
+    <div class="stage" id="stage">
+      <svg viewBox="0 0 640 360" id="prot" aria-label="schematic fold">
+        <path d="M70 220 C120 80 180 70 250 140 S360 280 430 160 S560 60 590 150" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" opacity=".18"/>
+        <path id="ribbon" d="M70 220 C120 80 180 70 250 140 S360 280 430 160 S560 60 590 150" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        <circle id="dot" cx="430" cy="160" r="11" fill="var(--red)"/>
+        <text x="448" y="148" font-size="18" font-family="Fraunces,serif" fill="var(--red)" font-style="italic">E600</text>
+      </svg>
+      <div class="hint"><span class="zh">移动指针，折纸会跟着转一点。</span><span class="en">Move the pointer; the fold tilts a little.</span></div>
+    </div>
+  </section>
+
+  <section id="pocket">
+    <h2><span class="zh">离口袋有多远</span><span class="en">How near a pocket</span></h2>
+    <p>
+      <span class="zh">口袋来自结构注释，不是模型凭空画出来的坐标。本页不声称预测了口袋中心。</span>
+      <span class="en">Pockets come from structure annotation, not from a model inventing coordinates. This page does not claim pocket-center prediction.</span>
+    </p>
+    <div class="bars">
+      <div class="bar-row"><span class="zh">到配体</span><span class="en">to ligand</span><div class="track"><div class="fill unk"></div></div><span>—</span></div>
+      <div class="bar-row"><span class="zh">到口袋</span><span class="en">to pocket</span><div class="track"><div class="fill unk"></div></div><span>—</span></div>
+    </div>
+  </section>
+
+  <section id="lig">
+    <h2><span class="zh">化合物怎么说</span><span class="en">What assays said</span></h2>
+    <p>
+      <span class="zh">相关化合物的实验活性（如 IC50）应来自公开集。示意行只保留结构，数值为空。</span>
+      <span class="en">Assay values such as IC50 should come from public sets. Schematic rows keep the shape and leave the numbers empty.</span>
+    </p>
+    <div class="bars">
+      <div class="bar-row"><span>vemurafenib</span><div class="track"><div class="fill unk"></div></div><span>—</span></div>
+      <div class="bar-row"><span>dabrafenib</span><div class="track"><div class="fill unk"></div></div><span>—</span></div>
+      <div class="bar-row"><span class="zh">其它配体</span><span class="en">other ligands</span><div class="track"><div class="fill unk"></div></div><span>—</span></div>
+    </div>
+  </section>
+
+  <section id="pop">
+    <h2><span class="zh">人群与数据库</span><span class="en">People and databases</span></h2>
+    <p>
+      <span class="zh">等位基因频率、ClinVar / 其它临床库的证据等级在此列出。没有接到仓库数据时，写成 —。</span>
+      <span class="en">Allele frequency and evidence from ClinVar or other clinical databases belong here. Until the repo data is wired, the fields stay —.</span>
+    </p>
+    <p>
+      <span class="zh">gnomAD <span class="void">—</span>　ClinVar <span class="void">—</span>　其它库 <span class="void">—</span></span>
+      <span class="en">gnomAD <span class="void">—</span>　ClinVar <span class="void">—</span>　other sources <span class="void">—</span></span>
+    </p>
+  </section>
+
+  <section id="models">
+    <h2><span class="zh">三个模型，包括失败</span><span class="en">Three models, including failure</span></h2>
+    <div class="models">
+      <article class="model">
+        <h3>L1 <span class="zh">有害性</span><span class="en">pathogenicity</span></h3>
+        <p><span class="zh">这条突变的分数 <span class="void">—</span>。评估与对照写在仓库 results/，本页不抄。</span><span class="en">Score for this mutation <span class="void">—</span>. Evaluation lives in the repo results/; this page does not copy it.</span></p>
+      </article>
+      <article class="model">
+        <h3>L2 <span class="zh">配体结合残基</span><span class="en">ligand-binding residue</span></h3>
+        <p><span class="zh">这条残基的分数 <span class="void">—</span>。我们不把 L2 说成“预测口袋坐标”。</span><span class="en">Score for this residue <span class="void">—</span>. L2 is not sold as pocket-coordinate prediction.</span></p>
+      </article>
+      <article class="model">
+        <h3>L3 <span class="zh">对化合物活性的影响</span><span class="en">effect on compound activity</span></h3>
+        <p><span class="zh">这条配对的分数 <span class="void">—</span>。学到的模型没有替换产品规则时，报告必须把这件事写出来。</span><span class="en">Score for this pair <span class="void">—</span>. If a learned model did not replace the product rule, the report has to say so.</span></p>
+        <p><button class="toggle" type="button" id="failBtn"><span class="zh">显示失败层</span><span class="en">Show the failure layer</span></button></p>
+        <div class="hatch" id="fail" hidden>
+          <span class="zh">诚实层：L3 的学习模型若未超过体积规则，界面保持体积规则，并在这里划上斜线，避免看起来“三个深度学习都很强”。</span>
+          <span class="en">Honesty layer: if L3’s learned models did not beat the volume rule, the UI keeps the rule and hatches this panel so it does not look like three strong networks.</span>
+        </div>
+      </article>
+    </div>
+  </section>
+  <footer>
+    <span class="zh">红笔只改一个字。其余证据要么来自数据，要么空着。</span>
+    <span class="en">The red pen changes one letter. Everything else is data, or blank.</span>
+  </footer>
+</main>
+<script>
+(function(){
+  const root=document.documentElement;
+  const theme=localStorage.getItem("lf-a-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  const lang=localStorage.getItem("lf-a-lang")||"zh";
+  root.setAttribute("data-theme",theme);
+  root.setAttribute("data-lang",lang);
+  root.lang=lang==="zh"?"zh-Hans":"en";
+  document.querySelectorAll("[data-lang-set]").forEach(b=>b.setAttribute("aria-pressed",b.getAttribute("data-lang-set")===lang?"true":"false"));
+  document.querySelector("[data-theme-toggle]").addEventListener("click",()=>{
+    const next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+    root.setAttribute("data-theme",next);localStorage.setItem("lf-a-theme",next);
+  });
+  document.querySelectorAll("[data-lang-set]").forEach(b=>b.addEventListener("click",()=>{
+    const l=b.getAttribute("data-lang-set");
+    root.setAttribute("data-lang",l);root.lang=l==="zh"?"zh-Hans":"en";
+    localStorage.setItem("lf-a-lang",l);
+    document.querySelectorAll("[data-lang-set]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+  }));
+
+  const frag="DFGLATEKSRWSGSHQFEQLSGSILWMAPEVIRMQDKNPYSFQSDVYAFGIVLYELMT";
+  const seq=document.getElementById("seq");
+  const spot=document.getElementById("spot");
+  [...frag].forEach((ch,i)=>{
+    const s=document.createElement("span");
+    s.className="aa"+(i===5?" mut":"");
+    s.textContent=ch;s.tabIndex=0;
+    s.dataset.aa=ch;s.dataset.i=String(i);
+    seq.appendChild(s);
+  });
+  seq.addEventListener("pointerover",e=>{
+    if(!e.target.classList.contains("aa"))return;
+    const mut=e.target.classList.contains("mut");
+    spot.innerHTML=mut
+      ?'<span class="zh">示意 600：V 被改写成 E。映射编号 —。</span><span class="en">Schematic 600: V rewritten as E. Mapped IDs —.</span>'
+      :'<span class="zh">示意残基 '+e.target.dataset.aa+'。测量 —。</span><span class="en">Schematic residue '+e.target.dataset.aa+'. Measured values —.</span>';
+  });
+
+  const stage=document.getElementById("stage");
+  const svg=document.getElementById("prot");
+  stage.addEventListener("pointermove",e=>{
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const r=stage.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    svg.style.transform="perspective(700px) rotateY("+x*14+"deg) rotateX("+(-y*10)+"deg)";
+  });
+  stage.addEventListener("pointerleave",()=>{svg.style.transform="none"});
+
+  const links=[...document.querySelectorAll(".rail a")];
+  const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting) en.target.classList.add("in");
+    });
+  },{threshold:.35});
+  document.querySelectorAll("section").forEach(s=>io.observe(s));
+  const io2=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(!en.isIntersecting)return;
+      const i=secs.indexOf(en.target);
+      if(i<0)return;
+      links.forEach((a,j)=>a.setAttribute("aria-current",j===i?"true":"false"));
+    });
+  },{threshold:.5});
+  secs.forEach(s=>{if(s)io2.observe(s)});
+
+  document.getElementById("failBtn").addEventListener("click",()=>{
+    const el=document.getElementById("fail");
+    el.hidden=!el.hidden;
+  });
+})();
+</script>
+</body>
+</html>

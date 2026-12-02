@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="light" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landfall · 勘误</title>
+<style>
+@font-face{font-family:Fraunces;src:url("fonts/fraunces-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Fraunces;src:url("fonts/fraunces-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:Fraunces;src:url("fonts/fraunces-700-italic.woff2") format("woff2");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:Fraunces;src:url("fonts/fraunces-900-italic.woff2") format("woff2");font-weight:900;font-style:italic;font-display:swap}
+
+:root{
+  --paper:#E8EDF2;
+  --ink:#1A2430;
+  --red:#C81E2A;
+  --mark:#FFE566;
+  --quiet:#5A6573;
+  --rule:#C5CCD4;
+  --wash:#DDE3EA;
+}
+[data-theme="dark"]{
+  --paper:#171D26;
+  --ink:#E7EDF3;
+  --red:#FF6B73;
+  --mark:#C9B23C;
+  --quiet:#8B96A3;
+  --rule:#2C3542;
+  --wash:#121820;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Fraunces,"Songti SC","STSong","SimSun","Noto Serif SC",serif}
+body{min-height:100vh}
+[data-lang="en"] .zh{display:none}
+[data-lang="zh"] .en{display:none}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+
+.bar{
+  position:sticky;top:0;z-index:8;
+  display:flex;align-items:baseline;justify-content:space-between;
+  padding:1rem 6vw 0.75rem;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(8px);
+}
+.brand{font-size:1.05rem;letter-spacing:.01em}
+.brand b{font-weight:600}
+.tools{display:flex;gap:.15rem}
+.tools button{
+  background:none;border:0;cursor:pointer;padding:.35rem .55rem;
+  color:var(--quiet);
+}
+.tools button[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--mark)}
+.tools button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+main{padding:2.2vh 6vw 14vh;max-width:92rem}
+
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(20rem,1fr);
+  gap:2rem 3rem;
+  align-items:end;
+}
+.letters{
+  font-style:italic;font-weight:900;line-height:.78;
+  font-size:clamp(5.2rem,16vw,12.5rem);
+  letter-spacing:-.04em;
+  user-select:none;
+}
+.letters .from{
+  position:relative;color:var(--quiet);
+}
+.letters .from::after{
+  content:"";
+  position:absolute;left:-4%;right:-4%;top:52%;
+  height:.09em;background:var(--red);transform:rotate(-8deg);
+  transform-origin:left center;
+  animation:strike .7s cubic-bezier(.2,.8,.2,1) .2s both;
+}
+.letters .to{color:var(--red);margin-left:.04em}
+.caption{
+  margin-top:1.4rem;max-width:34rem;
+  font-size:clamp(1.25rem,2.2vw,1.85rem);
+  font-weight:400;line-height:1.35;
+}
+.lede{font-size:1.12rem;line-height:1.5;color:var(--quiet);max-width:28rem}
+
+.try{
+  background:var(--wash);
+  padding:1.4rem 1.4rem 1.5rem;
+  display:flex;flex-direction:column;gap:1rem;
+}
+label{font-size:1.05rem}
+.row{display:flex;gap:.5rem;flex-wrap:wrap}
+input[type="text"]{
+  flex:1;min-width:12rem;
+  background:var(--paper);border:0;border-bottom:3px solid var(--ink);
+  padding:.7rem .8rem;outline:none;
+}
+input[type="text"]:focus{background:var(--mark);color:#1A2430}
+.go{
+  background:var(--ink);color:var(--paper);border:0;cursor:pointer;
+  padding:.7rem 1.1rem;font-weight:600;
+}
+.go:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.go:hover{background:var(--red);color:#fff}
+.ex{
+  background:none;border:0;cursor:pointer;padding:0;
+  box-shadow:inset 0 -.6em 0 var(--mark);
+  font-style:italic;font-weight:700;
+}
+.ex:hover{box-shadow:inset 0 -1.1em 0 var(--mark)}
+.note{font-size:.95rem;color:var(--quiet);line-height:1.45}
+
+.how{
+  margin-top:2.2rem;
+  padding-top:1.2rem;
+  border-top:1px solid var(--rule);
+}
+.how h2{
+  margin:0 0 .5rem;font-size:1.35rem;
+  font-style:italic;font-weight:900;line-height:1.05;
+}
+.steps{font-size:1.02rem;line-height:1.5;max-width:40rem}
+.steps p{margin:0 0 1.1rem}
+.steps em{
+  font-style:italic;font-weight:700;
+  box-shadow:inset 0 -.45em 0 var(--mark);
+}
+
+.margin-seq{
+  position:fixed;left:0;top:0;bottom:0;width:2.4rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:5rem .3rem 2rem;
+  font-size:.62rem;color:var(--quiet);letter-spacing:.02em;
+  pointer-events:none;overflow:hidden;
+}
+.margin-seq span{writing-mode:vertical-rl;transform:rotate(180deg)}
+
+.live{
+  margin-top:16vh;
+}
+.live h2{font-size:1.4rem;font-weight:600;margin:0 0 1rem}
+.seq{
+  font-size:clamp(1.05rem,1.6vw,1.35rem);
+  line-height:1.9;word-break:break-all;
+  font-variant-ligatures:none;
+}
+.aa{
+  display:inline-block;padding:0 .04em;cursor:pointer;border-radius:0;
+}
+.aa:hover,.aa:focus-visible{background:var(--mark);color:#1A2430;outline:none}
+.aa.mut{color:var(--red);font-weight:600;font-style:italic}
+.aa.mut:hover,.aa.mut:focus-visible{background:var(--red);color:#fff}
+.spot{
+  margin-top:.8rem;min-height:1.4em;color:var(--quiet);font-size:1rem;
+}
+
+footer{
+  margin-top:12vh;padding-top:1.2rem;
+  border-top:1px solid var(--rule);
+  color:var(--quiet);font-size:.95rem;max-width:40rem;line-height:1.45;
+}
+
+@keyframes strike{from{width:0;right:100%}to{width:auto}}
+@media (max-width:880px){
+  .hero,.how{grid-template-columns:1fr;min-height:0}
+  .margin-seq{display:none}
+  main{padding-left:1.25rem;padding-right:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .letters .from::after{transform:rotate(-8deg)}
+}
+</style>
+</head>
+<body>
+<div class="margin-seq" aria-hidden="true">
+  <span>BRAF</span><span>transcript</span><span>protein</span><span>structure</span><span>pocket</span><span>ligand</span><span>frequency</span><span>model</span>
+</div>
+<header class="bar">
+  <div class="brand"><b>Landfall</b> <span class="zh">勘误</span><span class="en">Corrigendum</span></div>
+  <div class="tools">
+    <button type="button" data-lang-set="zh" aria-pressed="true">中</button>
+    <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+    <button type="button" data-theme-toggle>
+      <span class="zh">夜读</span><span class="en">Night</span>
+    </button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="letters" aria-hidden="true"><span class="from" id="fromL">V</span><span class="to" id="toL">E</span></div>
+      <p class="caption">
+        <span class="zh">一条基因突变，先被当成一处写错的字。</span>
+        <span class="en">A gene mutation, treated first as a letter written wrong.</span>
+      </p>
+    </div>
+    <div>
+      <p class="lede">
+        <span class="zh">研究与教学用的静态站点。输入突变，看它落在转录本、蛋白、三维结构的哪里；离药物口袋多近；化合物、人群与临床库怎么说；三个自训模型怎么说——包括评差的时候。</span>
+        <span class="en">A research and teaching site. Enter a mutation to see transcript, protein, fold, pocket, assays, population, clinical records, and three models we trained — including when they fail.</span>
+      </p>
+      <form class="try" id="goForm" action="report.html">
+        <label for="q">
+          <span class="zh">试一条突变</span>
+          <span class="en">Try a mutation</span>
+        </label>
+        <div class="row">
+          <input id="q" name="q" type="text" autocomplete="off" spellcheck="false"
+            placeholder="BRAF V600E">
+          <button class="go" type="submit">
+            <span class="zh">打开勘误</span>
+            <span class="en">Open the note</span>
+          </button>
+        </div>
+        <p class="note">
+          <span class="zh">示例：</span><span class="en">Example: </span>
+          <button class="ex" type="submit">BRAF V600E</button>
+          <span class="zh">。这不是临床工具。</span>
+          <span class="en">. This is not a clinical tool.</span>
+        </p>
+      </form>
+      <section class="how" id="how">
+        <h2>
+          <span class="zh">怎么用</span>
+          <span class="en">How to read</span>
+        </h2>
+        <div class="steps">
+          <p>
+            <span class="zh">写下基因和氨基酸变化。本原型只演示 <em>BRAF V600E</em>。</span>
+            <span class="en">Write the gene and the amino-acid change. This prototype only plays <em>BRAF V600E</em>.</span>
+          </p>
+          <p>
+            <span class="zh">报告按序：转录本/蛋白 → 折叠落点 → 口袋 → 化合物 → 人群与库 → 三个模型。没测到的写成 <em>—</em>。</span>
+            <span class="en">The report reads: transcript/protein → fold → pocket → assays → population → three models. Missing values are <em>—</em>.</span>
+          </p>
+          <p>
+            <span class="zh">红字只标被改写的残基。高亮是手指，不是警报。</span>
+            <span class="en">Red marks only the rewritten residue. The highlight is a finger, not an alarm.</span>
+          </p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="live">
+    <h2>
+      <span class="zh">把指针放在字母上</span>
+      <span class="en">Rest the pointer on a letter</span>
+    </h2>
+    <p class="seq" id="seq"></p>
+    <p class="spot" id="spot">
+      <span class="zh">示意激酶片段，不是完整转录本。</span>
+      <span class="en">A schematic kinase fragment, not a full transcript.</span>
+    </p>
+  </section>
+
+  <footer>
+    <span class="zh">教学与研究演示。证据来自公开数据库与仓库内评估；模型会失败，失败也写在报告里。受众是本科课堂，不是诊疗。</span>
+    <span class="en">Teaching and research demo. Evidence comes from public databases and in-repo evaluation. Models fail; failures stay in the report. Built for a classroom, not a clinic.</span>
+  </footer>
+</main>
+<script>
+(function(){
+  const root=document.documentElement;
+  const theme=localStorage.getItem("lf-a-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  const lang=localStorage.getItem("lf-a-lang")||"zh";
+  root.setAttribute("data-theme",theme);
+  root.setAttribute("data-lang",lang);
+  root.lang=lang==="zh"?"zh-Hans":"en";
+  document.querySelectorAll("[data-lang-set]").forEach(b=>b.setAttribute("aria-pressed",b.getAttribute("data-lang-set")===lang?"true":"false"));
+  document.querySelector("[data-theme-toggle]").addEventListener("click",()=>{
+    const next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+    root.setAttribute("data-theme",next);
+    localStorage.setItem("lf-a-theme",next);
+  });
+  document.querySelectorAll("[data-lang-set]").forEach(b=>b.addEventListener("click",()=>{
+    const l=b.getAttribute("data-lang-set");
+    root.setAttribute("data-lang",l);
+    root.lang=l==="zh"?"zh-Hans":"en";
+    localStorage.setItem("lf-a-lang",l);
+    document.querySelectorAll("[data-lang-set]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+  }));
+
+  const frag="DFGLATEKSRWSGSHQFEQLSGSILWMAPEVIRMQDKNPYSFQSDVYAFGIVLYELMT";
+  const seq=document.getElementById("seq");
+  const spot=document.getElementById("spot");
+  const mutIndex=5;
+  [...frag].forEach((ch,i)=>{
+    const s=document.createElement("span");
+    s.className="aa"+(i===mutIndex?" mut":"");
+    s.textContent=ch;
+    s.tabIndex=0;
+    const pos=595+i;
+    s.dataset.pos=String(pos);
+    s.dataset.aa=ch;
+    seq.appendChild(s);
+  });
+  const fromL=document.getElementById("fromL");
+  const toL=document.getElementById("toL");
+  function say(el){
+    const pos=el.dataset.pos, aa=el.dataset.aa;
+    const zh=el.classList.contains("mut")
+      ? pos+" 位：示意野生型 V 被写成 "+aa+"。数字除查询本身外均为 —。"
+      : "示意残基 "+aa+"（位点仅作排版，测量值 —）。";
+    const en=el.classList.contains("mut")
+      ? "Site "+pos+": schematic wild-type V rewritten as "+aa+". Measurements other than the query are —."
+      : "Schematic residue "+aa+" (positions for layout; measured values —).";
+    spot.innerHTML='<span class="zh">'+zh+'</span><span class="en">'+en+'</span>';
+    fromL.textContent="V";
+    toL.textContent=el.classList.contains("mut")?aa:aa;
+  }
+  seq.addEventListener("pointerover",e=>{if(e.target.classList.contains("aa")) say(e.target)});
+  seq.addEventListener("focusin",e=>{if(e.target.classList.contains("aa")) say(e.target)});
+
+  document.getElementById("goForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    location.href="report.html";
+  });
+})();
+</script>
+</body>
+</html>
