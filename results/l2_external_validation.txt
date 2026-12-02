@@ -1,0 +1,17 @@
+L2 external independent validation (scored once)
+source=coach420+biolip_nr n_proteins=30 n_residues=10933
+preregistered_at=2026-12-02T16:54:00+08:00
+
+l2-evo-0.3  AUPRC=0.3869 AUROC=0.8327 mean_per_protein_AUPRC=0.4744
+            AUPRC CI=[0.2984321494400012, 0.4817060745311469] AUROC CI=[0.7724464090666211, 0.8807932078169192] (protein bootstrap n=200 seed=20261201)
+l2-evo-0.2  AUPRC=0.3024 AUROC=0.8127
+l2-evo-0.1  AUPRC=0.2545 AUROC=0.7518
+fpocket     AUPRC=NA AUROC=NA n_proteins=0
+P2Rank      AUPRC=0.1793 AUROC=0.6740 n_proteins=29
+
+frozen32 l2-evo-0.3 AUPRC=0.4484 AUROC=0.8448
+delta_ext_minus_frozen AUPRC=-0.0615 AUROC=-0.0121
+
+ESM pretraining may include homologs of these proteins. fpocket/P2Rank are not Landfall features.
+Frozen 32 was not scored. Official metrics.json files were not overwritten. Missing features left as NaN.
+Research/teaching only.

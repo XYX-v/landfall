@@ -1,0 +1,750 @@
+{
+  "retrieved_at": "2026-12-02T09:58:28+00:00",
+  "git_commit": "0c137d901f00cca04722a40bc7609b560132def2",
+  "preregistered_in": "docs/rule-revision-2026-12-01.md",
+  "preregistered_at": "2026-12-02T16:54:00+08:00",
+  "official_test_used": false,
+  "frozen_32_scored": false,
+  "product_model_unchanged": true,
+  "model_version": "l2-evo-0.3",
+  "source": "coach420+biolip_nr",
+  "n_proteins": 30,
+  "n_residues": 10933,
+  "n_pos": 734,
+  "n_neg": 10199,
+  "panel": {
+    "n_kept": 30,
+    "n_skipped": 6,
+    "below_target": false,
+    "coach420": {
+      "n_lines": 420,
+      "n_mapped": 412,
+      "n_with_local_af": 69,
+      "n_uniprot_excluded": 37,
+      "n_cluster_excluded": 4,
+      "n_missing_seq": 0,
+      "n_after_dedup": 27
+    },
+    "biolip_expansion": {
+      "k": 4,
+      "threshold": 0.12,
+      "n_input_uniprot": 209,
+      "n_uniprot_excluded": 0,
+      "n_missing_seq": 0,
+      "n_cluster_excluded": 16,
+      "n_kept": 193
+    },
+    "used_n": 778,
+    "label_rule": {
+      "radius_angstrom": 5.0,
+      "schema": "druglike-v1",
+      "min_positives": 8,
+      "min_rows": 60,
+      "max_residues": 4000,
+      "note": "Recomputed from mmCIF. COACH/BioLiP site residue lists are not used as labels."
+    }
+  },
+  "coverage": {
+    "msa": 1.0,
+    "esm": 1.0,
+    "esm_hidden_rows": 1.0
+  },
+  "cache": {
+    "msa": {
+      "n_have": 0,
+      "n_need": 30,
+      "method": "kmer_min_containment",
+      "mmseqs": {
+        "returncode": 1,
+        "error": null
+      }
+    },
+    "esm": {
+      "n_need": 30,
+      "n_written": 30,
+      "status": "ok",
+      "model": "facebook/esm2_t33_650M_UR50D",
+      "device": "cuda",
+      "errors": []
+    },
+    "embed": {
+      "status": "ok",
+      "model": "facebook/esm2_t33_650M_UR50D",
+      "device": "cuda",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "n_requested": 30,
+      "n_reused": 0,
+      "n_written": 30,
+      "n_skipped": 0
+    }
+  },
+  "models": {
+    "l2-evo-0.3": {
+      "n": 10933,
+      "n_pos": 734,
+      "n_neg": 10199,
+      "auroc": 0.8327126691108522,
+      "auprc": 0.3868681254310377,
+      "n_proteins": 30,
+      "mean_per_protein_auprc": 0.4744478637240947,
+      "n_proteins_with_auprc": 30,
+      "auroc_ci": [
+        0.7724464090666211,
+        0.8807932078169192
+      ],
+      "auprc_ci": [
+        0.2984321494400012,
+        0.4817060745311469
+      ],
+      "mean_per_protein_auprc_ci": [
+        0.387118931428196,
+        0.547222888660564
+      ],
+      "n_boot": 200,
+      "bootstrap_unit": "protein",
+      "seed": 20261201
+    },
+    "l2-evo-0.2": {
+      "n": 10933,
+      "n_pos": 734,
+      "n_neg": 10199,
+      "auroc": 0.8127189901879038,
+      "auprc": 0.30236116159584076,
+      "n_proteins": 30,
+      "mean_per_protein_auprc": 0.36888060072512924,
+      "n_proteins_with_auprc": 30,
+      "auroc_ci": [
+        0.771380740042509,
+        0.8509232425807246
+      ],
+      "auprc_ci": [
+        0.2321091963807477,
+        0.3848759737430463
+      ],
+      "mean_per_protein_auprc_ci": [
+        0.29933412105097706,
+        0.437710682587941
+      ],
+      "n_boot": 200,
+      "bootstrap_unit": "protein",
+      "seed": 20261201
+    },
+    "l2-evo-0.1": {
+      "n": 10933,
+      "n_pos": 734,
+      "n_neg": 10199,
+      "auroc": 0.7518014802434283,
+      "auprc": 0.25446921778101306,
+      "n_proteins": 30,
+      "mean_per_protein_auprc": 0.3104416736987726,
+      "n_proteins_with_auprc": 30,
+      "auroc_ci": [
+        0.6915214600487427,
+        0.7991019342202994
+      ],
+      "auprc_ci": [
+        0.19920943954496517,
+        0.3232359308014873
+      ],
+      "mean_per_protein_auprc_ci": [
+        0.24649920473587605,
+        0.36659075911375655
+      ],
+      "n_boot": 200,
+      "bootstrap_unit": "protein",
+      "seed": 20261201
+    }
+  },
+  "per_protein": [
+    {
+      "n": 226,
+      "n_pos": 10,
+      "n_neg": 216,
+      "auroc": 0.9013888888888889,
+      "auprc": 0.4875068815096494,
+      "group": "O00299",
+      "n_labelled": 226
+    },
+    {
+      "n": 462,
+      "n_pos": 23,
+      "n_neg": 439,
+      "auroc": 0.6529662275923542,
+      "auprc": 0.06989696316968463,
+      "group": "O00763",
+      "n_labelled": 462
+    },
+    {
+      "n": 314,
+      "n_pos": 24,
+      "n_neg": 290,
+      "auroc": 0.9199712643678162,
+      "auprc": 0.5749627378524297,
+      "group": "O15527",
+      "n_labelled": 314
+    },
+    {
+      "n": 288,
+      "n_pos": 44,
+      "n_neg": 244,
+      "auroc": 0.8490126676602086,
+      "auprc": 0.6853435739943881,
+      "group": "O75897",
+      "n_labelled": 288
+    },
+    {
+      "n": 214,
+      "n_pos": 24,
+      "n_neg": 190,
+      "auroc": 0.9508771929824561,
+      "auprc": 0.6598361213722322,
+      "group": "P00492",
+      "n_labelled": 214
+    },
+    {
+      "n": 163,
+      "n_pos": 44,
+      "n_neg": 119,
+      "auroc": 0.6959511077158136,
+      "auprc": 0.47429498515050117,
+      "group": "P05090",
+      "n_labelled": 163
+    },
+    {
+      "n": 356,
+      "n_pos": 27,
+      "n_neg": 329,
+      "auroc": 0.9381965552178317,
+      "auprc": 0.6167386886605876,
+      "group": "P06132",
+      "n_labelled": 356
+    },
+    {
+      "n": 162,
+      "n_pos": 17,
+      "n_neg": 145,
+      "auroc": 0.8446247464503043,
+      "auprc": 0.3633127382626971,
+      "group": "P07360",
+      "n_labelled": 162
+    },
+    {
+      "n": 209,
+      "n_pos": 20,
+      "n_neg": 189,
+      "auroc": 0.8264550264550264,
+      "auprc": 0.2815443747876045,
+      "group": "P07900",
+      "n_labelled": 209
+    },
+    {
+      "n": 221,
+      "n_pos": 24,
+      "n_neg": 197,
+      "auroc": 0.9263959390862944,
+      "auprc": 0.7331871123270641,
+      "group": "P08263",
+      "n_labelled": 221
+    },
+    {
+      "n": 575,
+      "n_pos": 20,
+      "n_neg": 555,
+      "auroc": 0.9635135135135136,
+      "auprc": 0.5796474018191468,
+      "group": "P12821",
+      "n_labelled": 575
+    },
+    {
+      "n": 220,
+      "n_pos": 16,
+      "n_neg": 204,
+      "auroc": 0.9325980392156863,
+      "auprc": 0.7371097371965571,
+      "group": "P13051",
+      "n_labelled": 220
+    },
+    {
+      "n": 236,
+      "n_pos": 37,
+      "n_neg": 199,
+      "auroc": 0.8781746570691296,
+      "auprc": 0.5021117678162695,
+      "group": "P13631",
+      "n_labelled": 236
+    },
+    {
+      "n": 220,
+      "n_pos": 37,
+      "n_neg": 183,
+      "auroc": 0.9329493427854083,
+      "auprc": 0.787801541211085,
+      "group": "P27144",
+      "n_labelled": 220
+    },
+    {
+      "n": 277,
+      "n_pos": 19,
+      "n_neg": 258,
+      "auroc": 0.9689922480620154,
+      "auprc": 0.6027516703936002,
+      "group": "P29320",
+      "n_labelled": 277
+    },
+    {
+      "n": 186,
+      "n_pos": 13,
+      "n_neg": 173,
+      "auroc": 0.9573143619386394,
+      "auprc": 0.7009995684224359,
+      "group": "P30086",
+      "n_labelled": 186
+    },
+    {
+      "n": 362,
+      "n_pos": 23,
+      "n_neg": 339,
+      "auroc": 0.9684494036167757,
+      "auprc": 0.6532564233478241,
+      "group": "P36222",
+      "n_labelled": 362
+    },
+    {
+      "n": 840,
+      "n_pos": 20,
+      "n_neg": 820,
+      "auroc": 0.9392073170731706,
+      "auprc": 0.3716428903750029,
+      "group": "P48736",
+      "n_labelled": 840
+    },
+    {
+      "n": 322,
+      "n_pos": 8,
+      "n_neg": 314,
+      "auroc": 0.39808917197452226,
+      "auprc": 0.02360480870042171,
+      "group": "P49770",
+      "n_labelled": 322
+    },
+    {
+      "n": 389,
+      "n_pos": 36,
+      "n_neg": 353,
+      "auroc": 0.9508970727101039,
+      "auprc": 0.7630471924110973,
+      "group": "P56817",
+      "n_labelled": 389
+    },
+    {
+      "n": 128,
+      "n_pos": 15,
+      "n_neg": 113,
+      "auroc": 0.6938053097345133,
+      "auprc": 0.17949838669821977,
+      "group": "P60568",
+      "n_labelled": 128
+    },
+    {
+      "n": 227,
+      "n_pos": 19,
+      "n_neg": 208,
+      "auroc": 0.9607793522267206,
+      "auprc": 0.592353457635604,
+      "group": "P62508",
+      "n_labelled": 227
+    },
+    {
+      "n": 764,
+      "n_pos": 32,
+      "n_neg": 732,
+      "auroc": 0.49923155737704916,
+      "auprc": 0.03992803684251128,
+      "group": "Q14764",
+      "n_labelled": 764
+    },
+    {
+      "n": 489,
+      "n_pos": 21,
+      "n_neg": 468,
+      "auroc": 0.8343508343508342,
+      "auprc": 0.4471388077763444,
+      "group": "Q5SY16",
+      "n_labelled": 489
+    },
+    {
+      "n": 639,
+      "n_pos": 22,
+      "n_neg": 617,
+      "auroc": 0.7994695741859437,
+      "auprc": 0.18632370705894327,
+      "group": "Q6P4Q7",
+      "n_labelled": 639
+    },
+    {
+      "n": 194,
+      "n_pos": 25,
+      "n_neg": 169,
+      "auroc": 0.9344378698224852,
+      "auprc": 0.6803688303895806,
+      "group": "Q9BY32",
+      "n_labelled": 194
+    },
+    {
+      "n": 363,
+      "n_pos": 32,
+      "n_neg": 331,
+      "auroc": 0.8019259818731118,
+      "auprc": 0.3778644264211103,
+      "group": "Q9BZW5",
+      "n_labelled": 363
+    },
+    {
+      "n": 1282,
+      "n_pos": 28,
+      "n_neg": 1254,
+      "auroc": 0.9266632490316701,
+      "auprc": 0.41744510009436386,
+      "group": "Q9P2E3",
+      "n_labelled": 1282
+    },
+    {
+      "n": 373,
+      "n_pos": 21,
+      "n_neg": 352,
+      "auroc": 0.9395292207792207,
+      "auprc": 0.4795898181545104,
+      "group": "Q9Y3R4",
+      "n_labelled": 373
+    },
+    {
+      "n": 232,
+      "n_pos": 33,
+      "n_neg": 199,
+      "auroc": 0.5156083447540734,
+      "auprc": 0.1643281618713758,
+      "group": "Q9Y5P4",
+      "n_labelled": 232
+    }
+  ],
+  "external_baselines": {
+    "role": "external_baseline",
+    "note": "fpocket/P2Rank are external baselines, not Landfall features and not Landfall predicted pockets.",
+    "fpocket": null,
+    "p2rank": {
+      "n": 10805,
+      "n_pos": 719,
+      "n_neg": 10086,
+      "auroc": 0.6740157731133944,
+      "auprc": 0.17933733191341006,
+      "n_proteins": 29,
+      "mean_per_protein_auprc": 0.3034476460314099,
+      "n_proteins_with_auprc": 29,
+      "auroc_ci": [
+        0.6431281820234925,
+        0.7055137598737001
+      ],
+      "auprc_ci": [
+        0.13605547960542175,
+        0.2515294694102044
+      ],
+      "mean_per_protein_auprc_ci": [
+        0.2507657761971789,
+        0.3513204880680923
+      ],
+      "n_boot": 200,
+      "bootstrap_unit": "protein",
+      "seed": 20261201
+    },
+    "n_proteins_fpocket": 0,
+    "n_proteins_p2rank": 29,
+    "java_home": "E:\\jdk17-jre",
+    "per_protein": {
+      "fpocket": {
+        "P00492": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "P13631": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "O00299": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "P08263": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "P60568": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "P12821": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "Q9Y3R4": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "P27144": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "P48736": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "Q9Y5P4": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "O75897": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "P13051": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "P05090": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "Q9BY32": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "P07360": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "P06132": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "P29320": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "P30086": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "P07900": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "P56817": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "P62508": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "O00763": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "P49770": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "P36222": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "O15527": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "Q5SY16": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "Q9BZW5": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "Q14764": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "Q6P4Q7": {
+          "ok": false,
+          "error": "docker daemon down"
+        },
+        "Q9P2E3": {
+          "ok": false,
+          "error": "docker daemon down"
+        }
+      },
+      "p2rank": {
+        "P00492": {
+          "ok": true,
+          "n_pockets": 3,
+          "error": null
+        },
+        "P13631": {
+          "ok": true,
+          "n_pockets": 8,
+          "error": null
+        },
+        "O00299": {
+          "ok": true,
+          "n_pockets": 3,
+          "error": null
+        },
+        "P08263": {
+          "ok": true,
+          "n_pockets": 4,
+          "error": null
+        },
+        "P60568": {
+          "ok": false,
+          "n_pockets": 0,
+          "error": null
+        },
+        "P12821": {
+          "ok": true,
+          "n_pockets": 21,
+          "error": null
+        },
+        "Q9Y3R4": {
+          "ok": true,
+          "n_pockets": 3,
+          "error": null
+        },
+        "P27144": {
+          "ok": true,
+          "n_pockets": 3,
+          "error": null
+        },
+        "P48736": {
+          "ok": true,
+          "n_pockets": 27,
+          "error": null
+        },
+        "Q9Y5P4": {
+          "ok": true,
+          "n_pockets": 8,
+          "error": null
+        },
+        "O75897": {
+          "ok": true,
+          "n_pockets": 5,
+          "error": null
+        },
+        "P13051": {
+          "ok": true,
+          "n_pockets": 3,
+          "error": null
+        },
+        "P05090": {
+          "ok": true,
+          "n_pockets": 2,
+          "error": null
+        },
+        "Q9BY32": {
+          "ok": true,
+          "n_pockets": 3,
+          "error": null
+        },
+        "P07360": {
+          "ok": true,
+          "n_pockets": 3,
+          "error": null
+        },
+        "P06132": {
+          "ok": true,
+          "n_pockets": 3,
+          "error": null
+        },
+        "P29320": {
+          "ok": true,
+          "n_pockets": 13,
+          "error": null
+        },
+        "P30086": {
+          "ok": true,
+          "n_pockets": 3,
+          "error": null
+        },
+        "P07900": {
+          "ok": true,
+          "n_pockets": 16,
+          "error": null
+        },
+        "P56817": {
+          "ok": true,
+          "n_pockets": 8,
+          "error": null
+        },
+        "P62508": {
+          "ok": true,
+          "n_pockets": 8,
+          "error": null
+        },
+        "O00763": {
+          "ok": true,
+          "n_pockets": 50,
+          "error": null
+        },
+        "P49770": {
+          "ok": true,
+          "n_pockets": 5,
+          "error": null
+        },
+        "P36222": {
+          "ok": true,
+          "n_pockets": 5,
+          "error": null
+        },
+        "O15527": {
+          "ok": true,
+          "n_pockets": 10,
+          "error": null
+        },
+        "Q5SY16": {
+          "ok": true,
+          "n_pockets": 16,
+          "error": null
+        },
+        "Q9BZW5": {
+          "ok": true,
+          "n_pockets": 8,
+          "error": null
+        },
+        "Q14764": {
+          "ok": true,
+          "n_pockets": 5,
+          "error": null
+        },
+        "Q6P4Q7": {
+          "ok": true,
+          "n_pockets": 9,
+          "error": null
+        },
+        "Q9P2E3": {
+          "ok": true,
+          "n_pockets": 41,
+          "error": null
+        }
+      }
+    }
+  },
+  "delta_vs_frozen32": {
+    "frozen_auprc": 0.44841023784299516,
+    "frozen_auroc": 0.844845181361714,
+    "auprc": -0.06154211241195745,
+    "auroc": -0.012132512250861871
+  },
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "n_features": 1381,
+  "feature_leak": [],
+  "note": "Scored once. Official results/models/*/metrics.json not overwritten. Missing features left as NaN. PCA and normalization from saved training transforms. ESM pretraining may include homologs of these proteins. fpocket/P2Rank are external baselines, not Landfall features. Frozen 32 not scored. Product model not changed."
+}

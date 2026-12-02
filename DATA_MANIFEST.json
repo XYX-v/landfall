@@ -17580,7 +17580,679 @@
       "image": "soedinglab/mmseqs2",
       "entry_point": "/usr/local/bin/mmseqs",
       "digest": "soedinglab/mmseqs2@sha256:93a0c2e2ba5e57a0d962b87fff114dda9c1ee7013945a6f3ff28a4f6872215d8"
+    },
+    {
+      "id": "p2rank_coach420_ds",
+      "status": "ok",
+      "license": "P2Rank datasets GitHub; no LICENSE file in repo. COACH420 from Yang/Zhang COACH. Research/teaching citation use.",
+      "note": "PDB+chain list only. Structures fetched per-entry from PDBe/RCSB.",
+      "probe_ok": true,
+      "download": {
+        "url": "https://raw.githubusercontent.com/rdk/p2rank-datasets/master/coach420.ds",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\p2rank_coach420.ds",
+        "ok": true,
+        "status": "reused",
+        "bytes": 7980,
+        "sha256": "4c33519448ae2df7107cf780cb0d8b38d02f3697173e0071c3751b3411c02bdd",
+        "md5": "4b973e26dc662fb4cccd81b53097ebc9",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T08:56:38+00:00",
+        "reused": true,
+        "content_length": null
+      }
+    },
+    {
+      "id": "biolip2_nr_txt_gz",
+      "status": "ok",
+      "license": "BioLiP academic use; cite Yang, Roy, Zhang, Nucleic Acids Research 2013.",
+      "note": "Non-redundant annotation table only. Receptor/ligand PDB bundles not downloaded.",
+      "readme_url": "https://zhanggroup.org/BioLiP/download/readme.txt",
+      "readme_meta": {
+        "url": "https://zhanggroup.org/BioLiP/download/readme.txt",
+        "status": 200,
+        "content_type": "text/plain; charset=UTF-8",
+        "retrieved_at": "2026-12-02T08:56:39+00:00",
+        "bytes": 2846
+      },
+      "readme_excerpt": "\nEach line in the annotation file BioLiP_*.txt annotates for each ligand-protein interaction site in BioLiP. \nThe columns are separated by the tab key, i.e., \"\\t\", so that you can easily import the data into MySQL database with command like this:\n\nload data local infile 'BioLiP.dat' into TABLE biolip FIELDS TERMINATED BY '\\t';\n\n\n\nExample entry: \n966c    A       1.90    BS06    RS2     A       1   ",
+      "download": {
+        "url": "https://zhanggroup.org/BioLiP/download/BioLiP_nr.txt.gz",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\BioLiP_nr.txt.gz",
+        "ok": true,
+        "status": "reused",
+        "bytes": 15207756,
+        "sha256": "a6d026560216b6e60f4603388e8151e819e60fb43d70a8bf65b2dd83a50efbcc",
+        "md5": "3978375de0e1a7a9b477f9dddffd0ae0",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T08:56:38+00:00",
+        "reused": true,
+        "content_length": null
+      }
+    },
+    {
+      "id": "pdb_1bzy",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/1bzy_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\1bzy_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 1015644,
+        "sha256": "53c984b078dfc8ffc2b7aa9caffef8013671bf5933829e04d69cb9840578ee69",
+        "md5": "bac1cc68be0b8ba9823428710f83dc27",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T08:58:15+00:00",
+        "content_length": 1015644
+      }
+    },
+    {
+      "id": "pdb_1exa",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/1exa_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\1exa_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 341786,
+        "sha256": "ba427ce0579940cfcdb8911878c0c80f75584a458474aaaa3b136e568f3a7b8f",
+        "md5": "1497eb6399ad6c6e599505efc0b506dc",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T08:59:59+00:00",
+        "content_length": 341786
+      }
+    },
+    {
+      "id": "pdb_1k0n",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/1k0n_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\1k0n_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 509964,
+        "sha256": "04fea3c0f491afebbae047c215624c2c955d05ca4f62861a5465172075ed45f8",
+        "md5": "c6c2f36513c87f53b9caeca1c8bd5e2b",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:01:58+00:00",
+        "content_length": 509964
+      }
+    },
+    {
+      "id": "pdb_1k3y",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/1k3y_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\1k3y_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 944937,
+        "sha256": "5738a686f2fbf0713861d6e18645dfba5e6c325e7c982f0a5fdf09c7dee42fad",
+        "md5": "a98a1852314b574fc1c02b1b2af19f96",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:02:10+00:00",
+        "content_length": 944937
+      }
+    },
+    {
+      "id": "pdb_1lzs",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/1lzs_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\1lzs_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 364355,
+        "sha256": "37c9e7c2812ae9674a1bc481df3e05352a5d0bc36797d2514fe1977b2d5240d6",
+        "md5": "6eed324646285a46b9a7bffcd9f4814d",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:02:57+00:00",
+        "content_length": 364355
+      }
+    },
+    {
+      "id": "pdb_1m48",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/1m48_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\1m48_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 339983,
+        "sha256": "a15e3948ac0664330bac3d1e3ed75bb50a2b3d9c0639323afaeed2f52b1ff8d7",
+        "md5": "7d32ac4b12090dbc7de741dcf716fc6f",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:03:07+00:00",
+        "content_length": 339983
+      }
+    },
+    {
+      "id": "pdb_1o86",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/1o86_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\1o86_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 708232,
+        "sha256": "d1e00c6ed170b1e659efe8b966c715ef5ab81b5e3d551642e44aa7e0f13e8bc2",
+        "md5": "62c90be8356f4c0de3950aa1f40eba01",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:19:12+00:00",
+        "content_length": 708232
+      }
+    },
+    {
+      "id": "pdb_1vcu",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/1vcu_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\1vcu_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 839100,
+        "sha256": "274e20dd55637a758c0e2d3b913a8b945f2f997abf62617ea396c09aa7cc3bc8",
+        "md5": "fce67b1a4308a20a04a8908462b783b3",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:19:15+00:00",
+        "content_length": 839100
+      }
+    },
+    {
+      "id": "pdb_1wq1",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/1wq1_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\1wq1_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 568988,
+        "sha256": "069fe7cbdd5caa1b3e9693b76f95dbfe2d77e511f793e0b96b11f772e4e910cc",
+        "md5": "a1131d980c493394461fe24baf70c132",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:19:20+00:00",
+        "content_length": 568988
+      }
+    },
+    {
+      "id": "pdb_2bbw",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/2bbw_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\2bbw_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 555702,
+        "sha256": "e867f3d8854c16a28cea47bcfde477dadb136ab0d178f2e2a64ce6e98ef639c8",
+        "md5": "59cf963b4c35f2b48c64c14cf0b3914c",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:19:22+00:00",
+        "content_length": 555702
+      }
+    },
+    {
+      "id": "pdb_2chz",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/2chz_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\2chz_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 967148,
+        "sha256": "e5b47961ba8c81e15dc03b8063b3f03964d95e45c9339230e0fdf64b3df1c0ca",
+        "md5": "5e1cb1adbe3f28d9679ca1ac3405e0e3",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:19:27+00:00",
+        "content_length": 967148
+      }
+    },
+    {
+      "id": "pdb_2e3r",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/2e3r_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\2e3r_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 583600,
+        "sha256": "e2e7e4467e614b39b1d8a76d367e3341396d86b728c118df066ec70d5fff919d",
+        "md5": "a1d56b2ea2b08e8b5acde42d348d5a2f",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:19:31+00:00",
+        "content_length": 583600
+      }
+    },
+    {
+      "id": "pdb_2gwh",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/2gwh_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\2gwh_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 727558,
+        "sha256": "c9c2798a84859c367561fef3f68b9a026698ca50695b9d104042511db66edd19",
+        "md5": "07ca74b37324cbd1a88e9807ab3d1833",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:19:34+00:00",
+        "content_length": 727558
+      }
+    },
+    {
+      "id": "pdb_2hxm",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/2hxm_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\2hxm_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 332905,
+        "sha256": "ebc0596a2b0da6e889723a09391e95cbd44cd0c3a59a460489f48a4b6cbbc1c2",
+        "md5": "ce1da7da4d42ed2a202278be1c067f08",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:19:37+00:00",
+        "content_length": 332905
+      }
+    },
+    {
+      "id": "pdb_2hzq",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/2hzq_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\2hzq_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 269504,
+        "sha256": "7d7b53fe48897a8f9ecb9df0fed8205063b28e7e953adbdaae8de3a0a88f19da",
+        "md5": "fe2c73a153c9565790ed910fac9b9ffa",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:19:39+00:00",
+        "content_length": 269504
+      }
+    },
+    {
+      "id": "pdb_2j4e",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/2j4e_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\2j4e_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 1679442,
+        "sha256": "8eb1c8f344d82b4c1fa7cd8bd70ad17eb44def45c280c72352aa37de32a152c2",
+        "md5": "b1cb35135f6e65943b017da83fc31697",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:19:41+00:00",
+        "content_length": 1679442
+      }
+    },
+    {
+      "id": "pdb_2ovd",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/2ovd_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\2ovd_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 242340,
+        "sha256": "9b86ac3a2294d6afe4fcbd180003118d4989e0fbca4865492e29dbf091e42a32",
+        "md5": "6f94db64a624a25d065f5db9177c6fe1",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:19:44+00:00",
+        "content_length": 242340
+      }
+    },
+    {
+      "id": "pdb_2q71",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/2q71_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\2q71_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 493140,
+        "sha256": "dc352be0f2bbef14503bb8006f4de662e91c6f839dea9b22ff67f7a75e5282b8",
+        "md5": "746cedb3eefd76211100bd3c3823b5e3",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:19:46+00:00",
+        "content_length": 493140
+      }
+    },
+    {
+      "id": "pdb_2qo9",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/2qo9_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\2qo9_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 422809,
+        "sha256": "ace5286ed6702c3f406d2183b5f7ecc14166a8a2df765729108150e561744d6e",
+        "md5": "8037b6b55b717742fa1845b3a3e60e9d",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:19:50+00:00",
+        "content_length": 422809
+      }
+    },
+    {
+      "id": "pdb_2qyq",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/2qyq_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\2qyq_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 272004,
+        "sha256": "8fba2569f3c26107c331627d51722a933a8ff3285a94b34643e9b4b68a657191",
+        "md5": "8d92d06b253e13d049f468ab6c47adc1",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:19:52+00:00",
+        "content_length": 272004
+      }
+    },
+    {
+      "id": "pdb_2rjc",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/2rjc_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\2rjc_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 1157164,
+        "sha256": "4cac114658414c71a46c2164ca1c7bfd0269a4745181ab54f5e05a3be71da364",
+        "md5": "b9e5f083090de673021f445f4be8cee5",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:19:55+00:00",
+        "content_length": 1157164
+      }
+    },
+    {
+      "id": "pdb_2vcj",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/2vcj_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\2vcj_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 279745,
+        "sha256": "37d832deaf5146b1eedaeec5ebf5d91a57b8e52ee98f3e6ed5a23368ab11aa5e",
+        "md5": "7c79033c4956d285d1fbcebccf4f7818",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:19:59+00:00",
+        "content_length": 279745
+      }
+    },
+    {
+      "id": "pdb_2vkm",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/2vkm_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\2vkm_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 1787868,
+        "sha256": "04991f664bcb69540ea60c0b2892b8f14273390cc8fb1848026a6e8658a65a1c",
+        "md5": "e2f8eedb863f46bc7caa5ff3a592b061",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:20:01+00:00",
+        "content_length": 1787868
+      }
+    },
+    {
+      "id": "pdb_2x4o",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/2x4o_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\2x4o_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 1431128,
+        "sha256": "7cbd8784ef47cf70fb5e81d9cb567ba3c2fb935997df968c51aedc3fe2988499",
+        "md5": "76c913075ad8c8b21effac76c0c83eee",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:20:05+00:00",
+        "content_length": 1431128
+      }
+    },
+    {
+      "id": "pdb_2zas",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/2zas_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\2zas_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 309252,
+        "sha256": "5e71c388aac4c1449ebaa0200fc491c09326b79234f771506ad236e9fa96bfbf",
+        "md5": "46c9047482020bdd71a31ee3afc924bd",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:20:08+00:00",
+        "content_length": 309252
+      }
+    },
+    {
+      "id": "pdb_10gd",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/10gd_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\10gd_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 3846988,
+        "sha256": "7fe5b2d04ef6d8908fbbdd7f2a99a4f9867b0143eea7076e0e501d3456d75ad6",
+        "md5": "27075aa071f69bdfd6cdee73986abb04",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:20:18+00:00",
+        "content_length": 3846988
+      }
+    },
+    {
+      "id": "pdb_3gid",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/3gid_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\3gid_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 998549,
+        "sha256": "3e397b894877fc33f1640274e9c66ec0fefd0e3be334b3375ac3739f71c30467",
+        "md5": "8e828b1f42f79c0d5bc6f526d3e532c9",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:20:21+00:00",
+        "content_length": 998549
+      }
+    },
+    {
+      "id": "pdb_10jj",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/10jj_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\10jj_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 753717,
+        "sha256": "9a2e47d12bfa486e070f71611c03c690d1f07102c9b57f32a2723897ce505be4",
+        "md5": "0c3bdf1ae416bda3ed7e6298bcbfb938",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:20:23+00:00",
+        "content_length": 753717
+      }
+    },
+    {
+      "id": "pdb_5gal",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/5gal_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\5gal_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 331497,
+        "sha256": "7ca9283dd14b745e72b947c1fbd65af8038660a4c1f093f81252ed604c15b58b",
+        "md5": "59afe9ecb749bb1d53fc0009906c1b24",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:20:24+00:00",
+        "content_length": 331497
+      }
+    },
+    {
+      "id": "pdb_10jv",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/10jv_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\10jv_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 3514823,
+        "sha256": "55c9255a3cc0ee28dc5beb1506fe2d6e60d24a0510efa339600ad7e87fc00f3c",
+        "md5": "8e7d4dfa4ad1c0d5c191c574537f34d7",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:20:41+00:00",
+        "content_length": 3514823
+      }
+    },
+    {
+      "id": "pdb_10mn",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/10mn_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\10mn_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 650461,
+        "sha256": "bcb3a36d9f85092a99c4a08886c70369468eb20f8f2957e56de21f90479231fb",
+        "md5": "7037a11e29d4dc07aef181ad1a9dadf0",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:20:45+00:00",
+        "content_length": 650461
+      }
+    },
+    {
+      "id": "pdb_10rn",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/10rn_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\10rn_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 1458874,
+        "sha256": "42984788e757d125568620bacb22a750aec0e369909d35e04803911a9975fb94",
+        "md5": "5fc6805abd41b57ab4d0e3fbd546c22b",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:20:48+00:00",
+        "content_length": 1458874
+      }
+    },
+    {
+      "id": "pdb_10up",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/10up_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\10up_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 1344932,
+        "sha256": "e9db8789486ba80410376d5785cdfe2e97787d0c13508c16da2c11a07f806d51",
+        "md5": "29d1e0e79017da6d8222c86774d03b90",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:20:51+00:00",
+        "content_length": 1344932
+      }
+    },
+    {
+      "id": "pdb_11eq",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/11eq_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\11eq_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 120219401,
+        "sha256": "75827f8d5a5f18a43d932dbd609798312209ce3065ec0adfd65ac6003973fae3",
+        "md5": "655ac095184693f3950e26040f21a2aa",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:20:55+00:00",
+        "content_length": 120219401
+      }
+    },
+    {
+      "id": "pdb_11gq",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/11gq_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\11gq_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 2614945,
+        "sha256": "09cf2b12594f7838d6a134fbc47627e114b2c8fa5aeb09c47743a37777039732",
+        "md5": "49e908fae4e2f6aaae5a53e91230703b",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:22:23+00:00",
+        "content_length": 2614945
+      }
+    },
+    {
+      "id": "pdb_11ht",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/11ht_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\11ht_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 6123256,
+        "sha256": "bc2e8cb542eab4733bda2733d052b10d06acb7dba125cf7cf4b9ce30af592ed9",
+        "md5": "512aa889e9f5ea0156e23109b55c8ece",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:22:34+00:00",
+        "content_length": 6123256
+      }
+    },
+    {
+      "id": "pdb_11hz",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/11hz_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\11hz_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 2650953,
+        "sha256": "ab528138ae0adfe1d137b74e267856e0ef7d1979c2fb368776f1a0b8e31d3147",
+        "md5": "ecbf32eae775725d278621ec8042fe0e",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:23:16+00:00",
+        "content_length": 2650953
+      }
+    },
+    {
+      "id": "pdb_11ir",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/11ir_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\11ir_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 541826,
+        "sha256": "9799b8aea06f9bd4a6af7891221e801649ec6caa50e2d5eb29c1488dd4c35545",
+        "md5": "e31e1d7a7f47af82e45c96069bd399c3",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:23:19+00:00",
+        "content_length": 541826
+      }
+    },
+    {
+      "id": "pdb_11mg",
+      "status": "ok",
+      "download": {
+        "url": "https://www.ebi.ac.uk/pdbe/entry-files/download/11mg_updated.cif",
+        "path": "E:\\生物信息学\\landfall\\data\\raw\\pdb\\11mg_updated.cif",
+        "ok": true,
+        "status": 200,
+        "bytes": 2269706,
+        "sha256": "77f11250ff0e108d23c6f94c32bf0820501cae8787d5c07d91c50abb11361df7",
+        "md5": "3d2e62b309bf792bdc217d61fb5190b9",
+        "md5_verified_against_provider": null,
+        "retrieved_at": "2026-12-02T09:23:42+00:00",
+        "content_length": 2269706
+      }
     }
   ],
-  "updated_at": "2026-12-01T15:26:31+00:00"
+  "updated_at": "2026-12-02T09:23:46+00:00"
 }

@@ -137,3 +137,38 @@ L1 本轮候选的训练折决定树（写在评分之前）：
 
 预登记写入时间：`2026-12-02T02:04:55+08:00`。该时间戳写入之后才打分。
 
+## L2 外部独立验证预登记
+
+本节在看到本次外部集模型分数之前写入。不是冻结 32 的第 6 次打分；冻结 32 本轮不再使用（已 5 次）。产品模型仍为 `l2-evo-0.3`。不改 `results/models/` 下已有目录，不覆盖任何官方 `metrics.json`，不改网站/演示/模型卡。
+
+数据源（URL 已实际探测可下载，单文件均 <1 GB）：
+
+- 主集：P2Rank 项目公开的 COACH420 蛋白列表 `https://raw.githubusercontent.com/rdk/p2rank-datasets/master/coach420.ds`（420 行 PDB+chain；HEAD/GET 200，7980 字节）。许可：该 GitHub 仓库未附 LICENSE 文件；COACH420 来自 Yang/Zhang COACH 基准，按原论文引用、研究/教学使用。
+- 若 UniProt 去重 + 4-mer 同簇排除 + AF/标签过滤后保留蛋白 <30：在**不放宽去重阈值**的前提下，按文件顺序从 BioLiP2 非冗余表补足到可做的最大集。表：`https://zhanggroup.org/BioLiP/download/BioLiP_nr.txt.gz`（HEAD 200，15207756 字节）。许可：BioLiP 学术使用，须引用 Yang, Roy, Zhang, *NAR* 2013。不整库下载受体/配体坐标包。
+
+去重规则（写在打分之前）：
+
+- 已用蛋白 = L1 训练面板与 L1 已评蛋白、L2 `l2_labels.json` 全部蛋白（含冻结 32）、L3 `l3_per_target.json` 训练/测试靶、demo 基因、`gene_panel_250`。
+- 先按 UniProt accession 完全匹配排除。
+- 再把候选与已用蛋白的序列（AF 迹或 UniProt FASTA）一并做 `cluster_sequences(k=4, threshold=0.12)`（与训练相同的 4-mer min-containment 连通簇）。候选若与任一已用蛋白同簇则排除。
+- **不得放宽** k 或 0.12。排除数写入结果。目标保留 ≥30 个互不相同的 UniProt；不足则如实报告并保留过滤后的最大集。
+- 缺 AF F1 模型的蛋白排除并记录。长度 <60 或 >1500 排除。AF 优先本地人类蛋白组 tar（`UP000005640_9606_HUMAN_v6.tar`）；EBI 单条 `AF-{acc}-F1-model_v6/v4` 若 404 则排除，不因此改去重阈值。
+
+标签（必须与训练一致）：
+
+- 结合残基 = 指定基准 PDB 中、SIFTS 映射到该 UniProt 的聚合物原子，与类药配体或有机辅因子任意原子距离 ≤5 Å 的残基并集。
+- 排除水/溶剂/结晶试剂、糖、金属离子；有机辅因子保留。规则同 `landfall.ligands.classify_comp` + `experimental_pockets(..., druglike=True)`，与 `pipeline/train_l2.py` 的 `druglike-v1` 相同。
+- **不用** COACH/BioLiP 自带的残基编号当标签。差异：基准可能把某些离子/糖位点算正例，本管线会丢掉；只评我们重算后的标签。
+- 最少阳性 8、最少评测残基 60（与 L2 训练纳入规则相同）。不在看到分数后改阈值或挑子集。
+
+模型与指标（只评分一次）：
+
+- 加载已保存的 `l2-evo-0.1` / `l2-evo-0.2` / `l2-evo-0.3`，不在本集上重训或搜超参。PCA / 填补 / 标准化只用各模型训练时保存的变换。缺失 ESM/MSA/邻域/嵌入保持 NaN，不填 0。
+- 残基级 AUPRC、AUROC；蛋白内平均 AUPRC；置信区间按**蛋白** bootstrap（重抽样蛋白，n_boot=200，种子 `20261201`）。
+- 对照：同集 fpocket（Docker 若可用）与 P2Rank（本地 `E:/p2rank_2.5.1` 若可用）仅作外部基线，不进特征。不可用则记录失败，不改为别的工具。
+- 采纳规则：本次**不改变产品模型**。只报告能否泛化。相对冻结 32 的 AUPRC 差距写入说明。结果不佳也报告，不得换规则重评。
+
+诚实标注：ESM 预训练库可能含本集蛋白同源。fpocket / P2Rank 不是 Landfall 特征。冻结 32 不评分。
+
+预登记写入时间：`2026-12-02T16:54:00+08:00`。该时间戳写入之后才打分。
+
