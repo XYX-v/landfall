@@ -3,17 +3,30 @@ import { useWorkspace } from "../store/workspace";
 
 const PLUGIN_JS = "https://cdn.jsdelivr.net/npm/pdbe-molstar@3.3.2/build/pdbe-molstar-plugin.js";
 const PLUGIN_CSS = "https://cdn.jsdelivr.net/npm/pdbe-molstar@3.3.2/build/pdbe-molstar-light.css";
+const MUT_COLOR = "#c9a46a";
 
 type Plugin = {
   render: (el: HTMLElement, options: Record<string, unknown>) => void;
+  handleResize?: () => void;
+  plugin?: { canvas3d?: { handleResize?: () => void } };
   visual?: {
     select?: (opts: Record<string, unknown>) => void;
+    focus?: (data: Array<Record<string, unknown>>, opts?: Record<string, unknown>) => void;
   };
   events?: {
     loadComplete?: { subscribe: (cb: () => void) => { unsubscribe?: () => void } };
     click?: { subscribe: (cb: (ev: Record<string, unknown>) => void) => { unsubscribe?: () => void } };
   };
 };
+
+function resizePlugin(plugin: Plugin) {
+  try {
+    plugin.handleResize?.();
+    plugin.plugin?.canvas3d?.handleResize?.();
+  } catch {
+    /* plugin resize is best-effort */
+  }
+}
 
 declare global {
   interface Window {
@@ -73,10 +86,12 @@ function selectResidue(
   pocketResidues?: number[],
   pocketColor?: string,
   fly = true,
+  alphafoldView = false,
 ) {
   if (!plugin.visual?.select) return;
   const data: Array<Record<string, unknown>> = [];
   for (const pos of pocketResidues ?? []) {
+    if (residue && pos === residue) continue;
     data.push({
       struct_asym_id: chain || "A",
       start_residue_number: pos,
@@ -90,15 +105,37 @@ function selectResidue(
       struct_asym_id: chain || "A",
       start_residue_number: residue,
       end_residue_number: residue,
-      color: "#e36d4a",
-      focus: fly,
+      color: MUT_COLOR,
+      focus: false,
+      sideChain: true,
+      representation: "ball-and-stick",
+      tooltip: `p.${residue}`,
     });
   }
   if (!data.length) return;
-  plugin.visual.select({
-    data,
-    nonSelectedColor: { r: 120, g: 126, b: 134 },
-  });
+  // alphafoldView paints pLDDT on load. keepColors tries to preserve it.
+  // nonSelectedColor is only used for experimental CIFs (no pLDDT theme).
+  const opts: Record<string, unknown> = { data, keepColors: true, keepRepresentations: alphafoldView };
+  if (!alphafoldView) {
+    opts.nonSelectedColor = { r: 148, g: 156, b: 166 };
+  }
+  plugin.visual.select(opts);
+  if (fly && residue && plugin.visual.focus) {
+    try {
+      plugin.visual.focus(
+        [
+          {
+            struct_asym_id: chain || "A",
+            start_residue_number: Math.max(1, residue - 14),
+            end_residue_number: residue + 14,
+          },
+        ],
+        { durationMs: 280 },
+      );
+    } catch {
+      plugin.visual.select({ ...opts, data: data.map((row) => ({ ...row, focus: row.color === MUT_COLOR })) });
+    }
+  }
 }
 
 export function MolCanvas({
@@ -135,15 +172,20 @@ export function MolCanvas({
         if (cancelled || !host.current || !window.PDBeMolstarPlugin) return;
         const fly = !useWorkspace.getState().reducedMotion;
         if (loadedUrl.current === cifUrl && pluginRef.current) {
-          selectResidue(pluginRef.current, residue, chain, pocketResidues, pocketColor, fly);
+          selectResidue(pluginRef.current, residue, chain, pocketResidues, pocketColor, fly, alphafoldView);
           return;
         }
         host.current.innerHTML = "";
         const plugin = new window.PDBeMolstarPlugin();
         pluginRef.current = plugin;
         loadedUrl.current = cifUrl;
+        const paint = () => {
+          if (cancelled) return;
+          resizePlugin(plugin);
+          selectResidue(plugin, residue, chain, pocketResidues, pocketColor, fly, alphafoldView);
+        };
         const sub = plugin.events?.loadComplete?.subscribe(() => {
-          if (!cancelled) selectResidue(plugin, residue, chain, pocketResidues, pocketColor, fly);
+          window.setTimeout(paint, alphafoldView ? 360 : 80);
         });
         const clickSub = plugin.events?.click?.subscribe((ev) => {
           const pos = residueFromClick(ev);
@@ -156,8 +198,13 @@ export function MolCanvas({
           hideControls: true,
           pdbeLink: false,
           sequencePanel: false,
+          selectColor: { r: 201, g: 164, b: 106 },
+          highlightColor: { r: 227, g: 109, b: 74 },
         });
+        const ro = new ResizeObserver(() => resizePlugin(plugin));
+        ro.observe(host.current);
         return () => {
+          ro.disconnect();
           sub?.unsubscribe?.();
           clickSub?.unsubscribe?.();
         };

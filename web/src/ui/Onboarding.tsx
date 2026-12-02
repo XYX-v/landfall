@@ -44,6 +44,11 @@ export function Onboarding() {
         {step + 1} / 4
         {activeQuery ? ` · ${activeQuery}` : ""}
       </p>
+      <div className="onboard-dots" aria-hidden="true">
+        {steps.map((_, i) => (
+          <span key={i} className={i === step ? "on" : i < step ? "done" : ""} />
+        ))}
+      </div>
       <h2 id="onboard-title">{t.onboardTitle}</h2>
       <p>{steps[step]}</p>
       <div className="onboard-actions">

@@ -58,6 +58,10 @@
   --mol-bg: #0e1218;
   --mol-grid: #232a36;
   --hud: color-mix(in srgb, #fffcf7 82%, transparent);
+  --plddt-90: #0072b2;
+  --plddt-70: #56b4e9;
+  --plddt-50: #c4b000;
+  --plddt-low: #d55e00;
 }
 
 [data-theme="dark"] {
@@ -84,6 +88,10 @@
   --mol-bg: #05070a;
   --mol-grid: #1b222c;
   --hud: color-mix(in srgb, #12161c 78%, transparent);
+  --plddt-90: #0072b2;
+  --plddt-70: #56b4e9;
+  --plddt-50: #c4b000;
+  --plddt-low: #d55e00;
 }
 
 * {
@@ -102,7 +110,8 @@ body {
   background: var(--bg);
   color: var(--text);
   overflow: hidden;
-  font-size: 13px;
+  font-size: 14px;
+  line-height: 1.45;
 }
 
 button,

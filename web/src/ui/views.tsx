@@ -1,7 +1,9 @@
 import { useState } from "react";
 import type { AmStripSite, ExonSpan, GnomadPop, GtexTissue } from "../data/types";
+import { copy } from "../i18n";
 import { formatAf } from "../data/select";
 import type { EvidenceTab } from "../store/workspace";
+import { useWorkspace } from "../store/workspace";
 import { MolCanvas } from "./MolCanvas";
 
 function scale(value: number, min: number, max: number, x0: number, x1: number) {
@@ -47,18 +49,18 @@ export function TranscriptTrack({
         <svg viewBox="0 0 1000 88" preserveAspectRatio="none">
           {Array.from({ length: 11 }, (_, i) => (
             <g key={i}>
-              <line x1={40 + i * 92} y1="10" x2={40 + i * 92} y2={i % 5 === 0 ? 22 : 16} stroke="var(--line-strong)" />
+              <line x1={40 + i * 92} y1="10" x2={40 + i * 92} y2={i % 5 === 0 ? 24 : 16} stroke="var(--line-strong)" strokeWidth="1.2" />
               {i % 5 === 0 && (
-                <text x={40 + i * 92} y="32" textAnchor="middle" fill="var(--faint)" fontSize="10">
+                <text x={40 + i * 92} y="34" textAnchor="middle" fill="var(--faint)" fontSize="11" fontFamily="var(--font-mono)">
                   {has && chrom && i === 0 ? `chr${chrom}` : i === 0 ? "—" : ""}
                 </text>
               )}
             </g>
           ))}
-          <line x1="40" y1="18" x2="960" y2="18" stroke="var(--line-strong)" />
+          <line x1="40" y1="18" x2="960" y2="18" stroke="var(--line-strong)" strokeWidth="1.2" />
           {has ? (
             <>
-              <line x1="40" y1="54" x2="960" y2="54" stroke="var(--exon)" strokeWidth="2" />
+              <line x1="40" y1="54" x2="960" y2="54" stroke="var(--exon)" strokeWidth="3" />
               {exons!.map((exon) => {
                 const x = xOf(exon.start);
                 const w = Math.max(2, xOf(exon.end) - x);
@@ -83,7 +85,7 @@ export function TranscriptTrack({
             </>
           ) : (
             <>
-              <line x1="80" y1="54" x2="920" y2="54" stroke="var(--exon)" strokeWidth="4" />
+              <line x1="80" y1="54" x2="920" y2="54" stroke="var(--exon)" strokeWidth="3" />
               <rect x="140" y="46" width="70" height="16" rx="2" fill="var(--cds)" opacity="0.35" />
               <rect x="230" y="46" width="120" height="16" rx="2" fill="var(--cds)" opacity="0.35" />
               <rect x="380" y="46" width="55" height="16" rx="2" fill="var(--cds)" opacity="0.35" />
@@ -151,7 +153,7 @@ export function ProteinStrip({
             onPickPos(Math.min(length ?? 1, Math.max(1, pos)));
           }}
         >
-          <line x1="48" y1="58" x2="952" y2="58" stroke="var(--line-strong)" strokeWidth="8" strokeLinecap="round" />
+          <line x1="48" y1="58" x2="952" y2="58" stroke="var(--line-strong)" strokeWidth="6" strokeLinecap="round" />
           {has
             ? domains.slice(0, 12).map((d) => (
                 <rect
@@ -178,8 +180,8 @@ export function ProteinStrip({
               const x = has ? xOf(item.protein_pos) : (item.protein_pos as number);
               return (
                 <g key={`${item.protein_pos}-${i}`}>
-                  <line x1={x} y1="58" x2={x} y2="22" stroke="var(--faint)" />
-                  <circle cx={x} cy="18" r="5" fill="var(--line-strong)" />
+                  <line x1={x} y1="58" x2={x} y2="24" stroke="var(--faint)" strokeWidth="1.2" />
+                  <circle cx={x} cy="20" r="4" fill="var(--line-strong)" />
                 </g>
               );
             },
@@ -218,8 +220,8 @@ export function ProteinStrip({
                 data-testid="protein-needle"
                 style={{ transform: `translate(${x}px, 0)` }}
               >
-                <line x1="0" y1="8" x2="0" y2="88" stroke="var(--danger)" />
-                <circle cx="0" cy="18" r="6" fill="var(--danger)" />
+                <line x1="0" y1="8" x2="0" y2="88" stroke="var(--danger)" strokeWidth="2" />
+                <circle cx="0" cy="18" r="5.5" fill="var(--danger)" stroke="var(--surface)" strokeWidth="1.5" />
               </g>
             );
           })()}
@@ -240,6 +242,7 @@ export function StructureView({
   forceModel,
   pocketResidues,
   pocketColor,
+  residueLabel,
   onResidueClick,
   onMakeCandidate,
 }: {
@@ -253,18 +256,21 @@ export function StructureView({
   forceModel?: "pdb" | "af";
   pocketResidues?: number[];
   pocketColor?: string;
+  residueLabel?: string | null;
   onResidueClick?: (pos: number) => void;
   onMakeCandidate?: () => void;
 }) {
+  const t = copy[useWorkspace((s) => s.lang)];
   const pdbUrl = experimental?.url;
   const afUrl = alphafold?.url ?? cifUrl;
-  const [source, setSource] = useState<"pdb" | "af" | null>(null);
-  const resolved = forceModel ?? source ?? (pdbUrl ? "pdb" : "af");
+  const [source, setSource] = useState<"pdb" | "af" | null>(afUrl ? "af" : null);
+  const resolved = source ?? forceModel ?? (afUrl ? "af" : "pdb");
   const usePdb = resolved === "pdb" && Boolean(pdbUrl);
   const activeUrl = usePdb ? pdbUrl : afUrl;
   const activeResidue = usePdb ? experimental?.residue : (alphafold?.residue ?? residue);
   const activeChain = usePdb ? experimental?.chain ?? undefined : "A";
   const activeCaption = usePdb ? experimental?.label ?? caption : alphafold?.label ?? caption;
+  const focusLabel = residueLabel || (activeResidue != null ? `p.${activeResidue}` : null);
   return (
     <div className="pane">
       <div className="pane-head">
@@ -307,6 +313,36 @@ export function StructureView({
           fallback={body}
           onResidueClick={onResidueClick}
         />
+        {activeUrl ? (
+          <div className="mol-hud" data-testid="mol-legend">
+            {focusLabel ? <div className="mol-focus-tag">{focusLabel}</div> : null}
+            <div className="mol-legend">
+              {focusLabel ? (
+                <span className="legend-item">
+                  <i className="swatch swatch-mut" />
+                  {t.mutFocus}
+                </span>
+              ) : null}
+              {!usePdb ? (
+                <span className="legend-item legend-plddt" title={t.plddt}>
+                  <i className="plddt-bar" aria-hidden="true" />
+                  {t.plddt}
+                </span>
+              ) : (
+                <span className="legend-item">
+                  <i className="swatch swatch-lig" />
+                  {t.ligandLegend}
+                </span>
+              )}
+              {pocketResidues && pocketResidues.length > 0 ? (
+                <span className="legend-item">
+                  <i className="swatch" style={{ background: pocketColor || "#3bc9db" }} />
+                  {t.layerPockets}
+                </span>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
       </div>
     </div>
   );
@@ -390,7 +426,7 @@ export function EvidenceMetrics({
     <>
       <dl className="metrics">
         {labels[tab].map((row) => (
-          <div key={row.k}>
+          <div key={row.k} title={`${row.k}: ${row.v}`}>
             <dt>{row.k}</dt>
             <dd>{row.v}</dd>
           </div>

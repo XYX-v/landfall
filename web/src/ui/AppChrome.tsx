@@ -1,6 +1,7 @@
 import { copy } from "../i18n";
 import { activeDemoQuery, useWorkspace, type Page } from "../store/workspace";
 import { Mark } from "./Mark";
+import { Tip } from "./Tip";
 
 const NAV: { id: Page; label: (t: (typeof copy)[keyof typeof copy]) => string }[] = [
   { id: "investigate", label: (t) => t.navInvestigate },
@@ -27,6 +28,7 @@ export function AppChrome() {
   const toggleTheme = useWorkspace((s) => s.toggleTheme);
   const q = activeDemoQuery({ demo, activeQuery });
   const identity = q?.query ?? activeQuery ?? t.identityEmpty;
+  const hgvs = q?.coord_lock?.cdna ?? q?.coord_lock?.uniprot;
 
   return (
     <header className="chrome">
@@ -35,9 +37,12 @@ export function AppChrome() {
           <Mark />
           <span className="brand-name">{t.brand}</span>
         </button>
-        <p className="mutation-id" data-testid="mutation-identity" title={identity}>
-          {identity}
-        </p>
+        <div className="mutation-block">
+          <p className="mutation-id" data-testid="mutation-identity" title={identity} key={identity}>
+            {identity}
+          </p>
+          {hgvs ? <p className="mutation-hgvs">{hgvs}</p> : null}
+        </div>
         <nav className="primary-nav" aria-label="main">
           {NAV.map((item) => (
             <button
@@ -53,12 +58,16 @@ export function AppChrome() {
         </nav>
         <div className="top-actions">
           <span className="hint">{t.commandHint}</span>
-          <button className="icon-btn" type="button" onClick={() => setPaletteOpen(true)}>
-            ⌘K
-          </button>
-          <button className="icon-btn" type="button" onClick={() => setSettingsOpen(true)}>
-            {t.settings}
-          </button>
+          <Tip text={t.commandHint}>
+            <button className="icon-btn" type="button" onClick={() => setPaletteOpen(true)}>
+              ⌘K
+            </button>
+          </Tip>
+          <Tip text={t.reduceMotionHint}>
+            <button className="icon-btn" type="button" onClick={() => setSettingsOpen(true)}>
+              {t.settings}
+            </button>
+          </Tip>
           <button className="icon-btn" type="button" onClick={() => setLang(lang === "zh" ? "en" : "zh")}>
             {lang === "zh" ? "EN" : "中文"}
           </button>
@@ -68,7 +77,7 @@ export function AppChrome() {
         </div>
       </div>
       <div className="chrome-search">
-        <div className="omnibox-wrap">
+        <div className="omnibox-wrap" title={t.omniboxTip}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="2" />
             <path d="M16 16.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />

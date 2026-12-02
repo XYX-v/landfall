@@ -34,7 +34,7 @@ import {
   transcriptOf,
 } from "../data/select";
 import { copy, MORE_ENTRIES } from "../i18n";
-import type { DemoBundle } from "../data/types";
+import type { Consequence, DemoBundle, GeneBundle } from "../data/types";
 import {
   activeDemoQuery,
   activeGeneBundle,
@@ -46,6 +46,7 @@ import {
 } from "../store/workspace";
 import { LandingStage } from "./LandingStage";
 import { SplitHandle } from "./SplitHandle";
+import { Tip } from "./Tip";
 import { AncestryBars, CompoundTable, EvidenceMetrics, GtexHeatmap, ProteinStrip, SaturationHeatmap, StructureView, TranscriptTrack } from "./views";
 
 const EVIDENCE: EvidenceTab[] = ["clinvar", "gnomad", "am", "chembl", "gtex", "eval"];
@@ -91,18 +92,29 @@ export function Workspace() {
   const pockets = pocketsForSource(gene, pocketSource);
   const expPockets = experimentalPockets(gene);
   const pocketResidues = (pockets[0]?.residues ?? [])
-    .map((row) => row.uniprot_pos)
+    .map((row) =>
+      pocketSource === "experimental" ? (row.auth_seq_id ?? row.label_seq_id ?? row.uniprot_pos) : row.uniprot_pos,
+    )
     .filter((pos): pos is number => pos != null);
   const l1Neighbors = gene?.models?.l1?.at_query?.neighbors_10A ?? [];
   const highlightL1 = evidenceTab === "eval" && l1Neighbors.length > 0;
   const molResidue = focusPos ?? hit?.protein_pos ?? undefined;
-  const molResidues = highlightL1 ? l1Neighbors : pocketSource === "experimental" ? undefined : pocketResidues;
+  const molResidues = highlightL1 ? l1Neighbors : pocketResidues.length ? pocketResidues : undefined;
+  const mutation = queryMutation(activeQuery);
+  const emptyStage = !activeQuery;
+  const mutLabel =
+    hit?.aa_ref && hit.protein_pos != null && hit.aa_alt
+      ? `${hit.aa_ref}${hit.protein_pos}${hit.aa_alt}`
+      : mutation
+        ? mutation
+        : molResidue != null
+          ? `p.${molResidue}`
+          : null;
   const pocketColor =
     pocketSource === "p2rank" ? "#b197fc" : pocketSource === "fpocket" ? "#3bc9db" : pocketSource === "landfall" ? "#ff8c69" : "#fab005";
   const molColor = highlightL1 ? "#fa5252" : pocketColor;
   const activities = chemblActivities(gene);
   const pairs = chemblPairs(gene);
-  const mutation = queryMutation(activeQuery);
   const impacts = chemblImpacts(gene, mutation);
   const [chemIndex, setChemIndex] = useState<number | null>(null);
   const impactLabels = {
@@ -159,8 +171,13 @@ export function Workspace() {
   const chemTable = (
     <div
       className={layout.chemDock === "right" ? "chem-dock-right" : "hud-chem"}
-      style={layout.chemDock === "right" ? { width: Math.max(220, layout.rightWidth - 40) } : { height: layout.chemHeight }}
+      style={
+        layout.chemDock === "right"
+          ? { width: Math.max(220, layout.rightWidth - 40) }
+          : { height: emptyStage ? 84 : layout.chemHeight }
+      }
       data-testid="view-chem"
+      title={t.chemTip}
     >
       <CompoundTable
         title={t.chem}
@@ -211,7 +228,7 @@ export function Workspace() {
   );
 
   return (
-    <div className="workspace" data-loading={demoStatus === "loading" || undefined}>
+    <div className="workspace" data-empty={emptyStage || undefined} data-loading={demoStatus === "loading" || undefined} data-demo={demoStatus}>
       <div className="body">
         {layout.leftCollapsed ? (
           <button
@@ -281,38 +298,20 @@ export function Workspace() {
                 )}
               </div>
               <div className="section">
-                <h2>
+                <h2 title={t.isoformSectionTip}>
                   {t.isoforms}
                   <span className="count">{isoforms.length}</span>
                 </h2>
                 {isoforms.length === 0 ? (
                   <p className="empty">{t.emptyIsoforms}</p>
                 ) : (
-                  <ul className="pending">
-                    {isoforms.map((iso) => (
-                      <li key={iso.transcript_id}>
-                        <button
-                          className="chip"
-                          type="button"
-                          aria-pressed={tx?.transcript_id === iso.transcript_id}
-                          onClick={() => setSelectedIsoform(iso.transcript_id)}
-                        >
-                          {iso.transcript_id}
-                        </button>
-                        <small>
-                          {iso.is_mane ? "MANE" : iso.so_term}
-                          {iso.note ? ` · ${iso.note}` : iso.hgvs_p ? ` · ${iso.hgvs_p}` : ""}
-                          {(() => {
-                            const row = isoformRow(gene, iso.transcript_id);
-                            if (!gene?.gtex?.isoforms) return "";
-                            if (!row?.found) return ` · ${t.gtexIsoformAbsent}`;
-                            const top = row.tissues?.[0];
-                            return top ? ` · ${top.median_tpm.toPrecision(3)} TPM` : "";
-                          })()}
-                        </small>
-                      </li>
-                    ))}
-                  </ul>
+                  <IsoformList
+                    isoforms={isoforms}
+                    activeId={tx?.transcript_id}
+                    gene={gene}
+                    t={t}
+                    onPick={setSelectedIsoform}
+                  />
                 )}
               </div>
               <div className="section">
@@ -334,17 +333,23 @@ export function Workspace() {
                     <input type="checkbox" disabled checked={expPockets.length > 0} /> {t.layerLigands}
                   </label>
                 </div>
-                <div className="chip-row" data-testid="pocket-source">
+                <div className="chip-row" data-testid="pocket-source" title={t.pocketTip}>
                   {(["experimental", "fpocket", "p2rank", "landfall"] as const).map((src) => (
-                    <button
+                    <Tip
                       key={src}
-                      className="chip"
-                      type="button"
-                      aria-pressed={pocketSource === src}
-                      onClick={() => setPocketSource(src)}
+                      text={
+                        src === "experimental" ? t.pocketSolid : src === "landfall" ? t.pocketDot : t.pocketDash
+                      }
                     >
-                      {src === "experimental" ? t.pocketExperimental : src === "fpocket" ? "fpocket" : src === "p2rank" ? "P2Rank" : t.pocketLandfall}
-                    </button>
+                      <button
+                        className="chip"
+                        type="button"
+                        aria-pressed={pocketSource === src}
+                        onClick={() => setPocketSource(src)}
+                      >
+                        {src === "experimental" ? t.pocketExperimental : src === "fpocket" ? "fpocket" : src === "p2rank" ? "P2Rank" : t.pocketLandfall}
+                      </button>
+                    </Tip>
                   ))}
                 </div>
               </div>
@@ -393,6 +398,7 @@ export function Workspace() {
               forceModel={pocketSource === "experimental" ? undefined : "af"}
               pocketResidues={molResidues}
               pocketColor={molColor}
+              residueLabel={mutLabel}
               onResidueClick={(pos) => {
                 setFocusPos(pos);
                 setEvidenceTab("clinvar");
@@ -404,15 +410,30 @@ export function Workspace() {
               }
             />
             {!activeQuery && <LandingStage />}
+            {demoStatus === "error" && !gene && (
+              <p className="stage-error" data-testid="demo-error">
+                {t.loadError}
+              </p>
+            )}
             {demoStatus === "loading" && !gene && (
               <div className="stage-skel" data-testid="skeleton-stage" aria-hidden="true">
-                <div className="skel-line skel-track" />
-                <div className="skel-line skel-protein" />
+                <svg className="skel-geo skel-track" viewBox="0 0 1000 36" preserveAspectRatio="none">
+                  <line x1="40" y1="18" x2="960" y2="18" stroke="currentColor" strokeWidth="3" />
+                  <rect x="140" y="10" width="70" height="16" rx="2" />
+                  <rect x="230" y="10" width="120" height="16" rx="2" />
+                  <rect x="470" y="10" width="160" height="16" rx="2" />
+                  <rect x="780" y="10" width="50" height="16" rx="2" />
+                </svg>
+                <svg className="skel-geo skel-protein" viewBox="0 0 1000 28" preserveAspectRatio="none">
+                  <line x1="48" y1="14" x2="952" y2="14" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+                  <rect x="80" y="4" width="140" height="20" rx="4" />
+                  <rect x="430" y="4" width="210" height="20" rx="4" />
+                </svg>
               </div>
             )}
           </div>
           <div className="hud-coords coord-lock" data-testid="coord-lock">
-            <div className="coord">
+            <div className="coord" title={t.coordGenomeTip}>
               <dt>{t.genome}</dt>
               <dd data-testid="coord-genome">
                 <span key={lock?.genome ?? "empty"} className="coord-value">
@@ -420,7 +441,7 @@ export function Workspace() {
                 </span>
               </dd>
             </div>
-            <div className="coord">
+            <div className="coord" title={t.coordCdnaTip}>
               <dt>{t.cdna}</dt>
               <dd data-testid="coord-cdna">
                 <span key={lock?.cdna ?? "empty"} className="coord-value">
@@ -428,7 +449,7 @@ export function Workspace() {
                 </span>
               </dd>
             </div>
-            <div className="coord">
+            <div className="coord" title={t.coordUniprotTip}>
               <dt>{t.uniprot}</dt>
               <dd data-testid="coord-uniprot">
                 <span key={lock?.uniprot ?? "empty"} className="coord-value">
@@ -436,7 +457,7 @@ export function Workspace() {
                 </span>
               </dd>
             </div>
-            <div className="coord">
+            <div className="coord" title={t.coordStructureTip}>
               <dt>{t.structure}</dt>
               <dd data-testid="coord-structure">
                 <span key={lock?.structure ?? "empty"} className="coord-value">
@@ -445,7 +466,12 @@ export function Workspace() {
               </dd>
             </div>
           </div>
-          <div className="hud-track" style={{ height: layout.trackHeight }} data-testid="view-track">
+          <div
+            className="hud-track"
+            style={{ height: emptyStage ? 48 : layout.trackHeight }}
+            data-testid="view-track"
+            title={t.trackTip}
+          >
             <TranscriptTrack
               title={t.track}
               caption={tx ? `${tx.transcript_id} · ${tx.exons.length} exons` : t.trackCaption}
@@ -459,10 +485,11 @@ export function Workspace() {
           <div
             className="hud-protein"
             style={{
-              height: layout.proteinHeight,
-              bottom: layout.chemDock === "tray" ? layout.chemHeight : 8,
+              height: emptyStage ? 52 : layout.proteinHeight,
+              bottom: layout.chemDock === "tray" ? (emptyStage ? 84 : layout.chemHeight) : 8,
             }}
             data-testid="view-protein"
+            title={t.proteinTip}
           >
             <ProteinStrip
               title={t.protein}
@@ -506,7 +533,7 @@ export function Workspace() {
               label="resize evidence"
               onDelta={(d) => patchLayout({ rightWidth: layout.rightWidth - d })}
             />
-            <aside className="evidence" style={{ width: layout.rightWidth }} data-testid="right-evidence">
+            <aside className="evidence" style={{ width: layout.rightWidth }} data-testid="right-evidence" title={t.evidenceTip}>
               <div className="tabs" role="tablist" aria-label={t.evidence}>
                 {EVIDENCE.map((tab) => (
                   <button
@@ -896,6 +923,67 @@ function DrawerBody({
     );
   }
   return <p className="note">{empty}</p>;
+}
+
+function IsoformList({
+  isoforms,
+  activeId,
+  gene,
+  t,
+  onPick,
+}: {
+  isoforms: Consequence[];
+  activeId?: string;
+  gene: GeneBundle | undefined;
+  t: (typeof copy)["zh"];
+  onPick: (id: string) => void;
+}) {
+  return (
+    <ul className="iso-list">
+      {isoforms.map((iso) => {
+        const row = isoformRow(gene, iso.transcript_id);
+        const gtex = gene?.gtex?.isoforms
+          ? !row?.found
+            ? t.gtexIsoformAbsent
+            : row.tissues?.[0]
+              ? `${row.tissues[0].median_tpm.toPrecision(3)} TPM`
+              : ""
+          : "";
+        const line = iso.hgvs_p || iso.so_term.replace(/_variant$/g, "").replace(/_/g, " ") || iso.note || "";
+        const detail = [iso.transcript_id, iso.is_mane ? "MANE Select" : iso.so_term, iso.hgvs_c, iso.hgvs_p, iso.note, gtex]
+          .filter(Boolean)
+          .join(" · ");
+        const status = iso.is_mane
+          ? "mane"
+          : iso.so_term === "out_of_range" || iso.so_term.includes("out_of_range")
+            ? "out"
+            : iso.so_term === "reference_mismatch" || Boolean(iso.note)
+              ? "miss"
+              : "ok";
+        return (
+          <li key={iso.transcript_id}>
+            <button
+              className="iso-row"
+              type="button"
+              aria-pressed={activeId === iso.transcript_id}
+              aria-label={iso.transcript_id}
+              title={detail}
+              onClick={() => onPick(iso.transcript_id)}
+            >
+              <span className={`iso-dot iso-dot--${status}`} aria-hidden="true" />
+              <span className="iso-id">{iso.transcript_id.replace(/\.\d+$/, "")}</span>
+              {iso.is_mane ? (
+                <span className="iso-mane" title={t.isoManeTip}>
+                  MANE
+                </span>
+              ) : null}
+              <span className="iso-cons">{line}</span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
 }
 
 function TableScore({
