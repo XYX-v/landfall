@@ -72,3 +72,51 @@ Performance numbers: `perf-m2.md`.
 - **1366**：五视图仍满，轨道/化合物会压舞台；不再叠字，但密度高。
 - **证据 Tab**：`AlphaMissense` 等长名在 300px 栏里仍横向滚动，不缩短（测试绑的是完整 tab 名）。
 - **WebGL 截图**：自动化视口改尺寸后若未 `handleResize`，画布曾画出视口；已加 ResizeObserver，仍依赖插件实现。
+
+## W1 — 网站化（铜针刻度站）
+
+用户决定 UI 不再按停靠/打开即工作区规格走。按 `docs/ui-website-brief.md` 做成杂志式科学产品站：顶栏站点导航、默认 `page=home`、探索页固定 CSS 网格。无新 npm 依赖。`npm test` 与 `npm run build` 见本批末。截图：Chrome（Cursor browser MCP）× `vite preview` `http://127.0.0.1:4173/`。Headless Edge 无 WebGL，3D 帧以 Chrome 为准。
+
+| File | Scene |
+|---|---|
+| `w1/w1-home-dark-1920.png` | 首页价值主张 + 全幅暗色 BRAF AF，暗 1920 |
+| `w1/w1-home-dark-1366.png` | 同上，暗 1366 |
+| `w1/w1-home-light-1920.png` | 同上，亮 1920（主视觉仍暗底） |
+| `w1/w1-home-light-1366.png` | 同上，亮 1366 |
+| `w1/w1-home-metrics-light-1920.png` | 首页成果数字：有则读 `demo-data/index.json`，无则「未写入」+ results 路径 |
+| `w1/w1-explore-empty-dark-1920.png` | 探索空态，暗 1920 |
+| `w1/w1-explore-empty-dark-1366.png` | 同上，暗 1366 |
+| `w1/w1-explore-empty-light-1920.png` | 同上，亮 1920 |
+| `w1/w1-explore-empty-light-1366.png` | 同上，亮 1366 |
+| `w1/w1-v600e-dark-1920.png` | BRAF V600E 锁定坐标，暗 1920（Mol* 有时尚未出第一帧） |
+| `w1/w1-v600e-dark-1366.png` | 同上，暗 1366（含 3D） |
+| `w1/w1-v600e-light-1920.png` | 同上，亮 1920（含 3D） |
+| `w1/w1-v600e-light-1366.png` | 同上，亮 1366 |
+| `w1/w1-t790m-dark-1920.png` | EGFR T790M，暗 1920 |
+| `w1/w1-t790m-dark-1366.png` | 同上，暗 1366 |
+| `w1/w1-t790m-light-1920.png` | 同上，亮 1920 |
+| `w1/w1-t315i-dark-1920.png` | ABL1 T315I，暗 1920 |
+| `w1/w1-t315i-light-1366.png` | 同上，亮 1366 |
+| `w1/w1-guide-dark-1920.png` | 引导 4 步 + 词汇表，暗 1920 |
+| `w1/w1-guide-dark-1366.png` | 同上，暗 1366 |
+| `w1/w1-guide-light-1920.png` | 同上，亮 1920 |
+
+性能：`perf-w1.md`。
+
+### 做了什么（对照 M2b 工作台）
+
+1. **站点骨架**：顶栏 Landfall | 开始探索 | 模型与评估 | 研究过程 | 数据与关于；右侧 怎么用 · ⌘K · 中/EN · 主题。默认 `page=home`。models/process/about 为标题 + 一句 +「W2 将填充」，无编造数字。
+2. **URL**：还原 `page/q/iso/ev/pins/pocket/guide/lang/theme`；去掉 layout 像素与 SplitHandle。
+3. **首页**：大标题价值主张、全幅暗色 3D（BRAF AF V600 铜针一次编排，减动则静帧）、三步上手、三例（先切主视觉再进探索）、成果数字只读已有 demo JSON、信任条。
+4. **探索页**：固定网格，无拖拽停靠。人话摘要 + 四步条 + omnibox + 大 3D + 轨道/蛋白尺/证据/化合物 + 口袋四态。异构体为步骤②芯片（MANE 标）。对照/导出走 sheet。右上「怎么用」。每块「这里看什么」。五视图 testid 未改名，联动表保留。
+5. **动效**：`cubic-bezier(0.22,1,0.36,1)`；Mol 宿主不加 transform。
+
+### 仍存在的问题（诚实）
+
+- **1366 探索**：异构体芯片横向溢出；五视图一屏可用但不宽松。
+- **Mol* 出画**：部分 1920 暗色探索帧在坐标已锁定时画布仍黑/棋盘；首页 3D 正常。WebGL 第一帧未计时。
+- **异构体切换**：rAF 轮询到轨道文案更新 **320.5 ms**，略超 300 ms HUD 预算（方法含等待，见 `perf-w1.md`）。
+- **成果数字**：`index.json` 有的（VEP 100%、SIFTS 99.60%、gold 21/22、RMSD 3.920、口袋 8 sites 26.02%）已显示；L1/L2/L3 产品 JSON 与 `gene_panel_250.json` 不在 demo-data，标「未写入」。`l3_gate` 在 index 里，W1 未当成 L3 分数展示。
+- **缺帧**：T315I 无 1920 亮色、无 1366 暗色；T790M 无 1366 亮色。
+- **models/process/about** 仍是占位。
+- 示例条在首页下半仍偏按钮组，未完全摆脱控件感。

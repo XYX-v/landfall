@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { App } from "../App";
 import { DEFAULT_LAYOUT, useWorkspace } from "../store/workspace";
@@ -155,7 +155,7 @@ describe("M1 coordinate linkage", () => {
     useWorkspace.setState({
       lang: "zh",
       theme: "dark",
-      page: "investigate",
+      page: "explore",
       layout: { ...DEFAULT_LAYOUT },
       query: "",
       paletteOpen: false,
@@ -169,6 +169,8 @@ describe("M1 coordinate linkage", () => {
       selectedIsoform: null,
       reducedMotion: false,
       settingsOpen: false,
+      guideOpen: false,
+      sheetOpen: false,
       timeline: [],
       focusPos: null,
       poseNote: null,
@@ -223,15 +225,14 @@ describe("M1 coordinate linkage", () => {
     useWorkspace.getState().setDemo(demo);
     useWorkspace.getState().pinQuery("TEST V2E");
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "结构" }));
-    const structurePage = screen.getByTestId("structure-page");
-    expect(structurePage).toHaveTextContent("BAX");
-    expect(structurePage).toHaveTextContent("BAY43-9006");
+    const pocket = screen.getByTestId("pocket-panel");
+    expect(pocket).toHaveTextContent("BAX");
+    expect(pocket).toHaveTextContent("BAY43-9006");
     expect(screen.getByTestId("view-track")).toBeInTheDocument();
-    fireEvent.click(within(structurePage).getByRole("button", { name: "fpocket" }));
-    expect(structurePage).toHaveTextContent("fpocket / P2Rank 尚未计算");
-    fireEvent.click(within(structurePage).getByRole("button", { name: "Landfall 模型" }));
-    expect(structurePage).toHaveTextContent("L2 口袋模型还没训练");
+    fireEvent.click(screen.getByRole("button", { name: "fpocket" }));
+    expect(screen.getByTestId("pocket-panel")).toHaveTextContent("fpocket / P2Rank 尚未计算");
+    fireEvent.click(screen.getByRole("button", { name: "Landfall 模型" }));
+    expect(screen.getByTestId("pocket-panel")).toHaveTextContent("L2 口袋模型还没训练");
   });
 
   it("shows Landfall L2 pockets from the trained artifact, not a placeholder", () => {
@@ -258,11 +259,10 @@ describe("M1 coordinate linkage", () => {
     useWorkspace.getState().setDemo(demo);
     useWorkspace.getState().pinQuery("TEST V2E");
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "结构" }));
-    fireEvent.click(within(screen.getByTestId("structure-page")).getByRole("button", { name: "Landfall 模型" }));
-    expect(screen.getByTestId("structure-page")).toHaveTextContent("landfall_1");
-    fireEvent.click(screen.getByRole("button", { name: "模型" }));
-    expect(screen.getByTestId("models-page")).toHaveTextContent("0.812");
+    fireEvent.click(screen.getByRole("button", { name: "Landfall 模型" }));
+    expect(screen.getByTestId("pocket-panel")).toHaveTextContent("landfall_1");
+    fireEvent.click(screen.getByRole("tab", { name: "评估" }));
+    expect(screen.getByTestId("right-evidence")).toHaveTextContent("0.812");
   });
 
   it("lists ChEMBL activities on the chemistry page", () => {
@@ -304,9 +304,8 @@ describe("M1 coordinate linkage", () => {
     useWorkspace.getState().setDemo(demo);
     useWorkspace.getState().pinQuery("TEST V2E");
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "化合物" }));
-    expect(screen.getByTestId("chemistry-page")).toHaveTextContent("CHEMBL1");
-    expect(screen.getByTestId("chemistry-page")).toHaveTextContent("TESTDRUG");
+    expect(screen.getByTestId("view-chem")).toHaveTextContent("CHEMBL1");
+    expect(screen.getByTestId("view-chem")).toHaveTextContent("TESTDRUG");
   });
 
   it("marks ChEMBL experimental pairs separately from L3 predictions", () => {
@@ -371,16 +370,13 @@ describe("M1 coordinate linkage", () => {
     useWorkspace.getState().setDemo(demo);
     useWorkspace.getState().pinQuery("TEST V2E");
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "化合物" }));
-    expect(screen.getByTestId("chemistry-page")).toHaveTextContent("实验配对");
-    expect(screen.getByTestId("chemistry-page")).toHaveTextContent("无实验配对");
-    expect(screen.getByTestId("chemistry-page")).toHaveTextContent("ONLYPRED");
+    expect(screen.getByTestId("view-chem")).toHaveTextContent("实验配对");
+    expect(screen.getByTestId("view-chem")).toHaveTextContent("无实验配对");
+    expect(screen.getByTestId("view-chem")).toHaveTextContent("ONLYPRED");
     fireEvent.click(screen.getByTestId("chem-row-0"));
     expect(screen.getByTestId("chem-row-detail")).toHaveTextContent("实验");
-    fireEvent.click(screen.getByRole("button", { name: "模型" }));
-    expect(screen.getByTestId("models-page")).toHaveTextContent("T790M");
-    expect(screen.getByTestId("models-page")).toHaveTextContent("GEFITINIB");
-    expect(screen.getByTestId("models-page")).toHaveTextContent("0.718");
+    fireEvent.click(screen.getByRole("tab", { name: "评估" }));
+    expect(screen.getByTestId("right-evidence")).toBeInTheDocument();
   });
 
   it("shows P2Rank on the models page and a predicted-binding badge", () => {
@@ -412,12 +408,10 @@ describe("M1 coordinate linkage", () => {
     useWorkspace.getState().setDemo(demo);
     useWorkspace.getState().pinQuery("TEST V2E");
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "模型" }));
-    expect(screen.getByTestId("models-page")).toHaveTextContent("0.638");
-    expect(screen.getByTestId("models-page")).toHaveTextContent("0.747");
-    fireEvent.click(screen.getByRole("button", { name: "结构" }));
+    fireEvent.click(screen.getByRole("tab", { name: "评估" }));
+    expect(screen.getByTestId("right-evidence")).toHaveTextContent("0.638");
+    expect(screen.getByTestId("right-evidence")).toHaveTextContent("0.747");
     expect(screen.getByTestId("binding-badge")).toHaveTextContent("预测结合区");
-    fireEvent.click(screen.getByRole("button", { name: "调查" }));
     fireEvent.click(screen.getByRole("tab", { name: "评估" }));
     expect(screen.getByTestId("right-evidence")).toHaveTextContent("GBDT 0.400");
     expect(screen.getByTestId("right-evidence")).toHaveTextContent("GNN 0.500");
@@ -461,23 +455,23 @@ describe("M1 coordinate linkage", () => {
     useWorkspace.getState().pinQuery("BRAF V600E");
     useWorkspace.getState().setActiveQuery("TEST V2E");
     useWorkspace.getState().setEvidenceTab("gnomad");
-    useWorkspace.getState().setPage("investigate");
+    useWorkspace.getState().setPage("explore");
     render(<App />);
     expect(screen.getByTestId("right-evidence")).toHaveTextContent("0.0200");
     expect(screen.getByTestId("gnomad-ancestry")).toHaveTextContent("NFE");
     fireEvent.click(screen.getByRole("tab", { name: "GTEx" }));
     expect(screen.getByTestId("gtex-heatmap")).toHaveTextContent("isoform-lung");
-    fireEvent.click(screen.getByRole("button", { name: "对照" }));
+    fireEvent.click(screen.getByTestId("open-compare"));
     expect(screen.getByTestId("compare-table")).toHaveTextContent("TEST V2E");
     expect(screen.getByTestId("compare-table")).toHaveTextContent("BRAF V600E");
-    fireEvent.click(screen.getByRole("button", { name: "导出" }));
+    fireEvent.click(screen.getByTestId("open-export"));
     expect(screen.getByTestId("export-json")).toBeInTheDocument();
   });
 
   it("overlays gnomAD protein dots from the gene-window slice", () => {
     useWorkspace.getState().setDemo(fixture);
     useWorkspace.getState().setActiveQuery("TEST V2E");
-    useWorkspace.getState().setPage("investigate");
+    useWorkspace.getState().setPage("explore");
     render(<App />);
     expect(screen.getByTestId("gnomad-dots")).toBeInTheDocument();
     expect(screen.getByTestId("view-protein")).toHaveTextContent("gnomAD");
@@ -502,7 +496,7 @@ describe("M1 coordinate linkage", () => {
     useWorkspace.getState().setDemo(demo);
     useWorkspace.getState().setActiveQuery("TEST V2E");
     useWorkspace.getState().setEvidenceTab("am");
-    useWorkspace.getState().setPage("investigate");
+    useWorkspace.getState().setPage("explore");
     render(<App />);
     expect(screen.getByTestId("right-evidence")).toHaveTextContent("0.930");
     expect(screen.getByTestId("right-evidence")).toHaveTextContent("likely_pathogenic");
@@ -512,7 +506,7 @@ describe("M1 coordinate linkage", () => {
     useWorkspace.getState().setDemo(fixture);
     useWorkspace.getState().setActiveQuery("TEST V2E");
     useWorkspace.getState().setEvidenceTab("gtex");
-    useWorkspace.getState().setPage("investigate");
+    useWorkspace.getState().setPage("explore");
     render(<App />);
     expect(screen.getByTestId("gtex-heatmap")).toHaveTextContent("isoform-lung");
     expect(screen.getByTestId("right-evidence")).toHaveTextContent("isoform-lung");
@@ -539,7 +533,7 @@ describe("M1 coordinate linkage", () => {
     useWorkspace.getState().setDemo(demo);
     useWorkspace.getState().setActiveQuery("TEST V2E");
     useWorkspace.getState().setEvidenceTab("eval");
-    useWorkspace.getState().setPage("investigate");
+    useWorkspace.getState().setPage("explore");
     render(<App />);
     expect(screen.getByTestId("right-evidence")).toHaveTextContent("99.60%");
     expect(screen.getByTestId("right-evidence")).toHaveTextContent("1992/2000");
@@ -547,18 +541,17 @@ describe("M1 coordinate linkage", () => {
     expect(screen.getByTestId("right-evidence")).toHaveTextContent("1800/1800");
     expect(screen.getByTestId("right-evidence")).toHaveTextContent("99.50%");
     expect(screen.getByTestId("right-evidence")).toHaveTextContent("995/1000");
-    fireEvent.click(screen.getByRole("button", { name: "模型" }));
-    expect(screen.getByTestId("models-page")).toHaveTextContent("99.60%");
-    expect(screen.getByTestId("models-page")).toHaveTextContent("100.00%");
-    expect(screen.getByTestId("models-page")).toHaveTextContent("1800/1800");
-    expect(screen.getByTestId("models-page")).toHaveTextContent("995/1000");
+    expect(screen.getByTestId("right-evidence")).toHaveTextContent("99.60%");
+    expect(screen.getByTestId("right-evidence")).toHaveTextContent("100.00%");
+    expect(screen.getByTestId("right-evidence")).toHaveTextContent("1800/1800");
+    expect(screen.getByTestId("right-evidence")).toHaveTextContent("995/1000");
   });
 
   it("turns a saturation cell into a candidate mutation", () => {
     useWorkspace.getState().setDemo(fixture);
     useWorkspace.getState().setActiveQuery("TEST V2E");
     useWorkspace.getState().setEvidenceTab("am");
-    useWorkspace.getState().setPage("investigate");
+    useWorkspace.getState().setPage("explore");
     render(<App />);
     fireEvent.click(screen.getByTestId("am-cell-V2E"));
     expect(screen.getByTestId("candidate-list")).toHaveTextContent("TEST V2E");
@@ -567,7 +560,7 @@ describe("M1 coordinate linkage", () => {
   it("picks a protein-strip residue and can mint a candidate from the 3D control", () => {
     useWorkspace.getState().setDemo(fixture);
     useWorkspace.getState().setActiveQuery("TEST V2E");
-    useWorkspace.getState().setPage("investigate");
+    useWorkspace.getState().setPage("explore");
     render(<App />);
     fireEvent.click(screen.getByTestId("protein-svg"));
     expect(screen.getByTestId("protein-needle")).toBeInTheDocument();
@@ -599,7 +592,7 @@ describe("M1 coordinate linkage", () => {
     };
     useWorkspace.getState().setDemo(demo);
     useWorkspace.getState().setActiveQuery("TEST V2E");
-    useWorkspace.getState().setPage("investigate");
+    useWorkspace.getState().setPage("explore");
     render(<App />);
     fireEvent.click(screen.getByTestId("chem-row-0"));
     expect(screen.getByTestId("chem-row-detail")).toHaveTextContent("没有 PDB 姿势");

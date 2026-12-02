@@ -35,29 +35,29 @@
 }
 
 [data-theme="light"] {
-  --bg: #f3f1eb;
-  --bg-raised: #ece8df;
-  --surface: #fffcf7;
-  --surface-2: #f4efe6;
-  --line: #ddd6c8;
-  --line-strong: #c4bba8;
+  --bg: #e8eaee;
+  --bg-raised: #eef0f3;
+  --surface: #f5f6f8;
+  --surface-2: #e4e7ec;
+  --line: #cfd4dc;
+  --line-strong: #b4bcc6;
   --text: #16181d;
-  --muted: #5a5852;
-  --faint: #8a857a;
+  --muted: #5c6370;
+  --faint: #7a8290;
   --accent: #8a5a12;
   --accent-text: #fff8ee;
-  --accent-soft: #f3e6cf;
+  --accent-soft: #efe4d2;
   --warn: #b45309;
   --danger: #c1121f;
-  --topbar: #fffcf7;
-  --status: #ece8df;
-  --track: #fffcf7;
+  --topbar: #f5f6f8;
+  --status: #e8eaee;
+  --track: #f5f6f8;
   --exon: #9ec5f8;
   --cds: #8a5a12;
-  --domain: #e4dccb;
+  --domain: #d5dae2;
   --mol-bg: #0e1218;
   --mol-grid: #232a36;
-  --hud: color-mix(in srgb, #fffcf7 82%, transparent);
+  --hud: color-mix(in srgb, #f5f6f8 82%, transparent);
   --plddt-90: #0072b2;
   --plddt-70: #56b4e9;
   --plddt-50: #c4b000;
@@ -112,6 +112,14 @@ body {
   overflow: hidden;
   font-size: 14px;
   line-height: 1.45;
+}
+
+.shell[data-scroll] {
+  overflow: auto;
+}
+
+.shell[data-scroll] .page-stage {
+  overflow: auto;
 }
 
 button,

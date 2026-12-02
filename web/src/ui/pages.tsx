@@ -92,7 +92,7 @@ export function StructurePage() {
           <p className="kicker">{t.entryKicker}</p>
           <h1>{pinned[0]?.query ?? t.entryTitle}</h1>
           <p>{t.entryLead}</p>
-          <button className="primary-btn" type="button" onClick={() => setPage("investigate")}>
+          <button className="primary-btn" type="button" onClick={() => setPage("explore")}>
             {t.openWorkbench}
           </button>
         </div>
@@ -699,7 +699,7 @@ export function ModelsPage() {
                       className="primary-btn"
                       onClick={() => {
                         setActiveQuery(query);
-                        setPage("investigate");
+                        setPage("explore");
                       }}
                     >
                       {label}

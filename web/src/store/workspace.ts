@@ -7,13 +7,20 @@ import type { Lang } from "../i18n";
 export type EvidenceTab = "clinvar" | "gnomad" | "am" | "chembl" | "gtex" | "eval";
 export type DrawerTab = "compare" | "timeline" | "export" | "log";
 export type Theme = "dark" | "light";
-export type Page = "investigate" | "structure" | "chemistry" | "models" | "about";
+export type Page = "home" | "explore" | "models" | "process" | "about";
 export type ChemDock = "tray" | "right";
 export type DemoStatus = "idle" | "loading" | "ready" | "error";
+export type ExploreStep = 1 | 2 | 3 | 4;
 
-export const PAGES: Page[] = ["investigate", "structure", "chemistry", "models", "about"];
+export const PAGES: Page[] = ["home", "explore", "models", "process", "about"];
 export const EVIDENCE_TABS: EvidenceTab[] = ["clinvar", "gnomad", "am", "chembl", "gtex", "eval"];
 export const DRAWER_TABS: DrawerTab[] = ["compare", "timeline", "export", "log"];
+
+const LEGACY_PAGES: Record<string, Page> = {
+  investigate: "explore",
+  structure: "explore",
+  chemistry: "explore",
+};
 
 export type Layout = {
   leftWidth: number;
@@ -61,6 +68,9 @@ type WorkspaceState = {
   paletteOpen: boolean;
   aboutOpen: boolean;
   settingsOpen: boolean;
+  guideOpen: boolean;
+  sheetOpen: boolean;
+  exploreStep: ExploreStep;
   evidenceTab: EvidenceTab;
   drawerTab: DrawerTab;
   pinned: PendingVariant[];
@@ -84,6 +94,9 @@ type WorkspaceState = {
   setPaletteOpen: (open: boolean) => void;
   setAboutOpen: (open: boolean) => void;
   setSettingsOpen: (open: boolean) => void;
+  setGuideOpen: (open: boolean) => void;
+  setSheetOpen: (open: boolean) => void;
+  setExploreStep: (step: ExploreStep) => void;
   setEvidenceTab: (tab: EvidenceTab) => void;
   setDrawerTab: (tab: DrawerTab) => void;
   setReducedMotion: (value: boolean) => void;
@@ -146,17 +159,26 @@ function parsePins(raw: string | null): string[] {
     .filter(Boolean);
 }
 
+export function parsePage(raw: string | null): Page | undefined {
+  if (raw === "home" || raw === "explore" || raw === "models" || raw === "process" || raw === "about") return raw;
+  if (raw && LEGACY_PAGES[raw]) return LEGACY_PAGES[raw];
+  return undefined;
+}
+
 export const useWorkspace = create<WorkspaceState>()(
   persist(
     (set, get) => ({
       lang: "zh",
       theme: "dark",
-      page: "investigate",
+      page: "home",
       layout: { ...DEFAULT_LAYOUT },
       query: "",
       paletteOpen: false,
       aboutOpen: false,
       settingsOpen: false,
+      guideOpen: false,
+      sheetOpen: false,
+      exploreStep: 1,
       evidenceTab: "clinvar",
       drawerTab: "log",
       pinned: [],
@@ -180,6 +202,9 @@ export const useWorkspace = create<WorkspaceState>()(
       setPaletteOpen: (paletteOpen) => set({ paletteOpen }),
       setAboutOpen: (aboutOpen) => set({ aboutOpen }),
       setSettingsOpen: (settingsOpen) => set({ settingsOpen }),
+      setGuideOpen: (guideOpen) => set({ guideOpen }),
+      setSheetOpen: (sheetOpen) => set({ sheetOpen }),
+      setExploreStep: (exploreStep) => set({ exploreStep }),
       setEvidenceTab: (evidenceTab) => set({ evidenceTab }),
       setDrawerTab: (drawerTab) => set({ drawerTab }),
       setReducedMotion: (reducedMotion) => set({ reducedMotion }),
@@ -212,12 +237,13 @@ export const useWorkspace = create<WorkspaceState>()(
         const exists = get().pinned.some((v) => v.query === pin.query);
         set({
           pinned: exists ? get().pinned.map((v) => (v.query === pin.query ? pin : v)) : [...get().pinned, pin],
-          page: "investigate",
+          page: "explore",
           activeQuery: pin.query,
           selectedIsoform: isoform ?? null,
           query: pin.query,
           focusPos: null,
           poseNote: null,
+          exploreStep: 2,
         });
         get().pushTimeline("pin", pin.query);
       },
@@ -257,10 +283,8 @@ export const useWorkspace = create<WorkspaceState>()(
         const theme = params.get("theme");
         if (lang === "zh" || lang === "en") patch.lang = lang;
         if (theme === "dark" || theme === "light") patch.theme = theme;
-        const page = params.get("page");
-        if (page === "investigate" || page === "structure" || page === "chemistry" || page === "models" || page === "about") {
-          patch.page = page;
-        }
+        const page = parsePage(params.get("page"));
+        if (page) patch.page = page;
         const pocket = params.get("pocket");
         if (pocket === "experimental" || pocket === "fpocket" || pocket === "p2rank" || pocket === "landfall") {
           patch.pocketSource = pocket;
@@ -277,26 +301,19 @@ export const useWorkspace = create<WorkspaceState>()(
         if (q) {
           patch.query = q;
           patch.activeQuery = q;
+          patch.exploreStep = 2;
         }
         const pinNames = parsePins(params.get("pins"));
         if (q && !pinNames.includes(q)) pinNames.push(q);
         if (pinNames.length) {
           patch.pinned = pinNames.map((name) => resolvePin(name, get().demo));
         }
-        const layout = { ...get().layout };
-        const num = (key: string, fallback: number) => {
-          const v = params.get(key);
-          return v ? Number(v) : fallback;
-        };
-        layout.leftWidth = num("left", layout.leftWidth);
-        layout.rightWidth = num("right", layout.rightWidth);
-        layout.bottomHeight = num("bottom", layout.bottomHeight);
-        if (params.get("leftOff") === "1") layout.leftCollapsed = true;
-        if (params.get("rightOff") === "1") layout.rightCollapsed = true;
-        if (params.get("bottomOn") === "1") layout.bottomCollapsed = false;
-        if (params.get("chem") === "right") layout.chemDock = "right";
-        if (drawer && (DRAWER_TABS as string[]).includes(drawer)) layout.bottomCollapsed = false;
-        patch.layout = clampLayout(layout);
+        const guide = params.get("guide");
+        if (guide === "1") patch.guideOpen = true;
+        if (guide === "0") patch.guideOpen = false;
+        const step = Number(params.get("step"));
+        if (step === 1 || step === 2 || step === 3 || step === 4) patch.exploreStep = step;
+        if (drawer && (DRAWER_TABS as string[]).includes(drawer)) patch.sheetOpen = true;
         set(patch);
       },
       toUrlParams: () => {
@@ -308,26 +325,20 @@ export const useWorkspace = create<WorkspaceState>()(
         if (s.activeQuery) p.set("q", s.activeQuery);
         if (s.selectedIsoform) p.set("iso", s.selectedIsoform);
         if (s.evidenceTab !== "clinvar") p.set("ev", s.evidenceTab);
-        if (s.drawerTab !== "log") p.set("drawer", s.drawerTab);
         if (s.pinned.length) p.set("pins", s.pinned.map((v) => encodeURIComponent(v.query)).join("|"));
         if (s.pocketSource !== "experimental") p.set("pocket", s.pocketSource);
-        p.set("left", String(Math.round(s.layout.leftWidth)));
-        p.set("right", String(Math.round(s.layout.rightWidth)));
-        p.set("bottom", String(Math.round(s.layout.bottomHeight)));
-        if (s.layout.leftCollapsed) p.set("leftOff", "1");
-        if (s.layout.rightCollapsed) p.set("rightOff", "1");
-        if (!s.layout.bottomCollapsed) p.set("bottomOn", "1");
-        if (s.layout.chemDock === "right") p.set("chem", "right");
+        if (s.guideOpen) p.set("guide", "1");
+        if (s.sheetOpen && s.drawerTab !== "log") p.set("drawer", s.drawerTab);
         return p;
       },
     }),
     {
-      name: "landfall.workspace.v6",
+      name: "landfall.workspace.v7",
+      version: 7,
       partialize: (state) => ({
         lang: state.lang,
         theme: state.theme,
         page: state.page,
-        layout: state.layout,
         query: state.query,
         evidenceTab: state.evidenceTab,
         drawerTab: state.drawerTab,
@@ -339,6 +350,11 @@ export const useWorkspace = create<WorkspaceState>()(
         selectedIsoform: state.selectedIsoform,
         pocketSource: state.pocketSource,
       }),
+      migrate: (persisted) => {
+        const raw = (persisted ?? {}) as Record<string, unknown>;
+        const page = parsePage(typeof raw.page === "string" ? raw.page : null) ?? "home";
+        return { ...raw, page };
+      },
     },
   ),
 );
