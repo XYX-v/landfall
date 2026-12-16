@@ -1,37 +1,186 @@
 from __future__ import annotations
 
 import argparse
+import csv
+import json
 import sys
+from pathlib import Path
 
 from landfall import __version__
+from landfall.lookup import annotate_many, coverage, lookup
+
+
+def _print_json(payload: object) -> None:
+    json.dump(payload, sys.stdout, ensure_ascii=False, indent=2)
+    sys.stdout.write("\n")
+
+
+def _read_queries(path: Path) -> list[str]:
+    text = path.read_text(encoding="utf-8")
+    if path.suffix.lower() in {".json"}:
+        payload = json.loads(text)
+        if isinstance(payload, list):
+            return [str(x).strip() for x in payload if str(x).strip()]
+        if isinstance(payload, dict) and "queries" in payload:
+            return [str(x).strip() for x in payload["queries"] if str(x).strip()]
+        raise ValueError("JSON must be a list of strings or {\"queries\": [...]} ")
+    lines = [line.strip() for line in text.splitlines() if line.strip() and not line.startswith("#")]
+    if not lines:
+        return []
+    if "\t" in lines[0] or "," in lines[0]:
+        dialect = csv.Sniffer().sniff(lines[0], delimiters="\t,")
+        reader = csv.DictReader(lines, dialect=dialect)
+        if reader.fieldnames and "query" in {n.strip().lower() for n in reader.fieldnames}:
+            key = next(n for n in reader.fieldnames if n.strip().lower() == "query")
+            return [str(row[key]).strip() for row in reader if row.get(key)]
+        if reader.fieldnames:
+            keys = [n.strip().lower() for n in reader.fieldnames]
+            if {"gene", "ref", "pos", "alt"} <= set(keys) or {"gene", "aa_ref", "aa_pos", "aa_alt"} <= set(keys):
+                out = []
+                for row in csv.DictReader(lines, dialect=dialect):
+                    lower = {k.strip().lower(): v for k, v in row.items()}
+                    gene = lower.get("gene")
+                    ref = lower.get("aa_ref") or lower.get("ref")
+                    pos = lower.get("aa_pos") or lower.get("pos")
+                    alt = lower.get("aa_alt") or lower.get("alt")
+                    if gene and ref and pos and alt:
+                        out.append(f"{gene} {ref}{pos}{alt}")
+                return out
+        return [line.split(dialect.delimiter)[0].strip() for line in lines[1:] if line.split(dialect.delimiter)[0].strip()]
+    return lines
+
+
+def _write_annotate(payload: dict, out: Path | None, fmt: str) -> None:
+    if out is None or fmt == "json" or (out and out.suffix.lower() == ".json"):
+        text = json.dumps(payload, ensure_ascii=False, indent=2)
+        if out:
+            out.write_text(text + "\n", encoding="utf-8")
+        else:
+            sys.stdout.write(text + "\n")
+        return
+    rows = payload.get("rows") or []
+    fieldnames = [
+        "query",
+        "status",
+        "gene",
+        "protein_pos",
+        "aa_ref",
+        "aa_alt",
+        "l1_p",
+        "l1_missing",
+        "l1_model",
+        "l2_p",
+        "l2_missing",
+        "l2_model",
+        "error",
+    ]
+    handle = out.open("w", encoding="utf-8", newline="") if out else sys.stdout
+    close = out is not None
+    try:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(row)
+    finally:
+        if close:
+            handle.close()
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="landfall",
-        description="Mutation landing workbench (research/teaching only).",
+        description="Mutation landing lookup (research/teaching only; not clinical).",
     )
     parser.add_argument("--version", action="version", version=f"landfall {__version__}")
     sub = parser.add_subparsers(dest="cmd")
-    sub.add_parser("serve", help="Start the local workspace (use web/ npm run dev)")
+
+    sub.add_parser("serve", help="Start the product site (app/ npm run dev)")
+    sub.add_parser("build", help="Build the static site into app/dist")
     data = sub.add_parser("data", help="Run the M1 whitelist pipeline")
     data.add_argument("--skip-chembl-download", action="store_true")
+    sub.add_parser("train", help="Re-run pipeline/train_all.py (skip if frozen weights exist)")
+
+    look = sub.add_parser("lookup", help="Resolve one omnibox query against demo-data")
+    look.add_argument("query", help='e.g. "BRAF V600E" or chr7:140753336A>T')
+    look.add_argument("--json", action="store_true", help="always JSON (default)")
+
+    ann = sub.add_parser("annotate", help="Score a list of queries (precomputed genes only)")
+    ann.add_argument("input", nargs="?", help="text/tsv/csv/json file; or omit and pass --query")
+    ann.add_argument("--query", action="append", dest="queries", help="repeatable omnibox string")
+    ann.add_argument("--out", type=Path, help="output .json or .csv")
+    ann.add_argument("--format", choices=["json", "csv"], default=None)
+    exp = sub.add_parser("export", help="Same as annotate (batch table for the paper)")
+    exp.add_argument("input", nargs="?", help="text/tsv/csv/json file; or omit and pass --query")
+    exp.add_argument("--query", action="append", dest="queries", help="repeatable omnibox string")
+    exp.add_argument("--out", type=Path, help="output .json or .csv")
+    exp.add_argument("--format", choices=["json", "csv"], default=None)
+
+    sub.add_parser("genes", help="List demo genes and which have L1/L2 scores")
+
+    api = sub.add_parser("serve-api", help="Run the local REST API (FastAPI/uvicorn)")
+    api.add_argument("--host", default="127.0.0.1")
+    api.add_argument("--port", type=int, default=8000)
+
     args = parser.parse_args(argv)
 
     if args.cmd is None:
         parser.print_help()
         return 0
     if args.cmd == "serve":
-        print("Run `npm run dev` inside web/. Demo JSON is served from web/public/demo-data/.")
-        return 0
+        import subprocess
+
+        app = Path(__file__).resolve().parents[2] / "app"
+        npm = "npm.cmd" if sys.platform == "win32" else "npm"
+        print("Starting Landfall site from app/ (research/teaching only).")
+        return subprocess.call([npm, "run", "dev"], cwd=app)
+    if args.cmd == "build":
+        import subprocess
+
+        app = Path(__file__).resolve().parents[2] / "app"
+        npm = "npm.cmd" if sys.platform == "win32" else "npm"
+        print("Building static site into app/dist (research/teaching only).")
+        return subprocess.call([npm, "run", "build"], cwd=app)
+    if args.cmd == "train":
+        import subprocess
+
+        root = Path(__file__).resolve().parents[2]
+        script = root / "pipeline" / "train_all.py"
+        print("pipeline/train_all.py — frozen official metrics.json must not be overwritten.")
+        return subprocess.call([sys.executable, str(script)], cwd=root)
     if args.cmd == "data":
-        from pathlib import Path
         import runpy
 
         script = Path(__file__).resolve().parents[2] / "pipeline" / "run_m1.py"
         extra = ["--skip-chembl-download"] if args.skip_chembl_download else []
         sys.argv = [str(script), *extra]
         runpy.run_path(str(script), run_name="__main__")
+        return 0
+    if args.cmd == "lookup":
+        payload = lookup(args.query)
+        _print_json(payload)
+        return 0 if payload.get("status") in {"resolved", "scored", "ambiguous"} else 1
+    if args.cmd in {"annotate", "export"}:
+        raws: list[str] = list(args.queries or [])
+        if args.input:
+            raws.extend(_read_queries(Path(args.input)))
+        if not raws:
+            print("pass a file or --query", file=sys.stderr)
+            return 2
+        payload = annotate_many(raws)
+        fmt = args.format
+        if fmt is None and args.out is not None:
+            fmt = "csv" if args.out.suffix.lower() == ".csv" else "json"
+        if fmt is None:
+            fmt = "json"
+        _write_annotate(payload, args.out, fmt)
+        return 0
+    if args.cmd == "genes":
+        _print_json(coverage())
+        return 0
+    if args.cmd == "serve-api":
+        import uvicorn
+
+        uvicorn.run("landfall.service:app", host=args.host, port=args.port, reload=False)
         return 0
     return 1
 

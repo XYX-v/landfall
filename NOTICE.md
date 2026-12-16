@@ -39,6 +39,16 @@ When derived tables are later produced from ChEMBL, those tables inherit
 
 IBM Plex Sans / Sans SC / Mono / Sans Condensed **@1.1.0** via jsDelivr npm (`@ibm/plex-*`), SIL OFL 1.1, reserved name **Plex**. Files, byte sizes, and LICENSE SHA-256 are in `web/public/fonts/NOTICE.md`. Not loaded from Google Fonts at runtime.
 
+## Site hero structures (verified download, 2026-12-03)
+
+AlphaFold DB **model_v6** mmCIF for BRAF (P15056), EGFR (P00533), ABL1 (P00519). HTTP 200 GET from `https://alphafold.ebi.ac.uk/files/AF-{acc}-F1-model_v6.cif`. License **CC BY 4.0**. Files live in `site/public/structures/` with checksums in `DATA_MANIFEST.json` (`site_hero_alphafold_*`) and `site/public/structures/DATA_MANIFEST.json`.
+
+## Site runtime (B1)
+
+| Package | Role | License | Size note |
+|---|---|---|---|
+| three ^0.187.0 | WebGL CA-tube renderer | MIT | ~150 kB min core; gzip ~40 kB. No PDBe-Molstar CDN. |
+
 ## Disclaimer (fixed copy)
 
 仅用于研究与教学，不用于临床决策。

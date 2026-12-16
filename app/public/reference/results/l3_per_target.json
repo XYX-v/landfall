@@ -1,0 +1,1105 @@
+{
+  "retrieved_at": "2026-11-20T16:15:38+00:00",
+  "model_version": "l3-small-0.1",
+  "source": "results/models/l3/rows_target.json",
+  "n_targets": 182,
+  "n_train_targets": 127,
+  "n_test_targets": 55,
+  "test": [
+    {
+      "accession": "P15056",
+      "split": "test",
+      "n": 338,
+      "n_pos": 2
+    },
+    {
+      "accession": "P04629",
+      "split": "test",
+      "n": 235,
+      "n_pos": 66
+    },
+    {
+      "accession": "P30968",
+      "split": "test",
+      "n": 207,
+      "n_pos": 16
+    },
+    {
+      "accession": "P32245",
+      "split": "test",
+      "n": 155,
+      "n_pos": 95
+    },
+    {
+      "accession": "P22607",
+      "split": "test",
+      "n": 107,
+      "n_pos": 28
+    },
+    {
+      "accession": "P61073",
+      "split": "test",
+      "n": 93,
+      "n_pos": 29
+    },
+    {
+      "accession": "P32238",
+      "split": "test",
+      "n": 44,
+      "n_pos": 14
+    },
+    {
+      "accession": "P31645",
+      "split": "test",
+      "n": 43,
+      "n_pos": 5
+    },
+    {
+      "accession": "P08172",
+      "split": "test",
+      "n": 42,
+      "n_pos": 4
+    },
+    {
+      "accession": "P10415",
+      "split": "test",
+      "n": 34,
+      "n_pos": 30
+    },
+    {
+      "accession": "P46098",
+      "split": "test",
+      "n": 33,
+      "n_pos": 1
+    },
+    {
+      "accession": "P48065",
+      "split": "test",
+      "n": 28,
+      "n_pos": 0
+    },
+    {
+      "accession": "P22455",
+      "split": "test",
+      "n": 26,
+      "n_pos": 12
+    },
+    {
+      "accession": "P25103",
+      "split": "test",
+      "n": 25,
+      "n_pos": 7
+    },
+    {
+      "accession": "Q04771",
+      "split": "test",
+      "n": 19,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q9UM07",
+      "split": "test",
+      "n": 15,
+      "n_pos": 2
+    },
+    {
+      "accession": "O76083",
+      "split": "test",
+      "n": 13,
+      "n_pos": 3
+    },
+    {
+      "accession": "Q9Y5X5",
+      "split": "test",
+      "n": 13,
+      "n_pos": 4
+    },
+    {
+      "accession": "P13569",
+      "split": "test",
+      "n": 12,
+      "n_pos": 0
+    },
+    {
+      "accession": "P30559",
+      "split": "test",
+      "n": 12,
+      "n_pos": 3
+    },
+    {
+      "accession": "P41145",
+      "split": "test",
+      "n": 12,
+      "n_pos": 5
+    },
+    {
+      "accession": "P14920",
+      "split": "test",
+      "n": 10,
+      "n_pos": 2
+    },
+    {
+      "accession": "Q07869",
+      "split": "test",
+      "n": 10,
+      "n_pos": 4
+    },
+    {
+      "accession": "P30556",
+      "split": "test",
+      "n": 9,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q06124",
+      "split": "test",
+      "n": 9,
+      "n_pos": 3
+    },
+    {
+      "accession": "Q05513",
+      "split": "test",
+      "n": 7,
+      "n_pos": 2
+    },
+    {
+      "accession": "Q7Z2W7",
+      "split": "test",
+      "n": 7,
+      "n_pos": 0
+    },
+    {
+      "accession": "P30989",
+      "split": "test",
+      "n": 6,
+      "n_pos": 0
+    },
+    {
+      "accession": "P51149",
+      "split": "test",
+      "n": 6,
+      "n_pos": 1
+    },
+    {
+      "accession": "P11142",
+      "split": "test",
+      "n": 5,
+      "n_pos": 3
+    },
+    {
+      "accession": "P35367",
+      "split": "test",
+      "n": 5,
+      "n_pos": 1
+    },
+    {
+      "accession": "P42261",
+      "split": "test",
+      "n": 5,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q9HC16",
+      "split": "test",
+      "n": 5,
+      "n_pos": 0
+    },
+    {
+      "accession": "P17931",
+      "split": "test",
+      "n": 4,
+      "n_pos": 3
+    },
+    {
+      "accession": "Q53GL7",
+      "split": "test",
+      "n": 4,
+      "n_pos": 0
+    },
+    {
+      "accession": "P12931",
+      "split": "test",
+      "n": 3,
+      "n_pos": 0
+    },
+    {
+      "accession": "P45984",
+      "split": "test",
+      "n": 3,
+      "n_pos": 0
+    },
+    {
+      "accession": "P49842",
+      "split": "test",
+      "n": 3,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q9NZN5",
+      "split": "test",
+      "n": 3,
+      "n_pos": 1
+    },
+    {
+      "accession": "O75164",
+      "split": "test",
+      "n": 2,
+      "n_pos": 0
+    },
+    {
+      "accession": "O95931",
+      "split": "test",
+      "n": 2,
+      "n_pos": 0
+    },
+    {
+      "accession": "P00352",
+      "split": "test",
+      "n": 2,
+      "n_pos": 0
+    },
+    {
+      "accession": "P14618",
+      "split": "test",
+      "n": 2,
+      "n_pos": 0
+    },
+    {
+      "accession": "P68400",
+      "split": "test",
+      "n": 2,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q10471",
+      "split": "test",
+      "n": 2,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q12931",
+      "split": "test",
+      "n": 2,
+      "n_pos": 1
+    },
+    {
+      "accession": "P00734",
+      "split": "test",
+      "n": 1,
+      "n_pos": 0
+    },
+    {
+      "accession": "P04049",
+      "split": "test",
+      "n": 1,
+      "n_pos": 0
+    },
+    {
+      "accession": "P18505",
+      "split": "test",
+      "n": 1,
+      "n_pos": 0
+    },
+    {
+      "accession": "P28845",
+      "split": "test",
+      "n": 1,
+      "n_pos": 1
+    },
+    {
+      "accession": "P43354",
+      "split": "test",
+      "n": 1,
+      "n_pos": 0
+    },
+    {
+      "accession": "P51955",
+      "split": "test",
+      "n": 1,
+      "n_pos": 1
+    },
+    {
+      "accession": "P53041",
+      "split": "test",
+      "n": 1,
+      "n_pos": 1
+    },
+    {
+      "accession": "Q96T88",
+      "split": "test",
+      "n": 1,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q9GZQ8",
+      "split": "test",
+      "n": 1,
+      "n_pos": 0
+    }
+  ],
+  "train": [
+    {
+      "accession": "P00533",
+      "split": "train",
+      "n": 2146,
+      "n_pos": 196
+    },
+    {
+      "accession": "P00519",
+      "split": "train",
+      "n": 883,
+      "n_pos": 173
+    },
+    {
+      "accession": "Q9UM73",
+      "split": "train",
+      "n": 783,
+      "n_pos": 97
+    },
+    {
+      "accession": "Q5S007",
+      "split": "train",
+      "n": 664,
+      "n_pos": 4
+    },
+    {
+      "accession": "P36888",
+      "split": "train",
+      "n": 436,
+      "n_pos": 43
+    },
+    {
+      "accession": "O75874",
+      "split": "train",
+      "n": 420,
+      "n_pos": 1
+    },
+    {
+      "accession": "P07949",
+      "split": "train",
+      "n": 393,
+      "n_pos": 48
+    },
+    {
+      "accession": "Q15910",
+      "split": "train",
+      "n": 365,
+      "n_pos": 19
+    },
+    {
+      "accession": "P10721",
+      "split": "train",
+      "n": 304,
+      "n_pos": 98
+    },
+    {
+      "accession": "P30613",
+      "split": "train",
+      "n": 255,
+      "n_pos": 48
+    },
+    {
+      "accession": "P10275",
+      "split": "train",
+      "n": 224,
+      "n_pos": 18
+    },
+    {
+      "accession": "Q86WV6",
+      "split": "train",
+      "n": 191,
+      "n_pos": 19
+    },
+    {
+      "accession": "P08581",
+      "split": "train",
+      "n": 171,
+      "n_pos": 43
+    },
+    {
+      "accession": "O60885",
+      "split": "train",
+      "n": 139,
+      "n_pos": 23
+    },
+    {
+      "accession": "P45974",
+      "split": "train",
+      "n": 122,
+      "n_pos": 52
+    },
+    {
+      "accession": "P42336",
+      "split": "train",
+      "n": 96,
+      "n_pos": 3
+    },
+    {
+      "accession": "P01116",
+      "split": "train",
+      "n": 74,
+      "n_pos": 1
+    },
+    {
+      "accession": "Q06187",
+      "split": "train",
+      "n": 64,
+      "n_pos": 18
+    },
+    {
+      "accession": "Q07817",
+      "split": "train",
+      "n": 64,
+      "n_pos": 47
+    },
+    {
+      "accession": "P03372",
+      "split": "train",
+      "n": 62,
+      "n_pos": 11
+    },
+    {
+      "accession": "Q9BY41",
+      "split": "train",
+      "n": 62,
+      "n_pos": 44
+    },
+    {
+      "accession": "O60674",
+      "split": "train",
+      "n": 58,
+      "n_pos": 29
+    },
+    {
+      "accession": "P09467",
+      "split": "train",
+      "n": 50,
+      "n_pos": 8
+    },
+    {
+      "accession": "P21802",
+      "split": "train",
+      "n": 47,
+      "n_pos": 10
+    },
+    {
+      "accession": "P35462",
+      "split": "train",
+      "n": 46,
+      "n_pos": 16
+    },
+    {
+      "accession": "P29274",
+      "split": "train",
+      "n": 43,
+      "n_pos": 3
+    },
+    {
+      "accession": "P41597",
+      "split": "train",
+      "n": 39,
+      "n_pos": 7
+    },
+    {
+      "accession": "P0DMS8",
+      "split": "train",
+      "n": 33,
+      "n_pos": 8
+    },
+    {
+      "accession": "P98170",
+      "split": "train",
+      "n": 33,
+      "n_pos": 2
+    },
+    {
+      "accession": "P16234",
+      "split": "train",
+      "n": 28,
+      "n_pos": 26
+    },
+    {
+      "accession": "P08183",
+      "split": "train",
+      "n": 27,
+      "n_pos": 4
+    },
+    {
+      "accession": "P56524",
+      "split": "train",
+      "n": 25,
+      "n_pos": 1
+    },
+    {
+      "accession": "Q92847",
+      "split": "train",
+      "n": 24,
+      "n_pos": 1
+    },
+    {
+      "accession": "P14902",
+      "split": "train",
+      "n": 23,
+      "n_pos": 6
+    },
+    {
+      "accession": "P47900",
+      "split": "train",
+      "n": 23,
+      "n_pos": 6
+    },
+    {
+      "accession": "Q16832",
+      "split": "train",
+      "n": 23,
+      "n_pos": 4
+    },
+    {
+      "accession": "P29371",
+      "split": "train",
+      "n": 22,
+      "n_pos": 3
+    },
+    {
+      "accession": "P30419",
+      "split": "train",
+      "n": 22,
+      "n_pos": 0
+    },
+    {
+      "accession": "P34972",
+      "split": "train",
+      "n": 19,
+      "n_pos": 0
+    },
+    {
+      "accession": "P41182",
+      "split": "train",
+      "n": 18,
+      "n_pos": 0
+    },
+    {
+      "accession": "O60218",
+      "split": "train",
+      "n": 17,
+      "n_pos": 3
+    },
+    {
+      "accession": "P30542",
+      "split": "train",
+      "n": 16,
+      "n_pos": 3
+    },
+    {
+      "accession": "P51449",
+      "split": "train",
+      "n": 16,
+      "n_pos": 0
+    },
+    {
+      "accession": "P04818",
+      "split": "train",
+      "n": 15,
+      "n_pos": 0
+    },
+    {
+      "accession": "P06241",
+      "split": "train",
+      "n": 15,
+      "n_pos": 0
+    },
+    {
+      "accession": "P48735",
+      "split": "train",
+      "n": 15,
+      "n_pos": 0
+    },
+    {
+      "accession": "P35222",
+      "split": "train",
+      "n": 14,
+      "n_pos": 1
+    },
+    {
+      "accession": "P36873",
+      "split": "train",
+      "n": 14,
+      "n_pos": 9
+    },
+    {
+      "accession": "P36897",
+      "split": "train",
+      "n": 13,
+      "n_pos": 0
+    },
+    {
+      "accession": "P40763",
+      "split": "train",
+      "n": 12,
+      "n_pos": 3
+    },
+    {
+      "accession": "P11362",
+      "split": "train",
+      "n": 11,
+      "n_pos": 1
+    },
+    {
+      "accession": "Q96EB6",
+      "split": "train",
+      "n": 11,
+      "n_pos": 7
+    },
+    {
+      "accession": "P02766",
+      "split": "train",
+      "n": 10,
+      "n_pos": 0
+    },
+    {
+      "accession": "P28223",
+      "split": "train",
+      "n": 10,
+      "n_pos": 1
+    },
+    {
+      "accession": "P52732",
+      "split": "train",
+      "n": 10,
+      "n_pos": 3
+    },
+    {
+      "accession": "O00141",
+      "split": "train",
+      "n": 9,
+      "n_pos": 9
+    },
+    {
+      "accession": "P08922",
+      "split": "train",
+      "n": 9,
+      "n_pos": 3
+    },
+    {
+      "accession": "P25106",
+      "split": "train",
+      "n": 9,
+      "n_pos": 4
+    },
+    {
+      "accession": "O00329",
+      "split": "train",
+      "n": 8,
+      "n_pos": 1
+    },
+    {
+      "accession": "O00398",
+      "split": "train",
+      "n": 8,
+      "n_pos": 0
+    },
+    {
+      "accession": "O14965",
+      "split": "train",
+      "n": 8,
+      "n_pos": 4
+    },
+    {
+      "accession": "P00491",
+      "split": "train",
+      "n": 8,
+      "n_pos": 1
+    },
+    {
+      "accession": "P04626",
+      "split": "train",
+      "n": 8,
+      "n_pos": 0
+    },
+    {
+      "accession": "P11086",
+      "split": "train",
+      "n": 8,
+      "n_pos": 2
+    },
+    {
+      "accession": "Q07820",
+      "split": "train",
+      "n": 8,
+      "n_pos": 7
+    },
+    {
+      "accession": "Q9GZQ6",
+      "split": "train",
+      "n": 8,
+      "n_pos": 2
+    },
+    {
+      "accession": "Q9NUW8",
+      "split": "train",
+      "n": 8,
+      "n_pos": 8
+    },
+    {
+      "accession": "P11229",
+      "split": "train",
+      "n": 7,
+      "n_pos": 1
+    },
+    {
+      "accession": "P16050",
+      "split": "train",
+      "n": 7,
+      "n_pos": 0
+    },
+    {
+      "accession": "P42330",
+      "split": "train",
+      "n": 7,
+      "n_pos": 2
+    },
+    {
+      "accession": "Q01959",
+      "split": "train",
+      "n": 7,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q14416",
+      "split": "train",
+      "n": 7,
+      "n_pos": 4
+    },
+    {
+      "accession": "Q9Y2R2",
+      "split": "train",
+      "n": 7,
+      "n_pos": 0
+    },
+    {
+      "accession": "P32239",
+      "split": "train",
+      "n": 6,
+      "n_pos": 0
+    },
+    {
+      "accession": "P54132",
+      "split": "train",
+      "n": 6,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q99835",
+      "split": "train",
+      "n": 6,
+      "n_pos": 3
+    },
+    {
+      "accession": "Q9H3N8",
+      "split": "train",
+      "n": 6,
+      "n_pos": 0
+    },
+    {
+      "accession": "O95069",
+      "split": "train",
+      "n": 5,
+      "n_pos": 0
+    },
+    {
+      "accession": "O95749",
+      "split": "train",
+      "n": 5,
+      "n_pos": 0
+    },
+    {
+      "accession": "P05981",
+      "split": "train",
+      "n": 5,
+      "n_pos": 0
+    },
+    {
+      "accession": "P18031",
+      "split": "train",
+      "n": 5,
+      "n_pos": 0
+    },
+    {
+      "accession": "P21554",
+      "split": "train",
+      "n": 5,
+      "n_pos": 4
+    },
+    {
+      "accession": "P23975",
+      "split": "train",
+      "n": 5,
+      "n_pos": 4
+    },
+    {
+      "accession": "P24941",
+      "split": "train",
+      "n": 5,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q12809",
+      "split": "train",
+      "n": 5,
+      "n_pos": 3
+    },
+    {
+      "accession": "Q9UDY8",
+      "split": "train",
+      "n": 5,
+      "n_pos": 0
+    },
+    {
+      "accession": "O00481",
+      "split": "train",
+      "n": 4,
+      "n_pos": 0
+    },
+    {
+      "accession": "O14842",
+      "split": "train",
+      "n": 4,
+      "n_pos": 0
+    },
+    {
+      "accession": "P07550",
+      "split": "train",
+      "n": 4,
+      "n_pos": 0
+    },
+    {
+      "accession": "P25440",
+      "split": "train",
+      "n": 4,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q04828",
+      "split": "train",
+      "n": 4,
+      "n_pos": 3
+    },
+    {
+      "accession": "Q99814",
+      "split": "train",
+      "n": 4,
+      "n_pos": 4
+    },
+    {
+      "accession": "P04062",
+      "split": "train",
+      "n": 3,
+      "n_pos": 0
+    },
+    {
+      "accession": "P14416",
+      "split": "train",
+      "n": 3,
+      "n_pos": 2
+    },
+    {
+      "accession": "P21860",
+      "split": "train",
+      "n": 3,
+      "n_pos": 0
+    },
+    {
+      "accession": "P22392",
+      "split": "train",
+      "n": 3,
+      "n_pos": 0
+    },
+    {
+      "accession": "P34947",
+      "split": "train",
+      "n": 3,
+      "n_pos": 0
+    },
+    {
+      "accession": "P42338",
+      "split": "train",
+      "n": 3,
+      "n_pos": 3
+    },
+    {
+      "accession": "Q14832",
+      "split": "train",
+      "n": 3,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q16288",
+      "split": "train",
+      "n": 3,
+      "n_pos": 1
+    },
+    {
+      "accession": "Q8NHU3",
+      "split": "train",
+      "n": 3,
+      "n_pos": 0
+    },
+    {
+      "accession": "O00519",
+      "split": "train",
+      "n": 2,
+      "n_pos": 0
+    },
+    {
+      "accession": "O15530",
+      "split": "train",
+      "n": 2,
+      "n_pos": 0
+    },
+    {
+      "accession": "P31749",
+      "split": "train",
+      "n": 2,
+      "n_pos": 2
+    },
+    {
+      "accession": "P51813",
+      "split": "train",
+      "n": 2,
+      "n_pos": 2
+    },
+    {
+      "accession": "P61964",
+      "split": "train",
+      "n": 2,
+      "n_pos": 2
+    },
+    {
+      "accession": "Q00987",
+      "split": "train",
+      "n": 2,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q16548",
+      "split": "train",
+      "n": 2,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q6P6C2",
+      "split": "train",
+      "n": 2,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q96GD4",
+      "split": "train",
+      "n": 2,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q99685",
+      "split": "train",
+      "n": 2,
+      "n_pos": 1
+    },
+    {
+      "accession": "O43353",
+      "split": "train",
+      "n": 1,
+      "n_pos": 0
+    },
+    {
+      "accession": "O95398",
+      "split": "train",
+      "n": 1,
+      "n_pos": 0
+    },
+    {
+      "accession": "O96017",
+      "split": "train",
+      "n": 1,
+      "n_pos": 0
+    },
+    {
+      "accession": "P14735",
+      "split": "train",
+      "n": 1,
+      "n_pos": 0
+    },
+    {
+      "accession": "P22736",
+      "split": "train",
+      "n": 1,
+      "n_pos": 0
+    },
+    {
+      "accession": "P27361",
+      "split": "train",
+      "n": 1,
+      "n_pos": 0
+    },
+    {
+      "accession": "P42574",
+      "split": "train",
+      "n": 1,
+      "n_pos": 0
+    },
+    {
+      "accession": "P50613",
+      "split": "train",
+      "n": 1,
+      "n_pos": 1
+    },
+    {
+      "accession": "P55072",
+      "split": "train",
+      "n": 1,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q02156",
+      "split": "train",
+      "n": 1,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q02224",
+      "split": "train",
+      "n": 1,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q14524",
+      "split": "train",
+      "n": 1,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q15759",
+      "split": "train",
+      "n": 1,
+      "n_pos": 1
+    },
+    {
+      "accession": "Q96LA8",
+      "split": "train",
+      "n": 1,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q9UGC6",
+      "split": "train",
+      "n": 1,
+      "n_pos": 0
+    },
+    {
+      "accession": "Q9UQM7",
+      "split": "train",
+      "n": 1,
+      "n_pos": 0
+    }
+  ],
+  "note": "Official split is UniProt hold-out. Counts are pair rows, not unique compounds."
+}

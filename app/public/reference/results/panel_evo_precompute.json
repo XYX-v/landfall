@@ -1,0 +1,2133 @@
+{
+  "retrieved_at": "2026-12-01T16:26:53+00:00",
+  "model_version": "l1-evo-0.1",
+  "backed_up": [
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_ABCA12.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_ABCB11.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_ABCC6.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_ABCD1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_ACVRL1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_AGXT.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_AIPL1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_ALDH5A1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_ASAH1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_ATP7A.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_ATP7B.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_ATP8B1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_BAP1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_BEST1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_BICD2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_BMPR2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_CACNA1A.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_CACNA1C.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_CAPN3.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_CASR.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_CBL.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_CDH23.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_CDKL5.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_CDKN2A.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_CEP290.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_CHD2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_CHD3.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_CHD7.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_CLCNKB.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_CLN3.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_COL1A1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_COL1A2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_COL4A1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_COL4A3.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_COL4A4.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_COL4A5.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_COL6A1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_COL6A2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_COL6A3.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_CPS1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_CRB1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_CREBBP.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_CSF1R.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_CTLA4.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_CYP1B1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_DCLRE1C.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_DEAF1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_DICER1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_DMD.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_DNM1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_DNM2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_DUOX2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_DYNC2H1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_DYRK1A.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_DYSF.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_ENG.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_EPM2A.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_F9.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_FANCA.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_FBN2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_FGFR3.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_FLNA.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_FLNB.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_FMO3.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_FOXG1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_FOXP1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_GAA.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_GABRB2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_GALC.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_GALNS.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_GARS1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_GBE1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_GCK.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_GFAP.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_GFM1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_GLB1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_GLDC.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_GNAO1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_GNAS.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_GPHN.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_GRIN2A.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_GRIN2B.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_HECW2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_HEXB.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_HNF1A.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_HNF4A.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_HPS1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_HSD17B4.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_IDS.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_IDUA.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_IL2RG.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_INF2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_ITGA2B.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_ITGB3.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_ITPR1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_JAG1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_KCNB1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_KCNQ1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_KCNT1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_KDM5C.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_KRT5.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_L1CAM.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_LMNA.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_LRP5.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_LRRC56.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_MAN2B1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_MAPT.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_MECP2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_MED13L.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_MLH1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_MSH2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_MTOR.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_MYH7.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_MYH9.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_MYO15A.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_MYOC.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_NF1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_NIPBL.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_NOTCH3.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_NPC1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_NPHS1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_NSD1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_OCA2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_OCRL.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_OPA1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_OTOF.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_PCDH19.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_PDE6B.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_PDHA1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_PEPD.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_PEX1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_PEX6.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_PHKA2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_PIEZO1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_PIK3CD.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_PMS2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_PNPLA1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_POLG.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_POMT1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_PRNP.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_RAG1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_RB1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_RBM20.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_RET.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_RPGR.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_RS1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_RUNX1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_SAMD9.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_SATB2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_SCN1A.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_SCN3A.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_SCN8A.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_SCN9A.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_SERPINC1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_SGSH.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_SH3TC2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_SKI.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_SLC12A3.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_SLC26A4.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_SLC2A10.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_SLC6A1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_SLC6A8.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_SMARCA2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_SMARCAL1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_SOS1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_SPAST.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_STXBP1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_STXBP2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_SYNGAP1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_TCF4.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_TEK.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_TERT.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_TPO.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_TRIO.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_TRMU.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_TRPV4.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_TSC2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_USH2A.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_VHL.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_VWF.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_WFS1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_ZEB2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\l1_ZFYVE26.json",
+    "E:\\生物信息学\\landfall\\results\\backup_panel_l1_small\\panel_gbdt_precompute.json"
+  ],
+  "n_panel": 250,
+  "n_covered": 227,
+  "n_missing": 23,
+  "n_rows": 4814657,
+  "n_missing_cells": 0,
+  "n_with_features": 227,
+  "missing_reasons": {
+    "copied_demo": 8,
+    "ok": 219,
+    "no_af": 13,
+    "no_uniprot": 10
+  },
+  "genes": [
+    {
+      "symbol": "BRCA1",
+      "status": "copied_demo",
+      "n": 35397,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "BRCA2",
+      "status": "copied_demo",
+      "n": 26600,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "USH2A",
+      "status": "ok",
+      "n": 26600,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "MSH2",
+      "status": "ok",
+      "n": 17746,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "TP53",
+      "status": "copied_demo",
+      "n": 7467,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "MECP2",
+      "status": "ok",
+      "n": 9234,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "TSC2",
+      "status": "ok",
+      "n": 34333,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CDKL5",
+      "status": "ok",
+      "n": 18240,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "MSH6",
+      "status": "ok",
+      "n": 25840,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "NOTCH3",
+      "status": "ok",
+      "n": 44099,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "RYR1",
+      "status": "ok",
+      "n": 26600,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ENG",
+      "status": "ok",
+      "n": 12502,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "COL7A1",
+      "status": "ok",
+      "n": 26600,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "DYNC1H1",
+      "status": "ok",
+      "n": 26600,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "NSD1",
+      "status": "ok",
+      "n": 51224,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "PKD1",
+      "status": "ok",
+      "n": 26600,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "FANCA",
+      "status": "ok",
+      "n": 27645,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "PMS2",
+      "status": "ok",
+      "n": 16378,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "GRIN2A",
+      "status": "ok",
+      "n": 27816,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "MLH1",
+      "status": "ok",
+      "n": 14364,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CDH23",
+      "status": "ok",
+      "n": 26600,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ATM",
+      "status": "ok",
+      "n": 26600,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "HNF1A",
+      "status": "ok",
+      "n": 11989,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "RUNX1",
+      "status": "ok",
+      "n": 8607,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "FOXG1",
+      "status": "ok",
+      "n": 9291,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CACNA1A",
+      "status": "ok",
+      "n": 47614,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "RPGR",
+      "status": "ok",
+      "n": 19380,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "PKHD1",
+      "status": "ok",
+      "n": 26600,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CREBBP",
+      "status": "ok",
+      "n": 46398,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "RS1",
+      "status": "ok",
+      "n": 4256,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "COL4A5",
+      "status": "ok",
+      "n": 32015,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "VWF",
+      "status": "ok",
+      "n": 26600,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "FGFR3",
+      "status": "ok",
+      "n": 15314,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "KCNT1",
+      "status": "ok",
+      "n": 23370,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "GFAP",
+      "status": "ok",
+      "n": 8208,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "KCNB1",
+      "status": "ok",
+      "n": 16302,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "IDUA",
+      "status": "ok",
+      "n": 12407,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SMARCA2",
+      "status": "ok",
+      "n": 30210,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "GRIN2B",
+      "status": "ok",
+      "n": 28196,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ABCC6",
+      "status": "ok",
+      "n": 28557,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "DYSF",
+      "status": "ok",
+      "n": 39520,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "COL6A2",
+      "status": "ok",
+      "n": 19361,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ABCD1",
+      "status": "ok",
+      "n": 14155,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "MYOC",
+      "status": "ok",
+      "n": 9576,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SOS1",
+      "status": "ok",
+      "n": 25327,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "TCF4",
+      "status": "ok",
+      "n": 12673,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SCN1A",
+      "status": "ok",
+      "n": 38171,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "DYNC2H1",
+      "status": "no_af",
+      "uniprot": "Q8NCM8",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "KMT2D",
+      "status": "ok",
+      "n": 26600,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "MYO15A",
+      "status": "no_af",
+      "uniprot": "Q9UKN7",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "NF1",
+      "status": "ok",
+      "n": 26600,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "GNAS",
+      "status": "ok",
+      "n": 11894,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "RYR2",
+      "status": "ok",
+      "n": 26600,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "LRRC56",
+      "status": "ok",
+      "n": 10298,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "RB1",
+      "status": "ok",
+      "n": 17632,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "FBN1",
+      "status": "ok",
+      "n": 26600,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "MYH9",
+      "status": "ok",
+      "n": 37240,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "F8",
+      "status": "copied_demo",
+      "n": 44669,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CACNA1C",
+      "status": "ok",
+      "n": 42199,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SGSH",
+      "status": "ok",
+      "n": 9538,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SLC6A8",
+      "status": "ok",
+      "n": 12065,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "COL4A3",
+      "status": "ok",
+      "n": 31730,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CDKN2A",
+      "status": "ok",
+      "n": 2964,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "HRAS",
+      "status": "copied_demo",
+      "n": 3591,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "DICER1",
+      "status": "ok",
+      "n": 36518,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "GAA",
+      "status": "ok",
+      "n": 18088,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "COL6A1",
+      "status": "ok",
+      "n": 19532,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "IDS",
+      "status": "ok",
+      "n": 10450,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "MTOR",
+      "status": "ok",
+      "n": 48431,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "COL4A4",
+      "status": "ok",
+      "n": 32110,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "WFS1",
+      "status": "ok",
+      "n": 16910,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "TRPV4",
+      "status": "ok",
+      "n": 16549,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "COL1A1",
+      "status": "ok",
+      "n": 27816,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "OTOF",
+      "status": "ok",
+      "n": 37943,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "BMPR2",
+      "status": "ok",
+      "n": 19722,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "MFF-DT",
+      "status": "no_uniprot",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "NIPBL",
+      "status": "no_af",
+      "uniprot": "Q6KC79",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SACS",
+      "status": "no_af",
+      "uniprot": "Q9NZJ4",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "COL4A1",
+      "status": "ok",
+      "n": 31711,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "INF2",
+      "status": "ok",
+      "n": 23731,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "MAN2B1",
+      "status": "ok",
+      "n": 19209,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CHD7",
+      "status": "ok",
+      "n": 26600,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "PTEN",
+      "status": "copied_demo",
+      "n": 7657,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "MYBPC3",
+      "status": "ok",
+      "n": 24206,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SDHD",
+      "status": "ok",
+      "n": 3021,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "GUCY2D",
+      "status": "ok",
+      "n": 20957,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SCN4A",
+      "status": "ok",
+      "n": 34884,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ABCA4",
+      "status": "ok",
+      "n": 43187,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "NTRK1",
+      "status": "ok",
+      "n": 15124,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SDHC",
+      "status": "ok",
+      "n": 3211,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SCN5A",
+      "status": "ok",
+      "n": 38304,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "DNAH5",
+      "status": "ok",
+      "n": 26600,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "EYS",
+      "status": "no_af",
+      "uniprot": "Q5T1H1",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CDK13",
+      "status": "ok",
+      "n": 28728,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "KCNH2",
+      "status": "ok",
+      "n": 22021,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "PTCH1",
+      "status": "ok",
+      "n": 27493,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ADAMTS13",
+      "status": "ok",
+      "n": 27113,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CHAT",
+      "status": "ok",
+      "n": 14212,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "MYO7A",
+      "status": "ok",
+      "n": 42085,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "RAF1",
+      "status": "ok",
+      "n": 12312,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SMPD1",
+      "status": "ok",
+      "n": 11989,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "IGHMBP2",
+      "status": "ok",
+      "n": 18867,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "COL2A1",
+      "status": "ok",
+      "n": 28253,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CDH1",
+      "status": "ok",
+      "n": 16758,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "KCNQ2",
+      "status": "ok",
+      "n": 16568,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ATRX",
+      "status": "ok",
+      "n": 47348,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "AVPR2",
+      "status": "ok",
+      "n": 7049,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SCN2A",
+      "status": "ok",
+      "n": 38095,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ZBTB20",
+      "status": "ok",
+      "n": 14079,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SLC26A1",
+      "status": "ok",
+      "n": 13319,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "APC",
+      "status": "no_af",
+      "uniprot": "P25054",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "LOC102723566",
+      "status": "no_uniprot",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "GAMT",
+      "status": "ok",
+      "n": 4484,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "JAK3",
+      "status": "ok",
+      "n": 21356,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "MED12",
+      "status": "ok",
+      "n": 41363,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "MUTYH",
+      "status": "ok",
+      "n": 10374,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SCN1A-AS1",
+      "status": "no_uniprot",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "COL3A1",
+      "status": "ok",
+      "n": 27854,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ABCA12",
+      "status": "ok",
+      "n": 49305,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "PEX6",
+      "status": "ok",
+      "n": 18620,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SLC26A4",
+      "status": "ok",
+      "n": 14820,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "POMT1",
+      "status": "ok",
+      "n": 14193,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "OCA2",
+      "status": "ok",
+      "n": 15922,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "LDLR",
+      "status": "copied_demo",
+      "n": 16340,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "HUWE1",
+      "status": "no_af",
+      "uniprot": "Q7Z6Z7",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "PCDH19",
+      "status": "ok",
+      "n": 21812,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "LOC106050102",
+      "status": "no_uniprot",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "L1CAM",
+      "status": "ok",
+      "n": 23883,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SKI",
+      "status": "ok",
+      "n": 13832,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "PIK3CD",
+      "status": "ok",
+      "n": 19836,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CLCNKB",
+      "status": "ok",
+      "n": 13053,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "LOC106501713",
+      "status": "no_uniprot",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "COL6A3",
+      "status": "no_af",
+      "uniprot": "P12111",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "FOXP1",
+      "status": "ok",
+      "n": 12863,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "RET",
+      "status": "ok",
+      "n": 21166,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "RAG1",
+      "status": "ok",
+      "n": 19817,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "BEST1",
+      "status": "ok",
+      "n": 11115,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "MYH7",
+      "status": "ok",
+      "n": 36765,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "GPHN",
+      "status": "ok",
+      "n": 13984,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "AIPL1",
+      "status": "ok",
+      "n": 7296,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "NPC1",
+      "status": "ok",
+      "n": 24282,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "PRNP",
+      "status": "ok",
+      "n": 4807,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "F9",
+      "status": "ok",
+      "n": 8759,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "PLXNB3-AS1",
+      "status": "no_uniprot",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CRB1",
+      "status": "ok",
+      "n": 26714,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ZEB2",
+      "status": "ok",
+      "n": 23066,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SCN3A",
+      "status": "ok",
+      "n": 38000,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "LOC102724058",
+      "status": "no_uniprot",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CTLA4",
+      "status": "ok",
+      "n": 4237,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SMARCAL1",
+      "status": "ok",
+      "n": 18126,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ITPR1",
+      "status": "no_af",
+      "uniprot": "Q14643",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "VHL",
+      "status": "ok",
+      "n": 4047,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SLC6A1",
+      "status": "ok",
+      "n": 11381,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "PDE6B",
+      "status": "ok",
+      "n": 16226,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CPLANE1",
+      "status": "no_af",
+      "uniprot": "Q9H799",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "FBN2",
+      "status": "no_af",
+      "uniprot": "P35556",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SYNGAP1",
+      "status": "ok",
+      "n": 25517,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "COL1A2",
+      "status": "ok",
+      "n": 25954,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ABL1",
+      "status": "copied_demo",
+      "n": 21470,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SCN8A",
+      "status": "ok",
+      "n": 37620,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "KRT5",
+      "status": "ok",
+      "n": 11210,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ATP7B",
+      "status": "ok",
+      "n": 27835,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "DUOX2",
+      "status": "ok",
+      "n": 29412,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "GNAO1",
+      "status": "ok",
+      "n": 6726,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CHD3",
+      "status": "ok",
+      "n": 38000,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "GH-LCR",
+      "status": "no_uniprot",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ATP8B1",
+      "status": "ok",
+      "n": 23769,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "STXBP2",
+      "status": "ok",
+      "n": 11267,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "NPHS1",
+      "status": "ok",
+      "n": 23579,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "DYRK1A",
+      "status": "ok",
+      "n": 14497,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "PDHA1",
+      "status": "ok",
+      "n": 7410,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "IL2RG",
+      "status": "ok",
+      "n": 7011,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "RANBP2",
+      "status": "no_af",
+      "uniprot": "P49792",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ABCB11",
+      "status": "ok",
+      "n": 25099,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "HECW2",
+      "status": "ok",
+      "n": 29868,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SATB2",
+      "status": "ok",
+      "n": 13927,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "AGXT",
+      "status": "ok",
+      "n": 7448,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "GBE1",
+      "status": "ok",
+      "n": 13338,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "TRIO",
+      "status": "no_af",
+      "uniprot": "O75962",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "HSD17B4",
+      "status": "ok",
+      "n": 13984,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CSF1R",
+      "status": "ok",
+      "n": 18468,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ALDH5A1",
+      "status": "ok",
+      "n": 10165,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SYNGAP1-AS1",
+      "status": "no_uniprot",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "GCK",
+      "status": "ok",
+      "n": 8835,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ASAH1",
+      "status": "ok",
+      "n": 7505,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "STXBP1",
+      "status": "ok",
+      "n": 11286,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "DNM1",
+      "status": "ok",
+      "n": 16416,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "DCLRE1C",
+      "status": "ok",
+      "n": 13148,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "KCNQ1",
+      "status": "ok",
+      "n": 12844,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "LRP5",
+      "status": "ok",
+      "n": 30685,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "KMT2A",
+      "status": "ok",
+      "n": 26600,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CBL",
+      "status": "ok",
+      "n": 17214,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CEP290",
+      "status": "ok",
+      "n": 47101,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "POLG",
+      "status": "ok",
+      "n": 23541,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CLN3",
+      "status": "ok",
+      "n": 8322,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SLC12A3",
+      "status": "ok",
+      "n": 19399,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "PIEZO1",
+      "status": "ok",
+      "n": 47899,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ITGB3",
+      "status": "ok",
+      "n": 14972,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "DNM2",
+      "status": "ok",
+      "n": 16530,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "HNF4A",
+      "status": "ok",
+      "n": 9006,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SLC2A10",
+      "status": "ok",
+      "n": 10279,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "TRMU",
+      "status": "ok",
+      "n": 7999,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "PHKA2",
+      "status": "ok",
+      "n": 23465,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "KDM5C",
+      "status": "ok",
+      "n": 29640,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "FMO3",
+      "status": "ok",
+      "n": 10108,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SPAST",
+      "status": "ok",
+      "n": 11704,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SCN9A",
+      "status": "ok",
+      "n": 37772,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "TTN",
+      "status": "ok",
+      "n": 26600,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "GLB1",
+      "status": "ok",
+      "n": 12863,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "FLNB",
+      "status": "ok",
+      "n": 49438,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "HEXB",
+      "status": "ok",
+      "n": 10564,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SH3TC2",
+      "status": "ok",
+      "n": 24472,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "GABRB2",
+      "status": "ok",
+      "n": 9728,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "PNPLA1",
+      "status": "ok",
+      "n": 10108,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "GARS1",
+      "status": "ok",
+      "n": 14041,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "PEX1",
+      "status": "ok",
+      "n": 24377,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SAMD9",
+      "status": "ok",
+      "n": 30191,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "GLDC",
+      "status": "ok",
+      "n": 19380,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "TEK",
+      "status": "ok",
+      "n": 21356,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "BICD2",
+      "status": "ok",
+      "n": 15656,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "HPS1",
+      "status": "ok",
+      "n": 13300,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "RBM20",
+      "status": "ok",
+      "n": 23313,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "DEAF1",
+      "status": "ok",
+      "n": 10735,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ACVRL1",
+      "status": "ok",
+      "n": 9557,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "MED13L",
+      "status": "ok",
+      "n": 41990,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ZFYVE26",
+      "status": "ok",
+      "n": 48241,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "GALC",
+      "status": "ok",
+      "n": 13015,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CAPN3",
+      "status": "ok",
+      "n": 15599,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CHD2",
+      "status": "ok",
+      "n": 34732,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "GALNS",
+      "status": "ok",
+      "n": 9918,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ITGA2B",
+      "status": "ok",
+      "n": 19741,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "MAPT",
+      "status": "ok",
+      "n": 14402,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "PEPD",
+      "status": "ok",
+      "n": 9367,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "JAG1",
+      "status": "ok",
+      "n": 23142,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "DMD",
+      "status": "ok",
+      "n": 26600,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "ATP7A",
+      "status": "ok",
+      "n": 28500,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "OCRL",
+      "status": "ok",
+      "n": 17119,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "FLNA",
+      "status": "ok",
+      "n": 50293,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "LMNA",
+      "status": "ok",
+      "n": 12616,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "SERPINC1",
+      "status": "ok",
+      "n": 8816,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "TPO",
+      "status": "ok",
+      "n": 17727,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CYP1B1",
+      "status": "ok",
+      "n": 10317,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CPS1",
+      "status": "ok",
+      "n": 28500,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "BAP1",
+      "status": "ok",
+      "n": 13851,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "CASR",
+      "status": "ok",
+      "n": 20482,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "NPHP3-ACAD11",
+      "status": "no_uniprot",
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "GFM1",
+      "status": "ok",
+      "n": 14269,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "OPA1",
+      "status": "ok",
+      "n": 18240,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "TERT",
+      "status": "ok",
+      "n": 21508,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    },
+    {
+      "symbol": "EPM2A",
+      "status": "ok",
+      "n": 6289,
+      "n_missing": 0,
+      "missing": null,
+      "model_version": "l1-evo-0.1"
+    }
+  ],
+  "note": "AlphaFold-missing proteins skipped. Sites without MSA/ESM caches are marked missing, not filled with 0. Frozen test unused."
+}

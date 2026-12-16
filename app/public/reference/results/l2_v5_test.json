@@ -1,0 +1,634 @@
+{
+  "retrieved_at": "2026-12-01T18:19:42+00:00",
+  "git_commit": "369952bf750b913511cdf95088212dcd7feec4dd",
+  "preregistered_in": "docs/rule-revision-2026-12-01.md",
+  "preregistered_at": "2026-12-02T02:04:55+08:00",
+  "model_version": "l2-evo-0.3",
+  "replaces_l2_evo_0_2": true,
+  "adopted": true,
+  "official_test_used": true,
+  "frozen_test_use_count": 5,
+  "candidate_id": "C",
+  "candidate_fallback": false,
+  "candidate_train_delta": 0.09923514916145632,
+  "embed_available": true,
+  "gbdt_available": true,
+  "mlp_seeds": [
+    20261201,
+    20261202,
+    20261203
+  ],
+  "params": {
+    "embed": "full",
+    "hidden": 128,
+    "dropout": 0.1,
+    "lr": 0.001
+  },
+  "n_train": 31486,
+  "n_test": 8374,
+  "n_train_proteins": 116,
+  "n_test_proteins": 32,
+  "feature_cols": [
+    "plddt_z",
+    "burial_z",
+    "exposure_z",
+    "cleft_z",
+    "dist_centroid_z",
+    "n_ca_10_z",
+    "hydro_z",
+    "convexity_z",
+    "ss_H",
+    "ss_E",
+    "ss_C",
+    "charge",
+    "ss_boundary",
+    "plddt_low",
+    "sasa_proxy",
+    "win_plddt_z",
+    "win_burial_z",
+    "win_hydro_z",
+    "win_cleft_z",
+    "nb_charge_z",
+    "nb_polar_z",
+    "cb_dx",
+    "cb_dy",
+    "cb_dz",
+    "cons",
+    "cons_missing",
+    "wt_freq",
+    "sasa_z",
+    "ligsite_z",
+    "hemisphere_z",
+    "pocketness_z",
+    "win_ligsite_z",
+    "sasa_missing",
+    "esm_wt_logp",
+    "esm_missing",
+    "msa_depth",
+    "esm_wt_logp_win3_mean",
+    "esm_wt_logp_win3_min",
+    "cons_win3_mean",
+    "cons_win3_max",
+    "esm_wt_logp_win7_mean",
+    "esm_wt_logp_win7_min",
+    "cons_win7_mean",
+    "cons_win7_max",
+    "esm_wt_logp_nb8_mean",
+    "esm_wt_logp_nb8_max",
+    "cons_nb8_mean",
+    "cons_nb8_max",
+    "esm_wt_logp_z",
+    "cons_z",
+    "esm_llr",
+    "esm_llr_missing",
+    "cons_nb8_missing",
+    "esm_wt_logp_nb8_missing",
+    "esm_llr_nb8_mean",
+    "esm_llr_nb8_max",
+    "esm_llr_nb8_missing",
+    "sasa_nb8_mean",
+    "sasa_nb8_max",
+    "sasa_nb8_missing",
+    "cons_nb10_mean",
+    "cons_nb10_max",
+    "cons_nb10_missing",
+    "esm_wt_logp_nb10_mean",
+    "esm_wt_logp_nb10_max",
+    "esm_wt_logp_nb10_missing",
+    "esm_llr_nb10_mean",
+    "esm_llr_nb10_max",
+    "esm_llr_nb10_missing",
+    "sasa_nb10_mean",
+    "sasa_nb10_max",
+    "sasa_nb10_missing",
+    "cons_rank",
+    "esm_wt_logp_rank",
+    "esm_llr_rank",
+    "sasa_rank",
+    "cons_nbz8",
+    "esm_wt_logp_nbz8",
+    "esm_llr_nbz8",
+    "sasa_nbz8",
+    "cons_nbz8_missing",
+    "esm_wt_logp_nbz8_missing",
+    "esm_llr_nbz8_missing",
+    "sasa_nbz8_missing",
+    "cons_nbz10",
+    "esm_wt_logp_nbz10",
+    "esm_llr_nbz10",
+    "sasa_nbz10",
+    "cons_nbz10_missing",
+    "esm_wt_logp_nbz10_missing",
+    "esm_llr_nbz10_missing",
+    "sasa_nbz10_missing",
+    "p2_cluster_score",
+    "p2_cluster_score_missing",
+    "p2_cluster_rank",
+    "p2_cluster_n",
+    "p2_in_cluster",
+    "p2_dist_center",
+    "p2_dist_center_missing",
+    "p2_nearest_score",
+    "esm_hidden",
+    "esm_emb_missing"
+  ],
+  "n_features": 1381,
+  "v3_gbdt_source": "saved_l2-evo-0.2",
+  "saved_files": [
+    "preproc.pkl",
+    "mlp_20261201.pt",
+    "mlp_20261202.pt",
+    "mlp_20261203.pt"
+  ],
+  "test": {
+    "n": 8374,
+    "n_pos": 830,
+    "n_neg": 7544,
+    "auroc": 0.844845181361714,
+    "auprc": 0.44841023784299516
+  },
+  "test_ci": {
+    "auroc_ci": [
+      0.8308953087290064,
+      0.8574623736463046
+    ],
+    "auprc_ci": [
+      0.41481692476864035,
+      0.4886379281396911
+    ],
+    "n_boot": 200
+  },
+  "l2_evo_0_2_test": {
+    "auroc": 0.7562617383638477,
+    "auprc": 0.32974064374581724,
+    "rescored": {
+      "n": 8374,
+      "n_pos": 830,
+      "n_neg": 7544,
+      "auroc": 0.7562617383638477,
+      "auprc": 0.32974064374581724
+    }
+  },
+  "delta_vs_l2_evo_0_2": {
+    "auroc": 0.08858344299786636,
+    "auprc": 0.11866959409717792
+  },
+  "paired_vs_l2_evo_0_2": {
+    "n": 8374,
+    "metric": "auprc",
+    "delta": 0.11866959409717792,
+    "delta_ci": [
+      0.10374722657318083,
+      0.13428496637351614
+    ],
+    "n_boot": 200,
+    "passed": true,
+    "base": {
+      "n": 8374,
+      "n_pos": 830,
+      "n_neg": 7544,
+      "auroc": 0.7562617383638477,
+      "auprc": 0.32974064374581724
+    },
+    "new": {
+      "n": 8374,
+      "n_pos": 830,
+      "n_neg": 7544,
+      "auroc": 0.844845181361714,
+      "auprc": 0.44841023784299516
+    }
+  },
+  "per_gene": [
+    {
+      "n": 253,
+      "n_pos": 25,
+      "n_neg": 228,
+      "auroc": 0.970701754385965,
+      "auprc": 0.7166287670104308,
+      "group": "O14965",
+      "n_labelled": 253
+    },
+    {
+      "n": 261,
+      "n_pos": 21,
+      "n_neg": 240,
+      "auroc": 0.8857142857142857,
+      "auprc": 0.5045519200909924,
+      "group": "O43570",
+      "n_labelled": 261
+    },
+    {
+      "n": 291,
+      "n_pos": 32,
+      "n_neg": 259,
+      "auroc": 0.8777750965250966,
+      "auprc": 0.5101389030491439,
+      "group": "O60674",
+      "n_labelled": 291
+    },
+    {
+      "n": 135,
+      "n_pos": 18,
+      "n_neg": 117,
+      "auroc": 0.7749287749287749,
+      "auprc": 0.5247013922731335,
+      "group": "O95989",
+      "n_labelled": 135
+    },
+    {
+      "n": 257,
+      "n_pos": 36,
+      "n_neg": 221,
+      "auroc": 0.8790849673202614,
+      "auprc": 0.6010475665947455,
+      "group": "P00915",
+      "n_labelled": 257
+    },
+    {
+      "n": 256,
+      "n_pos": 18,
+      "n_neg": 238,
+      "auroc": 0.9098972922502334,
+      "auprc": 0.6485668803837666,
+      "group": "P00918",
+      "n_labelled": 256
+    },
+    {
+      "n": 115,
+      "n_pos": 13,
+      "n_neg": 102,
+      "auroc": 0.870286576168929,
+      "auprc": 0.3608600093754096,
+      "group": "P02766",
+      "n_labelled": 115
+    },
+    {
+      "n": 312,
+      "n_pos": 44,
+      "n_neg": 268,
+      "auroc": 0.9038331071913162,
+      "auprc": 0.6906445069940912,
+      "group": "P04629",
+      "n_labelled": 312
+    },
+    {
+      "n": 191,
+      "n_pos": 21,
+      "n_neg": 170,
+      "auroc": 0.9322128851540616,
+      "auprc": 0.561192493506178,
+      "group": "P06730",
+      "n_labelled": 191
+    },
+    {
+      "n": 285,
+      "n_pos": 18,
+      "n_neg": 267,
+      "auroc": 0.9390345401581357,
+      "auprc": 0.6199464813484298,
+      "group": "P07550",
+      "n_labelled": 285
+    },
+    {
+      "n": 140,
+      "n_pos": 26,
+      "n_neg": 114,
+      "auroc": 0.7655195681511472,
+      "auprc": 0.43367108017052136,
+      "group": "P10415",
+      "n_labelled": 140
+    },
+    {
+      "n": 316,
+      "n_pos": 45,
+      "n_neg": 271,
+      "auroc": 0.9206232062320623,
+      "auprc": 0.6558524926228866,
+      "group": "P15121",
+      "n_labelled": 316
+    },
+    {
+      "n": 291,
+      "n_pos": 25,
+      "n_neg": 266,
+      "auroc": 0.5335338345864662,
+      "auprc": 0.0928573805617631,
+      "group": "P19793",
+      "n_labelled": 291
+    },
+    {
+      "n": 624,
+      "n_pos": 40,
+      "n_neg": 584,
+      "auroc": 0.810916095890411,
+      "auprc": 0.1883429213801616,
+      "group": "P22102",
+      "n_labelled": 624
+    },
+    {
+      "n": 192,
+      "n_pos": 16,
+      "n_neg": 176,
+      "auroc": 0.9463778409090909,
+      "auprc": 0.569699788991837,
+      "group": "P28074",
+      "n_labelled": 192
+    },
+    {
+      "n": 164,
+      "n_pos": 28,
+      "n_neg": 136,
+      "auroc": 0.7019432773109243,
+      "auprc": 0.39664039599851236,
+      "group": "P30405",
+      "n_labelled": 164
+    },
+    {
+      "n": 122,
+      "n_pos": 52,
+      "n_neg": 70,
+      "auroc": 0.5153846153846154,
+      "auprc": 0.41267772087133314,
+      "group": "P41182",
+      "n_labelled": 122
+    },
+    {
+      "n": 293,
+      "n_pos": 28,
+      "n_neg": 265,
+      "auroc": 0.9630727762803235,
+      "auprc": 0.6622582802728973,
+      "group": "P48730",
+      "n_labelled": 293
+    },
+    {
+      "n": 333,
+      "n_pos": 25,
+      "n_neg": 308,
+      "auroc": 0.9818181818181818,
+      "auprc": 0.7505734777061742,
+      "group": "P49759",
+      "n_labelled": 333
+    },
+    {
+      "n": 134,
+      "n_pos": 30,
+      "n_neg": 104,
+      "auroc": 0.8673076923076924,
+      "auprc": 0.7039311567367927,
+      "group": "P50120",
+      "n_labelled": 134
+    },
+    {
+      "n": 231,
+      "n_pos": 31,
+      "n_neg": 200,
+      "auroc": 0.8488709677419355,
+      "auprc": 0.42748735247098957,
+      "group": "P51449",
+      "n_labelled": 231
+    },
+    {
+      "n": 281,
+      "n_pos": 24,
+      "n_neg": 257,
+      "auroc": 0.9669260700389104,
+      "auprc": 0.7785776618591683,
+      "group": "P52333",
+      "n_labelled": 281
+    },
+    {
+      "n": 301,
+      "n_pos": 24,
+      "n_neg": 277,
+      "auroc": 0.9845066185318894,
+      "auprc": 0.8463751307797989,
+      "group": "P53355",
+      "n_labelled": 301
+    },
+    {
+      "n": 177,
+      "n_pos": 20,
+      "n_neg": 157,
+      "auroc": 0.910828025477707,
+      "auprc": 0.501724080407085,
+      "group": "P63000",
+      "n_labelled": 177
+    },
+    {
+      "n": 173,
+      "n_pos": 10,
+      "n_neg": 163,
+      "auroc": 0.6607361963190184,
+      "auprc": 0.1131586204955476,
+      "group": "Q07699",
+      "n_labelled": 173
+    },
+    {
+      "n": 281,
+      "n_pos": 29,
+      "n_neg": 252,
+      "auroc": 0.963327859879584,
+      "auprc": 0.6593090099193185,
+      "group": "Q08345",
+      "n_labelled": 281
+    },
+    {
+      "n": 198,
+      "n_pos": 21,
+      "n_neg": 177,
+      "auroc": 0.8716707021791767,
+      "auprc": 0.4443158566727568,
+      "group": "Q460N3",
+      "n_labelled": 198
+    },
+    {
+      "n": 301,
+      "n_pos": 33,
+      "n_neg": 268,
+      "auroc": 0.8876074174581637,
+      "auprc": 0.5424800636928194,
+      "group": "Q8IXJ6",
+      "n_labelled": 301
+    },
+    {
+      "n": 460,
+      "n_pos": 17,
+      "n_neg": 443,
+      "auroc": 0.3719293586509096,
+      "auprc": 0.02993812522903821,
+      "group": "Q92835",
+      "n_labelled": 460
+    },
+    {
+      "n": 198,
+      "n_pos": 22,
+      "n_neg": 176,
+      "auroc": 0.9325929752066116,
+      "auprc": 0.6134086949582308,
+      "group": "Q99436",
+      "n_labelled": 198
+    },
+    {
+      "n": 379,
+      "n_pos": 14,
+      "n_neg": 365,
+      "auroc": 0.927788649706458,
+      "auprc": 0.2815948831919457,
+      "group": "Q9UNA4",
+      "n_labelled": 379
+    },
+    {
+      "n": 429,
+      "n_pos": 24,
+      "n_neg": 405,
+      "auroc": 0.8902263374485596,
+      "auprc": 0.4656710184659443,
+      "group": "Q9Y253",
+      "n_labelled": 429
+    }
+  ],
+  "comparison": {
+    "l2_evo_0_3": {
+      "n": 8374,
+      "n_pos": 830,
+      "n_neg": 7544,
+      "auroc": 0.844845181361714,
+      "auprc": 0.44841023784299516,
+      "auroc_ci": [
+        0.8308953087290064,
+        0.8574623736463046
+      ],
+      "auprc_ci": [
+        0.41481692476864035,
+        0.4886379281396911
+      ],
+      "n_boot": 200
+    },
+    "l2_evo_0_2": {
+      "n": 8374,
+      "n_pos": 830,
+      "n_neg": 7544,
+      "auroc": 0.7562617383638477,
+      "auprc": 0.32974064374581724,
+      "auroc_ci": null,
+      "auprc_ci": null,
+      "n_boot": null
+    },
+    "external_baselines": {
+      "source": "results/l2_external_baselines.json",
+      "role": "external_baseline",
+      "note": "fpocket/P2Rank are external baselines, not Landfall features and not Landfall predicted pockets.",
+      "fpocket": {
+        "n": 8374,
+        "n_pos": 830,
+        "n_neg": 7544,
+        "auroc": 0.7471292114374785,
+        "auprc": 0.36049545244035613,
+        "auroc_ci": [
+          0.7287278389979251,
+          0.7645129977465664
+        ],
+        "auprc_ci": [
+          0.3330857372322408,
+          0.39968713706719866
+        ],
+        "n_boot": 200
+      },
+      "p2rank": {
+        "n": 8197,
+        "n_pos": 810,
+        "n_neg": 7387,
+        "auroc": 0.6381483487006703,
+        "auprc": 0.2483336213564984,
+        "auroc_ci": [
+          0.6230315808799364,
+          0.6561571702061337
+        ],
+        "auprc_ci": [
+          0.2260663031521615,
+          0.2822607125571451
+        ],
+        "n_boot": 200
+      }
+    }
+  },
+  "coverage_train": {
+    "msa": 0.9995553579368608,
+    "esm": 1.0,
+    "esm_llr": 1.0,
+    "esm_hidden_rows": 1.0
+  },
+  "coverage_test": {
+    "msa": 0.99988058275615,
+    "esm": 1.0,
+    "esm_llr": 1.0,
+    "esm_hidden_rows": 1.0
+  },
+  "cache_fill": {
+    "miss_msa_before": [],
+    "miss_esm_before": [],
+    "ran": [],
+    "still_missing_msa": [],
+    "still_missing_esm": []
+  },
+  "embed": {
+    "status": "ok",
+    "model": null,
+    "device": null,
+    "gpu": null,
+    "n_requested": 148,
+    "n_reused": 148,
+    "n_written": null,
+    "n_skipped": 0
+  },
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "train_gate": {
+    "status": "ok",
+    "n": 31486,
+    "n_proteins": 116,
+    "best_id": "C",
+    "best_passed": true,
+    "gate": {
+      "metric": "auprc",
+      "delta_min": 0.01,
+      "ci_lower_must_be_positive": true,
+      "seed": 20261201,
+      "n_boot": 200,
+      "baseline_id": "spatial+rankz+embed32+pocket2s"
+    },
+    "coverage": {
+      "esm_hidden_rows": 1.0,
+      "ligand_dist": 1.0,
+      "n_soft_changed": 227
+    }
+  },
+  "adoption_rule": {
+    "test_auprc_min": 0.33974064374581725,
+    "baseline_auprc": 0.32974064374581724,
+    "baseline_auroc": 0.7562617383638477,
+    "paired_ci_lower_must_be_positive": true,
+    "seed": 20261201,
+    "n_boot": 200,
+    "fpocket_auprc_reference_only": 0.36,
+    "mlp_seeds_frozen": [
+      20261201,
+      20261202,
+      20261203
+    ]
+  },
+  "tests": {
+    "frozen_test_use_count": 5,
+    "same_32_scorings": [
+      "l2-small-0.4",
+      "l2-small-0.5",
+      "l2-evo-0.1",
+      "l2-evo-0.2",
+      "l2-evo-0.3"
+    ],
+    "pocket_center_hit": "l2-small-0.4 0/32; not scored this round",
+    "note": "Fifth scoring of the same 32 proteins. ESM pretraining may include homologs of test proteins. MLP seeds are frozen and were not changed after seeing results. fpocket/P2Rank are external baselines, not Landfall features."
+  },
+  "note": "Frozen test scored once. Official results/models/l2/metrics.json and results/models/l2-evo-0.1/metrics.json and results/models/l2-evo-0.2/metrics.json not overwritten. Missing features left as NaN. PCA and normalization fit on train data only. ESM pretraining may include homologs of test proteins. MLP seeds fixed. fpocket/P2Rank are external baselines."
+}

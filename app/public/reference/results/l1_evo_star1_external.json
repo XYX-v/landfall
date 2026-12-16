@@ -1,0 +1,72 @@
+{
+  "retrieved_at": "2026-12-01T15:02:28+00:00",
+  "git_commit": "3e0aa0ad02df29c0b5d9dc4ba82ba8d354100146",
+  "preregistered_in": "docs/rule-revision-2026-12-01.md",
+  "model_version": "l1-evo-0.1",
+  "official_test_used": false,
+  "label_note": "ClinVar 1-star missense on frozen test-cluster genes. Noisier than the ≥2-star official test.",
+  "n_test_symbols": 33,
+  "n_raw_star1": 4453,
+  "mapping": {
+    "n_input": 4453,
+    "n_mapped": 3563,
+    "n_unmapped": 181,
+    "n_aa_mismatch": 709
+  },
+  "n_scored": 3563,
+  "n_am_joined": 3563,
+  "feature_cols": [
+    "blosum62",
+    "delta_hydro",
+    "delta_volume",
+    "delta_charge",
+    "plddt",
+    "burial",
+    "in_pocket",
+    "lig_dist",
+    "ss_H",
+    "ss_E",
+    "ss_C",
+    "loeuf",
+    "mis_z",
+    "cons",
+    "cons_missing",
+    "wt_freq",
+    "mut_logratio",
+    "win_plddt",
+    "win_burial",
+    "win_hydro",
+    "nb_charge",
+    "nb_polar",
+    "ss_boundary",
+    "exposure",
+    "cleft",
+    "convexity",
+    "msa_depth",
+    "msa_gap_frac",
+    "esm_llr",
+    "esm_wt_logp",
+    "esm_missing"
+  ],
+  "cache_fill": {
+    "msa_missing": [],
+    "esm_missing": [],
+    "msa_ran": false,
+    "esm_ran": false
+  },
+  "gbdt": {
+    "n": 3563,
+    "n_pos": 1555,
+    "n_neg": 2008,
+    "auroc": 0.9325421785526704,
+    "auprc": 0.9162260464661587
+  },
+  "alphamissense": {
+    "n": 3563,
+    "n_pos": 1555,
+    "n_neg": 2008,
+    "auroc": 0.9442138199613124,
+    "auprc": 0.9338603090400899
+  },
+  "note": "Frozen l1-evo-0.1 scored once on this external slice. Not the official ≥2-star test. AlphaMissense is an external baseline, not a feature. ESM pretraining may include homologs of test proteins."
+}

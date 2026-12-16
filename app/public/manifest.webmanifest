@@ -1,0 +1,58 @@
+{
+  "name": "Landfall",
+  "short_name": "Landfall",
+  "description": "查突变的转录本、结构、口袋、化合物和模型分数。仅研究与教学。",
+  "id": "./",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#0b0f14",
+  "theme_color": "#0b0f14",
+  "lang": "zh-CN",
+  "categories": ["education", "science", "medical"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "BRAF V600E",
+      "short_name": "BRAF V600E",
+      "url": "./#/v/BRAF/V600E"
+    },
+    {
+      "name": "EGFR T790M",
+      "short_name": "EGFR T790M",
+      "url": "./#/v/EGFR/T790M"
+    },
+    {
+      "name": "模型",
+      "short_name": "Models",
+      "url": "./#/models"
+    }
+  ]
+}

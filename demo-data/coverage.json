@@ -1,0 +1,36 @@
+{
+  "source": "demo-data/queries.json",
+  "derived": "app/scripts/build-catalog.mjs",
+  "n_queries": 26,
+  "n_genes": 18,
+  "genes_without_query": [
+    "GBA"
+  ],
+  "fields": {
+    "am": {
+      "present": 3,
+      "missing": 23
+    },
+    "clinvar_id": {
+      "present": 26,
+      "missing": 0
+    },
+    "stars": {
+      "present": 26,
+      "missing": 0
+    },
+    "genome": {
+      "present": 26,
+      "missing": 0
+    },
+    "af_id": {
+      "present": 20,
+      "missing": 6
+    },
+    "pdb_id": {
+      "present": 20,
+      "missing": 6
+    }
+  },
+  "note": "Counts copy catalog fields. Missing stays missing; never filled with 0."
+}

@@ -124,10 +124,13 @@ export function AppShell({ initialDemo }: { initialDemo?: DemoBundle | null }) {
 
   return (
     <div className="shell">
+      <a className="skip" href="#main">
+        Skip
+      </a>
       <ScrollToTop />
       <UrlChrome />
       <Topbar />
-      <main>
+      <main id="main">
         <AppRoutes />
       </main>
       <Footer />

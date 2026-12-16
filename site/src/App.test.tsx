@@ -93,3 +93,22 @@ describe("omnibox UI", () => {
     expect(within(screen.getByTestId("omnibox-candidates")).getByText("KRAS G12C")).toBeInTheDocument();
   });
 });
+
+describe("home example switch", () => {
+  it("switches the hero protein before navigation", async () => {
+    const user = userEvent.setup();
+    mount("/");
+    await user.click(screen.getByTestId("example-EGFR-T790M"));
+    expect(screen.getByTestId("protein-hero")).toHaveAttribute("data-gene", "EGFR");
+    expect(screen.getByTestId("protein-hero")).toHaveAttribute("data-residue", "790");
+  });
+});
+
+describe("command palette", () => {
+  it("opens with ctrl/cmd k", async () => {
+    const user = userEvent.setup();
+    mount("/");
+    await user.keyboard("{Control>}k{/Control}");
+    expect(screen.getByTestId("command-palette")).toBeInTheDocument();
+  });
+});

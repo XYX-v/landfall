@@ -6,11 +6,9 @@ export function NotFound() {
   const lang = useSession((s) => s.lang);
   const t = copy(lang);
   return (
-    <div className="page" data-testid="page-404">
-      <div className="page-head">
-        <h1>404</h1>
-        <p>{t.notFound}</p>
-      </div>
+    <div className="page skeleton-page" data-testid="page-404">
+      <h1 className="display display-page">404</h1>
+      <p className="lede">{t.notFound}</p>
       <Link className="cta" to="/">
         {t.backHome}
       </Link>

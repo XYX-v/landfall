@@ -1,46 +1,96 @@
 # Landfall
 
-把**一条突变**同时落到异构体、蛋白位置、实验结构 / AlphaFold、口袋、配体和化合物活性上，在同一个可停靠工作区里调查。
+Look up one human variant: transcript, structure, pocket, compounds, and three model scores.
 
-仅用于研究与教学，**不用于临床决策**。
+Research and teaching only. **Not for clinical decisions.**
 
-当前状态：演示基因 **BRAF / EGFR / KRAS**；产品模型 `l1-evo-0.1`、`l2-evo-0.3`、`l3-small-0.1`（体积规则）。官方 `results/models/l1/` 与 `results/models/l2/` 未覆盖。评估数字只来自 `results/`，见 `docs/evaluation.md`。
+- **Site:** https://xyx-v.github.io/landfall/
+- **Source:** https://github.com/XYX-v/landfall
+- Demo set: **18 genes, 26 precomputed records**. The browser does not annotate new variants. Missing stays missing — never filled with 0.
 
-## 本机运行
+## Open
 
-需要 Node 20+ 与 Python 3.11+。
+Production Pages: [https://xyx-v.github.io/landfall/](https://xyx-v.github.io/landfall/)
 
-```powershell
-python tools/dev.py data
-cd web
-npm install
-npm run dev
-```
-
-`python tools/dev.py data` 会探测并下载白名单文件，写出 `demo-data/` 和 `DATA_MANIFEST.json`。ChEMBL SQLite（约 5 GB）需另外跑完整下载后再执行 L3 可行性。
-
-浏览器打开终端提示的本地地址。测试：
+Local:
 
 ```powershell
-python tools/dev.py test
+.\dev.ps1
 ```
 
-已有冻结权重时，`python tools/dev.py train` 不会重训，只会跳过 L1/L2/L3。
+Or `cd app; npm install; npm run dev`. `/` focuses search; `⌘K` opens the command palette.
 
-## 模型（测试集各报一次）
+Try `BRAF V600E`, `EGFR T790M`, `ABL1 T315I`.
 
-数字来自 `results/models/*/metrics.json` 与补全报告，不在 README 里四舍五入成新结论。
+## Models
 
-- **L1** 结构感知有害性，4-mer 簇留出。产品 `l1-evo-0.1` 冻结测试 AUROC/AUPRC **0.9517 / 0.9726**（`results/l1_evo_test.json`，第 3 次使用）。AlphaMissense 外部基线 0.961 / 0.979。父模型 `l1-small-0.3` GBDT 0.900、GNN 0.911 未覆盖。模型卡 `docs/model-card-L1-evo.md`。
-- **L2** 配体接触残基。产品 `l2-evo-0.3` 冻结 32 AUPRC/AUROC **0.4484 / 0.8448**（`results/l2_v5_test.json`，第 5 次使用）；外部独立验证 30 蛋白 **0.3869 / 0.8327**（`results/l2_external_validation.json`）。对照 fpocket AUPRC **0.360**、P2Rank 0.248（冻结集）。口袋中心命中仍是 `l2-small-0.4` 的 0/32，**不宣称预测口袋位置**。见 `docs/model-card-L2-evo-0.3.md`。
-- **L3** ≥10 倍效力下降。可行性 10650 对 / 182 靶 / 6137 骨架。官方靶点留出：体积规则 0.718 / 0.342；GBDT 0.504；双塔 MLP 0.423。BRAF 在测试靶点，产品只用体积规则。噪声上限：同一突变跨化合物 y 混杂 **40.7%**（`results/l3_v2_diagnosis.json`）。见 `docs/model-card-L3.md` 与 `docs/l3-stop.md`。
+Numbers copied from `results/`, not rounded into a new claim.
 
-化合物表「对该突变的预期影响」把 ChEMBL 实验配对和预测分行。EGFR 含 T790M；模型页有 ABL1 T315I。
+| Layer | Job | Product | Frozen test | Limit |
+|---|---|---|---|---|
+| L1 | missense pathogenicity | `l1-evo-0.1` | AUROC **0.9517** / AUPRC **0.9726** | below AlphaMissense 0.961 / 0.979 |
+| L2 | ligand-contact residues | `l2-evo-0.3` | AUPRC **0.4484** / AUROC **0.8448** | centre hit **0/32** — ranks residues, not pocket coordinates |
+| L3 | ≥10× potency drop | volume rule `l3-small-0.1` | AUPRC **0.342** | learned models lose on new targets; 40.7% label mix |
 
-## 仓库
+Sources: `results/l1_evo_test.json`, `results/l2_v5_test.json`, `results/models/l3/metrics.json`, `results/l2_pocket_summary.json`, `results/l3_v2_diagnosis.json`. Official `results/models/l1/` and `results/models/l2/` were not overwritten.
 
-两个课程项目互不共享代码。本仓库只做 Landfall；泛基因组图是另一个独立仓库。
+- L2 covers **105** of the evaluated genes; **155** are missing (never scored as 0).
+- Consequence vs VEP **2000/2000**; SIFTS **996/1000**.
 
-## 许可
+Every number on Models and Data opens its `results/` file.
 
-代码 MIT。ChEMBL 派生数据必须按 CC BY-SA 3.0 署名，见 `NOTICE.md`。
+## CLI / API / Docker
+
+```powershell
+pip install -e ".[api]"
+python -m landfall --version
+python -m landfall lookup "BRAF V600E"
+python -m landfall export --query "BRAF V600E" --query "EGFR T790M" --format csv
+python -m landfall serve-api
+```
+
+OpenAPI: `http://127.0.0.1:8000/docs`. Pages does not need the API.
+
+```powershell
+cd app; npm run build
+docker compose up --build
+```
+
+Then `http://localhost:8080/` (site) and `http://localhost:8000/docs` (API).
+
+## Tests
+
+```powershell
+python -m pytest -q
+cd app; npm test
+cd app; npm run build
+```
+
+## Docs
+
+| File | What |
+|---|---|
+| `docs/usage.md` | How to read a variant page |
+| `docs/demo-script.md` | 3-minute recording voice-over |
+| `docs/usability.md` | Classmate test log (fill after real sessions) |
+| `docs/release.md` | Pages, tag, course email |
+| `docs/evaluation.md` | Metrics and honesty limits |
+| `docs/paper-notes.md` | Map from thesis sections to `results/` (paper not in this repo) |
+
+Course email deadline: **2027-01-01**.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `app/` | Public site |
+| `src/landfall/` | Lookup / annotate Python |
+| `demo-data/` | Pipeline JSON; copied into `app/public/demo-data/` |
+| `results/` | Frozen evaluation JSON |
+| `.github/` | CI and Pages |
+
+`web/` and `site/` are old workbenches. See `docs/architecture.md`.
+
+## Licence
+
+Code MIT. ChEMBL-derived tables: CC BY-SA 3.0, see `NOTICE.md`. AlphaMissense: CC BY 4.0.

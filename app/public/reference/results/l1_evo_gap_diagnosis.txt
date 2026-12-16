@@ -1,0 +1,34 @@
+l1-evo-0.1 gap diagnosis vs AlphaMissense
+Read-only: results/l1_evo_test.json per_gene and results/models/l1/rows.json.
+Does not rescore the frozen L1 test. AlphaMissense is an external baseline, not a feature.
+
+Overall AUROC
+- l1-evo-0.1 stored test AUROC/AUPRC: 0.951687 / 0.972607 (n=3318, n_pos=2229)
+- official l1-small-0.3 GBDT (rows p_gbdt) AUROC: 0.900004
+- AlphaMissense on labelled test rows with AM present AUROC: 0.960708 (n=3317)
+- official frozen-test use count in l1_evo_test.json: 3
+
+Within-gene AUROC (genes with both classes)
+- n genes with evo AUROC: 32; size-weighted mean AUROC evo 0.942972
+- n genes with AM AUROC: 32; size-weighted mean AUROC AM 0.962357
+
+Top 10 genes by evo−AM AUROC gap (n>=40, both AUROCs defined; most negative first)
+- CAPN3 n=87 n_pos=78 pos_frac=0.90 evo=0.823 AM=0.986 gap=-0.162
+- DMD n=74 n_pos=5 pos_frac=0.07 evo=0.672 AM=0.829 gap=-0.157
+- FANCA n=59 n_pos=27 pos_frac=0.46 evo=0.906 AM=0.963 gap=-0.057
+- VWF n=80 n_pos=62 pos_frac=0.78 evo=0.884 AM=0.933 gap=-0.048
+- IDUA n=85 n_pos=70 pos_frac=0.82 evo=0.893 AM=0.935 gap=-0.042
+- KCNQ1 n=146 n_pos=137 pos_frac=0.94 evo=0.970 AM=1.000 gap=-0.030
+- GAA n=183 n_pos=163 pos_frac=0.89 evo=0.955 AM=0.982 gap=-0.028
+- ATP7B n=143 n_pos=132 pos_frac=0.92 evo=0.970 AM=0.997 gap=-0.026
+- ABL1 n=60 n_pos=11 pos_frac=0.18 evo=0.976 AM=1.000 gap=-0.024
+- SPAST n=73 n_pos=64 pos_frac=0.88 evo=0.972 AM=0.993 gap=-0.021
+
+DMD
+- stored per_gene AUROC 0.672464 (n=74, n_pos=5). AM AUROC on the same gene's labelled test rows with AM present: 0.828986.
+- Only 5 positives. Within-gene AUROC is unstable at this sample size; do not treat the DMD gap as a stable gene-level failure mode.
+
+Limits
+- Per-variant l1-evo scores are not stored on rows.json; overall evo AUROC is the frozen-test payload.
+- Missing features were not filled with 0. ESM pretraining may include homologs of test proteins.
+- Research/teaching only. Not a clinical conclusion.

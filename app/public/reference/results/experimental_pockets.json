@@ -1,0 +1,61 @@
+{
+  "retrieved_at": "2026-11-17T17:08:11+00:00",
+  "genes": [
+    {
+      "symbol": "BRAF",
+      "pdb_id": "1uwh",
+      "mutation_uniprot": 600,
+      "n_ligand_groups": 2,
+      "ligands": [
+        {
+          "comp_id": "BAX",
+          "name": "4-{4-[({[4-CHLORO-3-(TRIFLUOROMETHYL)PHENYL]AMINO}CARBONYL)AMINO]PHENOXY}-N-METHYLPYRIDINE-2-CARBOXAMIDE",
+          "kind": "ligand",
+          "n_residues": 26,
+          "mutation": {
+            "uniprot_pos": 600,
+            "in_pocket": false,
+            "min_dist_to_ligand": 8.477
+          }
+        },
+        {
+          "comp_id": "BAX",
+          "name": "4-{4-[({[4-CHLORO-3-(TRIFLUOROMETHYL)PHENYL]AMINO}CARBONYL)AMINO]PHENOXY}-N-METHYLPYRIDINE-2-CARBOXAMIDE",
+          "kind": "ligand",
+          "n_residues": 26,
+          "mutation": {
+            "uniprot_pos": 600,
+            "in_pocket": false,
+            "min_dist_to_ligand": 8.867
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "EGFR",
+      "pdb_id": "4wd5",
+      "mutation_uniprot": 858,
+      "n_ligand_groups": 1,
+      "ligands": [
+        {
+          "comp_id": "3LH",
+          "name": "N-{2-methyl-5-[2-oxo-9-(1H-pyrazol-4-yl)benzo[h][1,6]naphthyridin-1(2H)-yl]phenyl}propanamide",
+          "kind": "ligand",
+          "n_residues": 18,
+          "mutation": {
+            "uniprot_pos": 858,
+            "in_pocket": false,
+            "min_dist_to_ligand": 11.62
+          }
+        }
+      ]
+    },
+    {
+      "symbol": "KRAS",
+      "pdb_id": "7kyz",
+      "mutation_uniprot": 12,
+      "n_ligand_groups": 0,
+      "ligands": []
+    }
+  ]
+}

@@ -1,11 +1,18 @@
 services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      LANDFALL_DEMO_DATA: /app/demo-data
   web:
-    image: nginx:alpine
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.web
     ports:
       - "8080:80"
-    volumes:
-      - ./web/dist:/usr/share/nginx/html:ro
-    # M0: run `npm run build` in web/ first.
+    depends_on:
+      - api
   fpocket:
     image: fpocket/fpocket:latest
     profiles: ["tools"]

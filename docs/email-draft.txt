@@ -1,0 +1,13 @@
+收件人：huanhu@fzu.edu.cn
+主题：学号_姓名_课程名称
+
+老师您好，
+
+提交《生物计算》课程项目 Landfall（突变定位）。论文见附件。仓库与在线演示：
+
+仓库：https://github.com/XYX-v/landfall
+演示：https://xyx-v.github.io/landfall/
+
+打开后可查 BRAF V600E。演示共 18 个基因、26 条预计算记录。仅研究与教学，不用于临床决策。
+
+学生：学号 姓名

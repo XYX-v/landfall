@@ -1,4 +1,4 @@
-"""Windows-friendly stand-in for `make` targets."""
+"""Windows-friendly stand-in for `make` targets. Product site is app/, not web/."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WEB = ROOT / "web"
+APP = ROOT / "app"
 
 
 def run(cmd: list[str], cwd: Path) -> int:
@@ -20,12 +20,12 @@ def cmd_test() -> int:
     if code != 0:
         return code
     npm = "npm.cmd" if sys.platform == "win32" else "npm"
-    return run([npm, "test"], WEB)
+    return run([npm, "test"], APP)
 
 
 def cmd_web() -> int:
     npm = "npm.cmd" if sys.platform == "win32" else "npm"
-    return run([npm, "run", "dev"], WEB)
+    return run([npm, "run", "dev"], APP)
 
 
 def cmd_data() -> int:
@@ -36,6 +36,10 @@ def cmd_data() -> int:
 def main() -> int:
     if len(sys.argv) < 2 or sys.argv[1] in {"-h", "--help"}:
         print("usage: python tools/dev.py [test|web|data|train]")
+        print("  web   start the product site in app/")
+        print("  test  pytest + app npm test")
+        print("  data  pipeline/run_m1.py (network)")
+        print("  train skip if frozen weights exist")
         return 0
     target = sys.argv[1]
     if target == "test":

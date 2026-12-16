@@ -20,7 +20,7 @@ from landfall.parse import parse_query
 from pipeline.fetch_genes import fetch_ensembl_gene, fetch_uniprot, map_translation
 from pipeline.fetch_structures import structure_bundle
 from pipeline.net import utc_now
-from pipeline.paths import DEMO, RESULTS, SLICES, WEB_DEMO, ensure_dirs
+from pipeline.paths import APP_DEMO, DEMO, RESULTS, SLICES, WEB_DEMO, ensure_dirs
 from pipeline.slice import gtex_rows, iter_clinvar_records
 
 FEATURE_KEEP = {
@@ -436,6 +436,10 @@ def publish_demo() -> None:
         shutil.copytree(DEMO, WEB_DEMO, dirs_exist_ok=True)
     else:
         shutil.copytree(DEMO, WEB_DEMO)
+    if APP_DEMO.exists():
+        shutil.copytree(DEMO, APP_DEMO, dirs_exist_ok=True)
+    else:
+        shutil.copytree(DEMO, APP_DEMO)
 
 
 def build_all(

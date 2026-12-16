@@ -1,0 +1,131 @@
+{
+ "generated_at": "2026-12-03T07:52:15.535Z",
+ "genes": [
+  {
+   "symbol": "BRAF",
+   "af_ca": 766,
+   "xp_ca": 264,
+   "ligands": 2,
+   "bytes": 33178
+  },
+  {
+   "symbol": "EGFR",
+   "af_ca": 1210,
+   "xp_ca": 307,
+   "ligands": 1,
+   "bytes": 47239
+  },
+  {
+   "symbol": "KRAS",
+   "af_ca": 189,
+   "xp_ca": 188,
+   "ligands": 0,
+   "bytes": 11998
+  },
+  {
+   "symbol": "TP53",
+   "af_ca": 393,
+   "xp_ca": 198,
+   "ligands": 2,
+   "bytes": 18668
+  },
+  {
+   "symbol": "PIK3CA",
+   "af_ca": 1068,
+   "xp_ca": 1016,
+   "ligands": 4,
+   "bytes": 67142
+  },
+  {
+   "symbol": "ABL1",
+   "af_ca": 1130,
+   "xp_ca": 419,
+   "ligands": 0,
+   "bytes": 48178
+  },
+  {
+   "symbol": "CFTR",
+   "af_ca": 1480,
+   "xp_ca": 1181,
+   "ligands": 8,
+   "bytes": 91698
+  },
+  {
+   "symbol": "HRAS",
+   "af_ca": 189,
+   "xp_ca": 168,
+   "ligands": 1,
+   "bytes": 11907
+  },
+  {
+   "symbol": "MET",
+   "af_ca": 1390,
+   "xp_ca": 303,
+   "ligands": 1,
+   "bytes": 53451
+  },
+  {
+   "symbol": "ALK",
+   "af_ca": 1620,
+   "xp_ca": 304,
+   "ligands": 0,
+   "bytes": 59750
+  },
+  {
+   "symbol": "PTEN",
+   "af_ca": 403,
+   "xp_ca": 143,
+   "ligands": 0,
+   "bytes": 17117
+  },
+  {
+   "symbol": "IDH1",
+   "af_ca": 414,
+   "xp_ca": 414,
+   "ligands": 2,
+   "bytes": 28352
+  },
+  {
+   "symbol": "BRCA1",
+   "af_ca": 1863,
+   "xp_ca": 103,
+   "ligands": 4,
+   "bytes": 59758
+  },
+  {
+   "symbol": "BRCA2",
+   "af_ca": 0,
+   "xp_ca": 0,
+   "ligands": 0,
+   "bytes": 113
+  },
+  {
+   "symbol": "SOD1",
+   "af_ca": 154,
+   "xp_ca": 217,
+   "ligands": 6,
+   "bytes": 12331
+  },
+  {
+   "symbol": "GBA",
+   "af_ca": 0,
+   "xp_ca": 497,
+   "ligands": 6,
+   "bytes": 20138
+  },
+  {
+   "symbol": "LDLR",
+   "af_ca": 860,
+   "xp_ca": 264,
+   "ligands": 1,
+   "bytes": 35756
+  },
+  {
+   "symbol": "F8",
+   "af_ca": 2351,
+   "xp_ca": 205,
+   "ligands": 8,
+   "bytes": 80968
+  }
+ ]
+}

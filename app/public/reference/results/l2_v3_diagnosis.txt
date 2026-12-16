@@ -1,0 +1,62 @@
+L2 v3 diagnosis of current OOF errors
+Train proteins only. Frozen 32 not scored. Research/teaching only.
+
+Sources
+- results/l2_v2_gate.json best_id=seq+struct+zscore+search stored AUPRC=0.254998 n=31486 n_proteins=116 n_pos=3597
+- results/l2_v2_pocket_train.json center hits evo 5/116 best 4/116
+- this run OOF of seq+struct+zscore+search: AUROC=0.694446 AUPRC=0.254998 n=31486 n_pos=3597
+
+Dominant error class
+- false_positives_far_from_known_pockets
+- top10% FP median dist to ligand center 16.6543 A; frac>8A=0.9434
+- not low-SASA internals: FP buried enrichment vs negatives is only 1.1903; buried sasa_z tertile has the highest AUPRC (0.2725)
+- co-factor: protein prevalence. high vs low pos_frac tertile median AUPRC gap +0.1895; corr(AUPRC, pos_frac)=0.3648. Between-protein score scale is weaker (CV of neg mean OOF=0.1695, corr(mean_p, pos_frac)=-0.1472)
+
+Operating point = per-protein top 10% OOF (same top_frac as pocket clustering)
+- n_top=3148 FP=2103 TP=1045 FN=2552 precision=0.3320 recall=0.2905
+- proteins with ligand_centers_af: 116/116 n_centers=556
+
+Low accessibility / internal residues (sasa_z <= 0 = buried relative to the protein)
+- positives  n=3597 median_sasa=57.5061 median_sasa_z=-0.2474 frac_buried=0.6016
+- negatives  n=27889 median_sasa=60.3814 median_sasa_z=-0.1557 frac_buried=0.5541
+- top10% FP  n=2103 median_sasa=54.6308 median_sasa_z=-0.4538 frac_buried=0.6595 enrichment_vs_neg=1.1903
+- top10% TP  n=1045 median_sasa=57.5061 median_sasa_z=-0.3548 frac_buried=0.6421
+- FN         n=2552 median_sasa=57.5061 median_sasa_z=-0.1987 frac_buried=0.5850
+
+Distance to known ligand centers (AlphaFold-mapped ligand_centers_af)
+- positives  median_dist=10.3751 mean=11.9456 frac>8A=0.7259 >12A=0.3867 >20A=0.1093 n=3597
+- negatives  median_dist=19.4872 mean=21.1494 frac>8A=0.9659 >12A=0.8547 >20A=0.4752 n=27889
+- top10% FP  median_dist=16.6543 mean=18.5034 frac>8A=0.9434 >12A=0.7779 >20A=0.3485 n=2103 enrichment>8A_vs_neg=0.9767
+- top10% TP  median_dist=9.5854 frac>8A=0.6603
+- FN         median_dist=10.6851 frac>8A=0.7527
+- top10% FP median dist to nearest positive residue=8.4329 A (n=2103)
+
+sasa_z tertiles (this OOF)
+- low_sasa_z_buried n=10498 n_pos=1344 pos_rate=0.1280 AUPRC=0.2725 top10%_FP=971 FN=901
+- mid_sasa_z n=10496 n_pos=1164 pos_rate=0.1109 AUPRC=0.2484 top10%_FP=611 FN=853
+- high_sasa_z_exposed n=10492 n_pos=1089 pos_rate=0.1038 AUPRC=0.2468 top10%_FP=521 FN=798
+
+Between-protein scale and prevalence
+- n proteins with AUPRC=116 median per-protein AUPRC=0.3040 mean=0.3346 pooled AUPRC=0.2550
+- corr(protein mean OOF, pos_frac)=-0.1472
+- corr(protein AUPRC, pos_frac)=0.3648
+- CV of protein-mean OOF on negatives=0.1695
+- AUPRC gap high-pos-frac tertile minus low=0.1895
+- low_pos_frac n_prot=39 pos_frac=0.0229..0.0897 median_AUPRC=0.2546 mean_AUPRC=0.2700 mean_top_precision=0.2337
+- mid_pos_frac n_prot=38 pos_frac=0.0899..0.1272 median_AUPRC=0.2869 mean_AUPRC=0.2943 mean_top_precision=0.2992
+- high_pos_frac n_prot=39 pos_frac=0.1273..0.4127 median_AUPRC=0.4441 mean_AUPRC=0.4386 mean_top_precision=0.4901
+
+Lowest per-protein AUPRC (up to 8)
+- Q6P988 n=349 n_pos=8 pos_frac=0.0229 AUPRC=0.0148 AUROC=0.1741 mean_p=0.1049
+- P18507 n=330 n_pos=10 pos_frac=0.0303 AUPRC=0.0340 AUROC=0.5309 mean_p=0.0967
+- P14867 n=343 n_pos=20 pos_frac=0.0583 AUPRC=0.0419 AUROC=0.3255 mean_p=0.0940
+- P01911 n=181 n_pos=11 pos_frac=0.0608 AUPRC=0.0468 AUROC=0.2941 mean_p=0.0955
+- Q95460 n=265 n_pos=16 pos_frac=0.0604 AUPRC=0.0469 AUROC=0.3609 mean_p=0.1004
+- P09467 n=319 n_pos=18 pos_frac=0.0564 AUPRC=0.0499 AUROC=0.4528 mean_p=0.1273
+- P01850 n=172 n_pos=8 pos_frac=0.0465 AUPRC=0.0557 AUROC=0.4627 mean_p=0.1188
+- TP53 n=196 n_pos=18 pos_frac=0.0918 AUPRC=0.0658 AUROC=0.3160 mean_p=0.1077
+
+Limits
+- OOF was recomputed; stored v2 AUPRC is listed for comparison, not copied as this-run OOF.
+- Missing features were left as NaN. fpocket/P2Rank are not features.
+- Research/teaching only. Not a clinical conclusion.

@@ -1,0 +1,2651 @@
+{
+  "retrieved_at": "2026-12-02T17:28:10+00:00",
+  "model_version": "l2-evo-0.3",
+  "backed_up": [
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\demo\\l2_ABL1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\demo\\l2_ALK.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\demo\\l2_BRAF.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\demo\\l2_BRCA1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\demo\\l2_BRCA2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\demo\\l2_CFTR.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\demo\\l2_EGFR.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\demo\\l2_F8.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\demo\\l2_GBA.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\demo\\l2_HRAS.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\demo\\l2_IDH1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\demo\\l2_KRAS.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\demo\\l2_LDLR.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\demo\\l2_MET.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\demo\\l2_PIK3CA.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\demo\\l2_PTEN.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\demo\\l2_SOD1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\demo\\l2_TP53.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\web\\l2_ABL1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\web\\l2_ALK.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\web\\l2_BRAF.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\web\\l2_BRCA1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\web\\l2_BRCA2.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\web\\l2_CFTR.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\web\\l2_EGFR.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\web\\l2_F8.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\web\\l2_GBA.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\web\\l2_HRAS.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\web\\l2_IDH1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\web\\l2_KRAS.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\web\\l2_LDLR.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\web\\l2_MET.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\web\\l2_PIK3CA.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\web\\l2_PTEN.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\web\\l2_SOD1.json",
+    "E:\\生物信息学\\landfall\\results\\backup_l2_old_scores\\web\\l2_TP53.json"
+  ],
+  "n_panel": 250,
+  "n_demo": 18,
+  "n_genes": 260,
+  "n_covered": 105,
+  "n_missing": 155,
+  "n_demo_covered": 18,
+  "n_rows": 132147,
+  "n_missing_residues": 130106,
+  "missing_reasons": {
+    "ok": 105,
+    "missing_esm_hidden": 132,
+    "no_af": 13,
+    "no_uniprot": 10
+  },
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "genes": [
+    {
+      "symbol": "BRCA1",
+      "uniprot": "P38398",
+      "status": "ok",
+      "n": 1863,
+      "n_missing": 0,
+      "missing": null,
+      "demo": true,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "BRCA2",
+      "uniprot": "P51587",
+      "status": "ok",
+      "n": 1400,
+      "n_missing": 0,
+      "missing": null,
+      "demo": true,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "USH2A",
+      "uniprot": "O75445",
+      "status": "ok",
+      "n": 1400,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "MSH2",
+      "uniprot": "P43246",
+      "status": "ok",
+      "n": 934,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "TP53",
+      "uniprot": "P04637",
+      "status": "ok",
+      "n": 393,
+      "n_missing": 0,
+      "missing": null,
+      "demo": true,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "MECP2",
+      "uniprot": "P51608",
+      "status": "ok",
+      "n": 486,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "TSC2",
+      "uniprot": "P49815",
+      "status": "ok",
+      "n": 1807,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CDKL5",
+      "uniprot": "O76039",
+      "status": "ok",
+      "n": 960,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "MSH6",
+      "uniprot": "P52701",
+      "status": "ok",
+      "n": 1360,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "NOTCH3",
+      "uniprot": "Q9UM47",
+      "status": "ok",
+      "n": 2321,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "RYR1",
+      "uniprot": "P21817",
+      "status": "ok",
+      "n": 1400,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ENG",
+      "uniprot": "P17813",
+      "status": "ok",
+      "n": 658,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "COL7A1",
+      "uniprot": "Q02388",
+      "status": "ok",
+      "n": 1400,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "DYNC1H1",
+      "uniprot": "Q14204",
+      "status": "ok",
+      "n": 1400,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "NSD1",
+      "uniprot": "Q96L73",
+      "status": "ok",
+      "n": 2696,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "PKD1",
+      "uniprot": "P98161",
+      "status": "ok",
+      "n": 1400,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "FANCA",
+      "uniprot": "O15360",
+      "status": "ok",
+      "n": 1455,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "PMS2",
+      "uniprot": "P54278",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 862,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "GRIN2A",
+      "uniprot": "Q12879",
+      "status": "ok",
+      "n": 1464,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "MLH1",
+      "uniprot": "P40692",
+      "status": "ok",
+      "n": 756,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CDH23",
+      "uniprot": "Q9H251",
+      "status": "ok",
+      "n": 1400,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ATM",
+      "uniprot": "Q13315",
+      "status": "ok",
+      "n": 1400,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "HNF1A",
+      "uniprot": "P20823",
+      "status": "ok",
+      "n": 631,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "RUNX1",
+      "uniprot": "Q01196",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 453,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "FOXG1",
+      "uniprot": "P55316",
+      "status": "ok",
+      "n": 489,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CACNA1A",
+      "uniprot": "O00555",
+      "status": "ok",
+      "n": 2506,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "RPGR",
+      "uniprot": "Q92834",
+      "status": "ok",
+      "n": 1020,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "PKHD1",
+      "uniprot": "P08F94",
+      "status": "ok",
+      "n": 1400,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CREBBP",
+      "uniprot": "Q92793",
+      "status": "ok",
+      "n": 2442,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "RS1",
+      "uniprot": "O15537",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 224,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "COL4A5",
+      "uniprot": "P29400",
+      "status": "ok",
+      "n": 1685,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "VWF",
+      "uniprot": "P04275",
+      "status": "ok",
+      "n": 1400,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "FGFR3",
+      "uniprot": "P22607",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 806,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "KCNT1",
+      "uniprot": "Q5JUK3",
+      "status": "ok",
+      "n": 1230,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "GFAP",
+      "uniprot": "P14136",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 432,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "KCNB1",
+      "uniprot": "Q14721",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 858,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "IDUA",
+      "uniprot": "P35475",
+      "status": "ok",
+      "n": 653,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SMARCA2",
+      "uniprot": "P51531",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1590,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "GRIN2B",
+      "uniprot": "Q13224",
+      "status": "ok",
+      "n": 1484,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ABCC6",
+      "uniprot": "O95255",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1503,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "DYSF",
+      "uniprot": "O75923",
+      "status": "ok",
+      "n": 2080,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "COL6A2",
+      "uniprot": "P12110",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1019,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ABCD1",
+      "uniprot": "P33897",
+      "status": "ok",
+      "n": 745,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "MYOC",
+      "uniprot": "Q99972",
+      "status": "ok",
+      "n": 504,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SOS1",
+      "uniprot": "Q07889",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1333,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "TCF4",
+      "uniprot": "P15884",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 667,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SCN1A",
+      "uniprot": "P35498",
+      "status": "ok",
+      "n": 2009,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "DYNC2H1",
+      "uniprot": "Q8NCM8",
+      "status": "no_af",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_af",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "KMT2D",
+      "uniprot": "O14686",
+      "status": "ok",
+      "n": 1400,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "MYO15A",
+      "uniprot": "Q9UKN7",
+      "status": "no_af",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_af",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "NF1",
+      "uniprot": "P21359",
+      "status": "ok",
+      "n": 1400,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "GNAS",
+      "uniprot": "P84996",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 626,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "RYR2",
+      "uniprot": "Q92736",
+      "status": "ok",
+      "n": 1400,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "LRRC56",
+      "uniprot": "Q8IYG6",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 542,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "RB1",
+      "uniprot": "P06400",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 928,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "FBN1",
+      "uniprot": "P35555",
+      "status": "ok",
+      "n": 1400,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "MYH9",
+      "uniprot": "P35579",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1960,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "F8",
+      "uniprot": "P00451",
+      "status": "ok",
+      "n": 2351,
+      "n_missing": 0,
+      "missing": null,
+      "demo": true,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CACNA1C",
+      "uniprot": "Q13936",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 2221,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SGSH",
+      "uniprot": "P51688",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 502,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SLC6A8",
+      "uniprot": "P48029",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 635,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "COL4A3",
+      "uniprot": "Q01955",
+      "status": "ok",
+      "n": 1670,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CDKN2A",
+      "uniprot": "P42771",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 156,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "HRAS",
+      "uniprot": "P01112",
+      "status": "ok",
+      "n": 189,
+      "n_missing": 0,
+      "missing": null,
+      "demo": true,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "DICER1",
+      "uniprot": "Q9UPY3",
+      "status": "ok",
+      "n": 1922,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "GAA",
+      "uniprot": "P10253",
+      "status": "ok",
+      "n": 952,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "COL6A1",
+      "uniprot": "P12109",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1028,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "IDS",
+      "uniprot": "P22304",
+      "status": "ok",
+      "n": 550,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "MTOR",
+      "uniprot": "P42345",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 2549,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "COL4A4",
+      "uniprot": "P53420",
+      "status": "ok",
+      "n": 1690,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "WFS1",
+      "uniprot": "O76024",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 890,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "TRPV4",
+      "uniprot": "Q9HBA0",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 871,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "COL1A1",
+      "uniprot": "P02452",
+      "status": "ok",
+      "n": 1464,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "OTOF",
+      "uniprot": "Q9HC10",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1997,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "BMPR2",
+      "uniprot": "Q13873",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1038,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "MFF-DT",
+      "status": "no_uniprot",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_uniprot",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "NIPBL",
+      "uniprot": "Q6KC79",
+      "status": "no_af",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_af",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SACS",
+      "uniprot": "Q9NZJ4",
+      "status": "no_af",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_af",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "COL4A1",
+      "uniprot": "P02462",
+      "status": "ok",
+      "n": 1669,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "INF2",
+      "uniprot": "Q27J81",
+      "status": "ok",
+      "n": 1249,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "MAN2B1",
+      "uniprot": "O00754",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1011,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CHD7",
+      "uniprot": "Q9P2D1",
+      "status": "ok",
+      "n": 1400,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "PTEN",
+      "uniprot": "P60484",
+      "status": "ok",
+      "n": 403,
+      "n_missing": 0,
+      "missing": null,
+      "demo": true,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "MYBPC3",
+      "uniprot": "Q14896",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1274,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SDHD",
+      "uniprot": "O14521",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 159,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "GUCY2D",
+      "uniprot": "Q02846",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1103,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SCN4A",
+      "uniprot": "P35499",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1836,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ABCA4",
+      "uniprot": "P78363",
+      "status": "ok",
+      "n": 2273,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "NTRK1",
+      "uniprot": "P04629",
+      "status": "ok",
+      "n": 796,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SDHC",
+      "uniprot": "Q99643",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 169,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SCN5A",
+      "uniprot": "Q14524",
+      "status": "ok",
+      "n": 2016,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "DNAH5",
+      "uniprot": "Q8TE73",
+      "status": "ok",
+      "n": 1400,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "EYS",
+      "uniprot": "Q5T1H1",
+      "status": "no_af",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_af",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CDK13",
+      "uniprot": "Q14004",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1512,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "KCNH2",
+      "uniprot": "Q12809",
+      "status": "ok",
+      "n": 1159,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "PTCH1",
+      "uniprot": "Q13635",
+      "status": "ok",
+      "n": 1447,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ADAMTS13",
+      "uniprot": "Q76LX8",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1427,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CHAT",
+      "uniprot": "P28329",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 748,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "MYO7A",
+      "uniprot": "Q13402",
+      "status": "ok",
+      "n": 2215,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "RAF1",
+      "uniprot": "P04049",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 648,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SMPD1",
+      "uniprot": "P17405",
+      "status": "ok",
+      "n": 631,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "IGHMBP2",
+      "uniprot": "P38935",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 993,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "COL2A1",
+      "uniprot": "P02458",
+      "status": "ok",
+      "n": 1487,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CDH1",
+      "uniprot": "P12830",
+      "status": "ok",
+      "n": 882,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "KCNQ2",
+      "uniprot": "O43526",
+      "status": "ok",
+      "n": 872,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ATRX",
+      "uniprot": "P46100",
+      "status": "ok",
+      "n": 2492,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "AVPR2",
+      "uniprot": "P30518",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 371,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SCN2A",
+      "uniprot": "Q99250",
+      "status": "ok",
+      "n": 2005,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ZBTB20",
+      "uniprot": "Q9HC78",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 741,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SLC26A1",
+      "uniprot": "Q9H2B4",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 701,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "APC",
+      "uniprot": "P25054",
+      "status": "no_af",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_af",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "LOC102723566",
+      "status": "no_uniprot",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_uniprot",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "GAMT",
+      "uniprot": "Q14353",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 236,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "JAK3",
+      "uniprot": "P52333",
+      "status": "ok",
+      "n": 1124,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "MED12",
+      "uniprot": "Q93074",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 2177,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "MUTYH",
+      "uniprot": "Q9UIF7",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 546,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SCN1A-AS1",
+      "status": "no_uniprot",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_uniprot",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "COL3A1",
+      "uniprot": "P02461",
+      "status": "ok",
+      "n": 1466,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ABCA12",
+      "uniprot": "Q86UK0",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 2595,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "PEX6",
+      "uniprot": "Q13608",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 980,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SLC26A4",
+      "uniprot": "O43511",
+      "status": "ok",
+      "n": 780,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "POMT1",
+      "uniprot": "Q9Y6A1",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 747,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "OCA2",
+      "uniprot": "Q04671",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 838,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "LDLR",
+      "uniprot": "P01130",
+      "status": "ok",
+      "n": 860,
+      "n_missing": 0,
+      "missing": null,
+      "demo": true,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "HUWE1",
+      "uniprot": "Q7Z6Z7",
+      "status": "no_af",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_af",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "PCDH19",
+      "uniprot": "Q8TAB3",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1148,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "LOC106050102",
+      "status": "no_uniprot",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_uniprot",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "L1CAM",
+      "uniprot": "P32004",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1257,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SKI",
+      "uniprot": "P12755",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 728,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "PIK3CD",
+      "uniprot": "O00329",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1044,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CLCNKB",
+      "uniprot": "P51801",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 687,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "LOC106501713",
+      "status": "no_uniprot",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_uniprot",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "COL6A3",
+      "uniprot": "P12111",
+      "status": "no_af",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_af",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "FOXP1",
+      "uniprot": "Q9H334",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 677,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "RET",
+      "uniprot": "P07949",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1114,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "RAG1",
+      "uniprot": "P15918",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1043,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "BEST1",
+      "uniprot": "O76090",
+      "status": "ok",
+      "n": 585,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "MYH7",
+      "uniprot": "P12883",
+      "status": "ok",
+      "n": 1935,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "GPHN",
+      "uniprot": "Q9NQX3",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 736,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "AIPL1",
+      "uniprot": "Q9NZN9",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 384,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "NPC1",
+      "uniprot": "O15118",
+      "status": "ok",
+      "n": 1278,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "PRNP",
+      "uniprot": "P04156",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 253,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "F9",
+      "uniprot": "P00740",
+      "status": "ok",
+      "n": 461,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "PLXNB3-AS1",
+      "status": "no_uniprot",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_uniprot",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CRB1",
+      "uniprot": "P82279",
+      "status": "ok",
+      "n": 1406,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ZEB2",
+      "uniprot": "O60315",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1214,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SCN3A",
+      "uniprot": "Q9NY46",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 2000,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "LOC102724058",
+      "status": "no_uniprot",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_uniprot",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CTLA4",
+      "uniprot": "P16410",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 223,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SMARCAL1",
+      "uniprot": "Q9NZC9",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 954,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ITPR1",
+      "uniprot": "Q14643",
+      "status": "no_af",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_af",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "VHL",
+      "uniprot": "P40337",
+      "status": "ok",
+      "n": 213,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SLC6A1",
+      "uniprot": "P30531",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 599,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "PDE6B",
+      "uniprot": "P35913",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 854,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CPLANE1",
+      "uniprot": "Q9H799",
+      "status": "no_af",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_af",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "FBN2",
+      "uniprot": "P35556",
+      "status": "no_af",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_af",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SYNGAP1",
+      "uniprot": "Q96PV0",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1343,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "COL1A2",
+      "uniprot": "P08123",
+      "status": "ok",
+      "n": 1366,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ABL1",
+      "uniprot": "P00519",
+      "status": "ok",
+      "n": 1130,
+      "n_missing": 0,
+      "missing": null,
+      "demo": true,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SCN8A",
+      "uniprot": "Q9UQD0",
+      "status": "ok",
+      "n": 1980,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "KRT5",
+      "uniprot": "P13647",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 590,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ATP7B",
+      "uniprot": "P35670",
+      "status": "ok",
+      "n": 1465,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "DUOX2",
+      "uniprot": "Q9NRD8",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1548,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "GNAO1",
+      "uniprot": "P09471",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 354,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CHD3",
+      "uniprot": "Q12873",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 2000,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "GH-LCR",
+      "status": "no_uniprot",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_uniprot",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ATP8B1",
+      "uniprot": "O43520",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1251,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "STXBP2",
+      "uniprot": "Q15833",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 593,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "NPHS1",
+      "uniprot": "O60500",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1241,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "DYRK1A",
+      "uniprot": "Q13627",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 763,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "PDHA1",
+      "uniprot": "P08559",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 390,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "IL2RG",
+      "uniprot": "P31785",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 369,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "RANBP2",
+      "uniprot": "P49792",
+      "status": "no_af",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_af",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ABCB11",
+      "uniprot": "O95342",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1321,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "HECW2",
+      "uniprot": "Q9P2P5",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1572,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SATB2",
+      "uniprot": "Q9UPW6",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 733,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "AGXT",
+      "uniprot": "P21549",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 392,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "GBE1",
+      "uniprot": "Q04446",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 702,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "TRIO",
+      "uniprot": "O75962",
+      "status": "no_af",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_af",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "HSD17B4",
+      "uniprot": "P51659",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 736,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CSF1R",
+      "uniprot": "P07333",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 972,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ALDH5A1",
+      "uniprot": "P51649",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 535,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SYNGAP1-AS1",
+      "status": "no_uniprot",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_uniprot",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "GCK",
+      "uniprot": "P35557",
+      "status": "ok",
+      "n": 465,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ASAH1",
+      "uniprot": "Q13510",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 395,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "STXBP1",
+      "uniprot": "P61764",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 594,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "DNM1",
+      "uniprot": "Q05193",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 864,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "DCLRE1C",
+      "uniprot": "Q96SD1",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 692,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "KCNQ1",
+      "uniprot": "P51787",
+      "status": "ok",
+      "n": 676,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "LRP5",
+      "uniprot": "O75197",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1615,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "KMT2A",
+      "uniprot": "Q03164",
+      "status": "ok",
+      "n": 1400,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CBL",
+      "uniprot": "P22681",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 906,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CEP290",
+      "uniprot": "O15078",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 2479,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "POLG",
+      "uniprot": "P54098",
+      "status": "ok",
+      "n": 1239,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CLN3",
+      "uniprot": "Q13286",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 438,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SLC12A3",
+      "uniprot": "P55017",
+      "status": "ok",
+      "n": 1021,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "PIEZO1",
+      "uniprot": "Q92508",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 2521,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ITGB3",
+      "uniprot": "P05106",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 788,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "DNM2",
+      "uniprot": "P50570",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 870,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "HNF4A",
+      "uniprot": "P41235",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 474,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SLC2A10",
+      "uniprot": "O95528",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 541,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "TRMU",
+      "uniprot": "O75648",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 421,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "PHKA2",
+      "uniprot": "P46019",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1235,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "KDM5C",
+      "uniprot": "P41229",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1560,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "FMO3",
+      "uniprot": "P31513",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 532,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SPAST",
+      "uniprot": "Q9UBP0",
+      "status": "ok",
+      "n": 616,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SCN9A",
+      "uniprot": "Q15858",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1988,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "TTN",
+      "uniprot": "Q8WZ42",
+      "status": "ok",
+      "n": 1400,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "GLB1",
+      "uniprot": "P16278",
+      "status": "ok",
+      "n": 677,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "FLNB",
+      "uniprot": "O75369",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 2602,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "HEXB",
+      "uniprot": "P07686",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 556,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SH3TC2",
+      "uniprot": "Q8TF17",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1288,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "GABRB2",
+      "uniprot": "P47870",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 512,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "PNPLA1",
+      "uniprot": "Q8N8W4",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 532,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "GARS1",
+      "uniprot": "P41250",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 739,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "PEX1",
+      "uniprot": "O43933",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1283,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SAMD9",
+      "uniprot": "Q5K651",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1589,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "GLDC",
+      "uniprot": "P23378",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1020,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "TEK",
+      "uniprot": "Q02763",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1124,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "BICD2",
+      "uniprot": "Q8TD16",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 824,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "HPS1",
+      "uniprot": "Q92902",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 700,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "RBM20",
+      "uniprot": "Q5T481",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1227,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "DEAF1",
+      "uniprot": "O75398",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 565,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ACVRL1",
+      "uniprot": "P37023",
+      "status": "ok",
+      "n": 503,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "MED13L",
+      "uniprot": "Q71F56",
+      "status": "ok",
+      "n": 2210,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ZFYVE26",
+      "uniprot": "Q68DK2",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 2539,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "GALC",
+      "uniprot": "P54803",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 685,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CAPN3",
+      "uniprot": "P20807",
+      "status": "ok",
+      "n": 821,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CHD2",
+      "uniprot": "O14647",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1828,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "GALNS",
+      "uniprot": "P34059",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 522,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ITGA2B",
+      "uniprot": "P08514",
+      "status": "ok",
+      "n": 1039,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "MAPT",
+      "uniprot": "P10636",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 758,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "PEPD",
+      "uniprot": "P12955",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 493,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "JAG1",
+      "uniprot": "P78504",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1218,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "DMD",
+      "uniprot": "P11532",
+      "status": "ok",
+      "n": 1400,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ATP7A",
+      "uniprot": "Q04656",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1500,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "OCRL",
+      "uniprot": "Q01968",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 901,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "FLNA",
+      "uniprot": "P21333",
+      "status": "ok",
+      "n": 2647,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "LMNA",
+      "uniprot": "P02545",
+      "status": "ok",
+      "n": 664,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SERPINC1",
+      "uniprot": "P01008",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 464,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "TPO",
+      "uniprot": "P07202",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 933,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CYP1B1",
+      "uniprot": "Q16678",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 543,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CPS1",
+      "uniprot": "P31327",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1500,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "BAP1",
+      "uniprot": "Q92560",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 729,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CASR",
+      "uniprot": "P41180",
+      "status": "ok",
+      "n": 1078,
+      "n_missing": 0,
+      "missing": null,
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "NPHP3-ACAD11",
+      "status": "no_uniprot",
+      "n": 0,
+      "n_missing": 1,
+      "missing": "no_uniprot",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "GFM1",
+      "uniprot": "Q96RP9",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 751,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "OPA1",
+      "uniprot": "O60313",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 960,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "TERT",
+      "uniprot": "O14746",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 1132,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "EPM2A",
+      "uniprot": "O95278",
+      "status": "missing_esm_hidden",
+      "n": 0,
+      "n_missing": 331,
+      "missing": "esm_hidden",
+      "demo": false,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "BRAF",
+      "uniprot": "P15056",
+      "status": "ok",
+      "n": 766,
+      "n_missing": 0,
+      "missing": null,
+      "demo": true,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "EGFR",
+      "uniprot": "P00533",
+      "status": "ok",
+      "n": 1210,
+      "n_missing": 0,
+      "missing": null,
+      "demo": true,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "KRAS",
+      "uniprot": "P01116",
+      "status": "ok",
+      "n": 189,
+      "n_missing": 0,
+      "missing": null,
+      "demo": true,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "PIK3CA",
+      "uniprot": "P42336",
+      "status": "ok",
+      "n": 1068,
+      "n_missing": 0,
+      "missing": null,
+      "demo": true,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "CFTR",
+      "uniprot": "P13569",
+      "status": "ok",
+      "n": 1480,
+      "n_missing": 0,
+      "missing": null,
+      "demo": true,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "MET",
+      "uniprot": "P08581",
+      "status": "ok",
+      "n": 1390,
+      "n_missing": 0,
+      "missing": null,
+      "demo": true,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "ALK",
+      "uniprot": "Q9UM73",
+      "status": "ok",
+      "n": 1620,
+      "n_missing": 0,
+      "missing": null,
+      "demo": true,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "IDH1",
+      "uniprot": "O75874",
+      "status": "ok",
+      "n": 414,
+      "n_missing": 0,
+      "missing": null,
+      "demo": true,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "SOD1",
+      "uniprot": "P00441",
+      "status": "ok",
+      "n": 154,
+      "n_missing": 0,
+      "missing": null,
+      "demo": true,
+      "model_version": "l2-evo-0.3"
+    },
+    {
+      "symbol": "GBA",
+      "uniprot": "P04062",
+      "status": "ok",
+      "n": 536,
+      "n_missing": 0,
+      "missing": null,
+      "demo": true,
+      "model_version": "l2-evo-0.3"
+    }
+  ],
+  "note": "Caches reused from data/cache. Missing MSA/ESM/ESM-hidden proteins tagged, not 0-filled. Frozen test unused. Official metrics.json not overwritten."
+}

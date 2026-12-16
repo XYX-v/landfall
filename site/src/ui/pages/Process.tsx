@@ -6,11 +6,9 @@ export function Process() {
   const t = copy(lang);
   return (
     <div className="page skeleton-page" data-testid="page-process">
-      <div className="page-head">
-        <h1>{t.navProcess}</h1>
-        <p>{t.processLead}</p>
-      </div>
-      <div className="w2">{t.placeholderFill}</div>
+      <h1 className="display display-page">{t.navProcess}</h1>
+      <p className="lede">{t.processLead}</p>
+      <p className="missing">{t.placeholderFill}</p>
     </div>
   );
 }

@@ -7,18 +7,20 @@ export function About() {
   const t = copy(lang);
   return (
     <div className="page skeleton-page" data-testid="page-about">
-      <div className="page-head">
-        <h1>{t.navAbout}</h1>
-        <p>{t.aboutLead}</p>
-      </div>
-      <p>
-        {t.assembly}: {demo?.index.assembly ?? t.unwritten}
-      </p>
-      <p>
-        {t.dataVersion}: {demo?.index.built_at ?? t.unwritten}
-      </p>
+      <h1 className="display display-page">{t.navAbout}</h1>
+      <p className="lede">{t.aboutLead}</p>
+      <dl className="spec">
+        <div>
+          <dt>{t.assembly}</dt>
+          <dd>{demo?.index.assembly ?? t.unwritten}</dd>
+        </div>
+        <div>
+          <dt>{t.dataVersion}</dt>
+          <dd>{demo?.index.built_at ?? t.unwritten}</dd>
+        </div>
+      </dl>
       <p>{t.statusDisclaimer}</p>
-      <div className="w2">{t.placeholderFill}</div>
+      <p className="missing">{t.placeholderFill}</p>
     </div>
   );
 }

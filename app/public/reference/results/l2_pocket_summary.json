@@ -1,0 +1,83 @@
+{
+  "retrieved_at": "2026-11-20T16:15:38+00:00",
+  "model_version": "l2-small-0.4",
+  "landfall_pocket_on_frozen_test": {
+    "n_proteins": 32,
+    "mean_residue_recall_topn": 0.09121709375,
+    "median_residue_recall_topn": 0.053221500000000005,
+    "mean_top20_hit": 0.24886375,
+    "median_top20_hit": 0.2774725,
+    "mean_center_hit_4A": 0.0,
+    "median_center_hit_4A": 0.0,
+    "source": "results/models/l2/metrics.json test.pocket_recall"
+  },
+  "B1_p2rank": {
+    "n": 8197,
+    "n_pos": 810,
+    "auroc": 0.6381483487006703,
+    "auprc": 0.2483336213564984,
+    "auroc_ci": [
+      0.6230315808799364,
+      0.6561571702061337
+    ],
+    "auprc_ci": [
+      0.2260663031521615,
+      0.2822607125571451
+    ],
+    "source": "results/l2_external_baselines.json"
+  },
+  "B1_fpocket": {
+    "n": 8374,
+    "n_pos": 830,
+    "auroc": 0.7471292114374785,
+    "auprc": 0.36049545244035613,
+    "auroc_ci": [
+      0.7287278389979251,
+      0.7645129977465664
+    ],
+    "auprc_ci": [
+      0.3330857372322408,
+      0.39968713706719866
+    ],
+    "source": "results/l2_external_baselines.json"
+  },
+  "localization_p2rank": {
+    "n_ok": 31,
+    "n_proteins_with_center_hit": 9,
+    "center_hit_proteins": 0.290323,
+    "n_ligand_centers": 179,
+    "n_center_hits": 15,
+    "center_hit_rate": 0.083799,
+    "median_top3_recall": 0.355556,
+    "median_auroc": 0.6612179487179487,
+    "median_auprc": 0.35414585414585414
+  },
+  "localization_fpocket": {
+    "n_ok": 32,
+    "n_proteins_with_center_hit": 3,
+    "center_hit_proteins": 0.09375,
+    "n_ligand_centers": 181,
+    "n_center_hits": 6,
+    "center_hit_rate": 0.033149,
+    "median_top3_recall": 0.12,
+    "median_auroc": 0.7760628674807779,
+    "median_auprc": 0.40080054012345684
+  },
+  "ligand_type_strata": {
+    "ligand": {
+      "n": 8374,
+      "n_pos": 735,
+      "n_neg": 7639,
+      "auroc": 0.6994040606162611,
+      "auprc": 0.1953968960265278
+    },
+    "cofactor": {
+      "n": 8374,
+      "n_pos": 95,
+      "n_neg": 8279,
+      "auroc": 0.6722423887960025,
+      "auprc": 0.03409556425934747
+    }
+  },
+  "note": "fpocket/P2Rank are external baselines. Landfall official residue metrics stay in models/l2/metrics.json and are not replaced."
+}

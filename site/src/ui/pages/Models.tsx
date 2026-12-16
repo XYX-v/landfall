@@ -6,11 +6,9 @@ export function Models() {
   const t = copy(lang);
   return (
     <div className="page skeleton-page" data-testid="page-models">
-      <div className="page-head">
-        <h1>{t.navModels}</h1>
-        <p>{t.modelsLead}</p>
-      </div>
-      <div className="w2">{t.placeholderFill} · L1 l1-evo-0.1 · L2 l2-evo-0.3 · L3 volume rule</div>
+      <h1 className="display display-page">{t.navModels}</h1>
+      <p className="lede">{t.modelsLead}</p>
+      <p className="missing">{t.placeholderFill} · L1 l1-evo-0.1 · L2 l2-evo-0.3 · L3 volume rule</p>
     </div>
   );
 }

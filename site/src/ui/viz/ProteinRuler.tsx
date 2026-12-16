@@ -16,12 +16,12 @@ export function ProteinRuler({
 }) {
   const has = Boolean(length && length > 0);
   const xOf = (pos: number) => scale(pos, 1, length ?? 1, 48, 952);
-  const domains = (features ?? []).filter((f) => f.type === "Domain" || f.type === "Repeat" || f.type === "Region");
+  const domains = (features ?? []).filter((f) => f.type === "Domain" || f.type === "Repeat");
   const x = has && activePos != null ? xOf(activePos) : 500;
   return (
     <div className="viz" data-testid="view-protein">
       <svg
-        viewBox="0 0 1000 96"
+        viewBox="0 0 1000 88"
         preserveAspectRatio="none"
         data-testid="protein-ruler"
         onClick={(e) => {
@@ -33,22 +33,36 @@ export function ProteinRuler({
           onPickPos(Math.min(length ?? 1, Math.max(1, pos)));
         }}
       >
-        <line x1="48" y1="58" x2="952" y2="58" stroke="var(--line-strong)" strokeWidth="6" strokeLinecap="round" />
-        {domains.slice(0, 12).map((d) => (
-          <rect
-            key={`${d.type}-${d.begin}-${d.end}`}
-            x={xOf(d.begin)}
-            y="48"
-            width={Math.max(4, xOf(d.end) - xOf(d.begin))}
-            height="20"
-            rx="4"
-            fill="var(--surface-2)"
-            opacity="0.95"
-          />
+        <line x1="48" y1="52" x2="952" y2="52" stroke="var(--line-strong)" strokeWidth="2" />
+        {domains.slice(0, 8).map((d) => (
+          <g key={`${d.type}-${d.begin}-${d.end}`}>
+            <rect
+              x={xOf(d.begin)}
+              y="40"
+              width={Math.max(4, xOf(d.end) - xOf(d.begin))}
+              height="24"
+              rx="3"
+              fill="var(--accent-soft)"
+              stroke="var(--accent)"
+              strokeWidth="0.8"
+              opacity="0.9"
+            />
+            {d.description && (
+              <text x={xOf(d.begin) + 6} y="34" fill="var(--ink-muted)" fontSize="11" fontFamily="var(--font-mono)">
+                {d.description}
+              </text>
+            )}
+          </g>
         ))}
+        <text x="48" y="78" fill="var(--faint)" fontSize="11" fontFamily="var(--font-mono)">
+          N
+        </text>
+        <text x="940" y="78" fill="var(--faint)" fontSize="11" fontFamily="var(--font-mono)" textAnchor="end">
+          C · {length ?? "—"}
+        </text>
         <g className="protein-needle" data-testid="protein-needle" style={{ transform: `translate(${x}px, 0)` }}>
-          <line x1="0" y1="8" x2="0" y2="88" stroke="var(--danger)" strokeWidth="2" />
-          <circle cx="0" cy="18" r="5.5" fill="var(--danger)" />
+          <line x1="0" y1="10" x2="0" y2="78" stroke="var(--accent)" strokeWidth="1.6" />
+          <circle cx="0" cy="18" r="4.5" fill="var(--accent)" />
         </g>
       </svg>
     </div>

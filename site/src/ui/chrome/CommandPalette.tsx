@@ -11,6 +11,8 @@ export function CommandPalette() {
   const toggleTheme = useSession((s) => s.toggleTheme);
   const setLang = useSession((s) => s.setLang);
   const setGuideOpen = useSession((s) => s.setGuideOpen);
+  const reduced = useSession((s) => s.reducedMotion);
+  const setReducedMotion = useSession((s) => s.setReducedMotion);
   const t = copy(lang);
   const nav = useNavigate();
   const [q, setQ] = useState("");
@@ -25,11 +27,12 @@ export function CommandPalette() {
       { id: "v600e", label: "BRAF V600E", run: () => nav(reportPath("BRAF V600E")) },
       { id: "t790m", label: "EGFR T790M", run: () => nav(reportPath("EGFR T790M")) },
       { id: "t315i", label: "ABL1 T315I", run: () => nav(reportPath("ABL1 T315I")) },
-      { id: "theme", label: t.themeDark + " / " + t.themeLight, run: () => toggleTheme() },
-      { id: "lang", label: t.lang, run: () => setLang(lang === "zh" ? "en" : "zh") },
+      { id: "theme", label: `${t.themeDark} / ${t.themeLight}`, run: () => toggleTheme() },
+      { id: "lang", label: lang === "zh" ? "EN" : "中", run: () => setLang(lang === "zh" ? "en" : "zh") },
       { id: "guide", label: t.howTo, run: () => setGuideOpen(true) },
+      { id: "motion", label: t.reduceMotion, run: () => setReducedMotion(!reduced) },
     ],
-    [lang, nav, setGuideOpen, setLang, t, toggleTheme],
+    [lang, nav, reduced, setGuideOpen, setLang, setReducedMotion, t, toggleTheme],
   );
 
   const shown = commands.filter((c) => c.label.toLowerCase().includes(q.trim().toLowerCase()));

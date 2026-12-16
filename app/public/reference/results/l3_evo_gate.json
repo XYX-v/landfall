@@ -1,0 +1,55 @@
+{
+  "retrieved_at": "2026-12-01T14:05:53+00:00",
+  "git_commit": "3e0aa0ad02df29c0b5d9dc4ba82ba8d354100146",
+  "preregistered_in": "docs/rule-revision-2026-12-01.md",
+  "status": "gate_fail",
+  "adopted": false,
+  "model_version_unchanged": "l3-small-0.1",
+  "official_test_used": false,
+  "n": 9017,
+  "n_proteins": 127,
+  "volume_rule": {
+    "n": 9017,
+    "n_pos": 1255,
+    "n_neg": 7762,
+    "auroc": 0.5998901071827094,
+    "auprc": 0.1905503277373727
+  },
+  "gbdt_evo": {
+    "n": 9017,
+    "n_pos": 1255,
+    "n_neg": 7762,
+    "auroc": 0.5161681026473852,
+    "auprc": 0.15677552392697475
+  },
+  "paired_delta": {
+    "n": 9017,
+    "metric": "auprc",
+    "base": {
+      "n": 9017,
+      "n_pos": 1255,
+      "n_neg": 7762,
+      "auroc": 0.5998901071827094,
+      "auprc": 0.1905503277373727
+    },
+    "new": {
+      "n": 9017,
+      "n_pos": 1255,
+      "n_neg": 7762,
+      "auroc": 0.5161681026473852,
+      "auprc": 0.15677552392697475
+    },
+    "delta": -0.03377480381039796,
+    "delta_ci": [
+      -0.046080612109181227,
+      -0.02193997709659217
+    ],
+    "n_boot": 200,
+    "passed": false
+  },
+  "coverage": {
+    "msa": 1.0,
+    "esm": 1.0
+  },
+  "note": "Train accessions only. Product remains the volume rule unless this gate passes; frozen test not scored this round."
+}

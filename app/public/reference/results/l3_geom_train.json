@@ -1,0 +1,98 @@
+{
+  "retrieved_at": "2026-11-20T15:37:12+00:00",
+  "status": "stop",
+  "gate": {
+    "rule": "train GroupKFold OOF AUPRC(mut+geom GBDT) - AUPRC(|delta_volume|) >= 0.03",
+    "threshold": 0.03,
+    "delta_auprc": -0.014459517071473832,
+    "result": "fail"
+  },
+  "n_train": 9017,
+  "n_train_accessions": 127,
+  "n_af_found": 127,
+  "af_missing": [],
+  "coverage": {
+    "n_geom_ok": 9017,
+    "n_geom_missing": 0,
+    "n_geom_partial": 0
+  },
+  "gbdt_params": {
+    "max_depth": 3,
+    "learning_rate": 0.08,
+    "max_iter": 120,
+    "seed": 20261120
+  },
+  "features_mut_geom": [
+    "blosum62",
+    "delta_hydro",
+    "delta_volume",
+    "delta_charge",
+    "n_subs",
+    "pos_frac",
+    "aa_mismatch",
+    "plddt",
+    "burial",
+    "exposure",
+    "cleft",
+    "ligsite",
+    "pocketness",
+    "hemisphere",
+    "sasa",
+    "plddt_low",
+    "af_aa_mismatch",
+    "geom_missing"
+  ],
+  "leakage": {
+    "test_accessions_used": false,
+    "p2rank_in_features": false,
+    "compound_fingerprints_in_candidate": false,
+    "pchembl_in_features": false
+  },
+  "train_oof": {
+    "volume_rule": {
+      "n": 9017,
+      "n_pos": 1255,
+      "n_neg": 7762,
+      "auroc": 0.5998901071827094,
+      "auprc": 0.1905503277373727
+    },
+    "ligsite_rule": {
+      "n": 9017,
+      "n_pos": 1255,
+      "n_neg": 7762,
+      "auroc": 0.5020917104578337,
+      "auprc": 0.13899585601000708
+    },
+    "pocketness_rule": {
+      "n": 9017,
+      "n_pos": 1255,
+      "n_neg": 7762,
+      "auroc": 0.48582315930814235,
+      "auprc": 0.13379445086141284
+    },
+    "gbdt_mutation_only": {
+      "n": 9017,
+      "n_pos": 1255,
+      "n_neg": 7762,
+      "auroc": 0.5334929798969543,
+      "auprc": 0.15085917819781525
+    },
+    "gbdt_geom_only": {
+      "n": 9017,
+      "n_pos": 1255,
+      "n_neg": 7762,
+      "auroc": 0.49075791654305223,
+      "auprc": 0.1332238821710089
+    },
+    "gbdt_mut_geom": {
+      "n": 9017,
+      "n_pos": 1255,
+      "n_neg": 7762,
+      "auroc": 0.5352034274650945,
+      "auprc": 0.17609081066589888
+    }
+  },
+  "geom_log_n": 127,
+  "geom_fail": [],
+  "note": "Frozen l3-small-0.1 test accessions were not scored. No l3-small-0.2 unless gate passes."
+}

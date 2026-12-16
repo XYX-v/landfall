@@ -26,47 +26,46 @@ export function TranscriptTrack({
   const xOf = (pos: number) => scale(pos, min, max, 40, 960);
   return (
     <div className="viz" data-testid="view-track" data-transcript={transcriptId ?? ""}>
-      <svg viewBox="0 0 1000 88" preserveAspectRatio="none">
-        <line x1="40" y1="18" x2="960" y2="18" stroke="var(--line-strong)" strokeWidth="1.2" />
+      <svg viewBox="0 0 1000 72" preserveAspectRatio="none">
+        <line x1="40" y1="40" x2="960" y2="40" stroke="var(--line-strong)" strokeWidth="1" />
         {has ? (
           <>
-            <line x1="40" y1="54" x2="960" y2="54" stroke="#3d6cb0" strokeWidth="3" />
             {exons!.map((exon) => {
               const x = xOf(exon.start);
               const w = Math.max(2, xOf(exon.end) - x);
               const cds = exon.cds_start != null && exon.cds_end != null;
               return (
                 <g key={`${exon.start}-${exon.end}`}>
-                  <rect x={x} y="50" width={w} height="8" rx="1" fill="#3d6cb0" opacity="0.45" />
+                  <rect x={x} y="36" width={w} height="8" rx="1" fill="var(--line-strong)" />
                   {cds && (
                     <rect
                       x={xOf(exon.cds_start!)}
-                      y="46"
+                      y="32"
                       width={Math.max(2, xOf(exon.cds_end!) - xOf(exon.cds_start!))}
                       height="16"
                       rx="2"
-                      fill="var(--accent)"
-                      opacity="0.55"
+                      fill="var(--plddt-70)"
+                      opacity="0.85"
                     />
                   )}
                 </g>
               );
             })}
             {chrom && (
-              <text x="40" y="34" fill="var(--faint)" fontSize="11" fontFamily="var(--font-mono)">
+              <text x="40" y="18" fill="var(--faint)" fontSize="11" fontFamily="var(--font-mono)">
                 chr{chrom}
               </text>
             )}
           </>
         ) : (
-          <line x1="80" y1="54" x2="920" y2="54" stroke="var(--line)" strokeWidth="3" />
+          <line x1="80" y1="40" x2="920" y2="40" stroke="var(--line)" strokeWidth="2" strokeDasharray="4 6" />
         )}
         {(() => {
           const x = has && variantPos != null ? xOf(variantPos) : 500;
           return (
             <>
-              <line x1={x} y1="8" x2={x} y2="80" stroke="var(--danger)" strokeDasharray="3 3" />
-              <circle cx={x} cy="54" r="4" fill="var(--danger)" />
+              <line x1={x} y1="8" x2={x} y2="64" stroke="var(--accent)" strokeWidth="1.4" />
+              <circle cx={x} cy="40" r="3.5" fill="var(--accent)" />
             </>
           );
         })()}

@@ -1,0 +1,163 @@
+{
+  "retrieved_at": "2026-11-25T16:52:59+00:00",
+  "experimental_vs_experimental": [
+    {
+      "accession": "P15056",
+      "pdb_a": "1uwh",
+      "pdb_b": "3ii5",
+      "status": "ok",
+      "n_pairs": 262,
+      "n_kept": 257,
+      "rmsd_ca": 0.5569816468550471
+    },
+    {
+      "accession": "P00533",
+      "pdb_a": "4wd5",
+      "pdb_b": "5zwj",
+      "status": "ok",
+      "n_pairs": 267,
+      "n_kept": 240,
+      "rmsd_ca": 1.7824813541526177
+    },
+    {
+      "accession": "P01116",
+      "pdb_a": "7rov",
+      "pdb_b": "7vvb",
+      "status": "ok",
+      "n_pairs": 166,
+      "n_kept": 160,
+      "rmsd_ca": 1.282821918779775
+    },
+    {
+      "accession": "P01112",
+      "pdb_a": "8elr",
+      "pdb_b": "4q21",
+      "status": "ok",
+      "n_pairs": 166,
+      "n_kept": 163,
+      "rmsd_ca": 1.2887717605628155
+    },
+    {
+      "accession": "P04637",
+      "pdb_a": "2vuk",
+      "pdb_b": "2x0u",
+      "status": "ok",
+      "n_pairs": 195,
+      "n_kept": 194,
+      "rmsd_ca": 0.18703224729741463
+    },
+    {
+      "accession": "O75874",
+      "pdb_a": "5l57",
+      "pdb_b": "9yhb",
+      "status": "ok",
+      "n_pairs": 394,
+      "n_kept": 391,
+      "rmsd_ca": 1.1763076711223024
+    },
+    {
+      "accession": "P00519",
+      "pdb_a": "5mo4",
+      "pdb_b": "2fo0",
+      "status": "ok",
+      "n_pairs": 409,
+      "n_kept": 409,
+      "rmsd_ca": 21.168184499135144
+    }
+  ],
+  "ligand_onto_alphafold": [
+    {
+      "accession": "P15056",
+      "pdb_id": "1uwh",
+      "af": "AF-P15056-F1-model_v6.cif",
+      "status": "ok",
+      "n_pairs": 248,
+      "n_kept": 246,
+      "rmsd_ca": 1.0859518926258878,
+      "mean_plddt": 90.88233870967741,
+      "confidence": "A",
+      "n_ligand_centers": 2,
+      "n_centers_within_2A_of_af_ca": 0
+    },
+    {
+      "accession": "P00533",
+      "pdb_id": "4wd5",
+      "af": "AF-P00533-F1-model_v6.cif",
+      "status": "ok",
+      "n_pairs": 239,
+      "n_kept": 211,
+      "rmsd_ca": 1.4213954221732672,
+      "mean_plddt": 89.1755230125523,
+      "confidence": "B",
+      "n_ligand_centers": 1,
+      "n_centers_within_2A_of_af_ca": 0
+    },
+    {
+      "accession": "P01116",
+      "pdb_id": "7rov",
+      "af": "AF-P01116-F1-model_v6.cif",
+      "status": "ok",
+      "n_pairs": 167,
+      "n_kept": 161,
+      "rmsd_ca": 1.1007346565552183,
+      "mean_plddt": 95.14149700598801,
+      "confidence": "A",
+      "n_ligand_centers": 2,
+      "n_centers_within_2A_of_af_ca": 0
+    },
+    {
+      "accession": "P01112",
+      "pdb_id": "8elr",
+      "af": "AF-P01112-F1-model_v6.cif.gz",
+      "status": "ok",
+      "n_pairs": 166,
+      "n_kept": 166,
+      "rmsd_ca": 0.7656864753680935,
+      "mean_plddt": 96.00909638554216,
+      "confidence": "A",
+      "n_ligand_centers": 1,
+      "n_centers_within_2A_of_af_ca": 0
+    },
+    {
+      "accession": "P04637",
+      "pdb_id": "2vuk",
+      "af": "AF-P04637-F1-model_v6.cif.gz",
+      "status": "ok",
+      "n_pairs": 194,
+      "n_kept": 194,
+      "rmsd_ca": 0.49022441446760356,
+      "mean_plddt": 95.7658762886598,
+      "confidence": "A",
+      "n_ligand_centers": 1,
+      "n_centers_within_2A_of_af_ca": 0
+    },
+    {
+      "accession": "O75874",
+      "pdb_id": "5l57",
+      "af": "AF-O75874-F1-model_v6.cif.gz",
+      "status": "ok",
+      "n_pairs": 409,
+      "n_kept": 381,
+      "rmsd_ca": 1.8599023953691607,
+      "mean_plddt": 96.01569682151589,
+      "confidence": "A",
+      "n_ligand_centers": 2,
+      "n_centers_within_2A_of_af_ca": 0
+    },
+    {
+      "accession": "P00519",
+      "pdb_id": "5mo4",
+      "af": "AF-P00519-F1-model_v6.cif.gz",
+      "status": "ok",
+      "n_pairs": 397,
+      "n_kept": 397,
+      "rmsd_ca": 21.108928122845107,
+      "mean_plddt": 93.79672544080606,
+      "confidence": "A",
+      "n_ligand_centers": 2,
+      "n_centers_within_2A_of_af_ca": 1
+    }
+  ],
+  "experimental_rmsd_mean": 3.9203687282721593,
+  "note": "Kabsch on SIFTS-shared Cα, pLDDT<70 dropped on the AlphaFold side, then up to three outlier trims. P00519 stayed near 21 Å after trim (n_kept equals n_pairs), so that pair is unaligned and is included in the mean."
+}

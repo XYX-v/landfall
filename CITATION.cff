@@ -4,10 +4,12 @@ message: If you use this software, please cite it as below.
 type: software
 authors:
   - family-names: Landfall contributors
-version: 0.0.0-m0
-date-released: "2026-11-17"
+version: "1.0.0"
+date-released: "2026-12-16"
 license: MIT
+url: "https://github.com/XYX-v/landfall"
+repository-code: "https://github.com/XYX-v/landfall"
 abstract: >
-  Landfall maps a single human variant onto isoforms, protein coordinates,
-  experimental and AlphaFold structures, pockets, ligands, and compound
-  activity in one linked workspace. Research and teaching only.
+  Landfall looks up one human variant on transcript, protein coordinates,
+  experimental and AlphaFold structures, pockets, ligands, compound
+  activity, and three in-house model scores. Research and teaching only.

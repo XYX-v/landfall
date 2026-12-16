@@ -1,0 +1,35 @@
+{
+  "retrieved_at": "2026-11-20T16:21:10+00:00",
+  "model_version": "l2-small-0.4",
+  "rule": "higher site conservation (panel-cluster Shannon occupancy) → more likely ligand-contact residue",
+  "split": "frozen l2-small-0.4 test proteins",
+  "method": {
+    "tool": "panel_cluster_nw",
+    "available": true,
+    "note": "MMseqs2/HMMER not on PATH. Conservation is Shannon occupancy from Needleman–Wunsch alignments of 4-mer cluster homologs in the training panel only."
+  },
+  "n_sequences": 166,
+  "n_seq_fail": 0,
+  "n_test_genes_used": 32,
+  "mean_homologs_on_used": 0.125,
+  "n_missing_cons": 7289,
+  "metrics": {
+    "n": 1085,
+    "n_pos": 110,
+    "n_neg": 975,
+    "auroc": 0.5046853146853147,
+    "auprc": 0.10224537801193449
+  },
+  "bootstrap": {
+    "auroc_ci": [
+      0.4659973142869993,
+      0.5403751826210709
+    ],
+    "auprc_ci": [
+      0.08737420685857854,
+      0.12261521105393892
+    ],
+    "n_boot": 200
+  },
+  "note": "Unsupervised B0 complement to pocketness/cleft. Conservation is recomputed from frozen AF sequences; official B2_gbdt numbers are not replaced."
+}

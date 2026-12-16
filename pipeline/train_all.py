@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 
 from pipeline.paths import RESULTS  # noqa: E402
+from landfall.frozen import FROZEN_L1_METRICS, FROZEN_L2_METRICS, refuse_write  # noqa: E402
 
 
 def _has(task: str) -> bool:
@@ -28,11 +29,15 @@ def main() -> int:
         print(json.dumps({"status": "ok", **summary, "note": "frozen l1-small-0.3 / l2-small-0.4 / l3-small-0.1 kept"}, ensure_ascii=False))
         return 0
     if not _has("l2"):
+        if FROZEN_L2_METRICS.exists():
+            refuse_write(FROZEN_L2_METRICS)
         print("==== L2 ====", flush=True)
         from pipeline.train_l2 import run as train_l2
 
         train_l2()
     if not _has("l1"):
+        if FROZEN_L1_METRICS.exists():
+            refuse_write(FROZEN_L1_METRICS)
         print("==== L1 ====", flush=True)
         from pipeline.train_l1 import run as train_l1
 
