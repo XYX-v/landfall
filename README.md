@@ -8,6 +8,8 @@ Research and teaching only. **Not for clinical decisions.**
 - **Source:** https://github.com/XYX-v/landfall
 - Demo set: **18 genes, 26 precomputed records**. The browser does not annotate new variants. Missing stays missing — never filled with 0.
 
+[![QR for the public site](docs/qr-pages.png)](https://xyx-v.github.io/landfall/)
+
 ## Open
 
 Production Pages: [https://xyx-v.github.io/landfall/](https://xyx-v.github.io/landfall/)
