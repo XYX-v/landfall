@@ -12,7 +12,7 @@ The product is the static site in `app/`. Hash routes never hit the server, so G
 
 Or `cd app; npm install; npm run dev`. Open the URL Vite prints. Default theme is dark.
 
-Three-minute walkthrough (read aloud while recording): `docs/demo-script.md`. Autoplay the same path: `#/?play=1`.
+Three-minute walkthrough (read aloud while recording): `docs/demo-script.md`. Public site: https://xyx-v.github.io/landfall/
 
 ## Five investigations
 
@@ -25,7 +25,7 @@ Open `#/v/BRAF/V600E`.
 - Coordinates lock genome / cDNA / UniProt / structure on one rail.
 - L1 **0.992**, AlphaMissense **0.993**, L2 **0.597**, pocket distance **8.48 Å**. The two pathogenicity scores are not added.
 - ClinVar at this site is conflicting, 1★ — a score is not a review star.
-- Experimental structure `1uwh` has ligand BAX; Cα trace is on-page; full atoms load from the AlphaFold CIF URL already stored in `structures/BRAF.json`.
+- Experimental structure `1uwh` has ligand BAX. Cα trace is on-page; optional atoms load from the AlphaFold CIF URL already stored in `structures/BRAF.json`.
 
 ### 2. EGFR T790M — gatekeeper, honest missing AlphaMissense
 
@@ -62,10 +62,9 @@ Open `#/v/TP53/R175H`.
 |---|---|
 | `/` | Focus search |
 | `⌘/Ctrl+K` | Command palette |
-| `?` | Shortcut sheet |
 | `Esc` | Close overlays |
 | `←` `→` | Variant report tabs |
 
 ## Export
 
-On a variant page: HTML report, JSON, CSV, `reproduce.sh`. Pinned investigations live at `#/desk` (browser localStorage, not a server).
+On a variant page: HTML report, JSON, CSV, `reproduce.sh`.

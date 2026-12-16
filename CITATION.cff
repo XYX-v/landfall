@@ -7,7 +7,7 @@ authors:
 version: "1.0.0"
 date-released: "2026-12-16"
 license: MIT
-url: "https://github.com/XYX-v/landfall"
+url: "https://xyx-v.github.io/landfall/"
 repository-code: "https://github.com/XYX-v/landfall"
 abstract: >
   Landfall looks up one human variant on transcript, protein coordinates,

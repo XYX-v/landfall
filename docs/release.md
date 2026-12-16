@@ -43,3 +43,5 @@ python -m landfall serve-api
 cd app; npm run build
 docker compose up --build
 ```
+
+If Docker Hub times out, pull `python:3.12-slim`, `node:20-alpine`, and `nginx:alpine` from a local mirror, `docker tag` them to those names, then rerun compose. Do not commit a mirror into the Dockerfiles.

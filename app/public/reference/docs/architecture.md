@@ -23,9 +23,6 @@ web/  site/          Legacy. Not this product.
 | `.\dev.ps1` or `cd app; npm run dev` | Site at the Vite URL |
 | `python -m landfall serve` | Same: `npm run dev` inside `app/` |
 | `python -m landfall serve-api` | FastAPI on `127.0.0.1:8000` |
-| `python -m landfall build` | `app/dist` static pack |
-| `python -m landfall export --query "BRAF V600E"` | Batch table (same as annotate) |
-| `docker compose up --build` | nginx `:8080` + API `:8000` |
 | `python -m landfall lookup "BRAF V600E"` | JSON lookup over demo-data |
 | `python -m pytest -q` | Python tests |
 | `cd app; npm test` | Honesty script + vitest |
@@ -53,7 +50,6 @@ Environment: `LANDFALL_DEMO_DATA` overrides the demo JSON directory. `VITE_LANDF
 | `#/v/GENE/MUT` | Instrument: 3D + one report panel at a time (`?sec=` `?t=` `?tour=`) |
 | `#/gene/SYMBOL` | Atlas gene page (GBA is an honest empty) |
 | `#/compare` | Dual traces |
-| `#/models` `#/research` `#/data` `#/about` `#/guide` `#/api` `#/desk` | Lab: failure-first numbers, lookup API, local pins |
-| `#/?play=1` | Autoplay the 3-minute gold path |
+| `#/models` `#/research` `#/data` `#/about` `#/guide` | Lab: failure-first numbers from `results/` |
 
 Hash routing is custom (`app/src/lib/url.ts`). In-page report panels use `?sec=pockets`, never `#sec-pockets` (that would clobber the route).

@@ -4,6 +4,8 @@ Record the site, not the IDE. Speak the honesty lines. Research and teaching onl
 
 Start the production build or Pages: https://xyx-v.github.io/landfall/
 
+A voiced 3-minute screen recording is not in this repo (course artefact you record locally). Speak the lines below. Do not invent classmate times.
+
 | Time | Hash | Say |
 |---|---|---|
 | 0:00 | `#/` | “Landfall looks up one human mutation: transcript, structure, pocket, compounds, and three in-house models. Research and teaching only.” |

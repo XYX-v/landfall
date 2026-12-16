@@ -4,8 +4,13 @@ Look up one human variant: transcript, structure, pocket, compounds, and three m
 
 Research and teaching only. **Not for clinical decisions.**
 
+[![CI](https://github.com/XYX-v/landfall/actions/workflows/ci.yml/badge.svg)](https://github.com/XYX-v/landfall/actions/workflows/ci.yml)
+[![Pages](https://img.shields.io/badge/site-xyx--v.github.io%2Flandfall-5eead4)](https://xyx-v.github.io/landfall/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 - **Site:** https://xyx-v.github.io/landfall/
 - **Source:** https://github.com/XYX-v/landfall
+- **Release:** https://github.com/XYX-v/landfall/releases/tag/v1.0.0
 - Demo set: **18 genes, 26 precomputed records**. The browser does not annotate new variants. Missing stays missing — never filled with 0.
 
 [![QR for the public site](docs/qr-pages.png)](https://xyx-v.github.io/landfall/)
@@ -51,7 +56,15 @@ python -m landfall export --query "BRAF V600E" --query "EGFR T790M" --format csv
 python -m landfall serve-api
 ```
 
-OpenAPI: `http://127.0.0.1:8000/docs`. Pages does not need the API.
+Then (PowerShell uses `curl.exe`, not the `curl` alias):
+
+```powershell
+curl.exe -s http://127.0.0.1:8000/health
+curl.exe -s "http://127.0.0.1:8000/v1/query?q=BRAF%20V600E"
+curl.exe -s -X POST http://127.0.0.1:8000/v1/annotate -H "Content-Type: application/json" --data-binary "@docs/annotate-example.json"
+```
+
+OpenAPI UI: `http://127.0.0.1:8000/docs`. Frozen spec: `app/public/reference/openapi.json`. Pages does not need the API.
 
 ```powershell
 cd app; npm run build
