@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import { useRoute } from "../lib/router";
 import { useApp } from "../lib/store";
-import { fmt } from "../lib/format";
-import { Loading } from "../components/ui";
+import { fmt, fmtDelta } from "../lib/format";
+import { Badge, Loading, SourceChip } from "../components/ui";
 import { LabStrip } from "../components/LabStrip";
 import type { ChemblImpact, DemoIndex } from "../lib/types";
 
@@ -10,6 +10,7 @@ type Hit = {
   gene: string;
   mutation: string;
   href: string;
+  split?: string | null;
   impact: ChemblImpact;
 };
 
@@ -30,7 +31,8 @@ export function drugHits(index: DemoIndex | null | undefined, needle: string): H
       out.push({
         gene,
         mutation,
-        href: `#/v/${gene}/${mutation}`,
+        href: `#/v/${gene}/${mutation}?sec=compounds`,
+        split: ex.split ?? null,
         impact,
       });
     }
@@ -116,8 +118,13 @@ export function DrugPage() {
             <tr>
               <th>{t("common.gene")}</th>
               <th>{t("gene.colMutation")}</th>
-              <th className="num">ΔpChEMBL</th>
-              <th className="num">y</th>
+              <th>{t("variant.type")}</th>
+              <th className="num">{t("variant.wtP")}</th>
+              <th className="num">{t("variant.mutP")}</th>
+              <th className="num">Δ</th>
+              <th>{t("variant.drop")}</th>
+              <th>{t("variant.colOrigin")}</th>
+              <th>{t("drug.split")}</th>
               <th>{t("lab.col.open")}</th>
             </tr>
           </thead>
@@ -126,8 +133,15 @@ export function DrugPage() {
               <tr key={`${row.href}-${row.impact.chembl_id ?? i}`}>
                 <td className="mono">{row.gene}</td>
                 <td className="mono">{row.mutation}</td>
-                <td className="num mono">{row.impact.delta_pchembl == null ? "—" : fmt(row.impact.delta_pchembl, 3)}</td>
-                <td className="num mono">{row.impact.y == null ? "—" : row.impact.y}</td>
+                <td className="mono">{row.impact.standard_type ?? "—"}</td>
+                <td className="num mono">{fmt(row.impact.wt_pchembl, 2)}</td>
+                <td className="num mono">{fmt(row.impact.mut_pchembl, 2)}</td>
+                <td className={`num mono ${(row.impact.delta_pchembl ?? 0) >= 1 ? "is-bad" : ""}`}>
+                  {fmtDelta(row.impact.delta_pchembl, 2)}
+                </td>
+                <td>{row.impact.y === 1 ? <Badge tone="bad">≥10×</Badge> : <span className="muted">—</span>}</td>
+                <td className="mono">{row.impact.source ?? "experiment"}</td>
+                <td className="mono">{row.split || row.impact.split || "—"}</td>
                 <td>
                   <a className="link-arrow" href={row.href}>
                     {t("action.open")}
@@ -139,7 +153,11 @@ export function DrugPage() {
         </table>
       </div>
       {!hits.length && <p className="muted">{t("drug.empty")}</p>}
-      <p className="mono tiny muted">demo-data/index.json · l3_examples</p>
+      <p className="muted">{t("variant.pchemblNote")}</p>
+      <p className="muted">{t("drug.yNote")}</p>
+      <div className="source-foot">
+        <SourceChip path="demo-data/index.json" field="l3_examples" />
+      </div>
       <p className="lab-foot-disc" role="note">
         {t("footer.disclaimer")}
       </p>

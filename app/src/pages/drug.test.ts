@@ -21,7 +21,7 @@ describe("drug reverse lookup", () => {
     expect(hits).toHaveLength(1);
     expect(hits[0].gene).toBe("ABL1");
     expect(hits[0].mutation).toBe("T315I");
-    expect(hits[0].href).toBe("#/v/ABL1/T315I");
+    expect(hits[0].href).toBe("#/v/ABL1/T315I?sec=compounds");
   });
 
   test("unknown compound is empty", () => {

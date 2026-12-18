@@ -63,6 +63,38 @@ export const GRAPH_PRESETS: Record<string, GraphFilters & { note?: string }> = {
   "no-structure": { no_structure: true },
 };
 
+export const GATE_ORDER = ["clinvar", "in_pocket", "l3_drop", "am_and_l1"] as const;
+export type GateId = (typeof GATE_ORDER)[number];
+
+export function activeGates(spec: GraphFilters): GateId[] {
+  const out: GateId[] = [];
+  if (spec.clinvar === "pathogenic") out.push("clinvar");
+  if (spec.in_pocket) out.push("in_pocket");
+  if (spec.l3_drop) out.push("l3_drop");
+  if (spec.am_and_l1) out.push("am_and_l1");
+  return out;
+}
+
+export function geneScoped(rows: GraphRow[], gene?: string): GraphRow[] {
+  const key = (gene || "").trim().toUpperCase();
+  if (!key) return rows;
+  return rows.filter((row) => row.gene.toUpperCase() === key);
+}
+
+export function gatePass(row: GraphRow, gate: GateId): boolean {
+  if (gate === "clinvar") return row.pathogenic === true;
+  if (gate === "in_pocket") return row.in_pocket === true;
+  if (gate === "l3_drop") return (row.l3_n_pos || 0) > 0;
+  return row.am != null && row.l1 != null;
+}
+
+export function gateMissing(row: GraphRow, gate: GateId): boolean {
+  if (gate === "clinvar") return !row.clnsig && row.stars == null;
+  if (gate === "in_pocket") return row.in_pocket == null && row.ligand_dist == null;
+  if (gate === "l3_drop") return row.l3_n_pos == null && row.l3_n_pairs == null;
+  return row.am == null || row.l1 == null;
+}
+
 export function filterGraph(rows: GraphRow[], spec: GraphFilters): GraphRow[] {
   const drug = (spec.drug || "").trim().toUpperCase();
   return rows.filter((row) => {

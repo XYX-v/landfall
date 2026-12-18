@@ -1,10 +1,13 @@
 import { useMemo, useState } from "react";
 import { useApp } from "../lib/store";
 import { useJson } from "../lib/data";
-import { fmt, fmtInt } from "../lib/format";
+import { fmt, fmtInt, fmtStars } from "../lib/format";
+import { findQuery } from "../lib/query";
 import { Badge, Loading, SectionHead, SourceChip } from "../components/ui";
 import { LabStrip } from "../components/LabStrip";
 import { CalibrationChart } from "../components/Charts";
+import { ScoreStrip } from "../instrument/ScoreStrip";
+import type { QueryRecord } from "../lib/types";
 
 type PerGene = { group: string; n: number; n_pos: number; n_neg: number; auroc: number; auprc: number };
 type L1File = {
@@ -16,16 +19,20 @@ type L1File = {
   note?: string;
 };
 
-const FAILURES = [
-  { href: "#/v/EGFR/T790M", query: "EGFR T790M", whyKey: "audit.fail.t790m" as const, source: "demo-data/catalog.json" },
-  { href: "#/v/KRAS/G12D", query: "KRAS G12D", whyKey: "audit.fail.g12d" as const, source: "demo-data/catalog.json" },
-  { href: "#/v/BRCA2/M1V", query: "BRCA2 M1V", whyKey: "audit.fail.brca2" as const, source: "demo-data/catalog.json" },
-  { href: "#/models", query: "L2 centre hit 0/32", whyKey: "audit.fail.l2" as const, source: "results/l2_pocket_summary.json" },
-  { href: "#/models", query: "L3 GBDT vs volume rule", whyKey: "audit.fail.l3" as const, source: "results/models/l3/metrics.json" },
-];
+function amCell(q: QueryRecord | null): string {
+  const am = q?.alphamissense_at_site;
+  if (!am || am.found === false || am.am_pathogenicity == null) return "—";
+  return fmt(am.am_pathogenicity, 3);
+}
+
+function clinvarCell(q: QueryRecord | null): string {
+  const row = q?.clinvar_at_site?.[0];
+  if (!row) return "—";
+  return `${row.clnsig ?? "ClinVar"} ${fmtStars(row.stars)}`;
+}
 
 export function AuditPage() {
-  const { t, meta } = useApp();
+  const { t, meta, queries } = useApp();
   const l1file = useJson<L1File>("reference/results/l1_evo_test.json");
   const star1 = useJson<{
     n_scored: number;
@@ -71,6 +78,103 @@ export function AuditPage() {
         <p className="lede">{t("audit.sub")}</p>
         <p className="muted">{t("audit.notNew")}</p>
       </header>
+
+      <section className="model-section">
+        <SectionHead title={t("audit.failures")} sub={t("audit.failuresSub")} />
+        <div className="audit-fails">
+          {(() => {
+            const t790m = findQuery(queries, "EGFR", "T790M");
+            const g12d = findQuery(queries, "KRAS", "G12D");
+            const g12c = findQuery(queries, "KRAS", "G12C");
+            const brca2 = findQuery(queries, "BRCA2", "M1V");
+            return (
+              <>
+                <article className="audit-fail">
+                  <a className="audit-fail__head" href="#/v/EGFR/T790M?sec=models">
+                    <span className="mono">EGFR T790M</span>
+                    <span>{t("audit.fail.t790m")}</span>
+                  </a>
+                  <div className="inline-scores">
+                    <ScoreStrip
+                      label="EGFR T790M"
+                      items={[
+                        { label: "AM", value: amCell(t790m) },
+                        { label: "ClinVar", value: clinvarCell(t790m) },
+                      ]}
+                    />
+                  </div>
+                  <SourceChip path="demo-data/catalog.json" field="alphamissense_at_site" />
+                </article>
+                <article className="audit-fail">
+                  <a className="audit-fail__head" href="#/v/KRAS/G12D?sec=models">
+                    <span className="mono">KRAS G12D vs G12C</span>
+                    <span>{t("audit.fail.g12d")}</span>
+                  </a>
+                  <div className="inline-scores">
+                    <ScoreStrip
+                      label="KRAS G12D vs G12C"
+                      items={[
+                        { label: "G12D AM", value: amCell(g12d) },
+                        { label: "G12C AM", value: amCell(g12c) },
+                      ]}
+                    />
+                  </div>
+                  <SourceChip path="demo-data/catalog.json" field="alphamissense_at_site" />
+                </article>
+                <article className="audit-fail">
+                  <a className="audit-fail__head" href="#/v/BRCA2/M1V?sec=structure">
+                    <span className="mono">BRCA2 M1V</span>
+                    <span>{t("audit.fail.brca2")}</span>
+                  </a>
+                  <div className="inline-scores">
+                    <ScoreStrip
+                      label="BRCA2 M1V"
+                      items={[
+                        { label: "AF", value: brca2?.residue_hit?.alphafold_id ?? "—" },
+                        { label: "PDB", value: brca2?.residue_hit?.pdb_id ?? "—" },
+                        { label: "AM", value: amCell(brca2) },
+                      ]}
+                    />
+                  </div>
+                  <SourceChip path="demo-data/catalog.json" field="af_id / pdb_id" />
+                </article>
+                <article className="audit-fail">
+                  <a className="audit-fail__head" href="#/models">
+                    <span className="mono">L2 centre hit 0/{l2.pocket?.n_proteins ?? 32}</span>
+                    <span>{t("audit.fail.l2")}</span>
+                  </a>
+                  <div className="inline-scores">
+                    <ScoreStrip
+                      label="L2 pocket"
+                      items={[
+                        { label: "centre", value: fmt(l2.pocket?.mean_center_hit_4A, 2) },
+                        { label: "n", value: String(l2.pocket?.n_proteins ?? 32) },
+                      ]}
+                    />
+                  </div>
+                  <SourceChip path="results/l2_pocket_summary.json" field="landfall_pocket_on_frozen_test" />
+                </article>
+                <article className="audit-fail">
+                  <a className="audit-fail__head" href="#/models">
+                    <span className="mono">L3 volume rule vs GBDT</span>
+                    <span>{t("audit.fail.l3")}</span>
+                  </a>
+                  <div className="inline-scores">
+                    <ScoreStrip
+                      label="L3"
+                      items={[
+                        { label: "rule AUPRC", value: fmt(l3.target.rule.auprc, 3) },
+                        { label: "GBDT AUPRC", value: fmt(l3.target.gbdt?.auprc, 3) },
+                      ]}
+                    />
+                  </div>
+                  <SourceChip path="results/models/l3/metrics.json" field="test.models" />
+                </article>
+              </>
+            );
+          })()}
+        </div>
+      </section>
 
       <div className="metric-row">
         <div className="metric">
@@ -141,6 +245,9 @@ export function AuditPage() {
 
       <section className="model-section">
         <SectionHead title={t("models.l1Cal")} />
+        <p className="muted">
+          <a className="link-arrow" href="#/models">{t("audit.openModels")}</a>
+        </p>
         <CalibrationChart bins={l1.curves.calibration} />
         <p className="muted mono">Brier {fmt(l1.curves.brier, 4)}</p>
         <SourceChip path={l1.curves.source} field="calibration / brier" />
@@ -188,21 +295,6 @@ export function AuditPage() {
           </div>
         </div>
         <SourceChip path={l2.external.source} field="models['l2-evo-0.3']" />
-      </section>
-
-      <section className="model-section">
-        <SectionHead title={t("audit.failures")} sub={t("audit.failuresSub")} />
-        <ul className="course-list">
-          {FAILURES.map((item) => (
-            <li key={item.query}>
-              <a className="course-card" href={item.href}>
-                <span className="mono">{item.query}</span>
-                <span>{t(item.whyKey)}</span>
-                <span className="mono tiny muted">{item.source}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section className="model-section">

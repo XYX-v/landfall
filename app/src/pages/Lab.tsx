@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useApp } from "../lib/store";
 import {
   disableLocalApi,
@@ -10,6 +10,7 @@ import {
 } from "../lib/api";
 import {
   annotateStatic,
+  honestyReport,
   parseBatchText,
   payloadCsv,
   payloadJson,
@@ -20,8 +21,9 @@ import {
 } from "../lib/batch";
 import { download } from "../lib/export";
 import { fmtAf } from "../lib/format";
-import { Badge, cx } from "../components/ui";
+import { Badge, SourceChip, cx } from "../components/ui";
 import { LabStrip } from "../components/LabStrip";
+import { ScoreStrip } from "../instrument/ScoreStrip";
 
 const STATUSES: AnnStatus[] = ["ok", "partial", "unsupported", "ambiguous", "missing"];
 
@@ -44,6 +46,7 @@ export function LabPage() {
   const [sortKey, setSortKey] = useState<keyof LabRow | "l1" | "am" | "l2">("input_id");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
   const [scope, setScope] = useState<"demo" | "panel">("demo");
+  const [openKey, setOpenKey] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -165,6 +168,17 @@ export function LabPage() {
     return map;
   }, [payload]);
 
+  const honesty = useMemo(() => (payload ? honestyReport(payload.rows) : null), [payload]);
+
+  const rowKey = (row: LabRow, i: number) => `${row.input_id}-${row.query}-${i}`;
+
+  const layerLine = (label: string, cell: LabRow["scores"]["l1"]) => {
+    const bits = [label];
+    if (cell.model) bits.push(cell.model);
+    if (!cell.available && cell.reason) bits.push(cell.reason);
+    return bits.join(" · ");
+  };
+
   return (
     <div className="container page lab-page">
       <header className="data-hero">
@@ -236,6 +250,37 @@ export function LabPage() {
               {mode === "static" ? ` · ${t("lab.staticMode")}` : ` · ${t("lab.apiMode")}`}
             </p>
           </div>
+          {honesty && (
+            <div className="honesty-report">
+              <h3>{t("lab.honesty")}</h3>
+              <p className="muted">{t("lab.honestySub")}</p>
+              <dl className="honesty-grid">
+                <div>
+                  <dt>{t("lab.honesty.missingAm")}</dt>
+                  <dd className="mono">{honesty.missingAm.length}</dd>
+                </div>
+                <div>
+                  <dt>{t("lab.honesty.noStructure")}</dt>
+                  <dd className="mono">{honesty.noStructure.length}</dd>
+                </div>
+                <div>
+                  <dt>{t("lab.honesty.noAtlas")}</dt>
+                  <dd className="mono">{honesty.noAtlas.length}</dd>
+                </div>
+                <div>
+                  <dt>{t("lab.honesty.conflict")}</dt>
+                  <dd className="mono">{honesty.highScoreConflict.length}</dd>
+                </div>
+              </dl>
+              {honesty.missingAm.length > 0 && (
+                <p className="muted">{t("lab.honesty.missingAmNote")}: {honesty.missingAm.slice(0, 8).join(", ")}</p>
+              )}
+              {honesty.noAtlas.length > 0 && <p className="muted">{t("lab.honesty.noAtlasNote")}</p>}
+              {honesty.highScoreConflict.length > 0 && (
+                <p className="muted">{t("lab.honesty.conflictNote")}: {honesty.highScoreConflict.join(", ")}</p>
+              )}
+            </div>
+          )}
           <div className="lab-filters">
             <button type="button" className={cx("chip", filter === "all" && "is-on")} onClick={() => setFilter("all")}>
               {t("action.all")} {counts.all ?? 0}
@@ -281,33 +326,81 @@ export function LabPage() {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((row, i) => (
-                  <tr key={`${row.input_id}-${row.query}-${i}`}>
-                    <td>
-                      <span className="mono">{row.query}</span>
-                      {row.reason && <span className="lab-reason">{row.reason}</span>}
-                    </td>
-                    <td className="mono">{row.gene || "—"}</td>
-                    <td>
-                      <Badge tone={statusTone(row.status)} title={row.reason ?? undefined}>
-                        {t(`lab.status.${row.status}`)}
-                      </Badge>
-                    </td>
-                    <td className="num mono" title={row.l1_reason ?? undefined}>{scoreText(row.scores.l1)}</td>
-                    <td className="num mono" title={row.scores.am.reason ?? undefined}>{scoreText(row.scores.am)}</td>
-                    <td className="num mono" title={row.l2_reason ?? undefined}>{scoreText(row.scores.l2)}</td>
-                    <td>{row.clinvar_summary || "—"}</td>
-                    <td className="mono">{fmtAf(row.gnomad_af)}</td>
-                    <td>{row.structure_summary || "—"}</td>
-                    <td>
-                      {row.detail_href && row.catalog_hit ? (
-                        <a className="link-arrow" href={row.detail_href}>{t("action.open")}</a>
-                      ) : (
-                        <span className="muted">—</span>
+                {rows.map((row, i) => {
+                  const key = rowKey(row, i);
+                  const open = openKey === key;
+                  return (
+                    <Fragment key={key}>
+                      <tr className={cx(open && "is-open")}>
+                        <td>
+                          <button
+                            type="button"
+                            className="lab-expand-btn"
+                            aria-expanded={open}
+                            onClick={() => setOpenKey(open ? null : key)}
+                          >
+                            <span className="mono">{row.query}</span>
+                            {row.reason && <span className="lab-reason">{row.reason}</span>}
+                          </button>
+                        </td>
+                        <td className="mono">{row.gene || "—"}</td>
+                        <td>
+                          <Badge tone={statusTone(row.status)} title={row.reason ?? undefined}>
+                            {t(`lab.status.${row.status}`)}
+                          </Badge>
+                        </td>
+                        <td className="num mono" title={row.l1_reason ?? undefined}>{scoreText(row.scores.l1)}</td>
+                        <td className="num mono" title={row.scores.am.reason ?? undefined}>{scoreText(row.scores.am)}</td>
+                        <td className="num mono" title={row.l2_reason ?? undefined}>{scoreText(row.scores.l2)}</td>
+                        <td>{row.clinvar_summary || "—"}</td>
+                        <td className="mono">{fmtAf(row.gnomad_af)}</td>
+                        <td>{row.structure_summary || "—"}</td>
+                        <td>
+                          {row.detail_href && row.catalog_hit ? (
+                            <a className="link-arrow" href={row.detail_href}>{t("action.open")}</a>
+                          ) : (
+                            <span className="muted" title={t("lab.noPage")}>—</span>
+                          )}
+                        </td>
+                      </tr>
+                      {open && (
+                        <tr className="lab-expand">
+                          <td colSpan={10}>
+                            <div className="inline-scores">
+                              <ScoreStrip
+                                label={t("variant.scoreStrip")}
+                                items={[
+                                  { label: "L1", value: scoreText(row.scores.l1) },
+                                  { label: "AM", value: scoreText(row.scores.am) },
+                                  { label: "L2", value: scoreText(row.scores.l2) },
+                                ]}
+                              />
+                            </div>
+                            <ul className="lab-layers">
+                              <li>{layerLine("L1", row.scores.l1)} · {t("lab.layer.l1")}</li>
+                              <li>{layerLine("AM", row.scores.am)} · {t("lab.layer.am")}</li>
+                              <li>{layerLine("L2", row.scores.l2)} · {t("lab.layer.l2")}</li>
+                              <li>L3 · {row.scores.l3.reason || t("lab.layer.l3")}</li>
+                            </ul>
+                            {!(row.detail_href && row.catalog_hit) && <p className="muted">{t("lab.noPage")}</p>}
+                            <div className="source-foot">
+                              {row.gene && row.catalog_hit && (
+                                <SourceChip path={`demo-data/scores/l1_${row.gene}.json`} field="p_gbdt" />
+                              )}
+                              {row.catalog_hit && <SourceChip path="demo-data/catalog.json" field="alphamissense_at_site" />}
+                              {row.gene && row.catalog_hit && (
+                                <SourceChip path={`demo-data/genes/${row.gene}.json`} field="structure / clinvar" />
+                              )}
+                              {row.model_domain === "panel" && (
+                                <SourceChip path="results/lab_release.json" field="panel_scores" />
+                              )}
+                            </div>
+                          </td>
+                        </tr>
                       )}
-                    </td>
-                  </tr>
-                ))}
+                    </Fragment>
+                  );
+                })}
               </tbody>
             </table>
           </div>

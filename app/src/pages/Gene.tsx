@@ -4,7 +4,7 @@ import { useApp } from "../lib/store";
 import { useGene, useL1, useL2 } from "../lib/data";
 import { activeConsequence, geneQueries, mutationOf, queryHref } from "../lib/query";
 import { fmt, fmtInt, fmtStars } from "../lib/format";
-import { ErrorBox, Loading } from "../components/ui";
+import { ErrorBox, Loading, SourceChip } from "../components/ui";
 import { HeroTrace } from "../components/HeroTrace";
 import { AtlasList } from "../atlas/AtlasList";
 import { groupQueries } from "../atlas/group";
@@ -51,6 +51,10 @@ export function GenePage() {
   const l2 = pos === null ? null : l2State.data?.residues.find((x) => x.pos === pos)?.p_gbdt ?? null;
   const partner = rows.length >= 2 ? `${gene.symbol}:${mutationOf(rows[1])}` : null;
   const domains = (gene.uniprot?.features ?? []).filter((f) => f.type === "Domain" || f.type === "domain");
+  const domainNames = domains
+    .map((f) => f.description || `${f.begin}–${f.end}`)
+    .filter(Boolean)
+    .slice(0, 4);
   const pdb = gene.structure?.experimental?.pdb_id ?? null;
   const afOk = gene.structure?.alphafold?.ok === true;
   const structureKey = pdb && afOk ? "gene.structureYes" : afOk ? "gene.structureAfOnly" : pdb ? "gene.structureXpOnly" : "gene.structureNo";
@@ -93,19 +97,36 @@ export function GenePage() {
         <dl className="gene-overview">
           <div>
             <dt>{t("gene.structure")}</dt>
-            <dd>{t(structureKey)}{pdb ? ` · ${pdb}` : ""}</dd>
+            <dd>
+              {t(structureKey)}{pdb ? ` · ${pdb}` : ""}
+              <SourceChip path={`demo-data/genes/${gene.symbol}.json`} field="structure" />
+            </dd>
           </div>
           <div>
             <dt>{t("gene.domains")}</dt>
-            <dd className="mono">{fmtInt(domains.length)}</dd>
+            <dd>
+              <span className="mono">{fmtInt(domains.length)}</span>
+              {domainNames.length > 0 && <span className="gene-domain-names">{domainNames.join(" · ")}</span>}
+              <SourceChip path={`demo-data/genes/${gene.symbol}.json`} field="uniprot.features" />
+            </dd>
           </div>
           <div>
             <dt>{t("gene.colClinvar")}</dt>
-            <dd className="mono">{fmtInt(clinvarN)}</dd>
+            <dd>
+              <span className="mono">{fmtInt(clinvarN)}</span>
+              <SourceChip path={`demo-data/genes/${gene.symbol}.json`} field="clinvar" />
+            </dd>
           </div>
           <div>
             <dt>{t("gene.coverage")}</dt>
-            <dd className="mono">L1 {fmtInt(l1N)} · L2 {fmtInt(l2N)}</dd>
+            <dd>
+              <span className="mono">
+                L1 {fmtInt(l1N)}{l1State.data?.model_version ? ` · ${l1State.data.model_version}` : ""} · L2 {fmtInt(l2N)}
+                {l2State.data?.model_version ? ` · ${l2State.data.model_version}` : ""}
+              </span>
+              <SourceChip path={`demo-data/scores/l1_${gene.symbol}.json`} field="n / model_version" />
+              <SourceChip path={`demo-data/scores/l2_${gene.symbol}.json`} field="n / model_version" />
+            </dd>
           </div>
         </dl>
         <p className="atlas-sub gene-actions">

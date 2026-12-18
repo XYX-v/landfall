@@ -50,7 +50,45 @@ export type LabRow = {
   candidates?: Array<{ query?: string; gene?: string }> | null;
   error: string | null;
   disclaimer: string;
+  model_domain?: string | null;
 };
+
+export type HonestyReport = {
+  n: number;
+  byStatus: Record<AnnStatus, number>;
+  missingAm: string[];
+  noStructure: string[];
+  noAtlas: string[];
+  highScoreConflict: string[];
+};
+
+const EMPTY_STATUS: Record<AnnStatus, number> = {
+  ok: 0,
+  partial: 0,
+  missing: 0,
+  unsupported: 0,
+  ambiguous: 0,
+};
+
+export function honestyReport(rows: LabRow[]): HonestyReport {
+  const byStatus = { ...EMPTY_STATUS };
+  const missingAm: string[] = [];
+  const noStructure: string[] = [];
+  const noAtlas: string[] = [];
+  const highScoreConflict: string[] = [];
+  for (const row of rows) {
+    byStatus[row.status] += 1;
+    const scored = row.status === "ok" || row.status === "partial";
+    if (scored && !row.scores.am.available) missingAm.push(row.query);
+    if (scored && !row.structure_summary) noStructure.push(row.query);
+    if (row.model_domain === "panel" || (scored && !row.catalog_hit)) noAtlas.push(row.query);
+    const cv = row.clinvar_summary || "";
+    if (/冲突|conflict/i.test(cv) && row.scores.l1.available && row.scores.am.available) {
+      highScoreConflict.push(row.query);
+    }
+  }
+  return { n: rows.length, byStatus, missingAm, noStructure, noAtlas, highScoreConflict };
+}
 
 export type AnnotatePayload = {
   schema: string;
@@ -467,6 +505,7 @@ function fromCatalog(item: ParseItem, index: number, q: QueryRecord, l1File: L1S
     gnomad_af: gnomadAf(q),
     structure_summary: q.coord_lock?.structure ?? null,
     error: null,
+    model_domain: "demo",
   });
 }
 

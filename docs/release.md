@@ -18,12 +18,12 @@ Settings → Pages → Source must be **GitHub Actions**. Hash routes work with 
 
 ## Release tag
 
-Frozen snapshot: `v1.0.2` / `freeze-2026-12-18`. Product tag for Lab/Course/audit/graph: **v1.1.0**.
+Frozen snapshot: `v1.0.2` / `freeze-2026-12-18`. Current product tag: **v1.1.1** (v1.1.0 was Lab/Course/audit/graph).
 
 ```powershell
-git tag v1.1.0
-git push origin v1.1.0
-gh release create v1.1.0 --title "Landfall 1.1.0" --notes "Lab batch, Course Mode, panel/VCF/MAF, model audit, evidence graph. Research and teaching only. Atlas 26 records unchanged."
+git tag v1.1.1
+git push origin v1.1.1
+gh release create v1.1.1 --title "Landfall 1.1.1" --notes "Deepen Lab/Course/audit/graph/drug/gene to atlas SourceChip depth. EGFR gate matrix; T790M L3 is present. Research and teaching only. Atlas 26 records unchanged."
 ```
 
 ## Course email

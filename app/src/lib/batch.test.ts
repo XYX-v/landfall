@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { parseBatchText, parseVcfText, payloadCsv, type AnnotatePayload } from "./batch";
+import { honestyReport, parseBatchText, parseVcfText, payloadCsv, type AnnotatePayload, type LabRow } from "./batch";
 
 describe("parseBatchText", () => {
   test("plain lines become numbered queries", () => {
@@ -107,5 +107,89 @@ describe("payloadCsv", () => {
     expect(csv).toContain("research/teaching only");
     const amCol = csv.trim().split("\n")[1].split(",")[7];
     expect(amCol).toBe("");
+  });
+});
+
+describe("honestyReport", () => {
+  const base = (over: Partial<LabRow> & Pick<LabRow, "query" | "status" | "scores">): LabRow => ({
+    schema: "landfall.annotation.v1",
+    input_id: "r",
+    reason: null,
+    gene: "BRAF",
+    mutation: "V600E",
+    protein_pos: 600,
+    aa_ref: "V",
+    aa_alt: "E",
+    transcript: null,
+    catalog_hit: true,
+    detail_href: "#/v/BRAF/V600E",
+    l1_p: over.scores.l1.value,
+    l1_missing: !over.scores.l1.available,
+    l1_model: "l1-evo-0.1",
+    l1_reason: over.scores.l1.reason ?? null,
+    am_p: over.scores.am.value,
+    am_missing: !over.scores.am.available,
+    l2_p: over.scores.l2.value,
+    l2_missing: !over.scores.l2.available,
+    l2_model: null,
+    l2_reason: over.scores.l2.reason ?? null,
+    l3_available: false,
+    l3_reason: "open the variant page",
+    clinvar_summary: null,
+    gnomad_af: null,
+    structure_summary: "mapped",
+    error: null,
+    disclaimer: "research/teaching only; not for clinical decision-making",
+    ...over,
+  });
+
+  test("counts missing AM and ClinVar conflict without filling zeros", () => {
+    const rows = [
+      base({
+        query: "BRAF V600E",
+        status: "ok",
+        clinvar_summary: "Conflicting interpretations of pathogenicity",
+        scores: {
+          l1: { value: 0.992, available: true },
+          am: { value: 0.993, available: true },
+          l2: { value: 0.597, available: true },
+          l3: { value: null, available: false, reason: "open page" },
+        },
+      }),
+      base({
+        query: "EGFR T790M",
+        status: "partial",
+        gene: "EGFR",
+        mutation: "T790M",
+        structure_summary: null,
+        scores: {
+          l1: { value: 0.949, available: true },
+          am: { value: null, available: false, reason: "not recorded" },
+          l2: { value: 0.4, available: true },
+          l3: { value: null, available: false },
+        },
+      }),
+      base({
+        query: "COL6A3 R1H",
+        status: "partial",
+        gene: "COL6A3",
+        catalog_hit: false,
+        detail_href: null,
+        model_domain: "panel",
+        scores: {
+          l1: { value: 0.2, available: true },
+          am: { value: null, available: false, reason: "panel has no AM" },
+          l2: { value: 0.1, available: true },
+          l3: { value: null, available: false },
+        },
+      }),
+    ];
+    const report = honestyReport(rows);
+    expect(report.missingAm).toEqual(["EGFR T790M", "COL6A3 R1H"]);
+    expect(report.noStructure).toEqual(["EGFR T790M"]);
+    expect(report.noAtlas).toEqual(["COL6A3 R1H"]);
+    expect(report.highScoreConflict).toEqual(["BRAF V600E"]);
+    expect(report.byStatus.ok).toBe(1);
+    expect(report.byStatus.partial).toBe(2);
   });
 });

@@ -3,7 +3,7 @@ import { useApp } from "../lib/store";
 import { useRoute } from "../lib/router";
 import { loadJson } from "../lib/data";
 import { hrefFor } from "../lib/url";
-import { Badge, cx } from "../components/ui";
+import { Badge, SourceChip, cx } from "../components/ui";
 import { LabStrip } from "../components/LabStrip";
 import type { Lang } from "../lib/i18n";
 
@@ -17,7 +17,7 @@ type Case = {
   title: Text;
   hook: Text;
   questions: Question[];
-  reveal: Array<{ title: Text; body: Text }>;
+  reveal: Array<{ title: Text; body: Text; source?: string; field?: string }>;
   sources: string[];
   discuss: Text;
   misread: Text;
@@ -153,6 +153,7 @@ export function CoursePage() {
         <p className="mono">{current.query}</p>
         <h1 className="display">{tx(lang, current.title)}</h1>
         <p className="lede">{tx(lang, current.hook)}</p>
+        <p className="muted">{t("course.needOpen")}</p>
         <div className="lab-actions">
           <a className="btn btn--solid" href={current.href}>
             {t("course.openRecord")}
@@ -207,16 +208,14 @@ export function CoursePage() {
               <article key={tx(lang, block.title)}>
                 <h3>{tx(lang, block.title)}</h3>
                 <p>{tx(lang, block.body)}</p>
+                {block.source && <SourceChip path={block.source} field={block.field} />}
               </article>
             ))}
-            <p>
-              <span className="eyebrow">{t("common.source")}</span>
+            <div className="source-foot">
               {current.sources.map((s) => (
-                <span key={s} className="mono course-src">
-                  {s}
-                </span>
+                <SourceChip key={s} path={s} />
               ))}
-            </p>
+            </div>
           </section>
           <section className="course-section">
             <h2>{t("course.talk")}</h2>

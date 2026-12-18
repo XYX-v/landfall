@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.1 — 2026-12-18
+
+- `#/graph`: EGFR intersect stays 0; a gate matrix shows pass / fail / missing per row (T790M L3 `n_pos=37` is present; AM missing stays —).
+- `#/lab`: set-level honesty report and row expand (layer identity, reason, SourceChip). Off-catalog rows have no atlas link.
+- `#/course`: field-matching questions; record links jump with `?sec=`; reveals use SourceChip.
+- `#/audit`: failure ScoreStrips first, from live catalog fields and frozen `results/`; curves link to Models.
+- `#/drug/:id`: WT/mutant pChEMBL, Δ, ≥10×, origin, split — same columns as the compounds tab.
+- Gene overview: SourceChip on structure, domains, ClinVar, and L1/L2 tables.
+- Package / CLI version **1.1.1**. Atlas 26 records and frozen `results/models/` unchanged.
+
 ## 1.1.0 — 2026-12-18
 
 - `landfall.annotation.v1` on `annotate` / `POST /v1/annotate`: `input_id`, `status` (`ok` / `partial` / `unsupported` / `ambiguous` / `missing`), `reason`, AlphaMissense, release. One bad row does not fail the batch.

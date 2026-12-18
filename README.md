@@ -10,7 +10,7 @@ Research and teaching only. **Not for clinical decisions.**
 
 - **Site:** https://xyx-v.github.io/landfall/
 - **Source:** https://github.com/XYX-v/landfall
-- **Release:** https://github.com/XYX-v/landfall/releases/tag/v1.0.0
+- **Release:** https://github.com/XYX-v/landfall/releases/tag/v1.1.1
 - Demo set: **18 genes, 26 precomputed records**. The Pages site does not annotate new variants until you opt in to the local API. Missing stays missing — never filled with 0.
 - **Lab** (`#/lab`): paste or upload CSV / VCF, get a status table, export CSV/JSON. Catalog hits open the existing variant page; `BRAF V600K` stays in the table (no fake 3D). `--scope panel` scores the 250-gene local tables; Pages does not ship `results/panel_scores/`.
 - **Course** (`#/course`): six real demo records. Predict first, then read the evidence. Instructor notes: `#/course?role=instructor`.

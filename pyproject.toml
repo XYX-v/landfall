@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "landfall"
-version = "1.1.0"
+version = "1.1.1"
 description = "Look up one human variant: transcript, structure, pocket, compounds, and three model scores"
 readme = "README.md"
 requires-python = ">=3.11"

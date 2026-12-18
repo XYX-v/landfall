@@ -3,7 +3,7 @@ from landfall.cli import main
 
 
 def test_version_string():
-    assert __version__ == "1.1.0"
+    assert __version__ == "1.1.1"
 
 
 def test_cli_help_exits_zero():

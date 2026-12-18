@@ -4,14 +4,20 @@ import { useApp } from "../lib/store";
 import { useJson } from "../lib/data";
 import { download } from "../lib/export";
 import { fmt } from "../lib/format";
-import { Loading, cx } from "../components/ui";
+import { Loading, SourceChip, cx } from "../components/ui";
 import { LabStrip } from "../components/LabStrip";
 import {
   GRAPH_PRESETS,
+  activeGates,
   filterGraph,
+  gateMissing,
+  gatePass,
+  geneScoped,
   graphCsv,
+  type GateId,
   type GraphFilters,
   type GraphPack,
+  type GraphRow,
 } from "../lib/graph";
 
 const PRESET_ORDER = ["egfr-intersect", "in-pocket", "l3-drop", "l1-am-both", "am-missing", "no-structure"] as const;
@@ -51,6 +57,31 @@ export function GraphPage() {
     drug: drug.trim() || undefined,
   };
   const rows = useMemo(() => filterGraph(pack.data?.rows ?? [], spec), [pack.data, spec]);
+  const gates = useMemo(() => activeGates(spec), [spec]);
+  const matrixRows = useMemo(() => {
+    const all = pack.data?.rows ?? [];
+    if (spec.gene) return geneScoped(all, spec.gene);
+    if (preset === "egfr-intersect") return geneScoped(all, "EGFR");
+    return [];
+  }, [pack.data, spec.gene, preset]);
+  const showMatrix = matrixRows.length > 0 && gates.length > 0;
+  const geneKey = (spec.gene || (preset === "egfr-intersect" ? "EGFR" : "")).trim().toUpperCase();
+
+  const gateLabel = (row: GraphRow, gate: GateId) => {
+    if (gate === "clinvar") {
+      if (row.clnsig) return `${row.clnsig}${row.stars == null ? "" : ` ${row.stars}★`}`;
+      return "—";
+    }
+    if (gate === "in_pocket") {
+      if (row.in_pocket == null && row.ligand_dist == null) return "—";
+      const pocket = row.in_pocket ? t("variant.pocketIn") : t("variant.pocketOut");
+      return row.ligand_dist == null ? pocket : `${pocket} · ${fmt(row.ligand_dist, 2)} Å`;
+    }
+    if (gate === "l3_drop") return row.l3_n_pos == null ? "—" : String(row.l3_n_pos);
+    const l1 = row.l1 == null ? "—" : fmt(row.l1, 3);
+    const am = row.am == null ? "—" : fmt(row.am, 3);
+    return `L1 ${l1} · AM ${am}`;
+  };
 
   const exportCsv = () => {
     if (!rows.length) {
@@ -140,6 +171,57 @@ export function GraphPage() {
           </a>
         )}
       </div>
+
+      {showMatrix && (
+        <section className="lab-results">
+          <h2>{t("graph.gates")}</h2>
+          <p className="muted">{t("graph.gatesSub")}</p>
+          <div className="table-wrap">
+            <table className="mini-table gate-table">
+              <thead>
+                <tr>
+                  <th>{t("lab.col.query")}</th>
+                  {gates.map((gate) => (
+                    <th key={gate}>{t(`graph.gate.${gate}`)}</th>
+                  ))}
+                  <th>{t("lab.col.open")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {matrixRows.map((row) => (
+                  <tr key={row.query}>
+                    <td className="mono">{row.query}</td>
+                    {gates.map((gate) => {
+                      const pass = gatePass(row, gate);
+                      const missing = gateMissing(row, gate);
+                      return (
+                        <td
+                          key={gate}
+                          className={cx("gate-cell", pass && "is-pass", !pass && "is-fail", missing && "is-missing")}
+                        >
+                          <span className="mono tiny">{pass ? t("graph.gatePass") : missing ? t("graph.gateMissing") : t("graph.gateFail")}</span>
+                          <span className="gate-detail">{gateLabel(row, gate)}</span>
+                        </td>
+                      );
+                    })}
+                    <td>
+                      <a className="link-arrow" href={row.href}>
+                        {t("action.open")}
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="source-foot">
+            {geneKey && <SourceChip path={`demo-data/genes/${geneKey}.json`} field="clinvar / pockets" />}
+            {geneKey && <SourceChip path={`demo-data/scores/l1_${geneKey}.json`} field="p_gbdt" />}
+            <SourceChip path="demo-data/catalog.json" field="alphamissense_at_site" />
+            <SourceChip path="demo-data/index.json" field="l3_examples" />
+          </div>
+        </section>
+      )}
 
       <section className="lab-results">
         <div className="table-wrap">
