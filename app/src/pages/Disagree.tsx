@@ -44,8 +44,7 @@ export function DisagreePage() {
   return (
     <div className="container page lock-page">
       <header className="lock-hero">
-        <h1 className="display">{t("disagree.title")}</h1>
-        <p className="lede">{t("disagree.lede")}</p>
+        <h1>{t("disagree.title")}</h1>
         <dl className="disagree-stats">
           <div>
             <dt>{t("disagree.statGnn")}</dt>

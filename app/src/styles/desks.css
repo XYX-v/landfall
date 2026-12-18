@@ -5009,6 +5009,14 @@ html[data-theme="light"] .desk--compare .compare-open {
 .lock-hero {
   margin-bottom: 28px;
 }
+.lock-hero h1 {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
 .lock-hero .lede {
   max-width: 46rem;
   line-height: 1.55;
