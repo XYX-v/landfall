@@ -81,6 +81,9 @@ export function About() {
           <a className="btn btn--ghost" href="#/audit">{t("nav.audit")}</a>
           <a className="btn btn--ghost" href="#/graph">{t("nav.graph")}</a>
           <a className="btn btn--ghost" href="#/drug">{t("drug.catalog")}</a>
+          <a className="btn btn--ghost" href="#/lock/BRAF/V600E">{t("lock.open")}</a>
+          <a className="btn btn--ghost" href="#/pair/BRAF/V600E/CHEMBL2348989">{t("pair.open")}</a>
+          <a className="btn btn--ghost" href="#/disagree">{t("disagree.open")}</a>
         </p>
       </section>
 

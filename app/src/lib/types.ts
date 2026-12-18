@@ -66,6 +66,16 @@ export type QueryRecord = {
     note?: string | null;
   } | null;
   mapping_note?: string | null;
+  ensembl_map_check?: {
+    payload?: unknown;
+    meta?: {
+      url?: string | null;
+      status?: number | null;
+      content_type?: string | null;
+      retrieved_at?: string | null;
+      bytes?: number | null;
+    } | null;
+  } | null;
   clinvar_at_site?: Array<{ clinvar_id: string; clnsig?: string | null; stars?: number | null; pos: number; ref: string; alt: string }>;
   gnomad_at_site?: {
     variant_id?: string;
@@ -214,7 +224,7 @@ export type GeneBundle = {
     other_targets?: Array<{ chembl_id?: string; pref_name?: string; target_type?: string }>;
     mutation?: string | null;
     activities?: Array<{ chembl_id: string; pref_name?: string | null; max_phase?: number | null; pchembl?: number | null; standard_type?: string | null; standard_units?: string | null; assay_chembl_id?: string | null; mutation?: string | null }>;
-    pairs?: Array<{ chembl_id: string; pref_name?: string | null; max_phase?: number | null; standard_type?: string | null; standard_units?: string | null; wt_pchembl?: number | null; mut_pchembl?: number | null; delta_pchembl?: number | null; mutation?: string | null }>;
+    pairs?: Array<{ chembl_id: string; pref_name?: string | null; max_phase?: number | null; standard_type?: string | null; standard_units?: string | null; wt_pchembl?: number | null; mut_pchembl?: number | null; delta_pchembl?: number | null; mutation?: string | null; method?: string | null }>;
     impacts?: ChemblImpact[];
     method?: string;
     note?: string;

@@ -19,6 +19,9 @@ import { CoursePage } from "./pages/Course";
 import { AuditPage } from "./pages/Audit";
 import { GraphPage } from "./pages/Graph";
 import { DrugPage } from "./pages/Drug";
+import { LockPage } from "./pages/Lock";
+import { PairPage } from "./pages/Pair";
+import { DisagreePage } from "./pages/Disagree";
 
 export function App() {
   const route = useRoute();
@@ -26,7 +29,7 @@ export function App() {
   usePointerFollow();
   const [head, sub] = route.segments;
   const tool = !head || head === "v" || head === "search" || head === "gene";
-  const lab = head === "models" || head === "research" || head === "data" || head === "about" || head === "guide" || head === "compare" || head === "lab" || head === "course" || head === "audit" || head === "graph" || head === "drug";
+  const lab = head === "models" || head === "research" || head === "data" || head === "about" || head === "guide" || head === "compare" || head === "lab" || head === "course" || head === "audit" || head === "graph" || head === "drug" || head === "lock" || head === "pair" || head === "disagree";
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -43,9 +46,16 @@ export function App() {
       audit: t("nav.audit"),
       graph: t("nav.graph"),
       drug: t("drug.catalog"),
+      lock: t("lock.title"),
+      pair: t("pair.title"),
+      disagree: t("disagree.title"),
     };
     if (head === "v" && sub) {
       document.title = `${sub} ${route.segments[2] ?? ""} — Landfall`;
+    } else if (head === "lock" && sub) {
+      document.title = `${sub} ${route.segments[2] ?? ""} — ${t("lock.title")}`;
+    } else if (head === "pair" && sub) {
+      document.title = `${sub} ${route.segments[2] ?? ""} — ${t("pair.title")}`;
     } else if (head === "gene" && sub) {
       document.title = `${sub} — Landfall`;
     } else if (head === "drug" && sub) {
@@ -70,6 +80,9 @@ export function App() {
   else if (head === "audit") page = <AuditPage />;
   else if (head === "graph") page = <GraphPage />;
   else if (head === "drug") page = <DrugPage />;
+  else if (head === "lock") page = <LockPage />;
+  else if (head === "pair") page = <PairPage />;
+  else if (head === "disagree") page = <DisagreePage />;
   else if (head === "gene" && sub) page = <GenePage />;
   else page = <NotFound />;
 

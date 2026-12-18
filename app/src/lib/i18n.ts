@@ -1104,6 +1104,145 @@ export const dict: Record<string, Entry> = {
   "landing.am": { zh: "AlphaMissense", en: "AlphaMissense" },
   "landing.pocket": { zh: "实验口袋", en: "Experimental pocket" },
   "landing.chembl": { zh: "ChEMBL ≥10×", en: "ChEMBL ≥10×" },
+
+  "lock.title": { zh: "编号锁", en: "Numbering lock" },
+  "lock.headline": { zh: "同一个突变，五种编号", en: "One variant, five numberings" },
+  "lock.lede": {
+    zh: "基因组、cDNA、UniProt、AlphaFold、PDB。PDB 里 auth 与 label 不是同一列。缺记为 —。",
+    en: "Genome, cDNA, UniProt, AlphaFold, PDB. Auth and label inside PDB are not the same column. Missing is —.",
+  },
+  "lock.coverage": {
+    zh: "{n} 条演示。residue_hit {hit} 条有记录，{miss} 条为 —。",
+    en: "{n} demo records. residue_hit is present on {hit}; {miss} stay —.",
+  },
+  "lock.index": { zh: "全部病例", en: "All cases" },
+  "lock.hitOk": { zh: "结构编号已记录", en: "Structure numbering recorded" },
+  "lock.hitMissing": { zh: "结构编号 —", en: "Structure numbering —" },
+  "lock.notFound": { zh: "没有这条演示记录", en: "Not in the demo records" },
+  "lock.notFoundHint": { zh: "回编号锁目录，或打开 BRAF V600E。", en: "Go back to the lock index, or open BRAF V600E." },
+  "lock.stepGenome": { zh: "基因组", en: "Genome" },
+  "lock.stepCdna": { zh: "转录本 / codon / HGVS p.", en: "Transcript / codon / HGVS p." },
+  "lock.stepUniprot": { zh: "UniProt", en: "UniProt" },
+  "lock.stepAf": { zh: "AlphaFold", en: "AlphaFold" },
+  "lock.stepPdb": { zh: "PDB auth / label", en: "PDB auth / label" },
+  "lock.codon": { zh: "codon", en: "codon" },
+  "lock.auth": { zh: "auth_seq_id", en: "auth_seq_id" },
+  "lock.label": { zh: "label_seq_id", en: "label_seq_id" },
+  "lock.defsTitle": { zh: "PDB 内部的两套编号", en: "Two numberings inside a PDB file" },
+  "lock.authDef": {
+    zh: "沉积者写在链上的残基号。BRAF 1UWH 上 V600 对应 auth 599。",
+    en: "The depositor residue number on the chain. BRAF 1UWH maps V600 to auth 599.",
+  },
+  "lock.labelDef": {
+    zh: "mmCIF 里这条聚合物的顺序号。同一残基在 1UWH 上是 label 153。不能和 UniProt 或 auth 互换。",
+    en: "The polymer sequence index in the mmCIF. The same residue is label 153 on 1UWH. It is not interchangeable with UniProt or auth.",
+  },
+  "lock.brafExample": {
+    zh: "BRAF V600E：UniProt 600 · AlphaFold res 600 · PDB 1UWH A auth 599 / label 153。",
+    en: "BRAF V600E: UniProt 600 · AlphaFold res 600 · PDB 1UWH A auth 599 / label 153.",
+  },
+  "lock.noResidueHit": {
+    zh: "记录里没有 residue_hit。结构编号不补。",
+    en: "No residue_hit in the record. Structure numbers are not filled in.",
+  },
+  "lock.residueMissing": {
+    zh: "residue_hit 未写入。AlphaFold / PDB auth / label 为 —，不从别的字段编造。",
+    en: "residue_hit is not recorded. AlphaFold / PDB auth / label stay —. They are not invented from other fields.",
+  },
+  "lock.splitTitle": { zh: "转录本长度与 UniProt 不一致", en: "Transcript length ≠ UniProt length" },
+  "lock.splitBody": {
+    zh: "{transcript} 的 MANE 蛋白长度是 {mane} aa；{acc} 是 {uni} aa。差在末端。",
+    en: "MANE protein length on {transcript} is {mane} aa; {acc} is {uni} aa. The gap is terminal.",
+  },
+  "lock.splitKras": {
+    zh: "G12 在两套长度下都是第 12 位。",
+    en: "G12 is residue 12 on both lengths.",
+  },
+  "lock.splitScore": {
+    zh: "位点仍在 CDS 内时，L1/L2 仍按 UniProt 编号显示。不能把两套长度当成同一含义。",
+    en: "While the site is in the CDS, L1/L2 still use UniProt numbering. The two lengths are not the same meaning.",
+  },
+  "lock.ensemblTitle": { zh: "Ensembl map 原样返回", en: "Ensembl map, as returned" },
+  "lock.openVariant": { zh: "打开突变页", en: "Open the variant page" },
+  "lock.open": { zh: "编号锁", en: "Numbering lock" },
+
+  "pair.title": { zh: "化合物对", en: "Compound pair" },
+  "pair.headline": { zh: "实验 Δ，再看 L3 标签", en: "Experimental Δ, then the L3 label" },
+  "pair.lede": {
+    zh: "先看 WT / 突变 pChEMBL 和 Δ，再看 y、split、predictor。后三项写在 impacts 上，不写在 pairs 上。",
+    en: "Read WT / mutant pChEMBL and Δ first, then y, split, and predictor. Those three live on impacts, not on pairs.",
+  },
+  "pair.scope": {
+    zh: "范围只有 5 条：BRAF V600E、EGFR L858R、KRAS G12C 的基因包，以及 ABL1 T315I、EGFR T790M 的 l3_examples。EGFR 基因包的 chembl.mutation 是 L858R，T790M 不借用。",
+    en: "Scope is five cases: BRAF V600E, EGFR L858R, KRAS G12C gene bundles, plus ABL1 T315I and EGFR T790M from l3_examples. EGFR chembl.mutation is L858R; T790M does not inherit it.",
+  },
+  "pair.srcBundle": { zh: "基因包 chembl", en: "Gene-bundle chembl" },
+  "pair.srcL3": { zh: "l3_examples", en: "l3_examples" },
+  "pair.index": { zh: "化合物对目录", en: "Pair index" },
+  "pair.outOfScope": { zh: "不在这 5 条范围内", en: "Outside the five-case scope" },
+  "pair.notFound": { zh: "这条化合物对没有记录", en: "No record for this pair" },
+  "pair.variantSub": { zh: "同一突变下的化合物。重复预测行合并为 n_assays。", en: "Compounds on this variant. Duplicate prediction rows collapse to n_assays." },
+  "pair.layerExperiment": { zh: "实验配对", en: "Experimental pair" },
+  "pair.layerExperimentNote": {
+    zh: "pairs.method 是 max pChEMBL，不是同一篇文献。",
+    en: "pairs.method is max pChEMBL, not the same document.",
+  },
+  "pair.layerL3": { zh: "L3 标签", en: "L3 label" },
+  "pair.layerL3Note": {
+    zh: "y=1 表示 ≥10× 跌落。split / predictor / p_gbdt 只在 impacts 上。体积规则预测行可以没有 GBDT。",
+    en: "y=1 means a ≥10× drop. split / predictor / p_gbdt live on impacts. Volume-rule rows can have no GBDT.",
+  },
+  "pair.layerContext": { zh: "目录计数", en: "Catalog counts" },
+  "pair.contextBody": {
+    zh: "该突变 pairs {pairs} · impacts {impacts}（实验 {exp} / 预测 {pred}）。阳性 {pos}。split {split}。",
+    en: "This variant: pairs {pairs} · impacts {impacts} (experiment {exp} / prediction {pred}). Positives {pos}. split {split}.",
+  },
+  "pair.open": { zh: "化合物对", en: "Compound pair" },
+  "pair.openCompounds": { zh: "突变页化合物表", en: "Variant compounds table" },
+
+  "disagree.title": { zh: "缺记矩阵", en: "Missing matrix" },
+  "disagree.headline": { zh: "26 条里，谁有记录、谁是 —", en: "Which of the 26 records have a value, and which stay —" },
+  "disagree.lede": {
+    zh: "产品 L1 是 l1-evo-0.1 GBDT。附带的 p_gnn 来自旧版 l1-small-0.3，只有 3 条命中。不能把 26 条画成同代散点。",
+    en: "Product L1 is l1-evo-0.1 GBDT. Attached p_gnn is legacy l1-small-0.3 and hits only 3 rows. Do not plot 26 points as same-generation scores.",
+  },
+  "disagree.counts": {
+    zh: "{n} 条演示。GNN 有记录 {gnn}、缺 {gnnMiss}。AM 缺 {amMiss}。口袋距离缺 {pocketMiss}。",
+    en: "{n} demo rows. GNN present {gnn}, missing {gnnMiss}. AM missing {amMiss}. Pocket distance missing {pocketMiss}.",
+  },
+  "disagree.rolesTitle": { zh: "各列含义", en: "What each column is" },
+  "disagree.roleGbdt": {
+    zh: "L1 GBDT：产品分数 l1-evo-0.1，来自 graph.json 的 l1。",
+    en: "L1 GBDT: product score l1-evo-0.1, from graph.json l1.",
+  },
+  "disagree.roleGnn": {
+    zh: "GNN：仅当基因包 models.l1.at_query 的 protein_pos 与 aa_alt 同时命中。T790M 不继承 L858R。目前 3 条：BRAF V600E、EGFR L858R、KRAS G12C。",
+    en: "GNN: only when gene-bundle models.l1.at_query matches protein_pos and aa_alt. T790M does not inherit L858R. Present on 3 rows: BRAF V600E, EGFR L858R, KRAS G12C.",
+  },
+  "disagree.roleAm": {
+    zh: "AlphaMissense：graph.json 的 am。缺就是 —，不是 0。T790M 为 —。",
+    en: "AlphaMissense: graph.json am. Missing is —, not 0. T790M is —.",
+  },
+  "disagree.rolePocket": {
+    zh: "实验口袋：graph.json 的 in_pocket / ligand_dist。有距离的 9/26。",
+    en: "Experimental pocket: graph.json in_pocket / ligand_dist. Distance is present on 9/26.",
+  },
+  "disagree.noScatter": {
+    zh: "不做 26 点 GBDT vs GNN 散点。0.992 与 0.848 不是同代分数。",
+    en: "No 26-point GBDT vs GNN scatter. 0.992 and 0.848 are not the same generation.",
+  },
+  "disagree.threeTitle": { zh: "仅有 GNN 的 3 条", en: "The 3 rows that have GNN" },
+  "disagree.threeNote": {
+    zh: "p_gnn 挂在旧版 l1-small-0.3 上。产品页显示的是 evo GBDT。origin 原样写出（unlabelled / train）。",
+    en: "p_gnn is attached from legacy l1-small-0.3. The product page shows evo GBDT. origin is shown as recorded (unlabelled / train).",
+  },
+  "disagree.colQuery": { zh: "查询", en: "Query" },
+  "disagree.colPocket": { zh: "口袋", en: "Pocket" },
+  "disagree.open": { zh: "缺记矩阵", en: "Missing matrix" },
+  "disagree.modelsNote": {
+    zh: "演示集上 GNN 不是 26 条齐的对照。缺记见矩阵。",
+    en: "GNN is not a complete 26-row comparator on the demo set. See the missing matrix.",
+  },
 };
 
 export function translate(lang: Lang, key: string, vars?: Record<string, string | number>): string {

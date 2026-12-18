@@ -38,6 +38,9 @@ export function CommandPalette() {
       { path: "/data", label: t("nav.data") },
       { path: "/about", label: t("nav.about") },
       { path: "/guide", label: t("nav.guide") },
+      { path: "/lock", label: t("lock.title") },
+      { path: "/pair", label: t("pair.title") },
+      { path: "/disagree", label: t("disagree.title") },
     ],
     [t],
   );
@@ -106,6 +109,27 @@ export function CommandPalette() {
         title: t("compare.goldPair"),
         sub: "BRAF V600E vs EGFR T790M",
         path: "/compare?left=BRAF:V600E&right=EGFR:T790M",
+      },
+      {
+        id: "x-lock",
+        keys: ["编号", "坐标", "lock", "numbering", "auth", "label"],
+        title: t("lock.title"),
+        sub: "BRAF V600E",
+        path: "/lock/BRAF/V600E",
+      },
+      {
+        id: "x-pair",
+        keys: ["化合物", "pair", "chembl", "配对", "pchembl"],
+        title: t("pair.title"),
+        sub: "BRAF V600E · CHEMBL2348989",
+        path: "/pair/BRAF/V600E/CHEMBL2348989",
+      },
+      {
+        id: "x-disagree",
+        keys: ["缺", "disagree", "gnn", "矩阵", "missing", "scatter"],
+        title: t("disagree.title"),
+        sub: t("disagree.headline"),
+        path: "/disagree",
       },
       {
         id: "x-panel",

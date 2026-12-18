@@ -4,6 +4,7 @@ import { useApp } from "../lib/store";
 import { fmt, fmtDelta } from "../lib/format";
 import { mutationOf } from "../lib/query";
 import { Badge, Missing, SourceChip } from "./ui";
+import { inPairScope, pairHref } from "../lib/pair";
 
 type ImpactInfo = { impacts: ChemblImpact[]; source: string; field?: string; fromL3Examples: boolean };
 
@@ -26,21 +27,30 @@ export function CompoundsSection({
   const experiment = impacts.filter((i) => i.source === "experiment");
   const prediction = impacts.filter((i) => i.source !== "experiment");
 
-  const compoundName = (x: { pref_name?: string | null; chembl_id?: string | null }) =>
-    x.pref_name ?? x.chembl_id ?? "—";
+  const scope = inPairScope(query.gene, mutation);
+  const compoundHref = (id?: string | null) => (scope && id ? pairHref(query.gene, mutation, id) : null);
 
-  const CompoundCell = (x: { pref_name?: string | null; chembl_id?: string | null }) => (
-    <td>
-      {x.pref_name ? (
-        <>
-          <span className="compound-name">{x.pref_name}</span>
-          <span className="mono compound-id">{x.chembl_id}</span>
-        </>
-      ) : (
-        <span className="compound-name mono">{x.chembl_id ?? "—"}</span>
-      )}
-    </td>
-  );
+  const CompoundCell = (x: { pref_name?: string | null; chembl_id?: string | null }) => {
+    const href = compoundHref(x.chembl_id);
+    const id = x.chembl_id ? <span className="mono compound-id">{x.chembl_id}</span> : null;
+    const name = x.pref_name ? <span className="compound-name">{x.pref_name}</span> : <span className="compound-name mono">{x.chembl_id ?? "—"}</span>;
+    return (
+      <td>
+        {href ? (
+          <a href={href}>
+            {name} {id}
+          </a>
+        ) : x.pref_name ? (
+          <>
+            {name}
+            {id}
+          </>
+        ) : (
+          name
+        )}
+      </td>
+    );
+  };
 
   return (
     <div className="compounds">

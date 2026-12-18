@@ -1,6 +1,7 @@
 import { useEffect, type KeyboardEvent } from "react";
 import { navigate, patchParams } from "../lib/url";
 import { mutationOf, queryHref } from "../lib/query";
+import { lockHref } from "../lib/lock";
 import { fmt } from "../lib/format";
 import { ErrorBox, Loading, SectionHead, SourceChip, SourceRow, cx } from "../components/ui";
 import { TranscriptPicker } from "../components/TranscriptPicker";
@@ -246,7 +247,14 @@ export function Variant() {
 
               {show("structure") && (
                 <section id="panel-structure" data-section="structure" role="tabpanel" aria-labelledby="tab-structure" className="vsection">
-                  <SectionHead title={t("variant.structureViewer")} />
+                  <SectionHead
+                    title={t("variant.structureViewer")}
+                    actions={
+                      <a className="link-arrow" href={lockHref(q.gene, mutationOf(q))}>
+                        {t("lock.open")}
+                      </a>
+                    }
+                  />
                   {s.structureState.loading ? (
                     <Loading />
                   ) : (

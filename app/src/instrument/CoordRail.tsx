@@ -1,5 +1,6 @@
 import { CopyButton, cx } from "../components/ui";
-import { humanStructureLock } from "../lib/query";
+import { humanStructureLock, mutationOf } from "../lib/query";
+import { lockHref } from "../lib/lock";
 import { useApp } from "../lib/store";
 import type { QueryRecord } from "../lib/types";
 import { SourceChip } from "../components/ui";
@@ -37,6 +38,9 @@ export function CoordRail({ query }: { query: QueryRecord }) {
       </div>
       <div className="source-foot">
         <SourceChip path="demo-data/queries.json" field="coord_lock" />
+        <a className="link-arrow" href={lockHref(query.gene, mutationOf(query))}>
+          {t("lock.open")}
+        </a>
       </div>
     </>
   );

@@ -121,6 +121,10 @@ export function Models() {
             <SourceChip path="results/l1_evo_test.json" field="test" />
             <SourceChip path="results/models/l1/metrics.json" field="test.baselines.B_alphamissense / test.models" />
           </div>
+          <p className="muted">
+            {t("disagree.modelsNote")}{" "}
+            <a href="#/disagree">{t("disagree.open")}</a>
+          </p>
         </div>
 
         <div className="two-col">

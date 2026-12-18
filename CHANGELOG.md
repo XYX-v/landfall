@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.4 — 2026-12-18
+
+- `#/lock`: one variant, five numberings (genome / cDNA / UniProt / AlphaFold / PDB auth vs label). `residue_hit` missing ⇒ AF/PDB stay —. KRAS MANE 188 vs UniProt 189 is a length split, not a missing score.
+- `#/pair/:gene/:mut/:chembl`: five-case compound pairs. Experimental Δ first; y / split / predictor live on impacts. `pairs.method` is max pChEMBL, not the same document. EGFR T790M uses `l3_examples`, not the L858R bundle.
+- `#/disagree`: 26-row missing matrix. GNN is present on 3 records only (legacy `l1-small-0.3`). No mixed-version GBDT vs GNN scatter. Public nav unchanged.
+
 ## 1.1.3 — 2026-12-18
 
 - Variant overview juxtaposes five recorded fields at the site (L1 GBDT, L1 GNN, AlphaMissense, experimental pocket, ChEMBL ≥10×). Missing stays —. `neighbors_10A` draws on the existing 3D viewer. Public nav is unchanged.

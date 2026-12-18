@@ -4997,3 +4997,131 @@ html[data-theme="light"] .desk--compare .compare-open {
     min-width: 560px;
   }
 }
+
+.lock-hero {
+  margin-bottom: 28px;
+}
+.lock-chain {
+  list-style: none;
+  margin: 0 0 32px;
+  padding: 0;
+  border-left: 1px solid var(--line);
+}
+.lock-step {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  gap: 8px 12px;
+  padding: 14px 0 18px 18px;
+  position: relative;
+}
+.lock-step__n {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.lock-step__value {
+  margin: 4px 0 6px;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+  word-break: break-word;
+}
+.lock-step__value.is-missing,
+.lock-index__hit.is-missing {
+  color: var(--muted);
+}
+.lock-defs,
+.lock-split,
+.lock-ensembl {
+  margin: 0 0 28px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  border-radius: var(--radius-lg);
+}
+.lock-defs h2,
+.lock-split h2,
+.lock-ensembl h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+.lock-defs dl {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+.lock-defs dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.lock-defs dd {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.lock-example {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+.lock-json {
+  margin: 10px 0 0;
+  padding: 12px;
+  overflow: auto;
+  max-height: 280px;
+  font-size: 11px;
+  line-height: 1.45;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.lock-index {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.lock-index li a {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
+  gap: 8px 16px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: inherit;
+}
+.lock-index li a:hover strong {
+  color: var(--accent);
+}
+.lock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 18px;
+}
+@media (max-width: 720px) {
+  .lock-index li a {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+.lock-roles {
+  margin: 0 0 12px;
+  padding-left: 1.2rem;
+  line-height: 1.55;
+}
+.lock-defs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px 16px;
+  margin: 12px 0 0;
+}
+.lock-defs-grid dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.lock-defs-grid dd {
+  margin: 4px 0 0;
+}
+.disagree-table td.is-missing {
+  color: var(--muted);
+}
