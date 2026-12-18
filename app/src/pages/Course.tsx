@@ -113,15 +113,7 @@ export function CoursePage() {
           <p className="muted">{t("course.progress", { n: doneCount, total: pack.cases.length })}</p>
           {instructor && <Badge tone="amber">{t("course.instructor")}</Badge>}
         </header>
-        <p className="course-cheat">{t("course.notExam")}</p>
-        <div className="lab-actions">
-          <button type="button" className="btn btn--ghost" onClick={() => copyLink(studentHref)}>
-            {t("course.copyStudent")}
-          </button>
-          <button type="button" className="btn btn--ghost" onClick={() => copyLink(teacherHref)}>
-            {t("course.copyTeacher")}
-          </button>
-        </div>
+        <p className="muted">{t("course.job")}</p>
         <ul className="course-list">
           {pack.cases.map((c) => (
             <li key={c.id}>
@@ -134,6 +126,15 @@ export function CoursePage() {
             </li>
           ))}
         </ul>
+        <div className="lab-actions">
+          <button type="button" className="btn btn--ghost" onClick={() => copyLink(studentHref)}>
+            {t("course.copyStudent")}
+          </button>
+          <button type="button" className="btn btn--ghost" onClick={() => copyLink(teacherHref)}>
+            {t("course.copyTeacher")}
+          </button>
+        </div>
+        <p className="course-cheat">{t("course.notExam")}</p>
         <p className="lab-foot-disc" role="note">
           {t("footer.disclaimer")}
         </p>
@@ -141,7 +142,16 @@ export function CoursePage() {
     );
   }
 
-  const showAnswers = instructor || submitted;
+  const markSeen = () => {
+    const next = {
+      ...progress,
+      [current.id]: { answers: picks, submitted: true, done: true },
+    };
+    setProgress(next);
+    saveProgress(next);
+    setSubmitted(true);
+    showToast(t("course.seenOk"));
+  };
 
   return (
     <div className="container page course-page">
@@ -170,21 +180,49 @@ export function CoursePage() {
       </header>
 
       <section className="course-section">
+        <h2>{t("course.reveal")}</h2>
+        {current.reveal.map((block) => (
+          <article key={tx(lang, block.title)}>
+            <h3>{tx(lang, block.title)}</h3>
+            <p>{tx(lang, block.body)}</p>
+            {block.source && <SourceChip path={block.source} field={block.field} />}
+          </article>
+        ))}
+        <div className="source-foot">
+          {current.sources.map((s) => (
+            <SourceChip key={s} path={s} />
+          ))}
+        </div>
+      </section>
+      <section className="course-section">
+        <h2>{t("course.misread")}</h2>
+        <p>{tx(lang, current.misread)}</p>
+        <h3>{t("course.talk")}</h3>
+        <p>{tx(lang, current.discuss)}</p>
+        {!instructor && (
+          <button type="button" className="btn btn--solid" onClick={markSeen} disabled={submitted}>
+            {submitted ? t("course.done") : t("course.markSeen")}
+          </button>
+        )}
+      </section>
+
+      <section className="course-section">
         <h2>{t("course.predict")}</h2>
+        <p className="muted">{t("course.predictHint")}</p>
         {current.questions.map((q) => (
           <fieldset key={q.id} className="course-q">
             <legend>{tx(lang, q.prompt)}</legend>
             {q.choices.map((ch) => {
               const picked = picks[q.id] === ch.id;
               const correct = !!ch.correct;
+              const showMark = instructor || submitted || picked;
               return (
-                <label key={ch.id} className={cx("course-choice", showAnswers && correct && "is-correct", showAnswers && picked && !correct && "is-wrong")}>
+                <label key={ch.id} className={cx("course-choice", showMark && correct && "is-correct", showMark && picked && !correct && "is-wrong")}>
                   <input
                     type="radio"
                     name={q.id}
                     value={ch.id}
                     checked={picked}
-                    disabled={submitted && !instructor}
                     onChange={() => setPicks((p) => ({ ...p, [q.id]: ch.id }))}
                   />
                   <span>{tx(lang, ch.label)}</span>
@@ -194,37 +232,11 @@ export function CoursePage() {
           </fieldset>
         ))}
         {!instructor && (
-          <button type="button" className="btn btn--solid" onClick={submit} disabled={submitted}>
+          <button type="button" className="btn btn--ghost" onClick={submit} disabled={submitted}>
             {submitted ? t("course.submitted") : t("course.submit")}
           </button>
         )}
       </section>
-
-      {showAnswers && (
-        <>
-          <section className="course-section">
-            <h2>{t("course.reveal")}</h2>
-            {current.reveal.map((block) => (
-              <article key={tx(lang, block.title)}>
-                <h3>{tx(lang, block.title)}</h3>
-                <p>{tx(lang, block.body)}</p>
-                {block.source && <SourceChip path={block.source} field={block.field} />}
-              </article>
-            ))}
-            <div className="source-foot">
-              {current.sources.map((s) => (
-                <SourceChip key={s} path={s} />
-              ))}
-            </div>
-          </section>
-          <section className="course-section">
-            <h2>{t("course.talk")}</h2>
-            <p>{tx(lang, current.discuss)}</p>
-            <h3>{t("course.misread")}</h3>
-            <p>{tx(lang, current.misread)}</p>
-          </section>
-        </>
-      )}
 
       {instructor && (
         <section className="course-section course-instructor">

@@ -61,7 +61,6 @@ export function GenePage() {
   const clinvarN = gene.clinvar?.n_snv_mapped_to_active_isoform ?? gene.clinvar?.lollipops?.length ?? 0;
   const l1N = l1State.data?.cells?.length ?? 0;
   const l2N = l2State.data?.residues?.length ?? 0;
-  const drugs = [...new Set((gene.chembl?.impacts ?? []).map((i) => i.pref_name || i.chembl_id).filter(Boolean))] as string[];
 
   return (
     <div className="desk desk--atlas">
@@ -129,16 +128,6 @@ export function GenePage() {
             </dd>
           </div>
         </dl>
-        <p className="atlas-sub gene-actions">
-          <a className="btn btn--ghost btn--tiny" href={`#/graph?gene=${gene.symbol}`}>
-            {t("gene.openGraph")}
-          </a>
-          {drugs.slice(0, 3).map((name) => (
-            <a key={name} className="btn btn--ghost btn--tiny" href={`#/drug/${encodeURIComponent(name)}`}>
-              {name}
-            </a>
-          ))}
-        </p>
         {partner && (
           <p className="atlas-sub">
             <a className="btn btn--ghost btn--tiny" href={`#/compare?left=${gene.symbol}:${mutationOf(rows[0])}&right=${partner}`}>

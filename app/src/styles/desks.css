@@ -4691,6 +4691,24 @@ html[data-theme="light"] .desk--compare .compare-open {
   color: var(--muted);
   max-width: 52ch;
 }
+.lab-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 8px;
+}
+.lab-form-error {
+  margin: 10px 0 0;
+  color: var(--bad);
+  font-size: 14px;
+}
+.lab-expand-cue {
+  display: inline-block;
+  margin-right: 8px;
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
 .lab-compose {
   margin: 28px 0;
 }

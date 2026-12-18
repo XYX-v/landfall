@@ -15,9 +15,6 @@ export function Guide() {
         <p className="lede">{t("guide.sub")}</p>
         <div className="guide-actions">
           <a className="btn btn--solid" href="#/v/BRAF/V600E?tour=1">{t("task.3.cta")}</a>
-          <a className="btn btn--ghost" href="#/course">{t("course.enter")}</a>
-          <a className="btn btn--ghost" href="#/graph">{t("nav.graph")}</a>
-          <a className="btn btn--ghost" href="#/audit">{t("audit.enter")}</a>
         </div>
       </header>
 

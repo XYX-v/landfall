@@ -47,7 +47,9 @@ export function LabPage() {
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
   const [scope, setScope] = useState<"demo" | "panel">("demo");
   const [openKey, setOpenKey] = useState<string | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const resultsRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const refresh = () => {
@@ -82,16 +84,20 @@ export function LabPage() {
     setText(body.trim());
   };
 
-  const run = async () => {
-    const items = parseBatchText(text);
+  const run = async (raw?: string) => {
+    const body = raw ?? text;
+    const items = parseBatchText(body);
     if (!items.length) {
+      setFormError(t("lab.empty"));
       showToast(t("lab.empty"));
       return;
     }
     if (scope === "panel" && live !== "on") {
+      setFormError(t("lab.panelNeedsApi"));
       showToast(t("lab.panelNeedsApi"));
       return;
     }
+    setFormError(null);
     setBusy(true);
     try {
       if (live === "on") {
@@ -100,12 +106,13 @@ export function LabPage() {
           { scope },
         );
         if (res.payload && typeof res.payload === "object") {
-          const body = res.payload as AnnotatePayload;
-          if (Array.isArray(body.rows)) {
+            const body = res.payload as AnnotatePayload;
+            if (Array.isArray(body.rows)) {
             setPayload(body);
             setMode("api");
+            requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
             return;
-          }
+            }
         }
         showToast(t("lab.apiFail"));
         if (scope === "panel") return;
@@ -113,9 +120,19 @@ export function LabPage() {
       const staticPayload = await annotateStatic(items, queries);
       setPayload(staticPayload);
       setMode("static");
+      requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
     } finally {
       setBusy(false);
     }
+  };
+
+  const runDemo = () => {
+    if (!demoText) {
+      setFormError(t("lab.empty"));
+      return;
+    }
+    setText(demoText);
+    return run(demoText);
   };
 
   const rows = useMemo(() => {
@@ -185,7 +202,13 @@ export function LabPage() {
         <LabStrip />
         <h1 className="display">{t("lab.title")}</h1>
         <p className="lede">{t("lab.sub")}</p>
-        <p><a className="btn btn--ghost" href="#/graph">{t("nav.graph")}</a></p>
+        <div className="lab-hero-actions">
+          <button type="button" className="btn btn--solid" onClick={runDemo} disabled={busy || !demoText}>
+            {busy ? t("state.loading") : t("lab.runDemo")}
+          </button>
+          <a className="btn btn--ghost" href="#/graph">{t("nav.graph")}</a>
+        </div>
+        <p className="muted">{t("lab.runDemoHint")}</p>
         <div className="lab-toolbar">
           <button
             type="button"
@@ -234,14 +257,19 @@ export function LabPage() {
           <button type="button" className="btn btn--ghost" onClick={() => setText(demoText)} disabled={!demoText}>
             {t("lab.loadDemo")}
           </button>
-          <button type="button" className="btn btn--solid" onClick={run} disabled={busy}>
+          <button type="button" className="btn btn--solid" onClick={() => run()} disabled={busy}>
             {busy ? t("state.loading") : t("lab.run")}
           </button>
         </div>
+        {formError && (
+          <p className="lab-form-error" role="alert">
+            {formError}
+          </p>
+        )}
       </section>
 
       {payload && (
-        <section className="lab-results">
+        <section className="lab-results" ref={resultsRef}>
           <div className="lab-results__head">
             <h2>{t("lab.results")}</h2>
             <p className="muted">
@@ -339,6 +367,7 @@ export function LabPage() {
                             aria-expanded={open}
                             onClick={() => setOpenKey(open ? null : key)}
                           >
+                            <span className="lab-expand-cue">{open ? t("lab.collapse") : t("lab.expand")}</span>
                             <span className="mono">{row.query}</span>
                             {row.reason && <span className="lab-reason">{row.reason}</span>}
                           </button>

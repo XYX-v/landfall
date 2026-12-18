@@ -18,7 +18,7 @@ Settings → Pages → Source must be **GitHub Actions**. Hash routes work with 
 
 ## Release tag
 
-Frozen snapshot: `v1.0.2` / `freeze-2026-12-18`. Current product tag: **v1.1.1** (v1.1.0 was Lab/Course/audit/graph).
+Frozen snapshot: `v1.0.2` / `freeze-2026-12-18`. Public nav is atlas-first again (`v1.1.2` on main). Lab/Course/audit/graph in the header: tag **v1.1.1**.
 
 ```powershell
 git tag v1.1.1

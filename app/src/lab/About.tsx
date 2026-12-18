@@ -74,6 +74,17 @@ export function About() {
       </section>
 
       <section className="about-section">
+        <SectionHead title={t("about.extra")} sub={t("about.extraSub")} />
+        <p className="lab-actions">
+          <a className="btn btn--ghost" href="#/lab">{t("nav.lab")}</a>
+          <a className="btn btn--ghost" href="#/course">{t("nav.course")}</a>
+          <a className="btn btn--ghost" href="#/audit">{t("nav.audit")}</a>
+          <a className="btn btn--ghost" href="#/graph">{t("nav.graph")}</a>
+          <a className="btn btn--ghost" href="#/drug">{t("drug.catalog")}</a>
+        </p>
+      </section>
+
+      <section className="about-section">
         <SectionHead title={t("about.repo")} />
         <div className="doc-row">
           <SourceChip path="NOTICE.md" kind="docs" label="NOTICE.md" />

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2 — 2026-12-18
+
+- Public nav is the atlas again (guide / models / research / compare / data / about). Lab, Course, audit, graph, and drug stay at their hash routes and on About. Tag **v1.1.1** is unchanged for paper screenshots.
+
 ## 1.1.1 — 2026-12-18
 
 - `#/graph`: EGFR intersect stays 0; a gate matrix shows pass / fail / missing per row (T790M L3 `n_pos=37` is present; AM missing stays —).
