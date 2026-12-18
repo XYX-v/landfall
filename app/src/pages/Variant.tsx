@@ -250,7 +250,7 @@ export function Variant() {
                   <SectionHead
                     title={t("variant.structureViewer")}
                     actions={
-                      <a className="link-arrow" href={lockHref(q.gene, mutationOf(q))}>
+                      <a className="btn btn--solid btn--tiny" href={lockHref(q.gene, mutationOf(q))}>
                         {t("lock.open")}
                       </a>
                     }

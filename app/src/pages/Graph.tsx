@@ -106,6 +106,11 @@ export function GraphPage() {
         <h1 className="display">{t("graph.title")}</h1>
         <p className="lede">{t("graph.sub")}</p>
         <p className="muted">{t("graph.universe", { n: pack.data?.n ?? 0, hit: rows.length })}</p>
+        <p className="lab-actions">
+          <a className="btn btn--solid" href="#/disagree">
+            {t("disagree.open")}
+          </a>
+        </p>
       </header>
 
       <section className="lab-filters">

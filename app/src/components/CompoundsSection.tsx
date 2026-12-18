@@ -28,25 +28,32 @@ export function CompoundsSection({
   const prediction = impacts.filter((i) => i.source !== "experiment");
 
   const scope = inPairScope(query.gene, mutation);
-  const compoundHref = (id?: string | null) => (scope && id ? pairHref(query.gene, mutation, id) : null);
+  const pairIds = new Set(
+    [...impacts, ...pairs]
+      .map((x) => x.chembl_id)
+      .filter((id): id is string => !!id),
+  );
+  const compoundHref = (id?: string | null) => (scope && id && pairIds.has(id) ? pairHref(query.gene, mutation, id) : null);
 
   const CompoundCell = (x: { pref_name?: string | null; chembl_id?: string | null }) => {
     const href = compoundHref(x.chembl_id);
-    const id = x.chembl_id ? <span className="mono compound-id">{x.chembl_id}</span> : null;
-    const name = x.pref_name ? <span className="compound-name">{x.pref_name}</span> : <span className="compound-name mono">{x.chembl_id ?? "—"}</span>;
+    const label = x.pref_name ?? x.chembl_id ?? "—";
+    const showId = !!x.pref_name && !!x.chembl_id && x.pref_name !== x.chembl_id;
+    const name = <span className={x.pref_name ? "compound-name" : "compound-name mono"}>{label}</span>;
+    const id = showId ? <span className="mono compound-id">{x.chembl_id}</span> : null;
     return (
       <td>
         {href ? (
-          <a href={href}>
-            {name} {id}
+          <a className="compound-link" href={href}>
+            {name}
+            {id}
+            <span className="btn btn--solid btn--tiny compound-link__btn">{t("pair.open")}</span>
           </a>
-        ) : x.pref_name ? (
+        ) : (
           <>
             {name}
             {id}
           </>
-        ) : (
-          name
         )}
       </td>
     );
@@ -71,6 +78,7 @@ export function CompoundsSection({
         </button>
       </div>
       <p className="footnote muted">{t("variant.chemblTabsNote")}</p>
+      {scope && <p className="footnote">{t("pair.clickHint")}</p>}
 
       {tab === "impacts" && (
         <>

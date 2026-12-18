@@ -36,7 +36,12 @@ export function LandingCompare({
   ];
   return (
     <section className="landing-five" aria-label={t("landing.title")}>
-      <h2 className="landing-five__title">{t("landing.title")}</h2>
+      <div className="landing-five__head">
+        <h2 className="landing-five__title">{t("landing.title")}</h2>
+        <a className="btn btn--solid" href="#/disagree">
+          {t("disagree.open")}
+        </a>
+      </div>
       <p className="muted">{t("landing.sub")}</p>
       <dl className="landing-five__grid">
         {cells.map((cell) => (

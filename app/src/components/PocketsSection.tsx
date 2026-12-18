@@ -143,13 +143,20 @@ export function PocketsSection({
           <div className="pocket-recall">
             <span className="eyebrow">{t("variant.pocketRecall")}</span>
             {meta?.l2?.pocket ? (
-              <p className="mono tiny">
-                {t("variant.pocketRecallValue", {
-                  v: fmt(meta.l2.pocket.mean_residue_recall, 3),
-                  t: fmt(meta.l2.pocket.mean_top20_hit, 3),
-                  c: fmt(meta.l2.pocket.mean_center_hit_4A, 3),
-                })}
-              </p>
+              <dl className="pocket-recall__grid">
+                <div>
+                  <dt>{t("variant.pocketRecallResidue")}</dt>
+                  <dd className="mono">{fmt(meta.l2.pocket.mean_residue_recall, 3)}</dd>
+                </div>
+                <div>
+                  <dt>{t("variant.pocketRecallTop20")}</dt>
+                  <dd className="mono">{fmt(meta.l2.pocket.mean_top20_hit, 3)}</dd>
+                </div>
+                <div>
+                  <dt>{t("variant.pocketRecallCentre")}</dt>
+                  <dd className="mono is-bad">{fmt(meta.l2.pocket.mean_center_hit_4A, 3)}</dd>
+                </div>
+              </dl>
             ) : (
               <Missing />
             )}

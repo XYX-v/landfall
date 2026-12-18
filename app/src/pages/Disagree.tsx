@@ -18,15 +18,14 @@ export function DisagreePage() {
   const braf = useGene("BRAF");
   const egfr = useGene("EGFR");
   const kras = useGene("KRAS");
-  const genes: Record<string, GeneBundle | null> = {
-    BRAF: braf.data,
-    EGFR: egfr.data,
-    KRAS: kras.data,
-  };
 
   const rows = useMemo(() => {
-    const list = pack.data?.rows ?? [];
-    return list.map((g) => disagreeRow(g, genes[g.gene] ?? null));
+    const genes: Record<string, GeneBundle | null> = {
+      BRAF: braf.data,
+      EGFR: egfr.data,
+      KRAS: kras.data,
+    };
+    return (pack.data?.rows ?? []).map((g) => disagreeRow(g, genes[g.gene] ?? null));
   }, [pack.data, braf.data, egfr.data, kras.data]);
 
   if (pack.loading || braf.loading || egfr.loading || kras.loading) {
@@ -39,6 +38,8 @@ export function DisagreePage() {
 
   const counts = missingCounts(rows);
   const gnnRows = rows.filter((r) => !r.missing.gnn);
+  const amPresent = counts.n - counts.am;
+  const pocketPresent = counts.n - counts.pocket;
 
   return (
     <div className="container page lock-page">
@@ -46,25 +47,48 @@ export function DisagreePage() {
         <span className="eyebrow">{t("disagree.title")}</span>
         <h1 className="display">{t("disagree.headline")}</h1>
         <p className="lede">{t("disagree.lede")}</p>
-        <p className="muted">
-          {t("disagree.counts", {
-            n: counts.n,
-            gnn: counts.gnnPresent,
-            gnnMiss: counts.gnn,
-            amMiss: counts.am,
-            pocketMiss: counts.pocket,
-          })}
-        </p>
+        <dl className="disagree-stats">
+          <div>
+            <dt>GNN</dt>
+            <dd className="mono">
+              {counts.gnnPresent}/{counts.n}
+            </dd>
+          </div>
+          <div>
+            <dt>AM</dt>
+            <dd className="mono">
+              {amPresent}/{counts.n}
+            </dd>
+          </div>
+          <div>
+            <dt>{t("disagree.colPocket")}</dt>
+            <dd className="mono">
+              {pocketPresent}/{counts.n}
+            </dd>
+          </div>
+        </dl>
       </header>
 
       <section className="lock-defs">
         <h2>{t("disagree.rolesTitle")}</h2>
-        <ul className="lock-roles">
-          <li>{t("disagree.roleGbdt")}</li>
-          <li>{t("disagree.roleGnn")}</li>
-          <li>{t("disagree.roleAm")}</li>
-          <li>{t("disagree.rolePocket")}</li>
-        </ul>
+        <dl className="lock-defs-grid">
+          <div>
+            <dt>L1 GBDT</dt>
+            <dd>{t("disagree.roleGbdt")}</dd>
+          </div>
+          <div>
+            <dt>GNN</dt>
+            <dd>{t("disagree.roleGnn")}</dd>
+          </div>
+          <div>
+            <dt>AM</dt>
+            <dd>{t("disagree.roleAm")}</dd>
+          </div>
+          <div>
+            <dt>{t("disagree.colPocket")}</dt>
+            <dd>{t("disagree.rolePocket")}</dd>
+          </div>
+        </dl>
         <p className="notice notice--amber">{t("disagree.noScatter")}</p>
       </section>
 
@@ -124,7 +148,9 @@ export function DisagreePage() {
                 <td className={cx("num mono", r.missing.gnn && "is-missing")}>{cell(r.gnn)}</td>
                 <td className={cx("num mono", r.missing.am && "is-missing")}>{cell(r.am)}</td>
                 <td className={cx("mono", r.missing.pocket && "is-missing")}>
-                  {r.missing.pocket ? "—" : r.inPocket ? `${t("variant.pocketIn")} · ${cell(r.pocketDist, 2)} Å` : `${t("variant.pocketOut")} · ${cell(r.pocketDist, 2)} Å`}
+                  {r.missing.pocket
+                    ? "—"
+                    : `${r.inPocket ? t("variant.pocketIn") : t("variant.pocketOut")} · ${cell(r.pocketDist, 2)} Å`}
                 </td>
               </tr>
             ))}

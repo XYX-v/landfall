@@ -337,6 +337,9 @@ export const dict: Record<string, Entry> = {
   "variant.pocketLandfallNone": { zh: "L2 未训练该蛋白", en: "L2 was not trained for this protein" },
   "variant.pocketRecall": { zh: "冻结集口袋召回", en: "Pocket recall on frozen set" },
   "variant.pocketRecallValue": { zh: "平均残基召回 {v}；Top-20 命中 {t}；中心命中 {c}", en: "mean residue recall {v}; top-20 hit {t}; centre hit {c}" },
+  "variant.pocketRecallResidue": { zh: "平均残基召回", en: "Mean residue recall" },
+  "variant.pocketRecallTop20": { zh: "Top-20 命中", en: "Top-20 hit" },
+  "variant.pocketRecallCentre": { zh: "中心命中", en: "Centre hit" },
   "variant.pocketCaveat": { zh: "口袋中心命中 0/32 来自 l2-small-0.4。", en: "The 0/32 centre hit comes from l2-small-0.4." },
 
   "variant.compoundsSub": { zh: "ChEMBL 实验活性与同一文献的 WT/突变配对。", en: "ChEMBL activities and same-document WT/mutant pairs." },
@@ -1199,12 +1202,13 @@ export const dict: Record<string, Entry> = {
   },
   "pair.open": { zh: "化合物对", en: "Compound pair" },
   "pair.openCompounds": { zh: "突变页化合物表", en: "Variant compounds table" },
+  "pair.clickHint": { zh: "带「化合物对」按钮的行可以打开实验 Δ 与 L3 标签。", en: "Rows with a pair button open experimental Δ and the L3 label." },
 
   "disagree.title": { zh: "缺记矩阵", en: "Missing matrix" },
-  "disagree.headline": { zh: "26 条里，谁有记录、谁是 —", en: "Which of the 26 records have a value, and which stay —" },
+  "disagree.headline": { zh: "谁有记录，谁是 —", en: "Who has a value, who stays —" },
   "disagree.lede": {
-    zh: "产品 L1 是 l1-evo-0.1 GBDT。附带的 p_gnn 来自旧版 l1-small-0.3，只有 3 条命中。不能把 26 条画成同代散点。",
-    en: "Product L1 is l1-evo-0.1 GBDT. Attached p_gnn is legacy l1-small-0.3 and hits only 3 rows. Do not plot 26 points as same-generation scores.",
+    zh: "GNN 不是 26 条齐的对照。产品 L1 是 l1-evo-0.1 GBDT；p_gnn 来自旧版 l1-small-0.3，只有 3 条。",
+    en: "GNN is not a 26-row comparator. Product L1 is l1-evo-0.1 GBDT; p_gnn is legacy l1-small-0.3 on 3 rows.",
   },
   "disagree.counts": {
     zh: "{n} 条演示。GNN 有记录 {gnn}、缺 {gnnMiss}。AM 缺 {amMiss}。口袋距离缺 {pocketMiss}。",
@@ -1212,20 +1216,20 @@ export const dict: Record<string, Entry> = {
   },
   "disagree.rolesTitle": { zh: "各列含义", en: "What each column is" },
   "disagree.roleGbdt": {
-    zh: "L1 GBDT：产品分数 l1-evo-0.1，来自 graph.json 的 l1。",
-    en: "L1 GBDT: product score l1-evo-0.1, from graph.json l1.",
+    zh: "产品 l1-evo-0.1，来自 graph.json 的 l1。",
+    en: "Product l1-evo-0.1, from graph.json l1.",
   },
   "disagree.roleGnn": {
-    zh: "GNN：仅当基因包 models.l1.at_query 的 protein_pos 与 aa_alt 同时命中。T790M 不继承 L858R。目前 3 条：BRAF V600E、EGFR L858R、KRAS G12C。",
-    en: "GNN: only when gene-bundle models.l1.at_query matches protein_pos and aa_alt. T790M does not inherit L858R. Present on 3 rows: BRAF V600E, EGFR L858R, KRAS G12C.",
+    zh: "旧版 l1-small-0.3。仅 BRAF V600E、EGFR L858R、KRAS G12C。T790M 不继承 L858R。",
+    en: "Legacy l1-small-0.3. Only BRAF V600E, EGFR L858R, KRAS G12C. T790M does not inherit L858R.",
   },
   "disagree.roleAm": {
-    zh: "AlphaMissense：graph.json 的 am。缺就是 —，不是 0。T790M 为 —。",
-    en: "AlphaMissense: graph.json am. Missing is —, not 0. T790M is —.",
+    zh: "graph.json 的 am。缺为 —，不是 0。T790M 为 —。",
+    en: "graph.json am. Missing is —, not 0. T790M is —.",
   },
   "disagree.rolePocket": {
-    zh: "实验口袋：graph.json 的 in_pocket / ligand_dist。有距离的 9/26。",
-    en: "Experimental pocket: graph.json in_pocket / ligand_dist. Distance is present on 9/26.",
+    zh: "in_pocket / ligand_dist。距离有记录 9/26。",
+    en: "in_pocket / ligand_dist. Distance present on 9/26.",
   },
   "disagree.noScatter": {
     zh: "不做 26 点 GBDT vs GNN 散点。0.992 与 0.848 不是同代分数。",
@@ -1233,8 +1237,8 @@ export const dict: Record<string, Entry> = {
   },
   "disagree.threeTitle": { zh: "仅有 GNN 的 3 条", en: "The 3 rows that have GNN" },
   "disagree.threeNote": {
-    zh: "p_gnn 挂在旧版 l1-small-0.3 上。产品页显示的是 evo GBDT。origin 原样写出（unlabelled / train）。",
-    en: "p_gnn is attached from legacy l1-small-0.3. The product page shows evo GBDT. origin is shown as recorded (unlabelled / train).",
+    zh: "这 3 条的 p_gnn 与产品 GBDT 不是同代。origin 原样写出。",
+    en: "These three p_gnn values are not the same generation as product GBDT. origin is shown as recorded.",
   },
   "disagree.colQuery": { zh: "查询", en: "Query" },
   "disagree.colPocket": { zh: "口袋", en: "Pocket" },

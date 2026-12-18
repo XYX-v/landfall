@@ -44,7 +44,7 @@ export function disagreeRow(graph: GraphRow, gene: GeneBundle | null): DisagreeR
     missing: {
       gnn: gnn == null,
       am: am == null,
-      pocket: pocketDist == null && inPocket == null,
+      pocket: pocketDist == null,
     },
   };
 }

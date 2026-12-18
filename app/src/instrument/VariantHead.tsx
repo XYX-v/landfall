@@ -1,6 +1,7 @@
 import { CopyButton } from "../components/ui";
 import { clnsigShort, fmtStars } from "../lib/format";
 import { mutationOf } from "../lib/query";
+import { lockHref } from "../lib/lock";
 import { useApp } from "../lib/store";
 import type { Consequence, QueryRecord } from "../lib/types";
 
@@ -68,6 +69,9 @@ export function VariantHead({
             href={`#/compare?left=${query.gene}:${mut}&right=${partner.gene}:${partner.mut}`}
           >
             {t("variant.compareWith", { gene: partner.gene, mut: partner.mut })}
+          </a>
+          <a className="btn btn--solid" href={lockHref(query.gene, mut)}>
+            {t("lock.open")}
           </a>
           <button type="button" className="btn btn--ghost" onClick={onTour}>
             {t("variant.tour")}
