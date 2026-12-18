@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { useRoute } from "./lib/router";
 import { usePointerFollow } from "./lib/motion";
 import { useApp } from "./lib/store";
+import { navigate } from "./lib/url";
+import { tourSeen } from "./lib/tour";
 import { Header, Footer, DisclaimerStrip } from "./components/Chrome";
 import { cx } from "./components/ui";
 import { CommandPalette, SourceDrawer, Toast } from "./components/Overlays";
@@ -25,11 +27,19 @@ import { DisagreePage } from "./pages/Disagree";
 
 export function App() {
   const route = useRoute();
-  const { t } = useApp();
+  const { t, queries } = useApp();
   usePointerFollow();
   const [head, sub] = route.segments;
   const tool = !head || head === "v" || head === "search" || head === "gene";
   const lab = head === "models" || head === "research" || head === "data" || head === "about" || head === "guide" || head === "compare" || head === "lab" || head === "course" || head === "audit" || head === "graph" || head === "drug" || head === "lock" || head === "pair" || head === "disagree";
+
+  useEffect(() => {
+    if (!queries.length || tourSeen()) return;
+    if (head === "v") return;
+    if (head && head !== "search") return;
+    if (route.params.get("q")) return;
+    navigate("/v/BRAF/V600E?tour=1", { replace: true });
+  }, [queries.length, head, route.params.get("q")]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });

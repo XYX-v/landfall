@@ -20,7 +20,7 @@ export function CoordRail({ query }: { query: QueryRecord }) {
   ];
   return (
     <>
-      <div className="coord-rail">
+      <div className="coord-rail" data-tour="coord">
         {cells.map((c) => (
           <div className="coord-cell" key={c.label}>
             <span className="eyebrow">{c.label}</span>

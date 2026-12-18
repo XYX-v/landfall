@@ -2498,16 +2498,25 @@ html[data-theme="light"] .hero__visual-caption .mono {
 
 .tour {
   position: fixed;
-  right: 16px;
-  left: auto;
-  bottom: 16px;
+  top: calc(var(--nav-h, 56px) + 16px);
+  left: 16px;
+  right: auto;
+  bottom: auto;
   transform: none;
   z-index: 240;
-  width: min(420px, calc(100vw - 24px));
+  width: min(400px, calc(100vw - 24px));
+  max-height: calc(100svh - var(--nav-h, 56px) - 24px);
+  overflow: auto;
   background: var(--bg-elev);
   border: 1px solid var(--line-strong);
   box-shadow: var(--shadow);
   animation: tourIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: auto;
+}
+.is-tour-target {
+  outline: 1px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 8px;
 }
 @keyframes tourIn {
   from { opacity: 0; transform: translateY(16px); }
@@ -2931,7 +2940,9 @@ html[data-theme="light"] .hero__visual-caption .mono {
     grid-template-columns: minmax(0, 1fr);
   }
   .tour {
-    bottom: 10px;
+    top: calc(var(--nav-h, 56px) + 8px);
+    left: 8px;
+    bottom: auto;
   }
   .tour__title {
     font-size: 19px;

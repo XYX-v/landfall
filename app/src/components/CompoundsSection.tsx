@@ -59,7 +59,7 @@ export function CompoundsSection({
   };
 
   return (
-    <div className="compounds">
+    <div className="compounds" data-tour="compounds">
       {!bundleMatches && gene.chembl?.mutation && (
         <p className="notice notice--amber">
           {t("variant.chemblBundleMismatch", { mut: gene.chembl.mutation, source: t("variant.chemblSourceL3") })}

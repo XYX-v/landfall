@@ -6,7 +6,7 @@ import { findQuery, mutationOf, activeConsequence, searchQueries, comparePartner
 import { useGene, useL1, useL2, useStructure } from "../lib/data";
 import { fmt } from "../lib/format";
 import { download, safeName, sessionCsv, sessionHtml, sessionJson, sessionScript, type Session } from "../lib/export";
-import { tourSteps } from "../lib/tour";
+import { markTourSeen, tourSeen, tourSteps } from "../lib/tour";
 import { parseVariantSection, type VariantSection } from "../lib/section";
 import { atQueryMatches, fiveWay } from "../lib/landing";
 
@@ -34,7 +34,15 @@ export function useVariantSession() {
   }, [q?.query, route.params.get("t")]);
 
   useEffect(() => {
-    if (route.params.get("tour") === "1" && q) setTourStep(0);
+    if (!q) return;
+    if (route.params.get("tour") === "1") {
+      setTourStep(0);
+      return;
+    }
+    if (!tourSeen()) {
+      setTourStep(0);
+      patchParams({ tour: "1" });
+    }
   }, [q?.query, route.params.get("tour")]);
 
   useEffect(() => {
@@ -56,6 +64,7 @@ export function useVariantSession() {
     patchParams({ tour: "1" });
   };
   const closeTour = () => {
+    markTourSeen();
     setTourStep(null);
     patchParams({ tour: null });
   };

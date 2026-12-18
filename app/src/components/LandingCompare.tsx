@@ -35,7 +35,7 @@ export function LandingCompare({
     },
   ];
   return (
-    <section className="landing-five" aria-label={t("landing.title")}>
+    <section className="landing-five" data-tour="five" aria-label={t("landing.title")}>
       <div className="landing-five__head">
         <h2 className="landing-five__title">{t("landing.title")}</h2>
         <a className="btn btn--solid" href="#/disagree">

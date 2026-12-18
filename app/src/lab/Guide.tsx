@@ -27,7 +27,7 @@ export function Guide() {
         <SectionHead title={t("guide.read")} />
         <ol className="guide-steps">
           {steps.map((s, i) => (
-            <li key={s.id}>
+            <li key={s.key}>
               <span className="guide-steps__n mono">{i + 1}</span>
               <div>
                 <h3>{s.title}</h3>
