@@ -10,7 +10,8 @@ Research and teaching only. **Not for clinical decisions.**
 
 - **Site:** https://xyx-v.github.io/landfall/
 - **Source:** https://github.com/XYX-v/landfall
-- **Release:** https://github.com/XYX-v/landfall/releases/tag/v1.1.1
+- **Release:** https://github.com/XYX-v/landfall/releases/tag/v1.1.3
+- **Freeze:** tag `v1.1.3` / `freeze-2026-12-18-v1.1.3` (variant five-way + 10 Å neighbors). Paper header screenshots: tag **v1.1.1**.
 - Demo set: **18 genes, 26 precomputed records**. The public site is the atlas (`#/v/…`). Missing stays missing — never filled with 0.
 - v1.1 pages still resolve (`#/lab` `#/course` `#/audit` `#/graph` `#/drug`) but are not in the main nav. Header layout with those items: tag **v1.1.1**.
 

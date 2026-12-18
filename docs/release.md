@@ -18,12 +18,13 @@ Settings → Pages → Source must be **GitHub Actions**. Hash routes work with 
 
 ## Release tag
 
-Frozen snapshot: `v1.0.2` / `freeze-2026-12-18`. Public nav is atlas-first again (`v1.1.2` on main). Lab/Course/audit/graph in the header: tag **v1.1.1**.
+Frozen snapshot (atlas + five-way + 10 Å neighbors): **v1.1.3** / `freeze-2026-12-18-v1.1.3`. Earlier freeze: `v1.0.2` / `freeze-2026-12-18`. Lab/Course/audit/graph in the header: tag **v1.1.1**.
 
 ```powershell
-git tag v1.1.1
-git push origin v1.1.1
-gh release create v1.1.1 --title "Landfall 1.1.1" --notes "Deepen Lab/Course/audit/graph/drug/gene to atlas SourceChip depth. EGFR gate matrix; T790M L3 is present. Research and teaching only. Atlas 26 records unchanged."
+git tag v1.1.3
+git tag freeze-2026-12-18-v1.1.3
+git push origin v1.1.3 freeze-2026-12-18-v1.1.3
+gh release create v1.1.3 --title "Landfall 1.1.3" --notes "Variant-page five-way juxtaposition and 10 Å neighbors. Missing stays —. Public nav unchanged. Research and teaching only. Atlas 26 records unchanged."
 ```
 
 ## Course email
