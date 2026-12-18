@@ -23,8 +23,11 @@ The site is task-oriented, not a dashboard:
   and says so instead of hiding the gene.
 - `#/models`, `#/research`, `#/data` — product numbers, failed gates, frozen-test
   ledger, external validation, provenance and licences.
+- `#/lab` — paste or upload CSV / VCF; connect the local API to annotate beyond
+  the 26 static rows. The 250-gene panel stays on this machine.
+- `#/course` — six real demo cases. Instructor notes: `#/course?role=instructor`.
 
-New variants cannot be annotated live: the static build contains 26 precomputed
+New variants cannot be annotated live on Pages: the static build contains 26 precomputed
 records across 18 genes. Search explains this, lists same-gene demo records, and
 links to the gene page instead of returning a dead end.
 

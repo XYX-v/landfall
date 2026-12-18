@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.0 — 2026-12-18
+
+- `landfall.annotation.v1` on `annotate` / `POST /v1/annotate`: `input_id`, `status` (`ok` / `partial` / `unsupported` / `ambiguous` / `missing`), `reason`, AlphaMissense, release. One bad row does not fail the batch.
+- `GET /v1/meta`. Example list: `docs/batch-example.csv`.
+- Product page `#/lab`: paste / CSV / VCF / load 26 demo queries, table, CSV/JSON export. Local API is opt-in; catalog hits only drill to `#/v/…`.
+- Course Mode `#/course`: six real demo cases, predict-then-reveal, instructor `?role=instructor`, progress in this browser.
+- `--scope panel` / Lab panel toggle: 250-gene L1/L2 from local `results/panel_scores` (`l1-evo-0.1`, `l2-evo-0.3`). Pages does not ship those files. No atlas page, AM, or ClinVar on panel-only rows.
+- VCF: missense via CSQ/ANN or genomic SNV; indels stay as `unsupported`, never dropped. Example: `docs/vcf-example.vcf`. Support matrix: `docs/panel-support-matrix.md`.
+- `#/audit`: frozen `results/` only (L1 per-gene, calibration, CIs, 1-star external, L2 external 30, recorded failures). Domain / substitution / conservation strata are **not** in `results/` and are not invented. Not a new evaluation.
+- `#/graph`: 26-record evidence filters. EGFR intersect is **0**. DASATINIB reverse lookup is ABL1 T315I. CLI `landfall graph`. URL `?gene=` / `?drug=`.
+- `#/drug/:id`: compound reverse lookup from `l3_examples`. Gene pages show structure / domain / ClinVar / score-table counts.
+- VCF multi-allelic split; splice/nonsense/indel stay `unsupported`. MAF: `docs/maf-example.maf`. Duplicate queries keep `duplicate_of`.
+- `landfall release` writes `results/lab_release.json` (index only; no panel score copies).
+- Disclaimer strip on search / variant / gene pages (those pages have no footer).
+- Package / CLI version **1.1.0**.
+
 ## 1.0.1 — 2026-12-16
 
 - Public URLs, QR, curl examples (`docs/annotate-example.json`), and OpenAPI dump.

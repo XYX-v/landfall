@@ -14,6 +14,8 @@ Or `cd app; npm install; npm run dev`. Open the URL Vite prints. Default theme i
 
 Three-minute walkthrough (read aloud while recording): `docs/demo-script.md`. Public site: https://xyx-v.github.io/landfall/
 
+Batch table: `#/lab`. Paste queries or upload CSV. The static site can list the 26 demo records. Connect the local API (`python -m landfall serve-api`) to score other missense on those 18 genes. See `docs/lab-api.md`.
+
 ## Five investigations
 
 Each case is a real demo query. Expected numbers come from `demo-data/` and `results/`. Missing stays `—`.

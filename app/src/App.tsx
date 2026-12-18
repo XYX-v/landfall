@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useRoute } from "./lib/router";
 import { usePointerFollow } from "./lib/motion";
 import { useApp } from "./lib/store";
-import { Header, Footer } from "./components/Chrome";
+import { Header, Footer, DisclaimerStrip } from "./components/Chrome";
 import { cx } from "./components/ui";
 import { CommandPalette, SourceDrawer, Toast } from "./components/Overlays";
 import { SearchPage } from "./pages/Search";
@@ -14,6 +14,11 @@ import { DataPage } from "./lab/Data";
 import { About, NotFound } from "./lab/About";
 import { Guide } from "./lab/Guide";
 import { GenePage } from "./pages/Gene";
+import { LabPage } from "./pages/Lab";
+import { CoursePage } from "./pages/Course";
+import { AuditPage } from "./pages/Audit";
+import { GraphPage } from "./pages/Graph";
+import { DrugPage } from "./pages/Drug";
 
 export function App() {
   const route = useRoute();
@@ -21,7 +26,7 @@ export function App() {
   usePointerFollow();
   const [head, sub] = route.segments;
   const tool = !head || head === "v" || head === "search" || head === "gene";
-  const lab = head === "models" || head === "research" || head === "data" || head === "about" || head === "guide" || head === "compare";
+  const lab = head === "models" || head === "research" || head === "data" || head === "about" || head === "guide" || head === "compare" || head === "lab" || head === "course" || head === "audit" || head === "graph" || head === "drug";
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -33,10 +38,17 @@ export function App() {
       search: t("nav.search"),
       compare: t("compare.title"),
       guide: t("nav.guide"),
+      lab: t("nav.lab"),
+      course: t("nav.course"),
+      audit: t("nav.audit"),
+      graph: t("nav.graph"),
+      drug: t("drug.catalog"),
     };
     if (head === "v" && sub) {
       document.title = `${sub} ${route.segments[2] ?? ""} — Landfall`;
     } else if (head === "gene" && sub) {
+      document.title = `${sub} — Landfall`;
+    } else if (head === "drug" && sub) {
       document.title = `${sub} — Landfall`;
     } else {
       document.title = head ? `Landfall — ${names[head] ?? head}` : `Landfall — ${t("brand.tagline")}`;
@@ -53,6 +65,11 @@ export function App() {
   else if (head === "data") page = <DataPage />;
   else if (head === "about") page = <About />;
   else if (head === "guide") page = <Guide />;
+  else if (head === "lab") page = <LabPage />;
+  else if (head === "course") page = <CoursePage />;
+  else if (head === "audit") page = <AuditPage />;
+  else if (head === "graph") page = <GraphPage />;
+  else if (head === "drug") page = <DrugPage />;
   else if (head === "gene" && sub) page = <GenePage />;
   else page = <NotFound />;
 
@@ -62,12 +79,14 @@ export function App() {
         跳到主内容 / Skip to content
       </a>
       <Header />
+      {tool && <DisclaimerStrip />}
       <main
         id="main"
         key={route.path}
         className={cx(
           (!head || head === "v" || head === "search" || head === "gene") && "main--desk",
           lab && "main--lab",
+          tool && "has-disclaimer",
         )}
       >
         {page}

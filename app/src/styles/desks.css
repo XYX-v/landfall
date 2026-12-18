@@ -2988,6 +2988,9 @@ main.main--desk {
   min-height: 100svh;
   min-height: 100dvh;
 }
+main.main--desk.has-disclaimer {
+  padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 26px) !important;
+}
 html[data-theme="dark"] body::before {
   display: none;
 }
@@ -3703,6 +3706,38 @@ button.atlas-hud__chip:disabled {
 .atlas-sub {
   margin: 0 0 16px;
   font-size: 13px;
+}
+.gene-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin: 0 0 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.gene-overview div {
+  min-width: 0;
+}
+.gene-overview dt {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+.gene-overview dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+}
+.gene-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+@media (max-width: 420px) {
+  .gene-overview {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 .atlas-form {
   display: flex;
@@ -4634,4 +4669,156 @@ html[data-theme="light"] .desk--compare .compare-open {
     height: auto;
     min-height: calc(100dvh - var(--nav-h) - env(safe-area-inset-top, 0px));
   }
+}
+
+.lab-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 18px;
+}
+.lab-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 14px;
+}
+.lab-connect-hint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 52ch;
+}
+.lab-compose {
+  margin: 28px 0;
+}
+.lab-label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.lab-paste {
+  width: 100%;
+  min-height: 10rem;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.lab-results__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 18px;
+  margin-bottom: 12px;
+}
+.lab-results__head h2 {
+  margin: 0;
+}
+.lab-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.lab-search {
+  min-width: min(100%, 180px);
+  flex: 1 1 160px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  font-size: 14px;
+}
+.lab-table-wrap {
+  margin-top: 8px;
+}
+.lab-table {
+  min-width: 860px;
+}
+.lab-table th button {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  text-align: inherit;
+}
+.lab-reason {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 36ch;
+}
+.lab-foot-disc {
+  margin: 20px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.course-list {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+  display: grid;
+  gap: 12px;
+}
+.course-card {
+  display: grid;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+}
+.course-card:hover {
+  border-color: var(--accent);
+}
+.course-nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 0 0 12px;
+}
+.course-section {
+  margin: 28px 0;
+}
+.course-q {
+  border: 1px solid var(--line);
+  padding: 14px 16px;
+  margin: 0 0 14px;
+}
+.course-choice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 8px 0;
+}
+.course-choice.is-correct {
+  color: var(--good);
+}
+.course-choice.is-wrong {
+  color: var(--bad);
+}
+.course-cheat,
+.course-src {
+  display: inline-block;
+  margin: 8px 12px 8px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.course-instructor {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
 }

@@ -1,0 +1,7 @@
+##fileformat=VCFv4.2
+##INFO=<ID=CSQ,Number=.,Type=String,Description="Consequence annotations from Ensembl VEP. Format: Allele|Consequence|IMPACT|SYMBOL|Gene|Feature_type|Feature|BIOTYPE|EXON|INTRON|HGVSc|HGVSp">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+7	140753336	rs113488022	A	T	.	PASS	.
+7	140753336	braf_csq	A	T	.	PASS	CSQ=T|missense_variant|MODERATE|BRAF|ENSG00000157764|Transcript|ENST00000288602|protein_coding|15/18||ENST00000288602.11:c.1799T>A|ENSP00000288602.7:p.Val600Glu
+2	12345	indel1	AC	A	.	PASS	.
+NOTAGENE	1	bad	A	T	.	PASS	.

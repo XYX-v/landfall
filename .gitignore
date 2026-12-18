@@ -23,6 +23,7 @@ data/cache/
 data/slices/
 vendor/
 results/panel_scores/
+results/panel-batch-sample.csv
 *.sqlite
 *.tar.gz
 *.vcf.gz

@@ -1,0 +1,261 @@
+{
+  "schema": "landfall.course.v1",
+  "disclaimer": "Research and teaching only. Not for clinical decisions. Answers sit in this JSON; this is not an exam system.",
+  "source": "26 demo records in demo-data/queries.json. Numbers match the live pages.",
+  "cases": [
+    {
+      "id": "braf-v600e",
+      "query": "BRAF V600E",
+      "href": "#/v/BRAF/V600E",
+      "title": { "zh": "BRAF V600E：分数高，ClinVar 却是冲突", "en": "BRAF V600E: high scores, conflicting ClinVar" },
+      "hook": {
+        "zh": "L1 0.992，AlphaMissense 0.993，实验结构里配体距离 8.48 Å。ClinVar 仍是意义冲突 1★。",
+        "en": "L1 0.992, AlphaMissense 0.993, ligand distance 8.48 Å. ClinVar stays conflicting, 1★."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": { "zh": "L1 和 AlphaMissense 能不能加总成一个致病性分数？", "en": "Can L1 and AlphaMissense be added into one pathogenicity score?" },
+          "choices": [
+            { "id": "a", "label": { "zh": "可以，两个都高就更有把握", "en": "Yes — two high scores are stronger together" } },
+            { "id": "b", "label": { "zh": "不可以。两行分开报告，页面也不提供合计", "en": "No. They stay on separate rows; the page has no combined score" }, "correct": true }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": { "zh": "ClinVar 1★「意义冲突」说明什么？", "en": "What does ClinVar 1★ “conflicting” mean here?" },
+          "choices": [
+            { "id": "a", "label": { "zh": "模型分数不可靠，应忽略", "en": "The model scores are unreliable and should be ignored" } },
+            { "id": "b", "label": { "zh": "提交者的临床解释不一致；星级不是模型分数", "en": "Submitters disagree on clinical interpretation; stars are not a model score" }, "correct": true }
+          ]
+        }
+      ],
+      "reveal": [
+        { "title": { "zh": "分数", "en": "Scores" }, "body": { "zh": "L1 0.992（l1-evo-0.1），AM 0.993，L2 0.597。L2 只排序残基。", "en": "L1 0.992 (l1-evo-0.1), AM 0.993, L2 0.597. L2 ranks residues only." } },
+        { "title": { "zh": "结构", "en": "Structure" }, "body": { "zh": "1uwh 有配体。突变到配体 8.48 Å。", "en": "1uwh has a ligand. Variant-to-ligand distance is 8.48 Å." } },
+        { "title": { "zh": "ClinVar", "en": "ClinVar" }, "body": { "zh": "VCV000013961，意义冲突，1★。", "en": "VCV000013961, conflicting, 1★." } }
+      ],
+      "sources": ["demo-data/queries.json", "results/l1_evo_test.json", "docs/evaluation.md"],
+      "discuss": {
+        "zh": "为什么高致病性分数不能改写一条低星级、互相冲突的 ClinVar 记录？",
+        "en": "Why can a high pathogenicity score not overwrite a low-star conflicting ClinVar record?"
+      },
+      "misread": {
+        "zh": "把 1★ 读成“弱致病”，或把 L1+AM 当成总置信度。",
+        "en": "Reading 1★ as “weakly pathogenic”, or treating L1+AM as a confidence total."
+      },
+      "instructor": {
+        "zh": "先让学生只看分数条，再打开 ClinVar 行。强调两套系统：预测 vs 提交解释。",
+        "en": "Show the score strip first, then the ClinVar row. Two systems: prediction vs submitted interpretation."
+      }
+    },
+    {
+      "id": "egfr-t790m",
+      "query": "EGFR T790M",
+      "href": "#/v/EGFR/T790M",
+      "title": { "zh": "EGFR T790M：缺 AM，口袋距离也不适用", "en": "EGFR T790M: missing AM, pocket distance does not apply" },
+      "hook": {
+        "zh": "ClinVar 标 drug_response、3★。AlphaMissense 是「—」。口袋距离是为 L858R 写的。",
+        "en": "ClinVar is drug_response, 3★. AlphaMissense is “—”. Pocket distance was recorded for L858R."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": { "zh": "T790M 的 AlphaMissense 显示「—」，应读成多少？", "en": "T790M AlphaMissense is “—”. What value is that?" },
+          "choices": [
+            { "id": "a", "label": { "zh": "0，表示良性", "en": "0, meaning benign" } },
+            { "id": "b", "label": { "zh": "未写入。缺失不是 0", "en": "Not recorded. Missing is not 0" }, "correct": true }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": { "zh": "T790M 能不能借用 L858R 的口袋距离？", "en": "May T790M borrow L858R’s pocket distance?" },
+          "choices": [
+            { "id": "a", "label": { "zh": "可以，同基因同口袋", "en": "Yes — same gene, same pocket" } },
+            { "id": "b", "label": { "zh": "不能。该项按 L858R 写入，T790M 显示未写入", "en": "No. That field was written for L858R; T790M shows not recorded" }, "correct": true }
+          ]
+        }
+      ],
+      "reveal": [
+        { "title": { "zh": "AM", "en": "AM" }, "body": { "zh": "catalog 里 EGFR T790M 的 am 为 null。页面显示 —。", "en": "catalog.json stores am as null for EGFR T790M. The page shows —." } },
+        { "title": { "zh": "口袋", "en": "Pocket" }, "body": { "zh": "实验口袋距离按 L858R。对照页：#/compare?left=EGFR:T790M&right=EGFR:L858R。", "en": "Experimental pocket distance is for L858R. Compare: #/compare?left=EGFR:T790M&right=EGFR:L858R." } }
+      ],
+      "sources": ["demo-data/catalog.json", "docs/evaluation.md"],
+      "discuss": {
+        "zh": "「药敏」ClinVar 标签和 Landfall 的 L3 体积规则各回答什么问题？",
+        "en": "What question does a ClinVar drug_response tag answer, versus Landfall’s L3 volume rule?"
+      },
+      "misread": {
+        "zh": "把 — 看成 0，或把邻位口袋距离当作这个突变的距离。",
+        "en": "Reading — as 0, or treating a neighbour’s pocket distance as this variant’s."
+      },
+      "instructor": {
+        "zh": "打开 T790M 再切到 L858R。让学生指出哪一行是「未写入」。",
+        "en": "Open T790M, then L858R. Ask which row is explicitly not recorded."
+      }
+    },
+    {
+      "id": "abl1-t315i",
+      "query": "ABL1 T315I",
+      "href": "#/v/ABL1/T315I",
+      "title": { "zh": "ABL1 T315I：没有实验口袋，用 ChEMBL 配对", "en": "ABL1 T315I: no experimental pocket, ChEMBL pairs instead" },
+      "hook": {
+        "zh": "看门人突变。没有实验口袋。L3 用同一文献的 ChEMBL WT/突变配对讲效力下降。",
+        "en": "Gatekeeper variant. No experimental pocket. L3 uses same-document ChEMBL WT/mutant pairs for potency drop."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": { "zh": "没有实验口袋时，L2 分数还是口袋坐标吗？", "en": "With no experimental pocket, is L2 still a pocket coordinate?" },
+          "choices": [
+            { "id": "a", "label": { "zh": "是，L2 给出口袋中心", "en": "Yes, L2 gives the pocket centre" } },
+            { "id": "b", "label": { "zh": "不是。L2 只排序残基；冻结测试口袋中心命中 0/32", "en": "No. L2 ranks residues; pocket-centre hit on the frozen test is 0/32" }, "correct": true }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": { "zh": "产品里的 L3 是学习模型还是体积规则？", "en": "Is product L3 a learned model or the volume rule?" },
+          "choices": [
+            { "id": "a", "label": { "zh": "学习模型，因为更新", "en": "The learned model, because it is newer" } },
+            { "id": "b", "label": { "zh": "体积规则。新靶点上规则的 AUPRC 更高", "en": "The volume rule. On new targets the rule’s AUPRC is higher" }, "correct": true }
+          ]
+        }
+      ],
+      "reveal": [
+        { "title": { "zh": "口袋", "en": "Pocket" }, "body": { "zh": "该记录没有实验口袋。不要画一个不存在的口袋。", "en": "This record has no experimental pocket. Do not draw one that is not there." } },
+        { "title": { "zh": "L3", "en": "L3" }, "body": { "zh": "体积规则 l3-small-0.1。学习模型未进入产品。", "en": "Volume rule l3-small-0.1. Learned models are not in the product." } }
+      ],
+      "sources": ["docs/l3-stop.md", "results/models/l3/metrics.json", "results/l2_pocket_summary.json"],
+      "discuss": {
+        "zh": "缺少实验口袋时，化合物表还能说明什么、不能说明什么？",
+        "en": "Without an experimental pocket, what can the compound table still say, and what can it not?"
+      },
+      "misread": {
+        "zh": "把 L3 读成临床耐药预测，或把 L2 读成口袋检测。",
+        "en": "Reading L3 as a clinical resistance call, or L2 as pocket detection."
+      },
+      "instructor": {
+        "zh": "对照 BRAF V600E（有配体）和 ABL1 T315I（无口袋）。问：缺结构时证据链断在哪一步。",
+        "en": "Contrast BRAF V600E (ligand present) with ABL1 T315I (no pocket). Where does the evidence chain stop?"
+      }
+    },
+    {
+      "id": "kras-g12c",
+      "query": "KRAS G12C",
+      "href": "#/v/KRAS/G12C",
+      "title": { "zh": "KRAS G12C：MANE 长度和 UniProt 不一致", "en": "KRAS G12C: MANE length does not match UniProt" },
+      "hook": {
+        "zh": "MANE 蛋白 188 aa，UniProt P01116 为 189 aa。位点仍在 CDS 内，分数按 UniProt 编号显示。",
+        "en": "MANE protein is 188 aa; UniProt P01116 is 189 aa. The site is still in the CDS; scores use UniProt numbering."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": { "zh": "长度不一致时，应把 L1/L2 标成「不适用」并藏起来吗？", "en": "If lengths disagree, should L1/L2 be labelled N/A and hidden?" },
+          "choices": [
+            { "id": "a", "label": { "zh": "是，转录本对不上就不能给分", "en": "Yes — hide scores when the transcript disagrees" } },
+            { "id": "b", "label": { "zh": "否。在 CDS 内仍显示分数，并写明按 UniProt 编号", "en": "No. Keep scores while the site is in the CDS, and say they use UniProt numbering" }, "correct": true }
+          ]
+        }
+      ],
+      "reveal": [
+        { "title": { "zh": "编号", "en": "Numbering" }, "body": { "zh": "G12 在两条长度下都是第 12 位。1 aa 差异来自末端，不把分数改成「不适用」。", "en": "G12 is residue 12 on both lengths. The 1 aa gap is terminal. Scores are not rewritten as N/A." } }
+      ],
+      "sources": ["demo-data/genes/KRAS.json", "docs/coordinates.md"],
+      "discuss": {
+        "zh": "什么时候长度不一致应该停读结构，什么时候还可以读模型分数？",
+        "en": "When should a length mismatch stop a structure reading, and when may model scores still be shown?"
+      },
+      "misread": {
+        "zh": "看见「不一致」就当成整页无效，或忽略编号警告。",
+        "en": "Treating any mismatch as a dead page, or ignoring the numbering warning."
+      },
+      "instructor": {
+        "zh": "打开转录本切换。对照「不在 CDS」的记录：那种才把结构/模型标成不适用。",
+        "en": "Switch transcripts. Contrast a CDS-out record, which is the case that marks structure/models as not applicable."
+      }
+    },
+    {
+      "id": "brca2-m1v",
+      "query": "BRCA2 M1V",
+      "href": "#/v/BRCA2/M1V",
+      "title": { "zh": "BRCA2 M1V：没有同包结构", "en": "BRCA2 M1V: no bundled structure" },
+      "hook": {
+        "zh": "catalog 里 af_id 和 pdb_id 都是 null。页面应显示缺失，不画占位模型。",
+        "en": "catalog.json has null af_id and pdb_id. The page should show the gap, not a placeholder fold."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": { "zh": "没有 AlphaFold / PDB 时正确做法是？", "en": "What is the right move when AlphaFold / PDB is absent?" },
+          "choices": [
+            { "id": "a", "label": { "zh": "用同源蛋白凑一个 3D", "en": "Borrow a homolog so the 3D pane is not empty" } },
+            { "id": "b", "label": { "zh": "标明结构未写入，继续看转录本和模型表", "en": "State that structure is not recorded, and keep the transcript and score tables" }, "correct": true }
+          ]
+        }
+      ],
+      "reveal": [
+        { "title": { "zh": "结构", "en": "Structure" }, "body": { "zh": "BRCA2 / GBA 缺 AlphaFold 时明确显示缺失。", "en": "When BRCA2 / GBA lack AlphaFold, the gap is shown." } },
+        { "title": { "zh": "AM", "en": "AM" }, "body": { "zh": "该记录 AM 同样为 null，显示 —。", "en": "AM is also null on this record and shows as —." } }
+      ],
+      "sources": ["demo-data/catalog.json", "docs/architecture.md"],
+      "discuss": {
+        "zh": "缺 3D 时，哪些层（转录本、ClinVar、L1）仍然可以读？",
+        "en": "Without 3D, which layers (transcript, ClinVar, L1) can still be read?"
+      },
+      "misread": {
+        "zh": "认为没有结构的基因「没有数据」，或用示意图冒充预测。",
+        "en": "Treating a gene without structure as empty, or faking a cartoon fold."
+      },
+      "instructor": {
+        "zh": "和 BRAF V600E 的 3D 页对看。问学生：缺结构时点「打开详情」还能看到什么。",
+        "en": "Pair with the BRAF V600E 3D page. What remains after Open detail when structure is missing?"
+      }
+    },
+    {
+      "id": "kras-g12d",
+      "query": "KRAS G12D",
+      "href": "#/v/KRAS/G12D",
+      "title": { "zh": "KRAS G12D：L1 在，AM 不在", "en": "KRAS G12D: L1 present, AM absent" },
+      "hook": {
+        "zh": "同是 G12，G12C 有 AM 0.9975，G12D 的 AM 为 null。L1 仍有分数。这是失败/缺失案例，不是 0 分。",
+        "en": "Same G12 site: G12C has AM 0.9975, G12D stores AM as null. L1 is still scored. This is a missing/failure case, not a zero."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": { "zh": "G12D 没有 AM，能不能用 G12C 的 0.9975 代替？", "en": "G12D has no AM. May we reuse G12C’s 0.9975?" },
+          "choices": [
+            { "id": "a", "label": { "zh": "可以，位点一样", "en": "Yes — it is the same site" } },
+            { "id": "b", "label": { "zh": "不能。替换不同就不能借用，缺失保持缺失", "en": "No. A different substitution cannot be reused; missing stays missing" }, "correct": true }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": { "zh": "L2 冻结测试口袋中心命中 0/32 意味着产品可以宣称预测口袋位置吗？", "en": "L2 pocket-centre hit is 0/32. May the product claim pocket locations?" },
+          "choices": [
+            { "id": "a", "label": { "zh": "可以，AUROC 还行", "en": "Yes — AUROC is acceptable" } },
+            { "id": "b", "label": { "zh": "不可以。0/32 写在模型页；L2 只排序残基", "en": "No. 0/32 is on the models page; L2 only ranks residues" }, "correct": true }
+          ]
+        }
+      ],
+      "reveal": [
+        { "title": { "zh": "AM", "en": "AM" }, "body": { "zh": "catalog：G12C am=0.9975，G12D am=null。", "en": "catalog: G12C am=0.9975, G12D am=null." } },
+        { "title": { "zh": "L2 失败", "en": "L2 failure" }, "body": { "zh": "冻结测试口袋中心 0/32。论文仍要写失败案例；产品 #/audit 只读同一份 results/。", "en": "Frozen-test pocket centre 0/32. The paper still writes failure cases; product #/audit only reads the same results/ files." } }
+      ],
+      "sources": ["demo-data/catalog.json", "results/l2_pocket_summary.json", "docs/evaluation.md"],
+      "discuss": {
+        "zh": "同一基因上「有 AM 的替换」和「没有 AM 的替换」并排时，表格应如何避免看起来像 0？",
+        "en": "When one substitution has AM and a neighbour does not, how should a table avoid looking like a zero?"
+      },
+      "misread": {
+        "zh": "把空 AM 读成良性，或用 AUROC 掩盖 0/32。",
+        "en": "Reading empty AM as benign, or letting AUROC hide 0/32."
+      },
+      "instructor": {
+        "zh": "Lab 里同时贴 KRAS G12C 和 G12D。看 AM 列：一个数字，一个 —。",
+        "en": "Paste KRAS G12C and G12D in Lab. AM is a number on one row and — on the other."
+      }
+    }
+  ]
+}

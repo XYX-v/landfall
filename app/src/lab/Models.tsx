@@ -19,6 +19,7 @@ export function Models() {
         <LabStrip />
         <h1 className="display">{t("models.titleFull")}</h1>
         <p className="lede">{t("models.sub")}</p>
+        <p><a className="btn btn--ghost" href="#/audit">{t("audit.enter")}</a></p>
         <div className="model-chips">
           {[
             { id: "models-l1", label: "L1", value: `${fmt(l1.test.auroc, 3)} < AM ${fmt(l1.am.auroc, 3)}`, note: t("home.honesty.l1") },

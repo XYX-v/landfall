@@ -35,12 +35,32 @@ def test_query_and_variant_and_l2():
 def test_annotate_and_missing_gene():
     posted = client.post("/v1/annotate", json={"queries": ["BRAF V600E"]})
     assert posted.status_code == 200
-    assert posted.json()["rows"][0]["status"] == "resolved"
+    row = posted.json()["rows"][0]
+    assert row["status"] == "ok"
+    assert row["lookup_status"] == "resolved"
     missing = client.get("/v1/query", params={"q": "ZZZZ V1A"})
     assert missing.status_code == 404
     assert missing.json()["status"] == "not_in_demo"
     bad = client.get("/v1/query", params={"q": "not a variant"})
     assert bad.status_code == 400
+    mixed = client.post(
+        "/v1/annotate",
+        json={"rows": [{"id": "a", "query": "BRAF V600E"}, {"id": "b", "query": "ZZZZ V1A"}]},
+    )
+    assert mixed.status_code == 200
+    assert mixed.json()["n"] == 2
+    assert mixed.json()["rows"][1]["status"] == "unsupported"
+
+
+def test_meta_endpoint():
+    r = client.get("/v1/meta")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["schema"] == "landfall.annotation.v1"
+    assert body["release"] == "2026.12"
+    assert "BRAF" in body["genes"]
+    assert "vcf" in body["supported_input"]
+    assert "panel" in body["scopes"]
 
 
 def test_catalog_copies_and_keeps_missing_am():
@@ -98,3 +118,22 @@ def test_openapi_available():
     paths = spec.json()["paths"]
     assert "/v1/query" in paths
     assert "/v1/annotate" in paths
+    assert "/v1/meta" in paths
+    assert "/v1/graph" in paths
+
+
+def test_graph_endpoint_egfr_intersect_empty():
+    r = client.get("/v1/graph", params={"preset": "egfr-intersect"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["n"] == 0
+    assert body["n_universe"] == 26
+
+
+def test_annotate_default_scope_rejects_panel_only_gene():
+    posted = client.post("/v1/annotate", json={"queries": ["MSH2 M1A"]})
+    assert posted.status_code == 200
+    body = posted.json()
+    assert body["scope"] == "demo"
+    assert body["rows"][0]["status"] == "unsupported"
+    assert body["rows"][0]["l1_p"] is None

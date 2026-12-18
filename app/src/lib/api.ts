@@ -140,6 +140,36 @@ export async function liveLookup(q: string): Promise<{ base: string; payload: Li
   }
 }
 
+export async function liveAnnotate(
+  items: Array<{ id?: string; query: string }>,
+  opts: { scope?: "demo" | "panel" } = {},
+): Promise<{ base: string | null; payload: unknown | null; error?: string }> {
+  if (!items.length) return { base: null, payload: null, error: "empty" };
+  if (isPublicHost() && !wantsLocalApi()) return { base: null, payload: null, error: "opt-in" };
+  const base = await probeApi(2500);
+  if (!base) return { base: null, payload: null, error: "unreachable" };
+  const ctrl = new AbortController();
+  const t = window.setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const r = await fetch(`${base}/v1/annotate`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        rows: items.map((item) => ({ id: item.id, query: item.query })),
+        scope: opts.scope || "demo",
+      }),
+      signal: ctrl.signal,
+    });
+    const payload = await r.json();
+    if (!r.ok) return { base, payload: null, error: payload?.error || `HTTP ${r.status}` };
+    return { base, payload };
+  } catch {
+    return { base, payload: null, error: "annotate request failed" };
+  } finally {
+    window.clearTimeout(t);
+  }
+}
+
 export function liveHref(payload: LiveLookup): string | null {
   const gene = payload.gene;
   const pos = payload.protein_pos;

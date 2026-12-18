@@ -7,6 +7,8 @@ import { BrandMark } from "./BrandMark";
 
 const navLinks = [
   { key: "nav.guide", path: "/guide" },
+  { key: "nav.course", path: "/course" },
+  { key: "nav.lab", path: "/lab" },
   { key: "nav.models", path: "/models" },
   { key: "nav.research", path: "/research" },
   { key: "nav.compare", path: "/compare" },
@@ -148,6 +150,15 @@ export function Header() {
   );
 }
 
+export function DisclaimerStrip() {
+  const { t } = useApp();
+  return (
+    <p className="disclaimer-strip" role="note">
+      {t("footer.disclaimer")}
+    </p>
+  );
+}
+
 export function Footer() {
   const { t, lang, meta, index, theme, openSource } = useApp();
   const built = meta?.demo?.built_at ? meta.demo.built_at.slice(0, 10) : "—";
@@ -167,6 +178,10 @@ export function Footer() {
               <a href="#/v/BRAF/V600E">BRAF V600E</a>
               <a href="#/v/EGFR/T790M">EGFR T790M</a>
               <a href="#/v/ABL1/T315I">ABL1 T315I</a>
+              <a href="#/drug/DASATINIB">DASATINIB</a>
+              <a href="#/lab">{t("nav.lab")}</a>
+              <a href="#/graph">{t("nav.graph")}</a>
+              <a href="#/course">{t("nav.course")}</a>
               <a href="#/compare">{t("compare.title")}</a>
             </div>
             <div>
@@ -179,6 +194,7 @@ export function Footer() {
             <div>
               <span className="eyebrow">{t("nav.models")}</span>
               <a href="#/models">L1 / L2 / L3</a>
+              <a href="#/audit">{t("nav.audit")}</a>
               <a href="#/research">{t("nav.research")}</a>
               <a href="#/data">{t("nav.data")}</a>
               <a href="#/about">{t("nav.about")}</a>

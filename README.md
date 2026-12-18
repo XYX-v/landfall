@@ -11,7 +11,11 @@ Research and teaching only. **Not for clinical decisions.**
 - **Site:** https://xyx-v.github.io/landfall/
 - **Source:** https://github.com/XYX-v/landfall
 - **Release:** https://github.com/XYX-v/landfall/releases/tag/v1.0.0
-- Demo set: **18 genes, 26 precomputed records**. The browser does not annotate new variants. Missing stays missing — never filled with 0.
+- Demo set: **18 genes, 26 precomputed records**. The Pages site does not annotate new variants until you opt in to the local API. Missing stays missing — never filled with 0.
+- **Lab** (`#/lab`): paste or upload CSV / VCF, get a status table, export CSV/JSON. Catalog hits open the existing variant page; `BRAF V600K` stays in the table (no fake 3D). `--scope panel` scores the 250-gene local tables; Pages does not ship `results/panel_scores/`.
+- **Course** (`#/course`): six real demo records. Predict first, then read the evidence. Instructor notes: `#/course?role=instructor`.
+- **Audit** (`#/audit`): frozen `results/` only. Not a new test. No invented domain/substitution strata.
+- **Graph** (`#/graph`): filter the 26 records. The EGFR intersect query hits 0. Compound reverse lookup: `#/drug/DASATINIB`.
 
 [![QR for the public site](docs/qr-pages.png)](https://xyx-v.github.io/landfall/)
 
@@ -52,7 +56,11 @@ Every number on Models and Data opens its `results/` file.
 pip install -e ".[api]"
 python -m landfall --version
 python -m landfall lookup "BRAF V600E"
-python -m landfall export --query "BRAF V600E" --query "EGFR T790M" --format csv
+python -m landfall annotate docs\batch-example.csv --format csv --out lab-demo.csv
+python -m landfall annotate docs\vcf-example.vcf --scope demo
+python -m landfall annotate docs\maf-example.maf
+python -m landfall lookup "MSH2 M1A" --scope panel
+python -m landfall release --out results\lab_release.json
 python -m landfall serve-api
 ```
 
@@ -64,7 +72,7 @@ curl.exe -s "http://127.0.0.1:8000/v1/query?q=BRAF%20V600E"
 curl.exe -s -X POST http://127.0.0.1:8000/v1/annotate -H "Content-Type: application/json" --data-binary "@docs/annotate-example.json"
 ```
 
-OpenAPI UI: `http://127.0.0.1:8000/docs`. Frozen spec: `app/public/reference/openapi.json`. Pages does not need the API.
+OpenAPI UI: `http://127.0.0.1:8000/docs`. Frozen spec: `app/public/reference/openapi.json`. On GitHub Pages, click **Connect local API** (session only) before the site will call `127.0.0.1:8000`. Details: `docs/lab-api.md`.
 
 ```powershell
 cd app; npm run build
@@ -85,6 +93,13 @@ cd app; npm run build
 
 | File | What |
 |---|---|
+| `docs/lab-api.md` | Batch annotate schema, CLI, `/v1/annotate` |
+| `docs/course-guide.md` | Classroom cases and instructor links |
+| `docs/prd-a-b.md` | A+B product PRD |
+| `docs/data-release.md` | What Pages ships vs local panel files |
+| `docs/panel-support-matrix.md` | 250-gene L1/L2 file coverage |
+| `docs/panel-batch-50.csv` | 50 real panel missense queries (`--scope panel`) |
+| `docs/maf-example.maf` | MAF missense + unsupported rows |
 | `docs/usage.md` | How to read a variant page |
 | `docs/demo-script.md` | 3-minute recording voice-over |
 | `docs/usability.md` | Classmate test log (fill after real sessions) |

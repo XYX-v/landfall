@@ -1,0 +1,5 @@
+Hugo_Symbol	Variant_Classification	HGVSp_Short	Tumor_Sample_Barcode
+BRAF	Missense_Mutation	p.V600E	sample-1
+EGFR	Missense_Mutation	p.T790M	sample-2
+TP53	Nonsense_Mutation	p.R213*	sample-3
+KRAS	Frame_Shift_Del	p.G12fs	sample-4

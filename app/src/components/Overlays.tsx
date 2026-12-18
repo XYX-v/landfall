@@ -33,7 +33,12 @@ export function CommandPalette() {
     () => [
       { path: "/", label: t("nav.home") },
       { path: "/search", label: t("search.browse") },
+      { path: "/lab", label: t("nav.lab") },
+      { path: "/graph", label: t("nav.graph") },
+      { path: "/course", label: t("nav.course") },
       { path: "/models", label: t("nav.models") },
+      { path: "/audit", label: t("nav.audit") },
+      { path: "/drug", label: t("drug.catalog") },
       { path: "/research", label: t("nav.research") },
       { path: "/data", label: t("nav.data") },
       { path: "/about", label: t("nav.about") },

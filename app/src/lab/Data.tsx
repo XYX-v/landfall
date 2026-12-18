@@ -209,7 +209,10 @@ export function DataPage() {
       </section>
 
       <section className="data-section" id="panel-catalog">
-        <SectionHead title={t("data.panel")} />
+        <SectionHead title={t("data.panel")} sub={t("data.panelSub")} />
+        <p>
+          <SourceChip path="docs/panel-support-matrix.md" kind="docs" label={t("data.matrixLink")} />
+        </p>
         <div className="panel-grid">
           <div className="panel-card">
             <span className="eyebrow">{t("data.panelCard")}</span>
@@ -259,7 +262,7 @@ export function DataPage() {
                 ["ChEMBL", meta.demo.chembl_release, "CC BY-SA 3.0", "activities, WT/mutant pairs"],
                 ["GENCODE", "v47", "Ensembl data terms", "transcripts, MANE"],
                 ["IBM Plex", "1.1.0", "SIL OFL 1.1", "self-hosted fonts"],
-                ["Landfall code", "1.0.0", "MIT", "this site"],
+                ["Landfall code", "1.1.0", "MIT", "this site"],
               ].map(([source, version, license, use]) => (
                 <tr key={source}>
                   <td>{source}</td>

@@ -756,6 +756,27 @@ a.icon-btn.head-search-mobile {
   border-color: var(--accent);
   color: var(--ink);
 }
+.chip.is-on {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: var(--bg-soft);
+}
+
+.disclaimer-strip {
+  position: fixed;
+  top: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  left: 0;
+  right: 0;
+  z-index: 90;
+  margin: 0;
+  padding: 4px var(--gutter);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
 
 .missing {
   color: var(--muted);

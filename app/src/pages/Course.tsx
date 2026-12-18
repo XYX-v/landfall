@@ -1,0 +1,243 @@
+import { useEffect, useMemo, useState } from "react";
+import { useApp } from "../lib/store";
+import { useRoute } from "../lib/router";
+import { loadJson } from "../lib/data";
+import { hrefFor } from "../lib/url";
+import { Badge, cx } from "../components/ui";
+import { LabStrip } from "../components/LabStrip";
+import type { Lang } from "../lib/i18n";
+
+type Text = { zh: string; en: string };
+type Choice = { id: string; label: Text; correct?: boolean };
+type Question = { id: string; prompt: Text; choices: Choice[] };
+type Case = {
+  id: string;
+  query: string;
+  href: string;
+  title: Text;
+  hook: Text;
+  questions: Question[];
+  reveal: Array<{ title: Text; body: Text }>;
+  sources: string[];
+  discuss: Text;
+  misread: Text;
+  instructor: Text;
+};
+type Pack = { disclaimer: string; cases: Case[] };
+
+const STORE = "landfall.course.v1";
+
+function tx(lang: Lang, value: Text): string {
+  return lang === "en" ? value.en : value.zh;
+}
+
+function loadProgress(): Record<string, { answers: Record<string, string>; submitted: boolean; done: boolean }> {
+  try {
+    return JSON.parse(localStorage.getItem(STORE) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function saveProgress(next: ReturnType<typeof loadProgress>) {
+  localStorage.setItem(STORE, JSON.stringify(next));
+}
+
+export function CoursePage() {
+  const { t, lang, showToast } = useApp();
+  const route = useRoute();
+  const caseId = route.segments[1] || "";
+  const instructor = route.params.get("role") === "instructor";
+  const [pack, setPack] = useState<Pack | null>(null);
+  const [progress, setProgress] = useState(loadProgress);
+  const [picks, setPicks] = useState<Record<string, string>>({});
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    loadJson<Pack>("course/cases.json").then(setPack);
+  }, []);
+
+  const current = pack?.cases.find((c) => c.id === caseId) ?? null;
+
+  useEffect(() => {
+    const saved = progress[caseId];
+    setPicks(saved?.answers ?? {});
+    setSubmitted(!!saved?.submitted);
+  }, [caseId, progress]);
+
+  const doneCount = useMemo(
+    () => (pack ? pack.cases.filter((c) => progress[c.id]?.done).length : 0),
+    [pack, progress],
+  );
+
+  const studentHref = hrefFor(caseId ? `/course/${caseId}` : "/course");
+  const teacherHref = hrefFor(caseId ? `/course/${caseId}` : "/course", { role: "instructor" });
+
+  const copyLink = async (value: string) => {
+    const url = `${window.location.origin}${window.location.pathname}${value.startsWith("#") ? value : `#${value}`}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast(t("action.copied"));
+    } catch {
+      showToast(url);
+    }
+  };
+
+  const submit = () => {
+    if (!current) return;
+    const answers = { ...picks };
+    const next = {
+      ...progress,
+      [current.id]: { answers, submitted: true, done: true },
+    };
+    setProgress(next);
+    saveProgress(next);
+    setSubmitted(true);
+  };
+
+  if (!pack) {
+    return (
+      <div className="container page">
+        <p className="muted">{t("state.loading")}</p>
+      </div>
+    );
+  }
+
+  if (!current) {
+    return (
+      <div className="container page course-page">
+        <header className="data-hero">
+          <LabStrip />
+          <h1 className="display">{t("course.title")}</h1>
+          <p className="lede">{t("course.sub")}</p>
+          <p className="muted">{t("course.progress", { n: doneCount, total: pack.cases.length })}</p>
+          {instructor && <Badge tone="amber">{t("course.instructor")}</Badge>}
+        </header>
+        <p className="course-cheat">{t("course.notExam")}</p>
+        <div className="lab-actions">
+          <button type="button" className="btn btn--ghost" onClick={() => copyLink(studentHref)}>
+            {t("course.copyStudent")}
+          </button>
+          <button type="button" className="btn btn--ghost" onClick={() => copyLink(teacherHref)}>
+            {t("course.copyTeacher")}
+          </button>
+        </div>
+        <ul className="course-list">
+          {pack.cases.map((c) => (
+            <li key={c.id}>
+              <a className="course-card" href={hrefFor(`/course/${c.id}`, instructor ? { role: "instructor" } : undefined)}>
+                <span className="mono">{c.query}</span>
+                <strong>{tx(lang, c.title)}</strong>
+                <span>{tx(lang, c.hook)}</span>
+                {progress[c.id]?.done && <Badge tone="good">{t("course.done")}</Badge>}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="lab-foot-disc" role="note">
+          {t("footer.disclaimer")}
+        </p>
+      </div>
+    );
+  }
+
+  const showAnswers = instructor || submitted;
+
+  return (
+    <div className="container page course-page">
+      <p className="course-nav">
+        <a href={hrefFor("/course", instructor ? { role: "instructor" } : undefined)}>{t("course.all")}</a>
+        {instructor && <Badge tone="amber">{t("course.instructor")}</Badge>}
+      </p>
+      <header className="data-hero">
+        <p className="mono">{current.query}</p>
+        <h1 className="display">{tx(lang, current.title)}</h1>
+        <p className="lede">{tx(lang, current.hook)}</p>
+        <div className="lab-actions">
+          <a className="btn btn--solid" href={current.href}>
+            {t("course.openRecord")}
+          </a>
+          <button type="button" className="btn btn--ghost" onClick={() => copyLink(studentHref)}>
+            {t("course.copyStudent")}
+          </button>
+          {instructor && (
+            <button type="button" className="btn btn--ghost" onClick={() => copyLink(teacherHref)}>
+              {t("course.copyTeacher")}
+            </button>
+          )}
+        </div>
+      </header>
+
+      <section className="course-section">
+        <h2>{t("course.predict")}</h2>
+        {current.questions.map((q) => (
+          <fieldset key={q.id} className="course-q">
+            <legend>{tx(lang, q.prompt)}</legend>
+            {q.choices.map((ch) => {
+              const picked = picks[q.id] === ch.id;
+              const correct = !!ch.correct;
+              return (
+                <label key={ch.id} className={cx("course-choice", showAnswers && correct && "is-correct", showAnswers && picked && !correct && "is-wrong")}>
+                  <input
+                    type="radio"
+                    name={q.id}
+                    value={ch.id}
+                    checked={picked}
+                    disabled={submitted && !instructor}
+                    onChange={() => setPicks((p) => ({ ...p, [q.id]: ch.id }))}
+                  />
+                  <span>{tx(lang, ch.label)}</span>
+                </label>
+              );
+            })}
+          </fieldset>
+        ))}
+        {!instructor && (
+          <button type="button" className="btn btn--solid" onClick={submit} disabled={submitted}>
+            {submitted ? t("course.submitted") : t("course.submit")}
+          </button>
+        )}
+      </section>
+
+      {showAnswers && (
+        <>
+          <section className="course-section">
+            <h2>{t("course.reveal")}</h2>
+            {current.reveal.map((block) => (
+              <article key={tx(lang, block.title)}>
+                <h3>{tx(lang, block.title)}</h3>
+                <p>{tx(lang, block.body)}</p>
+              </article>
+            ))}
+            <p>
+              <span className="eyebrow">{t("common.source")}</span>
+              {current.sources.map((s) => (
+                <span key={s} className="mono course-src">
+                  {s}
+                </span>
+              ))}
+            </p>
+          </section>
+          <section className="course-section">
+            <h2>{t("course.talk")}</h2>
+            <p>{tx(lang, current.discuss)}</p>
+            <h3>{t("course.misread")}</h3>
+            <p>{tx(lang, current.misread)}</p>
+          </section>
+        </>
+      )}
+
+      {instructor && (
+        <section className="course-section course-instructor">
+          <h2>{t("course.notes")}</h2>
+          <p>{tx(lang, current.instructor)}</p>
+        </section>
+      )}
+
+      <p className="course-cheat">{t("course.notExam")}</p>
+      <p className="lab-foot-disc" role="note">
+        {t("footer.disclaimer")}
+      </p>
+    </div>
+  );
+}

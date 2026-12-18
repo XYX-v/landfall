@@ -3,7 +3,7 @@ import { useRoute } from "../lib/router";
 import { useApp } from "../lib/store";
 import { useGene, useL1, useL2 } from "../lib/data";
 import { activeConsequence, geneQueries, mutationOf, queryHref } from "../lib/query";
-import { fmt, fmtStars } from "../lib/format";
+import { fmt, fmtInt, fmtStars } from "../lib/format";
 import { ErrorBox, Loading } from "../components/ui";
 import { HeroTrace } from "../components/HeroTrace";
 import { AtlasList } from "../atlas/AtlasList";
@@ -50,6 +50,14 @@ export function GenePage() {
   const l1 = pos === null ? null : l1State.data?.cells.find((x) => x.pos === pos && x.alt === preview?.parsed.aa_alt)?.p_gbdt ?? null;
   const l2 = pos === null ? null : l2State.data?.residues.find((x) => x.pos === pos)?.p_gbdt ?? null;
   const partner = rows.length >= 2 ? `${gene.symbol}:${mutationOf(rows[1])}` : null;
+  const domains = (gene.uniprot?.features ?? []).filter((f) => f.type === "Domain" || f.type === "domain");
+  const pdb = gene.structure?.experimental?.pdb_id ?? null;
+  const afOk = gene.structure?.alphafold?.ok === true;
+  const structureKey = pdb && afOk ? "gene.structureYes" : afOk ? "gene.structureAfOnly" : pdb ? "gene.structureXpOnly" : "gene.structureNo";
+  const clinvarN = gene.clinvar?.n_snv_mapped_to_active_isoform ?? gene.clinvar?.lollipops?.length ?? 0;
+  const l1N = l1State.data?.cells?.length ?? 0;
+  const l2N = l2State.data?.residues?.length ?? 0;
+  const drugs = [...new Set((gene.chembl?.impacts ?? []).map((i) => i.pref_name || i.chembl_id).filter(Boolean))] as string[];
 
   return (
     <div className="desk desk--atlas">
@@ -81,6 +89,34 @@ export function GenePage() {
         <h1 className="atlas-title display">{gene.symbol}</h1>
         <p className="atlas-sub muted">
           {gene.uniprot.accession} · {gene.uniprot.length} aa · {t("gene.nRecords", { n: rows.length })}
+        </p>
+        <dl className="gene-overview">
+          <div>
+            <dt>{t("gene.structure")}</dt>
+            <dd>{t(structureKey)}{pdb ? ` · ${pdb}` : ""}</dd>
+          </div>
+          <div>
+            <dt>{t("gene.domains")}</dt>
+            <dd className="mono">{fmtInt(domains.length)}</dd>
+          </div>
+          <div>
+            <dt>{t("gene.colClinvar")}</dt>
+            <dd className="mono">{fmtInt(clinvarN)}</dd>
+          </div>
+          <div>
+            <dt>{t("gene.coverage")}</dt>
+            <dd className="mono">L1 {fmtInt(l1N)} · L2 {fmtInt(l2N)}</dd>
+          </div>
+        </dl>
+        <p className="atlas-sub gene-actions">
+          <a className="btn btn--ghost btn--tiny" href={`#/graph?gene=${gene.symbol}`}>
+            {t("gene.openGraph")}
+          </a>
+          {drugs.slice(0, 3).map((name) => (
+            <a key={name} className="btn btn--ghost btn--tiny" href={`#/drug/${encodeURIComponent(name)}`}>
+              {name}
+            </a>
+          ))}
         </p>
         {partner && (
           <p className="atlas-sub">

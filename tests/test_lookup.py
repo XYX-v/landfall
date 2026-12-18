@@ -58,14 +58,79 @@ def test_lookup_v600k_does_not_reuse_v600e_am():
 def test_annotate_batch_and_cli(tmp_path):
     payload = annotate_many(["BRAF V600E", "EGFR T790M"])
     assert payload["n"] == 2
+    assert payload["schema"] == "landfall.annotation.v1"
+    assert payload["release"] == "2026.12"
     assert payload["rows"][0]["l1_p"] == 0.992106
+    assert payload["rows"][0]["status"] == "ok"
+    assert payload["rows"][0]["catalog_hit"] is True
+    assert payload["rows"][0]["detail_href"] == "#/v/BRAF/V600E"
+    assert payload["rows"][0]["applicability"]["model_domain"] == "demo"
+    assert payload["rows"][0]["evidence"]["clinvar"]
+    assert payload["rows"][0]["sources"].get("queries")
     assert payload["rows"][1]["gene"] == "EGFR"
+    assert payload["rows"][1]["status"] == "partial"
+    assert payload["rows"][1]["am_p"] is None
+    assert payload["rows"][1]["scores"]["am"]["available"] is False
+    assert payload["rows"][1]["scores"]["am"]["reason"]
     path = tmp_path / "q.txt"
     path.write_text("BRAF V600E\nEGFR T790M\n", encoding="utf-8")
     out = tmp_path / "out.json"
     assert main(["annotate", str(path), "--out", str(out)]) == 0
     rows = __import__("json").loads(out.read_text(encoding="utf-8"))["rows"]
     assert len(rows) == 2
+
+
+def test_annotate_consequence_and_gtex_reason():
+    row = annotate_many(["BRAF V600E"])["rows"][0]
+    cons = row["consequence"]
+    assert cons["protein_pos"] == 600
+    assert cons["in_cds"] is True
+    assert cons["hgvs_p"]
+    assert row["evidence"]["gtex"]["available"] is False
+    assert row["evidence"]["gtex"]["reason"]
+
+
+def test_annotate_reports_duplicates_without_dropping():
+    payload = annotate_many(["BRAF V600E", "BRAF V600E", "EGFR T790M"])
+    assert payload["n"] == 3
+    assert payload["n_duplicates"] == 1
+    assert payload["rows"][1]["duplicate_of"] == payload["rows"][0]["input_id"]
+    assert payload["rows"][2].get("duplicate_of") in (None, "")
+
+
+def test_annotate_mixed_batch_keeps_row_status():
+    payload = annotate_many(
+        [
+            ("keep-v600e", "BRAF V600E"),
+            ("t790m", "EGFR T790M"),
+            ("v600k", "BRAF V600K"),
+            ("junk", "NOTAGENE V1A"),
+        ]
+    )
+    assert payload["n"] == 4
+    rows = {row["input_id"]: row for row in payload["rows"]}
+    assert rows["keep-v600e"]["status"] == "ok"
+    assert rows["t790m"]["status"] == "partial"
+    assert rows["t790m"]["am_p"] is None
+    assert rows["v600k"]["status"] == "partial"
+    assert rows["v600k"]["catalog_hit"] is False
+    assert rows["v600k"]["detail_href"] is None
+    assert rows["v600k"]["l1_p"] is not None
+    assert rows["junk"]["status"] == "unsupported"
+    assert rows["junk"]["l1_p"] is None
+    assert rows["junk"]["scores"]["l1"]["available"] is False
+
+
+def test_annotate_csv_keeps_input_id(tmp_path):
+    src = tmp_path / "batch.csv"
+    src.write_text("input_id,query\nr1,BRAF V600E\nr2,EGFR T790M\n", encoding="utf-8")
+    out = tmp_path / "lab-demo.csv"
+    assert main(["annotate", str(src), "--format", "csv", "--out", str(out)]) == 0
+    text = out.read_text(encoding="utf-8")
+    assert "input_id" in text.splitlines()[0]
+    assert "r1" in text and "r2" in text
+    assert "2026.12" in text
+    assert "research/teaching only" in text
 
 
 def test_lookup_never_sums_l1_and_am():

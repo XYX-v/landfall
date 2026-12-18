@@ -15,9 +15,12 @@ from landfall.catalog import (
     queries,
     relative_source,
 )
+from landfall.panel import panel_canonical, panel_coverage, panel_l1_scores, panel_l2_scores
 from landfall.parse import ParsedQuery, parse_query
 
 DISCLAIMER = "research/teaching only; not for clinical decision-making"
+ANNOTATION_SCHEMA = "landfall.annotation.v1"
+ANNOTATION_RELEASE = "2026.12"
 
 
 def _parsed_dict(parsed: ParsedQuery) -> dict[str, Any]:
@@ -110,15 +113,24 @@ def match_demo_queries(parsed: ParsedQuery, *, root: str | None = None) -> list[
     return hits
 
 
-def _l1_cell(symbol: str, pos: int | None, ref: str | None, alt: str | None, *, root: str | None) -> dict[str, Any]:
-    scores = l1_scores(symbol, root)
+def _l1_cell(
+    symbol: str,
+    pos: int | None,
+    ref: str | None,
+    alt: str | None,
+    *,
+    root: str | None,
+    scores: dict[str, Any] | None = None,
+    source: str | None = None,
+) -> dict[str, Any]:
+    scores = scores if scores is not None else l1_scores(symbol, root)
     if scores is None:
         return {
             "missing": True,
             "p": None,
             "model_version": None,
             "reason": "no L1 score file for this gene",
-            "source": relative_source("l1", symbol),
+            "source": source or relative_source("l1", symbol),
         }
     cell = None
     if pos is not None and ref and alt:
@@ -132,7 +144,7 @@ def _l1_cell(symbol: str, pos: int | None, ref: str | None, alt: str | None, *, 
             "p": None,
             "model_version": scores.get("model_version"),
             "reason": "this missense is not in the precomputed L1 table",
-            "source": relative_source("l1", symbol),
+            "source": source or relative_source("l1", symbol),
             "note": scores.get("note"),
         }
     return {
@@ -143,22 +155,30 @@ def _l1_cell(symbol: str, pos: int | None, ref: str | None, alt: str | None, *, 
         "aa_alt": cell.get("alt"),
         "model_version": scores.get("model_version"),
         "predictor": scores.get("predictor"),
-        "source": relative_source("l1", symbol),
+        "source": source or relative_source("l1", symbol),
         "note": scores.get("note"),
     }
 
 
-def _l2_residue(symbol: str, pos: int | None, *, root: str | None) -> dict[str, Any]:
-    scores = l2_scores(symbol, root)
+def _l2_residue(
+    symbol: str,
+    pos: int | None,
+    *,
+    root: str | None,
+    scores: dict[str, Any] | None = None,
+    source: str | None = None,
+) -> dict[str, Any]:
+    scores = scores if scores is not None else l2_scores(symbol, root)
     if scores is None:
         return {
             "missing": True,
             "p": None,
             "model_version": None,
             "reason": "no L2 score file for this gene",
-            "source": relative_source("l2", symbol),
+            "source": source or relative_source("l2", symbol),
         }
-    missing_pos = scores.get("missing") or []
+    raw_missing = scores.get("missing")
+    missing_pos = raw_missing if isinstance(raw_missing, list) else []
     if pos is not None and pos in missing_pos:
         return {
             "missing": True,
@@ -166,7 +186,7 @@ def _l2_residue(symbol: str, pos: int | None, *, root: str | None) -> dict[str, 
             "protein_pos": pos,
             "model_version": scores.get("model_version"),
             "reason": "residue listed as missing in L2 scores (not filled with 0)",
-            "source": relative_source("l2", symbol),
+            "source": source or relative_source("l2", symbol),
             "note": scores.get("note"),
         }
     hit = None
@@ -182,7 +202,7 @@ def _l2_residue(symbol: str, pos: int | None, *, root: str | None) -> dict[str, 
             "protein_pos": pos,
             "model_version": scores.get("model_version"),
             "reason": "this residue is not in the precomputed L2 table",
-            "source": relative_source("l2", symbol),
+            "source": source or relative_source("l2", symbol),
             "note": scores.get("note"),
         }
     return {
@@ -191,7 +211,7 @@ def _l2_residue(symbol: str, pos: int | None, *, root: str | None) -> dict[str, 
         "protein_pos": hit.get("pos"),
         "model_version": scores.get("model_version"),
         "predictor": scores.get("predictor"),
-        "source": relative_source("l2", symbol),
+        "source": source or relative_source("l2", symbol),
         "note": scores.get("note"),
         "not_a_pocket_location": True,
     }
@@ -207,6 +227,7 @@ def _compact_consequences(row: dict[str, Any]) -> list[dict[str, Any]]:
                 "hgvs_c": cons.get("hgvs_c"),
                 "hgvs_p": cons.get("hgvs_p"),
                 "so_term": cons.get("so_term"),
+                "in_cds": cons.get("in_cds"),
                 "protein_pos": cons.get("protein_pos"),
                 "aa_ref": cons.get("aa_ref"),
                 "aa_alt": cons.get("aa_alt"),
@@ -437,7 +458,53 @@ def variant_payload(
     return payload
 
 
-def lookup(raw: str, *, root: str | None = None) -> dict[str, Any]:
+def panel_variant_payload(parsed: ParsedQuery, gene: str) -> dict[str, Any]:
+    pos, ref, alt = parsed.aa_pos, parsed.aa_ref, parsed.aa_alt
+    l1 = panel_l1_scores(gene)
+    l2 = panel_l2_scores(gene)
+    return {
+        "disclaimer": DISCLAIMER,
+        "status": "scored",
+        "query": parsed.raw,
+        "parsed": _parsed_dict(parsed),
+        "gene": gene,
+        "l1": _l1_cell(
+            gene,
+            pos,
+            ref,
+            alt,
+            root=None,
+            scores=l1,
+            source=f"results/panel_scores/l1_{gene}.json",
+        ),
+        "l2": _l2_residue(
+            gene,
+            pos,
+            root=None,
+            scores=l2,
+            source=f"results/panel_scores/l2_{gene}.json",
+        ),
+        "l3": {"missing": True, "impacts": [], "reason": "no ChEMBL bundle for panel-only genes"},
+        "alphamissense": {"found": False, "missing": True, "protein_pos": pos, "protein_variant": _variant_key(ref, pos, alt)},
+        "gnomad": None,
+        "clinvar": [],
+        "pockets": {},
+        "model_domain": "panel",
+        "note": (
+            "Panel precompute only (results/panel_scores). No atlas 3D page, ClinVar, or AlphaMissense "
+            "unless a demo record matches. Missing stays missing."
+        ),
+    }
+
+
+def lookup(raw: str, *, root: str | None = None, scope: str = "demo") -> dict[str, Any]:
+    if str(raw).lstrip().upper().startswith("UNSUPPORTED"):
+        return {
+            "disclaimer": DISCLAIMER,
+            "status": "unrecognized",
+            "query": raw,
+            "error": "non-missense or unmapped VCF row; not dropped silently",
+        }
     try:
         parsed = parse_query(raw)
     except ValueError as exc:
@@ -461,24 +528,29 @@ def lookup(raw: str, *, root: str | None = None) -> dict[str, Any]:
 
     if parsed.kind == "gene_aa":
         gene = canonical_symbol(parsed.gene or "", root)
-        if not gene:
-            return {
-                "disclaimer": DISCLAIMER,
-                "status": "not_in_demo",
+        if gene:
+            synthetic = {
                 "query": raw,
                 "parsed": _parsed_dict(parsed),
-                "error": "gene is not in the demo set; scores are not computed here",
-                "demo_genes": gene_symbols(root),
+                "gene": gene,
+                "status": "scored",
+                "consequences": [],
+                "coord_lock": None,
             }
-        synthetic = {
+            return variant_payload(synthetic, parsed, root=root, catalog_hit=False)
+        if scope == "panel":
+            panel_gene = panel_canonical(parsed.gene or "")
+            if panel_gene:
+                return panel_variant_payload(parsed, panel_gene)
+        return {
+            "disclaimer": DISCLAIMER,
+            "status": "not_in_demo",
             "query": raw,
             "parsed": _parsed_dict(parsed),
-            "gene": gene,
-            "status": "scored",
-            "consequences": [],
-            "coord_lock": None,
+            "error": "gene is not in the demo set; scores are not computed here"
+            + ("" if scope == "panel" else "; pass --scope panel for the 250-gene L1/L2 tables"),
+            "demo_genes": gene_symbols(root),
         }
-        return variant_payload(synthetic, parsed, root=root, catalog_hit=False)
 
     return {
         "disclaimer": DISCLAIMER,
@@ -490,31 +562,276 @@ def lookup(raw: str, *, root: str | None = None) -> dict[str, Any]:
     }
 
 
-def annotate_one(raw: str, *, root: str | None = None) -> dict[str, Any]:
-    result = lookup(raw, root=root)
-    l1 = result.get("l1") or {}
-    l2 = result.get("l2") or {}
-    parsed = result.get("parsed") or {}
+def _score_cell(
+    *,
+    value: Any,
+    available: bool,
+    model: str | None = None,
+    reason: str | None = None,
+) -> dict[str, Any]:
+    cell: dict[str, Any] = {
+        "value": value if available else None,
+        "available": bool(available),
+    }
+    if model:
+        cell["model"] = model
+    if not available:
+        cell["reason"] = reason or "missing"
+    return cell
+
+
+def _am_cell(am: Any) -> dict[str, Any]:
+    if not isinstance(am, dict):
+        return _score_cell(value=None, available=False, reason="AlphaMissense block missing")
+    value = am.get("am_pathogenicity")
+    found = am.get("found") is True and value is not None and am.get("missing") is not True
+    if found:
+        return _score_cell(value=value, available=True)
+    return _score_cell(
+        value=None,
+        available=False,
+        reason="AlphaMissense not recorded for this substitution",
+    )
+
+
+def _layer_cell(block: Any, *, empty_reason: str) -> dict[str, Any]:
+    if not isinstance(block, dict):
+        return _score_cell(value=None, available=False, reason=empty_reason)
+    missing = block.get("missing") is True or block.get("p") is None
+    if missing:
+        return _score_cell(
+            value=None,
+            available=False,
+            model=block.get("model_version"),
+            reason=block.get("reason") or empty_reason,
+        )
+    return _score_cell(value=block.get("p"), available=True, model=block.get("model_version"))
+
+
+def _l3_cell(block: Any) -> dict[str, Any]:
+    if not isinstance(block, dict):
+        return _score_cell(value=None, available=False, reason="no L3 block")
+    impacts = block.get("impacts") or []
+    if impacts:
+        return _score_cell(
+            value=len(impacts),
+            available=True,
+            model=block.get("model_version"),
+        )
+    return _score_cell(
+        value=None,
+        available=False,
+        model=block.get("model_version"),
+        reason=block.get("note") or "no ChEMBL impact pairs for this mutation",
+    )
+
+
+def _clinvar_summary(rows: Any) -> str | None:
+    if not isinstance(rows, list) or not rows:
+        return None
+    first = rows[0] if isinstance(rows[0], dict) else {}
+    label = first.get("clnsig") or first.get("clinical_significance") or first.get("clinvar_id")
+    if not label:
+        return f"{len(rows)} ClinVar row(s)"
+    if len(rows) == 1:
+        return str(label)
+    return f"{label} (+{len(rows) - 1})"
+
+
+def _gnomad_af(block: Any) -> float | None:
+    if not isinstance(block, dict):
+        return None
+    counts = block.get("counts")
+    if isinstance(counts, dict) and counts.get("af") is not None:
+        return counts.get("af")
+    return None
+
+
+def _structure_summary(result: dict[str, Any], *, catalog_hit: bool) -> str | None:
+    if not catalog_hit:
+        return None
+    lock = result.get("coord_lock") or {}
+    pockets = result.get("pockets") or {}
+    experimental = pockets.get("experimental") if isinstance(pockets, dict) else None
+    bits = []
+    if isinstance(lock, dict) and lock.get("structure"):
+        bits.append(str(lock.get("structure")))
+    if isinstance(experimental, list) and experimental:
+        bits.append(f"{len(experimental)} experimental pocket(s)")
+    return "; ".join(bits) if bits else None
+
+
+def _annotation_status(
+    result: dict[str, Any],
+    *,
+    catalog_hit: bool,
+    l1: dict[str, Any],
+    am: dict[str, Any],
+    l2: dict[str, Any],
+) -> tuple[str, str | None]:
+    lookup_status = result.get("status")
+    if lookup_status == "unrecognized":
+        return "unsupported", result.get("error") or "unrecognized query"
+    if lookup_status == "not_in_demo":
+        return "unsupported", result.get("error") or "outside the demo gene/query set"
+    if lookup_status == "ambiguous":
+        return "ambiguous", "multiple demo records match; pick one candidate"
+    if lookup_status == "missing_scores":
+        return "missing", result.get("error") or "score file missing"
+    missing = [name for name, cell in (("l1", l1), ("am", am), ("l2", l2)) if not cell.get("available")]
+    if not catalog_hit:
+        note = result.get("note") or "not in the curated demo query list; L1/L2 from precomputed tables only"
+        if missing:
+            return "partial", f"{note}; missing {', '.join(missing)}"
+        return "partial", note
+    if missing:
+        return "partial", "missing " + ", ".join(missing)
+    return "ok", None
+
+
+def _normalize_annotate_items(
+    raws: list[Any],
+) -> list[tuple[str | None, str]]:
+    items: list[tuple[str | None, str]] = []
+    for item in raws:
+        if isinstance(item, str):
+            items.append((None, item))
+        elif isinstance(item, dict):
+            query = item.get("query") or item.get("q") or ""
+            ident = item.get("input_id") or item.get("id")
+            items.append((None if ident in (None, "") else str(ident), str(query)))
+        elif isinstance(item, (tuple, list)) and len(item) >= 2:
+            ident, query = item[0], item[1]
+            items.append((None if ident in (None, "") else str(ident), str(query)))
+        else:
+            items.append((None, str(item)))
+    return items
+
+
+def annotate_one(
+    raw: str,
+    *,
+    root: str | None = None,
+    input_id: str | None = None,
+    scope: str = "demo",
+) -> dict[str, Any]:
+    result = lookup(raw, root=root, scope=scope)
+    l1_raw = result.get("l1") if isinstance(result.get("l1"), dict) else {}
+    l2_raw = result.get("l2") if isinstance(result.get("l2"), dict) else {}
+    parsed = result.get("parsed") if isinstance(result.get("parsed"), dict) else {}
+    lookup_status = result.get("status")
+    catalog_hit = lookup_status == "resolved"
+    gene = result.get("gene") or parsed.get("gene")
+    pos = parsed.get("aa_pos") or (l1_raw.get("protein_pos") if l1_raw else None)
+    ref = parsed.get("aa_ref") or (l1_raw.get("aa_ref") if l1_raw else None)
+    alt = parsed.get("aa_alt") or (l1_raw.get("aa_alt") if l1_raw else None)
+    mutation = f"{ref}{pos}{alt}" if ref and pos is not None and alt else None
+    l1 = _layer_cell(l1_raw, empty_reason="L1 not available for this query")
+    l2 = _layer_cell(l2_raw, empty_reason="L2 not available for this query")
+    am = _am_cell(result.get("alphamissense"))
+    l3 = _l3_cell(result.get("l3"))
+    status, reason = _annotation_status(result, catalog_hit=catalog_hit, l1=l1, am=am, l2=l2)
+    detail_href = f"#/v/{gene}/{mutation}" if catalog_hit and gene and mutation else None
+    transcript = result.get("active_transcript_id") if catalog_hit else None
+    mane_cons = None
+    for item in result.get("consequences") or []:
+        if not isinstance(item, dict):
+            continue
+        if item.get("is_mane") or mane_cons is None:
+            mane_cons = item
+        if item.get("is_mane"):
+            break
+    consequence = {
+        "hgvs_c": None if not mane_cons else mane_cons.get("hgvs_c"),
+        "hgvs_p": None if not mane_cons else mane_cons.get("hgvs_p"),
+        "protein_pos": pos,
+        "in_cds": None if not mane_cons else mane_cons.get("in_cds"),
+        "so_term": None if not mane_cons else mane_cons.get("so_term"),
+        "reason": None if mane_cons else ("not a catalog hit" if not catalog_hit else "no consequence block"),
+    }
     return {
+        "schema": ANNOTATION_SCHEMA,
+        "input_id": input_id,
         "query": raw,
-        "status": result.get("status"),
-        "gene": result.get("gene") or parsed.get("gene"),
-        "protein_pos": parsed.get("aa_pos") or (l1.get("protein_pos") if isinstance(l1, dict) else None),
-        "aa_ref": parsed.get("aa_ref") or (l1.get("aa_ref") if isinstance(l1, dict) else None),
-        "aa_alt": parsed.get("aa_alt") or (l1.get("aa_alt") if isinstance(l1, dict) else None),
-        "l1_p": None if not isinstance(l1, dict) or l1.get("missing") else l1.get("p"),
-        "l1_missing": None if not isinstance(l1, dict) else l1.get("missing"),
-        "l1_model": None if not isinstance(l1, dict) else l1.get("model_version"),
-        "l2_p": None if not isinstance(l2, dict) or l2.get("missing") else l2.get("p"),
-        "l2_missing": None if not isinstance(l2, dict) else l2.get("missing"),
-        "l2_model": None if not isinstance(l2, dict) else l2.get("model_version"),
+        "status": status,
+        "lookup_status": lookup_status,
+        "reason": reason,
+        "gene": gene,
+        "mutation": mutation,
+        "protein_pos": pos,
+        "aa_ref": ref,
+        "aa_alt": alt,
+        "transcript": transcript,
+        "consequence": consequence,
+        "catalog_hit": catalog_hit,
+        "detail_href": detail_href,
+        "l1_p": l1.get("value"),
+        "l1_missing": None if not l1_raw else l1_raw.get("missing"),
+        "l1_model": l1.get("model"),
+        "l1_reason": None if l1.get("available") else l1.get("reason"),
+        "am_p": am.get("value"),
+        "am_missing": not am.get("available"),
+        "l2_p": l2.get("value"),
+        "l2_missing": None if not l2_raw else l2_raw.get("missing"),
+        "l2_model": l2.get("model"),
+        "l2_reason": None if l2.get("available") else l2.get("reason"),
+        "l3_available": l3.get("available"),
+        "l3_reason": None if l3.get("available") else l3.get("reason"),
+        "scores": {"l1": l1, "am": am, "l2": l2, "l3": l3},
+        "clinvar_summary": _clinvar_summary(result.get("clinvar")),
+        "gnomad_af": _gnomad_af(result.get("gnomad")),
+        "structure_summary": _structure_summary(result, catalog_hit=catalog_hit),
+        "evidence": {
+            "clinvar": result.get("clinvar") or [],
+            "gnomad": result.get("gnomad"),
+            "gtex": {"available": False, "reason": "GTEx is on the gene bundle, not this annotation row"},
+            "pockets": result.get("pockets") if catalog_hit else None,
+            "compounds": (result.get("l3") or {}).get("impacts") if isinstance(result.get("l3"), dict) else [],
+        },
+        "applicability": {
+            "transcript_apply": bool(transcript),
+            "model_domain": result.get("model_domain") or ("panel" if not catalog_hit and scope == "panel" else "demo"),
+            "catalog_hit": catalog_hit,
+            "notes": [reason] if reason else [],
+        },
+        "sources": result.get("sources") or {},
+        "candidates": result.get("candidates"),
         "error": result.get("error"),
+        "disclaimer": DISCLAIMER,
+        "model_domain": result.get("model_domain") or ("panel" if not catalog_hit and scope == "panel" else "demo"),
     }
 
 
-def annotate_many(raws: list[str], *, root: str | None = None) -> dict[str, Any]:
-    rows = [annotate_one(item, root=root) for item in raws]
-    return {"disclaimer": DISCLAIMER, "n": len(rows), "rows": rows}
+def annotate_many(
+    raws: list[Any],
+    *,
+    root: str | None = None,
+    release: str | None = None,
+    scope: str = "demo",
+) -> dict[str, Any]:
+    items = _normalize_annotate_items(raws)
+    rows = []
+    seen: dict[str, str] = {}
+    duplicates: list[dict[str, str]] = []
+    for index, (ident, query) in enumerate(items, start=1):
+        row = annotate_one(query, root=root, input_id=ident or f"row-{index}", scope=scope)
+        key = str(query or "").strip().upper()
+        if key in seen:
+            row["duplicate_of"] = seen[key]
+            duplicates.append({"input_id": row["input_id"], "query": query, "duplicate_of": seen[key]})
+        else:
+            seen[key] = row["input_id"]
+        rows.append(row)
+    return {
+        "schema": ANNOTATION_SCHEMA,
+        "release": release or ANNOTATION_RELEASE,
+        "disclaimer": DISCLAIMER,
+        "scope": scope,
+        "n": len(rows),
+        "n_duplicates": len(duplicates),
+        "duplicates": duplicates,
+        "rows": rows,
+    }
 
 
 def coverage(*, root: str | None = None) -> dict[str, Any]:
@@ -534,6 +851,7 @@ def coverage(*, root: str | None = None) -> dict[str, Any]:
         "n_l1_score_genes": len(l1_ok),
         "n_l2_score_genes": len(l2_ok),
         "note": "API/CLI only return precomputed demo-data. Missing scores are omitted, never filled with 0.",
+        "panel": panel_coverage(),
     }
 
 
