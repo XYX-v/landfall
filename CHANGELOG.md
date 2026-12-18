@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3 — 2026-12-18
+
+- Variant overview juxtaposes five recorded fields at the site (L1 GBDT, L1 GNN, AlphaMissense, experimental pocket, ChEMBL ≥10×). Missing stays —. `neighbors_10A` draws on the existing 3D viewer. Public nav is unchanged.
+
 ## 1.1.2 — 2026-12-18
 
 - Public nav is the atlas again (guide / models / research / compare / data / about). Lab, Course, audit, graph, and drug stay at their hash routes and on About. Tag **v1.1.1** is unchanged for paper screenshots.

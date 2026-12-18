@@ -840,6 +840,33 @@ html[data-theme="light"] .hero__visual-caption .mono {
   border-top: 1px solid var(--line);
   padding-top: 16px;
 }
+.landing-five {
+  margin: 8px 0 28px;
+  padding: 16px 18px 14px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  border-radius: var(--radius-lg);
+}
+.landing-five__title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.landing-five__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin: 12px 0 14px;
+}
+.landing-five__grid dt {
+  font-size: 11px;
+  color: var(--muted);
+}
+.landing-five__grid dd {
+  margin: 4px 0 0;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
 .ov-fact {
   display: flex;
   flex-direction: column;
@@ -2138,6 +2165,9 @@ html[data-theme="light"] .hero__visual-caption .mono {
     align-items: flex-start;
   }
   .overview-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .landing-five__grid {
     grid-template-columns: 1fr 1fr;
   }
   .mobile-facts {
@@ -3737,6 +3767,12 @@ button.atlas-hud__chip:disabled {
 @media (max-width: 420px) {
   .gene-overview {
     grid-template-columns: 1fr 1fr;
+  }
+  .landing-five__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .landing-five__grid > div:nth-child(5) {
+    grid-column: span 2;
   }
 }
 .atlas-form {

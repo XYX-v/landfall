@@ -16,6 +16,7 @@ import { CoordRail } from "../instrument/CoordRail";
 import { StructureMeta } from "../instrument/StructureMeta";
 import { VariantHead, VariantIdent } from "../instrument/VariantHead";
 import { useVariantSession } from "../instrument/useVariantSession";
+import { LandingCompare } from "../components/LandingCompare";
 import { VARIANT_SECTIONS, type VariantSection } from "../lib/section";
 
 export function Variant() {
@@ -127,6 +128,7 @@ export function Variant() {
             pos={s.pos}
             l2Map={s.l2Map}
             mutationLabel={s.aaRef && s.pos !== null ? `p.${s.aaRef}${s.pos}${s.aaAlt ?? ""}` : null}
+            neighborPos={s.neighbors10A}
           />
         )}
         <ScoreStrip
@@ -135,7 +137,7 @@ export function Variant() {
             { label: "L1", value: s.l1ForTranscript === null ? "—" : fmt(s.l1ForTranscript, 3) },
             { label: "AM", value: s.amForTranscript === null ? "—" : fmt(s.amForTranscript, 3) },
             { label: "L2", value: s.l2ForTranscript === null ? "—" : fmt(s.l2ForTranscript, 3) },
-            ...(s.pocketDistance ? [{ label: "Å", value: fmt(s.pocketDistance.dist, 2) }] : []),
+            ...(s.pocketDistance?.dist != null ? [{ label: "Å", value: fmt(s.pocketDistance.dist, 2) }] : []),
           ]}
         />
       </aside>
@@ -188,6 +190,12 @@ export function Variant() {
                     partner={s.partner}
                     transcriptId={s.transcriptId}
                     onTour={s.startTour}
+                  />
+                  <LandingCompare
+                    five={s.landingFive}
+                    symbol={gene.symbol}
+                    chemblSource={s.impactInfo?.source}
+                    chemblField={s.impactInfo?.field}
                   />
                   <TranscriptPicker
                     gene={gene}

@@ -4,6 +4,7 @@ import { useApp } from "../lib/store";
 import { fmt, plddtHex } from "../lib/format";
 import { drawMutationPin, isLightTheme } from "../lib/drawPin";
 import { loadCifAtoms, type CifAtom } from "../lib/mmcif";
+import { neighborResidues } from "../lib/landing";
 import { cx } from "./ui";
 
 type Mode = "af" | "xp";
@@ -41,12 +42,14 @@ export function StructureViewer({
   pos,
   l2Map,
   mutationLabel,
+  neighborPos,
 }: {
   structure: StructurePayload | null;
   gene: GeneBundle;
   pos: number | null;
   l2Map: Map<number, number> | null;
   mutationLabel?: string | null;
+  neighborPos?: number[] | null;
 }) {
   const { t } = useApp();
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -58,6 +61,7 @@ export function StructureViewer({
   const [mode, setMode] = useState<Mode>(structure?.af ? "af" : "xp");
   const [colorMode, setColorMode] = useState<ColorMode>("plddt");
   const [showMutation, setShowMutation] = useState(true);
+  const [showNeighbors, setShowNeighbors] = useState(true);
   const [showPockets, setShowPockets] = useState(true);
   const [showLigands, setShowLigands] = useState(true);
   const [pocketSource, setPocketSource] = useState<"experimental" | "fpocket" | "p2rank" | "landfall">("experimental");
@@ -124,6 +128,8 @@ export function StructureViewer({
     };
     return map;
   }, [gene]);
+
+  const neighborSet = useMemo(() => new Set(neighborResidues(neighborPos, pos)), [neighborPos, pos]);
 
   useEffect(() => {
     if (!showAtoms) {
@@ -297,6 +303,21 @@ export function StructureViewer({
         ctx.globalAlpha = 1;
       }
 
+      if (showNeighbors && neighborSet.size) {
+        for (const p of projected) {
+          if (!neighborSet.has(p.pos)) continue;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, Math.max(2.4, 3.6 * p.s), 0, Math.PI * 2);
+          ctx.fillStyle = "#5eead4";
+          ctx.globalAlpha = 0.88;
+          ctx.fill();
+          ctx.strokeStyle = "rgba(14, 116, 144, 0.9)";
+          ctx.lineWidth = 1;
+          ctx.globalAlpha = 1;
+          ctx.stroke();
+        }
+      }
+
       // mutation pin — same mark as the home canvas
       if (showMutation && pos !== null) {
         const pt = projected.find((p) => p.pos === pos);
@@ -324,7 +345,7 @@ export function StructureViewer({
 
       setReady(true);
     },
-    [geometry, colorMode, l2Map, showMutation, pos, showPockets, pockets, pocketSource, mode, showLigands, gene, mutationLabel, showAtoms],
+    [geometry, colorMode, l2Map, showMutation, showNeighbors, neighborSet, pos, showPockets, pockets, pocketSource, mode, showLigands, gene, mutationLabel, showAtoms],
   );
 
   useEffect(() => {
@@ -427,6 +448,9 @@ export function StructureViewer({
             <span className="mono">pLDDT {fmt(geometry.meanPlddt, 1)}</span>
           )}
           {mode === "xp" && <span className="mono">{t("variant.chain")} {structure.xp?.chain}</span>}
+          {showNeighbors && neighborSet.size > 0 && (
+            <span className="mono">{neighborSet.size} 10Å</span>
+          )}
         </div>
         {dragHint && (
           <div className="viewer__drag" aria-hidden="true">
@@ -443,6 +467,7 @@ export function StructureViewer({
             </b>
             {hover.plddt !== null && hover.plddt !== undefined && <span>pLDDT {fmt(hover.plddt, 1)}</span>}
             {hoverL2 !== null && hoverL2 !== undefined && <span>L2 {fmt(hoverL2, 3)}</span>}
+            {showNeighbors && neighborSet.has(hover.pos) && <span>{t("variant.layerNeighbors")}</span>}
           </div>
         )}
         {!ready && <div className="viewer__boot">{t("state.loading")}</div>}
@@ -474,6 +499,12 @@ export function StructureViewer({
             <input type="checkbox" checked={showMutation} onChange={(e) => setShowMutation(e.target.checked)} />
             <span>{t("variant.layerMutation")}</span>
           </label>
+          {neighborSet.size > 0 ? (
+            <label className="mini-check">
+              <input type="checkbox" checked={showNeighbors} onChange={(e) => setShowNeighbors(e.target.checked)} />
+              <span>{t("variant.layerNeighbors")}</span>
+            </label>
+          ) : null}
           {mode === "xp" && structure.xp?.ligands?.length ? (
             <label className="mini-check">
               <input type="checkbox" checked={showLigands} onChange={(e) => setShowLigands(e.target.checked)} />

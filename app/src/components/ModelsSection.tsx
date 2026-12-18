@@ -3,6 +3,7 @@ import { useApp } from "../lib/store";
 import { fmt, fmtPct } from "../lib/format";
 import { mutationOf } from "../lib/query";
 import { Badge, Missing, SourceChip } from "./ui";
+import { atQueryMatches } from "../lib/landing";
 
 export function ModelsSection({
   gene,
@@ -31,6 +32,8 @@ export function ModelsSection({
   const experiment = impacts.filter((i) => i.source === "experiment");
   const drop = experiment.filter((i) => i.y === 1);
   const mutation = mutationOf(query);
+  const atHit = atQueryMatches(l1Model?.at_query, pos, query.parsed.aa_alt ?? null);
+  const pGnn = atHit ? l1Model?.at_query?.p_gnn ?? null : null;
 
   return (
     <div className="model-rows">
@@ -45,6 +48,7 @@ export function ModelsSection({
           <div className="model-row__facts mono">
             {l1Model?.at_query?.uniprot_domain && <span>{l1Model.at_query.uniprot_domain.description} {l1Model.at_query.uniprot_domain.begin}–{l1Model.at_query.uniprot_domain.end}</span>}
             {l1Origin && <span>{t("variant.l1Origin", { v: l1Origin })}</span>}
+            {pGnn !== null && <span>GNN {fmt(pGnn, 3)}</span>}
             {l1Model?.at_query?.interval_note && <span>{l1Model.at_query.interval_note}</span>}
           </div>
           <SourceChip path={`demo-data/scores/l1_${gene.symbol}.json`} field={`cells · pos=${pos} · alt=${query.parsed.aa_alt}`} />

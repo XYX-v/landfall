@@ -8,6 +8,7 @@ import { fmt } from "../lib/format";
 import { download, safeName, sessionCsv, sessionHtml, sessionJson, sessionScript, type Session } from "../lib/export";
 import { tourSteps } from "../lib/tour";
 import { parseVariantSection, type VariantSection } from "../lib/section";
+import { atQueryMatches, fiveWay } from "../lib/landing";
 
 export function useVariantSession() {
   const route = useRoute();
@@ -91,7 +92,11 @@ export function useVariantSession() {
   const l1Value = l1Cell?.p_gbdt !== null && l1Cell?.p_gbdt !== undefined ? l1Cell.p_gbdt : null;
   const transcriptScoresApply = !!consequence?.in_cds && consequence?.so_term !== "reference_mismatch";
   const l1ForTranscript = transcriptScoresApply ? l1Value : null;
-  const l1Origin = gene?.models?.l1?.at_query?.protein_pos === pos ? gene.models.l1.at_query?.origin ?? null : null;
+  const atQuery = gene?.models?.l1?.at_query ?? null;
+  const atHit = atQueryMatches(atQuery, pos, aaAlt);
+  const l1Origin = atHit ? atQuery?.origin ?? null : null;
+  const pGnn = transcriptScoresApply && atHit ? atQuery?.p_gnn ?? null : null;
+  const neighbors10A = atHit ? atQuery?.neighbors_10A ?? [] : [];
 
   const l2Residue = useMemo(() => {
     if (!l2State.data || pos === null) return null;
@@ -126,9 +131,11 @@ export function useVariantSession() {
   const pocketDistance = useMemo(() => {
     if (!gene || pos === null) return null;
     for (const p of gene.structure?.experimental?.pockets?.pockets ?? []) {
-      if (p.mutation && p.mutation.uniprot_pos === pos && p.mutation.min_dist_to_ligand !== null && p.mutation.min_dist_to_ligand !== undefined) {
-        return { dist: p.mutation.min_dist_to_ligand, comp: p.comp_id };
-      }
+      if (!p.mutation || p.mutation.uniprot_pos !== pos) continue;
+      const dist = p.mutation.min_dist_to_ligand ?? null;
+      const inPocket = typeof p.mutation.in_pocket === "boolean" ? p.mutation.in_pocket : null;
+      if (dist == null && inPocket == null) continue;
+      return { dist, inPocket, comp: p.comp_id };
     }
     return null;
   }, [gene, pos]);
@@ -148,7 +155,7 @@ export function useVariantSession() {
       : q.gnomad_at_site?.exome ?? q.gnomad_at_site?.genome
     : null;
 
-  const structureSentence = pocketDistance
+  const structureSentence = pocketDistance?.dist != null
     ? t("variant.summaryPocket", { dist: fmt(pocketDistance.dist, 2) })
     : structureState.data?.af
       ? t("variant.structureAvailable", { model: structureState.data.af.model_id })
@@ -190,6 +197,16 @@ export function useVariantSession() {
 
   const amForTranscript = transcriptScoresApply ? amValue ?? null : null;
   const l2ForTranscript = transcriptScoresApply ? l2Residue?.p_gbdt ?? null : null;
+  const experimentImpacts = (impactInfo?.impacts ?? []).filter((i) => i.source === "experiment");
+  const landingFive = fiveWay({
+    gbdt: l1ForTranscript,
+    gnn: pGnn,
+    am: amForTranscript,
+    inPocket: pocketDistance?.inPocket ?? null,
+    ligandDist: pocketDistance?.dist ?? null,
+    chemblDrop: experimentImpacts.length ? experimentImpacts.filter((i) => i.y === 1).length : null,
+    chemblN: experimentImpacts.length ? experimentImpacts.length : null,
+  });
 
   const buildSession = (): Session | null => {
     if (!q || !gene) return null;
@@ -313,6 +330,9 @@ export function useVariantSession() {
     l1Value,
     l1ForTranscript,
     l1Origin,
+    pGnn,
+    neighbors10A,
+    landingFive,
     l2Residue,
     l2Map,
     impactInfo,

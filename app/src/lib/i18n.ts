@@ -301,6 +301,7 @@ export const dict: Record<string, Entry> = {
   "variant.colorL2": { zh: "按 L2", en: "Colour by L2" },
   "variant.layers": { zh: "叠加", en: "Layers" },
   "variant.layerMutation": { zh: "突变残基", en: "Variant" },
+  "variant.layerNeighbors": { zh: "10 Å 邻域", en: "10 Å neighbors" },
   "variant.layerPocket": { zh: "实验口袋残基", en: "Experimental pocket residues" },
   "variant.layerLigand": { zh: "实验配体", en: "Ligands" },
   "variant.legendPlddt": { zh: "pLDDT", en: "pLDDT" },
@@ -1092,6 +1093,17 @@ export const dict: Record<string, Entry> = {
   "variant.atomsLoading": { zh: "正在读取 AlphaFold CIF…", en: "Fetching the AlphaFold CIF…" },
   "variant.atomsFail": { zh: "CIF 拉不到（离线或跨域）。仍显示 Cα。", en: "CIF could not be fetched (offline or CORS). Cα trace kept." },
   "variant.atomsOk": { zh: "原子来自 AlphaFold CIF 的 ATOM/HETATM。", en: "Atoms are ATOM/HETATM from the AlphaFold CIF." },
+
+  "landing.title": { zh: "位点对照", en: "Site juxtaposition" },
+  "landing.sub": {
+    zh: "同一残基上已记录的五个字段。缺记为 —，不填 0。",
+    en: "Five recorded fields at this residue. Missing is —, not 0.",
+  },
+  "landing.gbdt": { zh: "L1 GBDT", en: "L1 GBDT" },
+  "landing.gnn": { zh: "L1 GNN", en: "L1 GNN" },
+  "landing.am": { zh: "AlphaMissense", en: "AlphaMissense" },
+  "landing.pocket": { zh: "实验口袋", en: "Experimental pocket" },
+  "landing.chembl": { zh: "ChEMBL ≥10×", en: "ChEMBL ≥10×" },
 };
 
 export function translate(lang: Lang, key: string, vars?: Record<string, string | number>): string {
