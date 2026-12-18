@@ -47,7 +47,6 @@ export function CompoundsSection({
           <a className="compound-link" href={href}>
             {name}
             {id}
-            <span className="btn btn--solid btn--tiny compound-link__btn">{t("pair.open")}</span>
           </a>
         ) : (
           <>

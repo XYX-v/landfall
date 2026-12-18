@@ -33,8 +33,7 @@ function PairIndex() {
   return (
     <div className="container page lock-page">
       <header className="lock-hero">
-        <span className="eyebrow">{t("pair.title")}</span>
-        <h1 className="display">{t("pair.headline")}</h1>
+        <h1 className="display">{t("pair.title")}</h1>
         <p className="lede">{t("pair.lede")}</p>
         <p className="muted">{t("pair.scope")}</p>
       </header>

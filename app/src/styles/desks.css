@@ -5009,13 +5009,8 @@ html[data-theme="light"] .desk--compare .compare-open {
 .lock-hero {
   margin-bottom: 28px;
 }
-.lock-hero .display {
-  max-width: 18em;
-  text-wrap: balance;
-  line-height: 1.25;
-}
 .lock-hero .lede {
-  max-width: 40rem;
+  max-width: 46rem;
   line-height: 1.55;
 }
 .disagree-stats {
@@ -5033,6 +5028,21 @@ html[data-theme="light"] .desk--compare .compare-open {
 .disagree-stats dt {
   font-size: 11px;
   color: var(--muted);
+  line-height: 1.35;
+}
+.disagree-roles {
+  display: grid;
+  gap: 14px;
+  margin: 12px 0 0;
+}
+.disagree-roles dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.disagree-roles dd {
+  margin: 4px 0 0;
+  line-height: 1.55;
+  max-width: 46rem;
 }
 .disagree-stats dd {
   margin: 6px 0 0;

@@ -1170,10 +1170,10 @@ export const dict: Record<string, Entry> = {
   "lock.open": { zh: "编号锁", en: "Numbering lock" },
 
   "pair.title": { zh: "化合物对", en: "Compound pair" },
-  "pair.headline": { zh: "实验 Δ，再看 L3 标签", en: "Experimental Δ, then the L3 label" },
+  "pair.headline": { zh: "化合物对", en: "Compound pair" },
   "pair.lede": {
-    zh: "先看 WT / 突变 pChEMBL 和 Δ，再看 y、split、predictor。后三项写在 impacts 上，不写在 pairs 上。",
-    en: "Read WT / mutant pChEMBL and Δ first, then y, split, and predictor. Those three live on impacts, not on pairs.",
+    zh: "先看 WT / 突变 pChEMBL 和 Δ，再看 y、split、predictor。后三项写在 impacts 上，不写在 pairs 上。pairs.method 是 max pChEMBL，不是同一篇文献。",
+    en: "Read WT / mutant pChEMBL and Δ first, then y, split, and predictor. Those three live on impacts, not on pairs. pairs.method is max pChEMBL, not the same document.",
   },
   "pair.scope": {
     zh: "范围只有 5 条：BRAF V600E、EGFR L858R、KRAS G12C 的基因包，以及 ABL1 T315I、EGFR T790M 的 l3_examples。EGFR 基因包的 chembl.mutation 是 L858R，T790M 不借用。",
@@ -1200,36 +1200,42 @@ export const dict: Record<string, Entry> = {
     zh: "该突变 pairs {pairs} · impacts {impacts}（实验 {exp} / 预测 {pred}）。阳性 {pos}。split {split}。",
     en: "This variant: pairs {pairs} · impacts {impacts} (experiment {exp} / prediction {pred}). Positives {pos}. split {split}.",
   },
-  "pair.open": { zh: "化合物对", en: "Compound pair" },
+  "pair.open": { zh: "打开配对", en: "Open pair" },
   "pair.openCompounds": { zh: "突变页化合物表", en: "Variant compounds table" },
-  "pair.clickHint": { zh: "带「化合物对」按钮的行可以打开实验 Δ 与 L3 标签。", en: "Rows with a pair button open experimental Δ and the L3 label." },
+  "pair.clickHint": {
+    zh: "化合物名链到该突变的配对页。实验 Δ 在前；y、split、predictor 写在 impacts 上。",
+    en: "The compound name opens the pair page for this variant. Experimental Δ first; y, split, and predictor live on impacts.",
+  },
 
   "disagree.title": { zh: "缺记矩阵", en: "Missing matrix" },
-  "disagree.headline": { zh: "谁有记录，谁是 —", en: "Who has a value, who stays —" },
+  "disagree.headline": { zh: "缺记矩阵", en: "Missing matrix" },
   "disagree.lede": {
-    zh: "GNN 不是 26 条齐的对照。产品 L1 是 l1-evo-0.1 GBDT；p_gnn 来自旧版 l1-small-0.3，只有 3 条。",
-    en: "GNN is not a 26-row comparator. Product L1 is l1-evo-0.1 GBDT; p_gnn is legacy l1-small-0.3 on 3 rows.",
+    zh: "产品 L1 是 l1-evo-0.1 GBDT。附带的 p_gnn 来自旧版 l1-small-0.3，只有 3 条命中：BRAF V600E、EGFR L858R、KRAS G12C。EGFR T790M 不继承 L858R 的 GNN。不能把 26 条画成同代散点。缺记为 —，不填 0。",
+    en: "Product L1 is l1-evo-0.1 GBDT. Attached p_gnn is legacy l1-small-0.3 and hits only 3 rows: BRAF V600E, EGFR L858R, KRAS G12C. EGFR T790M does not inherit L858R GNN. Do not plot 26 points as same-generation scores. Missing is —, not 0.",
   },
   "disagree.counts": {
     zh: "{n} 条演示。GNN 有记录 {gnn}、缺 {gnnMiss}。AM 缺 {amMiss}。口袋距离缺 {pocketMiss}。",
     en: "{n} demo rows. GNN present {gnn}, missing {gnnMiss}. AM missing {amMiss}. Pocket distance missing {pocketMiss}.",
   },
+  "disagree.statGnn": { zh: "GNN 有记录", en: "GNN present" },
+  "disagree.statAm": { zh: "AM 有记录", en: "AM present" },
+  "disagree.statPocket": { zh: "口袋距离有记录", en: "Pocket distance present" },
   "disagree.rolesTitle": { zh: "各列含义", en: "What each column is" },
   "disagree.roleGbdt": {
-    zh: "产品 l1-evo-0.1，来自 graph.json 的 l1。",
-    en: "Product l1-evo-0.1, from graph.json l1.",
+    zh: "L1 GBDT 是产品分数 l1-evo-0.1，来自 demo-data/graph.json 的 l1。",
+    en: "L1 GBDT is the product score l1-evo-0.1, from demo-data/graph.json l1.",
   },
   "disagree.roleGnn": {
-    zh: "旧版 l1-small-0.3。仅 BRAF V600E、EGFR L858R、KRAS G12C。T790M 不继承 L858R。",
-    en: "Legacy l1-small-0.3. Only BRAF V600E, EGFR L858R, KRAS G12C. T790M does not inherit L858R.",
+    zh: "GNN 仅当基因包 models.l1.at_query 的 protein_pos 与 aa_alt 同时命中才写入。目前 3 条。EGFR T790M 不继承 L858R。",
+    en: "GNN is written only when gene-bundle models.l1.at_query matches protein_pos and aa_alt. Present on 3 rows. EGFR T790M does not inherit L858R.",
   },
   "disagree.roleAm": {
-    zh: "graph.json 的 am。缺为 —，不是 0。T790M 为 —。",
-    en: "graph.json am. Missing is —, not 0. T790M is —.",
+    zh: "AlphaMissense 来自 graph.json 的 am。缺就是 —，不是 0。EGFR T790M 为 —。",
+    en: "AlphaMissense is graph.json am. Missing is —, not 0. EGFR T790M is —.",
   },
   "disagree.rolePocket": {
-    zh: "in_pocket / ligand_dist。距离有记录 9/26。",
-    en: "in_pocket / ligand_dist. Distance present on 9/26.",
+    zh: "实验口袋来自 graph.json 的 in_pocket / ligand_dist。有配体距离的 9/26。",
+    en: "Experimental pocket is graph.json in_pocket / ligand_dist. Ligand distance is present on 9/26.",
   },
   "disagree.noScatter": {
     zh: "不做 26 点 GBDT vs GNN 散点。0.992 与 0.848 不是同代分数。",
@@ -1237,15 +1243,15 @@ export const dict: Record<string, Entry> = {
   },
   "disagree.threeTitle": { zh: "仅有 GNN 的 3 条", en: "The 3 rows that have GNN" },
   "disagree.threeNote": {
-    zh: "这 3 条的 p_gnn 与产品 GBDT 不是同代。origin 原样写出。",
-    en: "These three p_gnn values are not the same generation as product GBDT. origin is shown as recorded.",
+    zh: "p_gnn 挂在旧版 l1-small-0.3 上。产品页显示的是 evo GBDT。origin 原样写出（unlabelled / train）。",
+    en: "p_gnn is attached from legacy l1-small-0.3. The product page shows evo GBDT. origin is shown as recorded (unlabelled / train).",
   },
   "disagree.colQuery": { zh: "查询", en: "Query" },
   "disagree.colPocket": { zh: "口袋", en: "Pocket" },
   "disagree.open": { zh: "缺记矩阵", en: "Missing matrix" },
   "disagree.modelsNote": {
-    zh: "演示集上 GNN 不是 26 条齐的对照。缺记见矩阵。",
-    en: "GNN is not a complete 26-row comparator on the demo set. See the missing matrix.",
+    zh: "演示集上 GNN 不是 26 条齐的对照：p_gnn 来自旧版 l1-small-0.3，只有 3 条命中。缺记见矩阵。",
+    en: "GNN is not a complete 26-row comparator on the demo set: p_gnn is legacy l1-small-0.3 and hits 3 rows. See the missing matrix.",
   },
 };
 

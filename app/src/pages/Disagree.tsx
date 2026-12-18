@@ -44,24 +44,23 @@ export function DisagreePage() {
   return (
     <div className="container page lock-page">
       <header className="lock-hero">
-        <span className="eyebrow">{t("disagree.title")}</span>
-        <h1 className="display">{t("disagree.headline")}</h1>
+        <h1 className="display">{t("disagree.title")}</h1>
         <p className="lede">{t("disagree.lede")}</p>
         <dl className="disagree-stats">
           <div>
-            <dt>GNN</dt>
+            <dt>{t("disagree.statGnn")}</dt>
             <dd className="mono">
               {counts.gnnPresent}/{counts.n}
             </dd>
           </div>
           <div>
-            <dt>AM</dt>
+            <dt>{t("disagree.statAm")}</dt>
             <dd className="mono">
               {amPresent}/{counts.n}
             </dd>
           </div>
           <div>
-            <dt>{t("disagree.colPocket")}</dt>
+            <dt>{t("disagree.statPocket")}</dt>
             <dd className="mono">
               {pocketPresent}/{counts.n}
             </dd>
@@ -71,7 +70,7 @@ export function DisagreePage() {
 
       <section className="lock-defs">
         <h2>{t("disagree.rolesTitle")}</h2>
-        <dl className="lock-defs-grid">
+        <dl className="disagree-roles">
           <div>
             <dt>L1 GBDT</dt>
             <dd>{t("disagree.roleGbdt")}</dd>
@@ -81,11 +80,11 @@ export function DisagreePage() {
             <dd>{t("disagree.roleGnn")}</dd>
           </div>
           <div>
-            <dt>AM</dt>
+            <dt>AlphaMissense</dt>
             <dd>{t("disagree.roleAm")}</dd>
           </div>
           <div>
-            <dt>{t("disagree.colPocket")}</dt>
+            <dt>{t("landing.pocket")}</dt>
             <dd>{t("disagree.rolePocket")}</dd>
           </div>
         </dl>
