@@ -3675,6 +3675,16 @@ main.main--lab .page {
   border-radius: 999px;
   color: var(--muted);
   font-size: 11px;
+  background: transparent;
+  font: inherit;
+  cursor: default;
+}
+button.atlas-hud__chip {
+  cursor: pointer;
+}
+button.atlas-hud__chip:disabled {
+  cursor: wait;
+  opacity: 0.7;
 }
 .atlas-hud__live.is-on {
   border-color: var(--pin);
@@ -3829,9 +3839,15 @@ button.atlas-row {
     height: auto;
     min-height: calc(100svh - var(--nav-h));
   }
+  .desk--atlas {
+    grid-template-rows: auto min(28svh, 200px);
+  }
+  .desk--atlas .desk__report {
+    order: -1;
+  }
   .desk--stack {
     grid-template-columns: 1fr;
-    grid-template-rows: min(34svh, 280px) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
     height: calc(100svh - var(--nav-h));
   }
   .desk--compare .desk__report {
@@ -3844,11 +3860,28 @@ button.atlas-row {
     z-index: 2;
     height: min(42svh, 380px);
   }
+  .desk--atlas .desk__stage {
+    position: relative;
+    top: auto;
+    z-index: 1;
+    height: min(28svh, 200px);
+  }
   .desk--stack .desk__stage {
     position: relative;
     top: auto;
     z-index: 1;
-    height: min(34svh, 280px);
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .desk--stack .desk__stage .viewer,
+  .desk--stack .desk__stage .viewer--empty {
+    flex: 0 0 auto;
+    height: min(32svh, 240px);
+  }
+  .desk--stack .viewer__hud {
+    max-width: calc(100% - 16px);
   }
   .desk--atlas .desk__report,
   .desk--compare .desk__report {
@@ -3867,11 +3900,29 @@ button.atlas-row {
     max-height: 52px;
     position: relative;
     top: auto;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .desk--stack .ot-jump button {
+    flex: 0 0 auto;
+  }
+  .desk__tabs {
+    min-width: 0;
   }
   .desk__scores {
+    position: static;
     top: auto;
-    bottom: 10px;
-    right: 10px;
+    right: auto;
+    bottom: auto;
+    justify-content: flex-start;
+    padding: 8px 10px 10px;
+    background: var(--stage);
+    pointer-events: auto;
+  }
+  .desk__score {
+    min-width: 56px;
+    padding: 6px 8px;
   }
 }
 

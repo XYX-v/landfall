@@ -1,4 +1,5 @@
 node_modules/
+.live/
 dist/
 .npm-cache/
 .shots/

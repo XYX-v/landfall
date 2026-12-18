@@ -273,8 +273,11 @@ export function humanStructureLock(value: string | null | undefined, missing: st
 }
 
 /** Format examples taken from a real query record — never invented IDs. */
-export function searchFormatHints(queries: QueryRecord[]): string[] {
-  const q = queries.find((x) => x.gene === "BRAF") ?? queries[0];
+export function searchFormatHints(queries: QueryRecord[], gene?: string | null): string[] {
+  const q =
+    (gene ? queries.find((x) => x.gene === gene.toUpperCase()) : null) ??
+    queries.find((x) => x.gene === "BRAF") ??
+    queries[0];
   if (!q) return [];
   const c = activeConsequence(q);
   const out: string[] = [];

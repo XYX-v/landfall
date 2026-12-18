@@ -1,6 +1,8 @@
-/** Optional local lookup API. Static Pages never require it. */
+/** Optional local lookup API. Public Pages never fetch it until the user asks. */
 
 const DEFAULTS = ["http://127.0.0.1:8000", "http://localhost:8000"];
+const OPT_KEY = "landfall.localApi";
+const EVENT = "landfall-api";
 
 export type LiveLookup = {
   status: string;
@@ -25,23 +27,77 @@ function bases(): string[] {
   return [extra, ...DEFAULTS].filter((x): x is string => !!x);
 }
 
+export function isPublicHost(): boolean {
+  if (typeof window === "undefined") return true;
+  const h = window.location.hostname;
+  return h !== "localhost" && h !== "127.0.0.1" && h !== "[::1]";
+}
+
+export function wantsLocalApi(): boolean {
+  try {
+    return sessionStorage.getItem(OPT_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function emitApi() {
+  cachedBase = undefined;
+  inflight = null;
+  window.dispatchEvent(new Event(EVENT));
+}
+
+export function subscribeLocalApi(fn: () => void): () => void {
+  window.addEventListener(EVENT, fn);
+  return () => window.removeEventListener(EVENT, fn);
+}
+
+export function setWantsLocalApi(on: boolean) {
+  try {
+    if (on) sessionStorage.setItem(OPT_KEY, "1");
+    else sessionStorage.removeItem(OPT_KEY);
+  } catch {
+    /* private mode */
+  }
+  emitApi();
+}
+
+async function ping(url: string, timeoutMs: number): Promise<boolean> {
+  const ctrl = new AbortController();
+  const t = window.setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal });
+    return r.ok;
+  } catch {
+    return false;
+  } finally {
+    window.clearTimeout(t);
+  }
+}
+
 export async function probeApi(timeoutMs = 700): Promise<string | null> {
   if (cachedBase !== undefined) return cachedBase;
   if (inflight) return inflight;
   inflight = (async () => {
+    if (isPublicHost() && !wantsLocalApi()) {
+      cachedBase = null;
+      return null;
+    }
+    if (!isPublicHost()) {
+      const origin = window.location.origin.replace(/\/$/, "");
+      if (await ping(`${origin}/health`, timeoutMs)) {
+        cachedBase = origin;
+        return cachedBase;
+      }
+    }
+    if (isPublicHost() && !wantsLocalApi()) {
+      cachedBase = null;
+      return null;
+    }
     for (const base of bases()) {
-      const ctrl = new AbortController();
-      const t = window.setTimeout(() => ctrl.abort(), timeoutMs);
-      try {
-        const r = await fetch(`${base.replace(/\/$/, "")}/health`, { signal: ctrl.signal });
-        if (r.ok) {
-          cachedBase = base.replace(/\/$/, "");
-          return cachedBase;
-        }
-      } catch {
-        /* static demo: API is optional */
-      } finally {
-        window.clearTimeout(t);
+      if (await ping(`${base.replace(/\/$/, "")}/health`, timeoutMs)) {
+        cachedBase = base.replace(/\/$/, "");
+        return cachedBase;
       }
     }
     cachedBase = null;
@@ -52,9 +108,23 @@ export async function probeApi(timeoutMs = 700): Promise<string | null> {
   return out;
 }
 
+export async function enableLocalApi(): Promise<string | null> {
+  setWantsLocalApi(true);
+  cachedBase = undefined;
+  inflight = null;
+  return probeApi();
+}
+
+export function disableLocalApi() {
+  setWantsLocalApi(false);
+  cachedBase = null;
+  inflight = null;
+}
+
 export async function liveLookup(q: string): Promise<{ base: string; payload: LiveLookup } | { base: null; payload: null }> {
   const text = q.trim();
   if (!text) return { base: null, payload: null };
+  if (isPublicHost() && !wantsLocalApi()) return { base: null, payload: null };
   const base = await probeApi();
   if (!base) return { base: null, payload: null };
   const ctrl = new AbortController();

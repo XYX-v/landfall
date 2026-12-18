@@ -132,7 +132,7 @@ export function Variant() {
         <ScoreStrip
           label={t("variant.scoreStrip")}
           items={[
-            { label: "L1", value: s.l1Value === null ? "—" : fmt(s.l1Value, 3) },
+            { label: "L1", value: s.l1ForTranscript === null ? "—" : fmt(s.l1ForTranscript, 3) },
             { label: "AM", value: s.amForTranscript === null ? "—" : fmt(s.amForTranscript, 3) },
             { label: "L2", value: s.l2ForTranscript === null ? "—" : fmt(s.l2ForTranscript, 3) },
             ...(s.pocketDistance ? [{ label: "Å", value: fmt(s.pocketDistance.dist, 2) }] : []),
@@ -295,9 +295,9 @@ export function Variant() {
                     gene={gene}
                     query={q}
                     pos={s.pos}
-                    l1Value={s.l1Value}
+                    l1Value={s.l1ForTranscript}
                     l1Origin={s.l1Origin}
-                    l2Residue={s.l2Residue}
+                    l2Residue={s.transcriptScoresApply ? s.l2Residue : s.l2Residue ? { ...s.l2Residue, p_gbdt: null } : null}
                     l2Total={s.l2State.data}
                     impacts={s.impactInfo?.impacts ?? []}
                   />

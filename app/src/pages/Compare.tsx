@@ -231,8 +231,10 @@ export function Compare() {
       </div>
       <div className="source-foot">
         <SourceChip path="demo-data/queries.json" field="consequences / clinvar_at_site / gnomad_at_site" />
-        <SourceChip path="demo-data/scores/l1_BRAF.json" field="cells" />
-        <SourceChip path="demo-data/scores/l2_BRAF.json" field="residues" />
+        {lq && <SourceChip path={`demo-data/scores/l1_${lq.gene}.json`} field="cells" />}
+        {rq && rq.gene !== lq?.gene && <SourceChip path={`demo-data/scores/l1_${rq.gene}.json`} field="cells" />}
+        {lq && <SourceChip path={`demo-data/scores/l2_${lq.gene}.json`} field="residues" />}
+        {rq && rq.gene !== lq?.gene && <SourceChip path={`demo-data/scores/l2_${rq.gene}.json`} field="residues" />}
         <SourceChip path="results/l2_pocket_summary.json" />
       </div>
     </div>

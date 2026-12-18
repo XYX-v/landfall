@@ -330,6 +330,65 @@ def _gnomad_compact(block: dict[str, Any] | None) -> dict[str, Any] | None:
     }
 
 
+def _variant_key(ref: Any, pos: Any, alt: Any) -> str | None:
+    if ref and pos is not None and alt:
+        return f"{ref}{pos}{alt}"
+    return None
+
+
+def _am_names_substitution(block: dict[str, Any] | None, key: str | None, pos: Any, alt: Any) -> bool:
+    if not isinstance(block, dict) or not key:
+        return False
+    pv = str(block.get("protein_variant") or "").replace("p.", "")
+    if pv == key:
+        return True
+    return block.get("protein_pos") == pos and str(block.get("aa_alt") or "") == str(alt or "")
+
+
+def _alphamissense_for(
+    row: dict[str, Any],
+    bundle: dict[str, Any] | None,
+    *,
+    pos: Any,
+    ref: Any,
+    alt: Any,
+    catalog_hit: bool,
+) -> dict[str, Any]:
+    """Never reuse another substitution's AlphaMissense (e.g. V600E for V600K)."""
+    key = _variant_key(ref, pos, alt)
+    site = row.get("alphamissense_at_site")
+    if catalog_hit:
+        if isinstance(site, dict):
+            return site
+        return {"found": False, "missing": True, "protein_pos": pos, "protein_variant": key}
+    am = (bundle or {}).get("alphamissense") or {}
+    at_query = am.get("at_query")
+    if isinstance(at_query, dict) and _am_names_substitution(at_query, key, pos, alt):
+        return at_query
+    if key:
+        for item in am.get("strip") or []:
+            if isinstance(item, dict) and _am_names_substitution(item, key, pos, alt):
+                return {**item, "found": True, "source": "strip"}
+    sat = am.get("saturation") or {}
+    aas = sat.get("amino_acids") or ""
+    scores = sat.get("scores")
+    if key and pos and alt and isinstance(aas, str) and isinstance(scores, list):
+        try:
+            col = aas.index(str(alt))
+            cell = scores[int(pos) - 1][col]
+        except (ValueError, IndexError, TypeError):
+            cell = None
+        if cell is not None:
+            return {
+                "found": True,
+                "protein_pos": pos,
+                "protein_variant": key,
+                "am_pathogenicity": cell,
+                "source": "saturation",
+            }
+    return {"found": False, "missing": True, "protein_pos": pos, "protein_variant": key}
+
+
 def variant_payload(
     row: dict[str, Any],
     parsed: ParsedQuery,
@@ -359,7 +418,7 @@ def variant_payload(
         "l1": _l1_cell(gene, pos, ref, alt, root=root) if gene else {"missing": True, "p": None},
         "l2": _l2_residue(gene, pos, root=root) if gene else {"missing": True, "p": None},
         "l3": _l3_impacts(bundle, aa),
-        "alphamissense": row.get("alphamissense_at_site") or (bundle or {}).get("alphamissense", {}).get("at_query"),
+        "alphamissense": _alphamissense_for(row, bundle, pos=pos, ref=ref, alt=alt, catalog_hit=catalog_hit),
         "gnomad": _gnomad_compact(row.get("gnomad_at_site")),
         "clinvar": row.get("clinvar_at_site") or [],
         "pockets": _pockets(bundle, pos),

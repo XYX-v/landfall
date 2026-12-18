@@ -36,6 +36,25 @@ def test_lookup_missing_l1_not_filled_with_zero():
     assert payload["l1"]["p"] is None
 
 
+def test_lookup_v600k_does_not_reuse_v600e_am():
+    payload = lookup("BRAF V600K")
+    assert payload["status"] == "scored"
+    assert payload["gene"] == "BRAF"
+    am = payload.get("alphamissense") or {}
+    blob = __import__("json").dumps(am)
+    assert "V600E" not in blob
+    if am.get("found"):
+        assert am.get("protein_pos") == 600
+        pv = str(am.get("protein_variant") or "")
+        assert pv.replace("p.", "") == "V600K"
+    else:
+        assert am.get("missing") is True
+    v600e = lookup("BRAF V600E")
+    assert (v600e.get("alphamissense") or {}).get("am_pathogenicity") == 0.9927
+    if am.get("found"):
+        assert am.get("am_pathogenicity") != 0.9927
+
+
 def test_annotate_batch_and_cli(tmp_path):
     payload = annotate_many(["BRAF V600E", "EGFR T790M"])
     assert payload["n"] == 2

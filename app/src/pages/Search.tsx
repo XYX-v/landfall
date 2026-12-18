@@ -11,7 +11,7 @@ import {
   searchFormatHints,
   searchQueries,
 } from "../lib/query";
-import { liveLookup, type LiveLookup } from "../lib/api";
+import { enableLocalApi, isPublicHost, liveLookup, wantsLocalApi, type LiveLookup } from "../lib/api";
 import { fmt } from "../lib/format";
 import { Loading } from "../components/ui";
 import { HeroTrace } from "../components/HeroTrace";
@@ -21,6 +21,7 @@ import { groupQueries, withEmptyGenes } from "../atlas/group";
 
 type LiveState =
   | { status: "idle" }
+  | { status: "need" }
   | { status: "probing" }
   | { status: "off" }
   | { status: "hit" | "miss" | "unrecognized"; payload: LiveLookup };
@@ -46,7 +47,10 @@ export function SearchPage() {
     () => (parsed.gene ? geneQueries(queries, parsed.gene) : []),
     [parsed.gene, queries],
   );
-  const formatHints = useMemo(() => searchFormatHints(queries), [queries]);
+  const formatHints = useMemo(
+    () => (parsed.gene && sameGene.length > 0 ? [] : searchFormatHints(queries, parsed.gene)),
+    [queries, parsed.gene, sameGene.length],
+  );
   const preview = list[Math.min(sel, Math.max(0, list.length - 1))] ?? null;
   const grouped = !q;
   const groups = useMemo(() => {
@@ -61,6 +65,10 @@ export function SearchPage() {
   useEffect(() => {
     if (!q || hits.length > 0) {
       setLive({ status: "idle" });
+      return;
+    }
+    if (isPublicHost() && !wantsLocalApi()) {
+      setLive({ status: "need" });
       return;
     }
     let alive = true;
@@ -164,6 +172,29 @@ export function SearchPage() {
         {q && list.length === 0 && (
           <div className="atlas-empty">
             <p>{t("search.supported")}</p>
+            {live.status === "need" && (
+              <p>
+                <button
+                  type="button"
+                  className="btn btn--ghost"
+                  onClick={async () => {
+                    setLive({ status: "probing" });
+                    await enableLocalApi();
+                    const r = await liveLookup(q);
+                    if (!r.base || !r.payload) {
+                      setLive({ status: "off" });
+                      return;
+                    }
+                    const p = r.payload;
+                    if (p.status === "resolved" || p.status === "scored") setLive({ status: "hit", payload: p });
+                    else if (p.status === "not_in_demo" || p.missing) setLive({ status: "miss", payload: p });
+                    else setLive({ status: "unrecognized", payload: p });
+                  }}
+                >
+                  {t("live.connect")}
+                </button>
+              </p>
+            )}
             {live.status === "off" && <p className="muted tiny">{t("search.liveOff")}</p>}
             {live.status === "hit" && (
               <div className="live-card">
@@ -185,6 +216,7 @@ export function SearchPage() {
             )}
             {sameGene.length > 0 && (
               <div className="atlas-genes">
+                <p className="muted tiny">{t("search.sameGene")}</p>
                 {sameGene.map((sq) => (
                   <a key={sq.query} href={queryHref(sq)}>
                     {sq.gene} {mutationOf(sq)}
@@ -192,24 +224,36 @@ export function SearchPage() {
                 ))}
               </div>
             )}
-            <div className="atlas-genes">
-              {formatHints.map((x) => (
-                <button
-                  key={x}
-                  type="button"
-                  onClick={() => {
-                    setText(x);
-                    setQ(x);
-                    navigate(`/search?q=${encodeURIComponent(x)}`, { replace: true });
-                  }}
-                >
-                  {x}
-                </button>
-              ))}
-            </div>
-            <a className="btn btn--solid" href="#/v/BRAF/V600E">
-              {t("search.emptyCta")}
-            </a>
+            {formatHints.length > 0 && sameGene.length === 0 && (
+              <div className="atlas-genes">
+                {formatHints.map((x) => (
+                  <button
+                    key={x}
+                    type="button"
+                    onClick={() => {
+                      setText(x);
+                      setQ(x);
+                      navigate(`/search?q=${encodeURIComponent(x)}`, { replace: true });
+                    }}
+                  >
+                    {x}
+                  </button>
+                ))}
+              </div>
+            )}
+            {sameGene[0] ? (
+              <a className="btn btn--solid" href={queryHref(sameGene[0])}>
+                {t("search.openRecord", { gene: sameGene[0].gene, mut: mutationOf(sameGene[0]) })}
+              </a>
+            ) : parsed.gene && index.genes.includes(parsed.gene) ? (
+              <a className="btn btn--solid" href={`#/gene/${parsed.gene}`}>
+                {t("search.openGene", { gene: parsed.gene })}
+              </a>
+            ) : (
+              <a className="btn btn--ghost" href="#/">
+                {t("search.emptyHome")}
+              </a>
+            )}
           </div>
         )}
 

@@ -38,6 +38,11 @@ function utf8Text(): Plugin {
 export default defineConfig({
   base: process.env.BASE_PATH || "./",
   plugins: [react(), utf8Text()],
+  server: {
+    watch: {
+      ignored: ["**/.live/**"],
+    },
+  },
   build: {
     target: "es2020",
     cssTarget: "chrome100",

@@ -9,6 +9,7 @@ import { HeroTrace } from "../components/HeroTrace";
 import { AtlasList } from "../atlas/AtlasList";
 import { groupQueries } from "../atlas/group";
 import { ScoreStrip } from "../instrument/ScoreStrip";
+import { ProteinTrack } from "../components/ProteinTrack";
 
 export function GenePage() {
   const route = useRoute();
@@ -94,6 +95,9 @@ export function GenePage() {
           <div className="atlas-empty">
             <p>{t("gene.noVariants")}</p>
             <p className="muted tiny">{t("gene.noVariantsHint")}</p>
+            <div className="track-frame">
+              <ProteinTrack gene={gene} pos={null} l1={l1State.data} l2={l2State.data} />
+            </div>
             <a className="btn btn--solid" href="#/">{t("gene.back")}</a>
           </div>
         )}

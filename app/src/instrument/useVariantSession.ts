@@ -89,6 +89,8 @@ export function useVariantSession() {
     return l1State.data.cells.find((c) => c.pos === pos && (!aaAlt || c.alt === aaAlt)) ?? null;
   }, [l1State.data, pos, aaAlt]);
   const l1Value = l1Cell?.p_gbdt !== null && l1Cell?.p_gbdt !== undefined ? l1Cell.p_gbdt : null;
+  const transcriptScoresApply = !!consequence?.in_cds && consequence?.so_term !== "reference_mismatch";
+  const l1ForTranscript = transcriptScoresApply ? l1Value : null;
   const l1Origin = gene?.models?.l1?.at_query?.protein_pos === pos ? gene.models.l1.at_query?.origin ?? null : null;
 
   const l2Residue = useMemo(() => {
@@ -186,7 +188,6 @@ export function useVariantSession() {
               structure: structureSentence,
             });
 
-  const transcriptScoresApply = !!consequence?.in_cds && consequence?.so_term !== "reference_mismatch";
   const amForTranscript = transcriptScoresApply ? amValue ?? null : null;
   const l2ForTranscript = transcriptScoresApply ? l2Residue?.p_gbdt ?? null : null;
 
@@ -215,7 +216,7 @@ export function useVariantSession() {
       scores: {
         l1: {
           model: gene.models?.l1?.model_version ?? "l1-evo-0.1",
-          value: l1Value,
+          value: l1ForTranscript,
           wt: l1Cell?.wt ?? aaRef,
           alt: aaAlt,
           position: pos,
@@ -310,6 +311,7 @@ export function useVariantSession() {
     uniprotConsistent,
     l1Cell,
     l1Value,
+    l1ForTranscript,
     l1Origin,
     l2Residue,
     l2Map,
