@@ -2498,32 +2498,67 @@ html[data-theme="light"] .hero__visual-caption .mono {
 
 .tour {
   position: fixed;
-  top: calc(var(--nav-h, 56px) + 16px);
+  top: calc(var(--nav-h, 60px) + 16px);
   left: 16px;
   right: auto;
   bottom: auto;
   transform: none;
-  z-index: 240;
-  width: min(400px, calc(100vw - 24px));
-  max-height: calc(100svh - var(--nav-h, 56px) - 24px);
-  overflow: auto;
+  z-index: 400;
+  width: min(360px, calc(100vw - 24px));
+  max-height: calc(100svh - var(--nav-h, 60px) - 24px);
+  overflow: visible;
   background: var(--bg-elev);
   border: 1px solid var(--line-strong);
   box-shadow: var(--shadow);
-  animation: tourIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: tourIn 0.2s ease-out;
   pointer-events: auto;
 }
+.tour__caret {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--bg-elev);
+  border-left: 1px solid var(--line-strong);
+  border-top: 1px solid var(--line-strong);
+  pointer-events: none;
+}
+.tour[data-side="bottom"] .tour__caret {
+  top: -6px;
+  left: var(--caret, 28px);
+  transform: translateX(-50%) rotate(45deg);
+}
+.tour[data-side="top"] .tour__caret {
+  bottom: -6px;
+  left: var(--caret, 28px);
+  transform: translateX(-50%) rotate(225deg);
+}
+.tour[data-side="left"] .tour__caret {
+  right: -6px;
+  top: var(--caret, 28px);
+  transform: translateY(-50%) rotate(135deg);
+}
+.tour[data-side="right"] .tour__caret {
+  left: -6px;
+  top: var(--caret, 28px);
+  transform: translateY(-50%) rotate(-45deg);
+}
 .is-tour-target {
-  outline: 1px solid var(--accent);
+  outline: 2px solid var(--accent);
   outline-offset: 6px;
   border-radius: 8px;
 }
+[data-tour] {
+  scroll-margin-top: 16px;
+  scroll-margin-bottom: 16px;
+}
 @keyframes tourIn {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .tour__inner {
   padding: 16px 20px 14px;
+  max-height: inherit;
+  overflow: auto;
 }
 .tour__top {
   display: flex;
@@ -2938,11 +2973,6 @@ html[data-theme="light"] .hero__visual-caption .mono {
   }
   .checklist__grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .tour {
-    top: calc(var(--nav-h, 56px) + 8px);
-    left: 8px;
-    bottom: auto;
   }
   .tour__title {
     font-size: 19px;
@@ -4013,6 +4043,13 @@ button.atlas-row {
   .desk__score {
     min-width: 56px;
     padding: 6px 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  .tour {
+    width: calc(100vw - 24px);
+    max-height: 46vh;
   }
 }
 

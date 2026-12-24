@@ -36,7 +36,7 @@ export function ModelsSection({
   const pGnn = atHit ? l1Model?.at_query?.p_gnn ?? null : null;
 
   return (
-    <div className="model-rows">
+    <div className="model-rows" data-tour="models">
       <article className="model-row">
         <div className="model-row__id">
           <span className="eyebrow">L1</span>

@@ -289,7 +289,7 @@ main {
   transform-origin: right center;
 }
 .tour {
-  animation: tourIn 0.34s var(--ease-out);
+  animation: tourIn 0.2s var(--ease-out);
 }
 
 .desk__score b,

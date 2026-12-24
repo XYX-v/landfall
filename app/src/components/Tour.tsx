@@ -1,41 +1,45 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useApp } from "../lib/store";
-import type { TourStepDef } from "../lib/tour";
+import { TOUR_MOBILE, TOUR_PAD, placeTourCard, type TourSide, type TourStepDef } from "../lib/tour";
 
-const CARD_W = 400;
-const GAP = 16;
+function navHeight(): number {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue("--nav-h");
+  const n = Number.parseFloat(raw);
+  return Number.isFinite(n) && n > 0 ? n : 60;
+}
 
-function placeCard(target: DOMRect | null, cardH: number): { top: number; left: number } {
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  const nav = 56;
-  const width = Math.min(CARD_W, vw - 24);
-  const height = Math.max(cardH, 180);
-  const report = document.querySelector(".desk__report")?.getBoundingClientRect() ?? null;
-  const reportLeft = report?.left ?? vw;
-
-  let left = 12;
-  let top = nav + 12;
-
-  if (reportLeft > width + 40) {
-    left = Math.max(12, reportLeft - width - GAP);
-    if (target) {
-      top = Math.min(Math.max(nav + 12, target.top), vh - height - 12);
-    } else {
-      top = nav + 12;
-    }
-    return { top, left };
+function revealTarget(el: Element, cardH: number, mobile: boolean) {
+  const scroller = el.closest(".desk__scroll") as HTMLElement | null;
+  if (!scroller) {
+    el.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "auto" });
+    return;
   }
-
-  if (target) {
-    if (target.top - nav > height + GAP + 8) {
-      return { top: target.top - height - GAP, left: 12 };
-    }
-    if (vh - target.bottom > height + GAP + 8) {
-      return { top: target.bottom + GAP, left: 12 };
-    }
+  const s = scroller.getBoundingClientRect();
+  const t = el.getBoundingClientRect();
+  const topPad = 20;
+  let delta = t.top - (s.top + topPad);
+  if (mobile) {
+    const limit = window.innerHeight - cardH - 28;
+    if (t.bottom - delta > limit) delta = t.bottom - limit;
+  } else if (t.height < s.height * 0.62) {
+    const need = t.bottom + 12 + Math.min(cardH, 240) - s.bottom;
+    if (need > 0) delta += need;
   }
-  return { top: nav + 8, left: 12 };
+  if (Math.abs(delta) > 1) scroller.scrollTop += delta;
+}
+
+function caretOffset(
+  side: TourSide,
+  target: DOMRect,
+  pos: { top: number; left: number },
+  cardW: number,
+  cardH: number,
+): number {
+  if (side === "left" || side === "right") {
+    return Math.min(Math.max(16, target.top + target.height / 2 - pos.top), Math.max(16, cardH - 16));
+  }
+  return Math.min(Math.max(16, target.left + target.width / 2 - pos.left), Math.max(16, cardW - 16));
 }
 
 export function Tour({
@@ -53,7 +57,7 @@ export function Tour({
   const current = steps[step];
   const last = step === steps.length - 1;
   const cardRef = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState({ top: 68, left: 16 });
+  const [pos, setPos] = useState({ top: 72, left: 16, side: "bottom" as TourSide, caret: 28 });
 
   useLayoutEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -67,41 +71,82 @@ export function Tour({
 
   useLayoutEffect(() => {
     if (!current) return;
-    let target: Element | null = null;
-    const apply = () => {
-      target = document.querySelector(current.anchor);
-      target?.classList.add("is-tour-target");
-      target?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
-      const rect = target?.getBoundingClientRect() ?? null;
-      const h = cardRef.current?.offsetHeight ?? 220;
-      setPos(placeCard(rect && rect.height > 0 ? rect : null, h));
-    };
-    const frame = window.requestAnimationFrame(() => {
-      apply();
-      window.requestAnimationFrame(apply);
-    });
+    let cancelled = false;
+    let tries = 0;
+    let frame = 0;
+
     const scroller = document.querySelector(".desk__scroll");
-    scroller?.addEventListener("scroll", apply, { passive: true });
-    window.addEventListener("resize", apply);
+    if (scroller instanceof HTMLElement) scroller.scrollTop = 0;
+
+    const measure = (target: Element) => {
+      const card = cardRef.current;
+      const cardW = card?.offsetWidth ?? 360;
+      const cardH = card?.offsetHeight ?? 220;
+      const rect = target.getBoundingClientRect();
+      const placed = placeTourCard(
+        rect.height > 0 ? { top: rect.top, left: rect.left, width: rect.width, height: rect.height } : null,
+        { width: cardW, height: cardH },
+        { width: window.innerWidth, height: window.innerHeight, nav: navHeight() },
+      );
+      const caret = rect.height > 0 ? caretOffset(placed.side, rect, placed, cardW, cardH) : 28;
+      setPos({ ...placed, caret });
+    };
+
+    const apply = () => {
+      if (cancelled) return;
+      document.querySelectorAll(".is-tour-target").forEach((el) => el.classList.remove("is-tour-target"));
+      const target = document.querySelector(current.anchor);
+      if (!target) {
+        if (tries < 24) {
+          tries += 1;
+          frame = window.requestAnimationFrame(apply);
+        }
+        return;
+      }
+      target.classList.add("is-tour-target");
+      const cardH = cardRef.current?.offsetHeight ?? 220;
+      revealTarget(target, cardH, window.innerWidth < TOUR_MOBILE);
+      measure(target);
+    };
+
+    apply();
+    frame = window.requestAnimationFrame(() => {
+      apply();
+      frame = window.requestAnimationFrame(apply);
+    });
+    const onScrollOrResize = () => {
+      const target = document.querySelector(current.anchor);
+      if (target) measure(target);
+    };
+    scroller?.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize);
     return () => {
+      cancelled = true;
       window.cancelAnimationFrame(frame);
-      scroller?.removeEventListener("scroll", apply);
-      window.removeEventListener("resize", apply);
+      scroller?.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
       document.querySelectorAll(".is-tour-target").forEach((el) => el.classList.remove("is-tour-target"));
     };
   }, [current]);
 
   if (!current) return null;
-  return (
+  return createPortal(
     <div
       ref={cardRef}
       className="tour"
+      data-side={pos.side}
       role="dialog"
       aria-modal="true"
       aria-live="polite"
       aria-label={t("variant.tour")}
-      style={{ top: pos.top, left: pos.left }}
+      style={{
+        top: pos.top,
+        left: pos.left,
+        ["--caret" as string]: `${pos.caret}px`,
+        ["--tour-pad" as string]: `${TOUR_PAD}px`,
+      }}
     >
+      <span className="tour__caret" aria-hidden="true" />
       <div className="tour__inner">
         <div className="tour__top">
           <span className="mono tour__count">
@@ -135,6 +180,7 @@ export function Tour({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

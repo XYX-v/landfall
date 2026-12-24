@@ -41,7 +41,7 @@ export function PocketsSection({
     p.mutation && pos !== null && p.mutation.uniprot_pos === pos ? p.mutation : null;
 
   return (
-    <div className="pockets">
+    <div className="pockets" data-tour="pockets">
       <div className="pocket-split">
         <article className="pocket-col">
           <div className="pocket-col__head">

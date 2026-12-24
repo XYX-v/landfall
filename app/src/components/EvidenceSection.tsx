@@ -35,7 +35,7 @@ export function EvidenceSection({
         : null;
 
   return (
-    <div className="evidence">
+    <div className="evidence" data-tour="evidence">
       <div className="evidence__grid">
         <article className="evidence-card">
           <div className="evidence-card__head">

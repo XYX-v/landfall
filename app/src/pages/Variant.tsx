@@ -25,7 +25,7 @@ export function Variant() {
   const { t, q, gene, geneState, queries } = s;
 
   useEffect(() => {
-    if (!s.expandAll || !q) return;
+    if (!s.expandAll || !q || s.tourStep !== null) return;
     const root = document.querySelector(".desk__scroll");
     if (!root) return;
     const obs = new IntersectionObserver(
@@ -43,7 +43,7 @@ export function Variant() {
       if (el) obs.observe(el);
     }
     return () => obs.disconnect();
-  }, [s.expandAll, q?.query]);
+  }, [s.expandAll, q?.query, s.tourStep]);
 
   if (!q && queries.length === 0) {
     return <div className="container page"><Loading /></div>;
@@ -224,7 +224,7 @@ export function Variant() {
                     title={t("variant.proteinMap")}
                     actions={<span className="mono tiny muted">{gene.uniprot.accession} · {gene.uniprot.length} aa</span>}
                   />
-                  <div className="track-frame">
+                  <div className="track-frame" data-tour="axis">
                     <ProteinTrack gene={gene} pos={s.pos} l1={s.l1State.data} l2={s.l2State.data} />
                   </div>
                   <div className="domain-list">
@@ -246,7 +246,7 @@ export function Variant() {
               )}
 
               {show("structure") && (
-                <section id="panel-structure" data-section="structure" role="tabpanel" aria-labelledby="tab-structure" className="vsection">
+                <section id="panel-structure" data-section="structure" data-tour="structure" role="tabpanel" aria-labelledby="tab-structure" className="vsection">
                   <SectionHead
                     title={t("variant.structureViewer")}
                     actions={

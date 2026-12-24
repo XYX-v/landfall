@@ -50,21 +50,30 @@ export function useVariantSession() {
     setExpandAll(route.params.get("view") === "all");
   }, [route.params.get("sec"), route.params.get("view")]);
 
+  const tourSection = tourStep !== null ? steps[tourStep]?.id ?? null : null;
+  const viewActive = tourSection ?? active;
+
   useEffect(() => {
     if (tourStep === null) return;
     const id = steps[tourStep]?.id;
     if (!id) return;
     const sec = parseVariantSection(id);
-    setActive(sec);
-    patchParams({ sec: sec === "overview" ? null : sec, view: expandAll ? "all" : null });
+    if (expandAll) setExpandAll(false);
+    if (active !== sec) setActive(sec);
+    patchParams({ sec: sec === "overview" ? null : sec, view: null });
   }, [tourStep, steps]);
 
   const startTour = () => {
+    setExpandAll(false);
     setTourStep(0);
-    patchParams({ tour: "1" });
+    patchParams({ tour: "1", view: null, sec: null });
   };
   const closeTour = () => {
     markTourSeen();
+    if (tourStep !== null) {
+      const id = steps[tourStep]?.id;
+      if (id) setActive(parseVariantSection(id));
+    }
     setTourStep(null);
     patchParams({ tour: null });
   };
@@ -360,7 +369,7 @@ export function useVariantSession() {
     pdbId,
     pdbe,
     alts,
-    active,
+    active: viewActive,
     setActive,
     expandAll,
     tourStep,
