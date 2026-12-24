@@ -58,10 +58,17 @@ describe("tourSteps", () => {
   test("follows on-page order: five-way before coordinates", () => {
     const steps = tourSteps((k) => k);
     expect(steps.map((s) => s.key)).toEqual([
+      "chrome",
       "five",
+      "scores",
       "coord",
       "axis",
+      "viewer",
+      "viewmode",
+      "color",
+      "layers",
       "structure",
+      "pocketctl",
       "pockets",
       "compounds",
       "evidence",

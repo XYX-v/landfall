@@ -29,10 +29,17 @@ export type TourViewport = {
 };
 
 const DEFS: Array<{ id: VariantSection; key: string; anchor: string }> = [
+  { id: "overview", key: "chrome", anchor: "[data-tour=chrome]" },
   { id: "overview", key: "five", anchor: "[data-tour=five]" },
+  { id: "overview", key: "scores", anchor: "[data-tour=scores]" },
   { id: "overview", key: "coord", anchor: "[data-tour=coord]" },
   { id: "position", key: "axis", anchor: "[data-tour=axis]" },
+  { id: "structure", key: "viewer", anchor: "[data-tour=viewer]" },
+  { id: "structure", key: "viewmode", anchor: "[data-tour=viewmode]" },
+  { id: "structure", key: "color", anchor: "[data-tour=color]" },
+  { id: "structure", key: "layers", anchor: "[data-tour=layers]" },
   { id: "structure", key: "structure", anchor: "[data-tour=structure]" },
+  { id: "pockets", key: "pocketctl", anchor: "[data-tour=pocketctl]" },
   { id: "pockets", key: "pockets", anchor: "[data-tour=pockets]" },
   { id: "compounds", key: "compounds", anchor: "[data-tour=compounds]" },
   { id: "evidence", key: "evidence", anchor: "[data-tour=evidence]" },

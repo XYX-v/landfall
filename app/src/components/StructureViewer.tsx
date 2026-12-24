@@ -424,7 +424,7 @@ export function StructureViewer({
   const hoverL2 = hover && l2Map ? l2Map.get(hover.pos) : null;
   return (
     <div className="viewer">
-      <div className="viewer__canvas-wrap" ref={wrapRef}>
+      <div className="viewer__canvas-wrap" ref={wrapRef} data-tour="viewer">
         <canvas
           ref={canvasRef}
           className="viewer__canvas"
@@ -474,7 +474,7 @@ export function StructureViewer({
       </div>
 
       <div className="viewer__bar">
-        <div className="seg">
+        <div className="seg" data-tour="viewmode">
           {structure.af && (
             <button type="button" className={cx(mode === "af" && "is-on")} onClick={() => setMode("af")}>
               {t("variant.viewAF")}
@@ -486,7 +486,7 @@ export function StructureViewer({
             </button>
           )}
         </div>
-        <div className="seg">
+        <div className="seg" data-tour="color">
           <button type="button" className={cx(colorMode === "plddt" && "is-on")} onClick={() => setColorMode("plddt")} disabled={mode === "xp"}>
             {t("variant.colorPlddt")}
           </button>
@@ -494,7 +494,7 @@ export function StructureViewer({
             {t("variant.colorL2")}
           </button>
         </div>
-        <div className="viewer__toggles">
+        <div className="viewer__toggles" data-tour="layers">
           <label className="mini-check">
             <input type="checkbox" checked={showMutation} onChange={(e) => setShowMutation(e.target.checked)} />
             <span>{t("variant.layerMutation")}</span>
@@ -522,22 +522,24 @@ export function StructureViewer({
             </label>
           ) : null}
         </div>
-        {showPockets && (
-          <select
-            className="viewer__select"
-            value={pocketSource}
-            onChange={(e) => setPocketSource(e.target.value as any)}
-            aria-label={t("variant.pockets")}
-          >
-            <option value="experimental">{t("variant.pocketExperimental")}</option>
-            <option value="fpocket">fpocket</option>
-            <option value="p2rank">P2Rank</option>
-            <option value="landfall">{t("variant.pocketLandfall")}</option>
-          </select>
-        )}
-        <button type="button" className="btn btn--ghost btn--tiny" onClick={reset}>
-          {t("action.reset")}
-        </button>
+        <div className="viewer__pocketctl" data-tour="pocketctl">
+          {showPockets && (
+            <select
+              className="viewer__select"
+              value={pocketSource}
+              onChange={(e) => setPocketSource(e.target.value as any)}
+              aria-label={t("variant.pockets")}
+            >
+              <option value="experimental">{t("variant.pocketExperimental")}</option>
+              <option value="fpocket">fpocket</option>
+              <option value="p2rank">P2Rank</option>
+              <option value="landfall">{t("variant.pocketLandfall")}</option>
+            </select>
+          )}
+          <button type="button" className="btn btn--ghost btn--tiny" onClick={reset}>
+            {t("action.reset")}
+          </button>
+        </div>
       </div>
       {showAtoms && atomStatus === "loading" && <p className="viewer__atom-note muted tiny">{t("variant.atomsLoading")}</p>}
       {showAtoms && atomStatus === "fail" && <p className="viewer__atom-note muted tiny">{t("variant.atomsFail")}</p>}

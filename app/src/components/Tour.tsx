@@ -9,6 +9,17 @@ function navHeight(): number {
   return Number.isFinite(n) && n > 0 ? n : 60;
 }
 
+function queryTourAnchor(sel: string): Element | null {
+  const nodes = document.querySelectorAll(sel);
+  for (const el of nodes) {
+    const r = el.getBoundingClientRect();
+    const style = getComputedStyle(el);
+    if (style.display === "none" || style.visibility === "hidden") continue;
+    if (r.width > 2 && r.height > 2) return el;
+  }
+  return nodes[0] ?? null;
+}
+
 function revealTarget(el: Element, cardH: number, mobile: boolean) {
   const scroller = el.closest(".desk__scroll") as HTMLElement | null;
   if (!scroller) {
@@ -95,9 +106,9 @@ export function Tour({
     const apply = () => {
       if (cancelled) return;
       document.querySelectorAll(".is-tour-target").forEach((el) => el.classList.remove("is-tour-target"));
-      const target = document.querySelector(current.anchor);
+      const target = queryTourAnchor(current.anchor);
       if (!target) {
-        if (tries < 24) {
+        if (tries < 90) {
           tries += 1;
           frame = window.requestAnimationFrame(apply);
         }
@@ -115,13 +126,17 @@ export function Tour({
       frame = window.requestAnimationFrame(apply);
     });
     const onScrollOrResize = () => {
-      const target = document.querySelector(current.anchor);
+      const target = queryTourAnchor(current.anchor);
       if (target) measure(target);
     };
     scroller?.addEventListener("scroll", onScrollOrResize, { passive: true });
     window.addEventListener("resize", onScrollOrResize);
+    const stage = document.querySelector(".desk__stage");
+    const mo = new MutationObserver(() => apply());
+    if (stage) mo.observe(stage, { childList: true });
     return () => {
       cancelled = true;
+      mo.disconnect();
       window.cancelAnimationFrame(frame);
       scroller?.removeEventListener("scroll", onScrollOrResize);
       window.removeEventListener("resize", onScrollOrResize);

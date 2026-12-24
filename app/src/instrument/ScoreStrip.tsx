@@ -42,7 +42,7 @@ export function ScoreStrip({
 }) {
   if (!items.length) return null;
   return (
-    <div className="desk__scores" role="group" aria-label={label}>
+    <div className="desk__scores" data-tour="scores" role="group" aria-label={label}>
       {items.map((x) => (
         <div className="desk__score" key={x.label}>
           <span>{x.label}</span>

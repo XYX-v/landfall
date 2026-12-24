@@ -1358,6 +1358,12 @@ a.icon-btn.head-search-mobile {
   border-top: 1px solid var(--line);
   background: var(--bg-elev);
 }
+.viewer__pocketctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 .seg {
   display: inline-flex;
   border: 1px solid var(--line);

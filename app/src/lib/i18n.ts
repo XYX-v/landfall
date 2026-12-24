@@ -724,6 +724,11 @@ export const dict: Record<string, Entry> = {
     zh: "看 MANE、参考氨基酸和 CDS。切换转录本后，蛋白位置和模型读数一起更新。不在 CDS 内就不要继续读结构。概览上的「编号锁」对照基因组 / cDNA / UniProt / AlphaFold / PDB auth 与 label。residue_hit 缺则结构编号为 —。",
     en: "Check MANE, the reference residue and the CDS. Switching transcripts updates protein position and model readings. Skip structure if the site is outside the CDS. Numbering lock compares genome / cDNA / UniProt / AlphaFold / PDB auth vs label. If residue_hit is missing, structure numbers stay —.",
   },
+  "tour.chrome.t": { zh: "顶栏", en: "Top bar" },
+  "tour.chrome.b": {
+    zh: "指南是课堂任务和这份导览的文字版。模型是 L1 / L2 / L3 的版本与口径，不是在线预测器。方法写这套演示怎么做出来。对照是两条预计算记录并排，不是本页的位点五字段。数据是随包文件和覆盖，不注释新突变。关于写边界和仅教学。搜索在右上角。编号锁、化合物配对、缺记矩阵不在顶栏，从突变页进去。",
+    en: "Guide is the classroom tasks and the written form of this tour. Models are L1 / L2 / L3 versions and scope, not an online predictor. Methods is how this demo was made. Compare is two precomputed records side by side, not the five fields on this page. Data is the bundled files and coverage; new variants are not annotated. About is the boundary and teaching-only note. Search is at the top right. Numbering lock, compound pairs and the missing matrix are not in this bar; they open from the variant page.",
+  },
   "tour.five.t": { zh: "位点对照", en: "Site juxtaposition" },
   "tour.five.b": {
     zh: "同一残基上已记录的五个字段：L1 GBDT、L1 GNN、AlphaMissense、实验口袋、ChEMBL ≥10×。缺记为 —，不填 0。产品 L1 是 l1-evo-0.1 GBDT；p_gnn 来自旧版 l1-small-0.3，只有 3 条。右上角「缺记矩阵」打开 26 行谁有记录。",
@@ -731,10 +736,40 @@ export const dict: Record<string, Entry> = {
   },
   "tour.axis.t": { zh: "蛋白轴", en: "Protein axis" },
   "tour.axis.b": { zh: "结构域、ClinVar、gnomAD、AlphaMissense、L1、L2 共用一条 UniProt 轴。先看突变竖线在哪个结构域。", en: "Domains, ClinVar, gnomAD, AlphaMissense, L1 and L2 share one UniProt axis. First see which domain the marker falls in." },
-  "tour.structure.t": { zh: "3D 与 pLDDT", en: "3D and pLDDT" },
+  "tour.scores.t": { zh: "左边读数条", en: "Score chips on the left" },
+  "tour.scores.b": {
+    zh: "3D 上方的 L1 / AM / L2 / Å 与右边位点对照是同一套已记录读数。缺记为 —，不填 0。Å 只在写入 ligand_dist 时出现。",
+    en: "L1 / AM / L2 / Å above the 3D view are the same recorded values as the site juxtaposition. Missing stays —, never 0. Å appears only when ligand_dist is written.",
+  },
+  "tour.viewer.t": { zh: "3D 画布", en: "3D canvas" },
+  "tour.viewer.b": {
+    zh: "左边一直开着，不随右边分栏关掉。拖动旋转，滚轮缩放。左上角是当前模型、Cα 数、平均 pLDDT；开着 10 Å 时显示邻域计数。本页默认画 Cα 轨迹，不是全原子。",
+    en: "The 3D pane stays open; the right tabs do not close it. Drag to rotate, scroll to zoom. The HUD is the current model, Cα count and mean pLDDT; the 10 Å count appears when that layer is on. This page draws a Cα trace, not a full-atom model.",
+  },
+  "tour.viewmode.t": { zh: "AlphaFold 与实验结构", en: "AlphaFold and experimental" },
+  "tour.viewmode.b": {
+    zh: "AlphaFold 是预测模型。实验结构是 PDB 坐标系。两套坐标不要叠着读。实验配体只在切到实验结构后出现，仍留在实验坐标系。叠合 RMSD 写在右边结构栏。",
+    en: "AlphaFold is a predicted model. The experimental structure is in the PDB frame. Do not read the two frames as one. Ligands appear only after switching to the experimental structure, and they stay in that frame. Superposition RMSD is on the structure panel.",
+  },
+  "tour.color.t": { zh: "按 pLDDT / 按 L2", en: "Colour by pLDDT / L2" },
+  "tour.color.b": {
+    zh: "按 pLDDT 给 AlphaFold 着色，低分区域不要过度解读。切到实验结构时这一项不可用。按 L2 用残基排序分数着色。L2 不是口袋预测器。色标在 3D 下方。",
+    en: "Colour-by-pLDDT applies to AlphaFold; do not over-read low-pLDDT regions. It is disabled on the experimental structure. Colour-by-L2 uses residue ranks. L2 is not a pocket predictor. The legend sits under the 3D view.",
+  },
+  "tour.layers.t": { zh: "图层", en: "Layers" },
+  "tour.layers.b": {
+    zh: "突变残基是当前蛋白位置。10 Å 邻域来自 neighbors_10A，不是现场计算。实验口袋残基来自 mmCIF 里配体 5 Å 内的聚合物残基。原子（需联网）拉取 AlphaFold CIF；离线或跨域失败时仍显示 Cα。",
+    en: "Variant marks the current protein position. 10 Å neighbors come from neighbors_10A, not a live calculation. Experimental pocket residues are polymer residues within 5 Å of a ligand in the mmCIF. Atoms (needs network) fetch the AlphaFold CIF; if that fails, the Cα trace stays.",
+  },
+  "tour.structure.t": { zh: "结构栏与编号锁", en: "Structure panel and numbering lock" },
   "tour.structure.b": {
-    zh: "低 pLDDT 区域不要过度解读。实验配体只在实验结构坐标系显示。叠合 RMSD 大时会告警。10 Å 邻域来自 neighbors_10A。结构标题旁的「编号锁」打开 auth / label。",
-    en: "Do not over-read low-pLDDT regions. Experimental ligands stay in the experimental frame. A large superposition RMSD raises a warning. 10 Å neighbors come from neighbors_10A. Numbering lock beside the structure heading opens auth / label.",
+    zh: "右边写 AlphaFold 模型、平均 pLDDT、覆盖、实验 PDB 和叠合 RMSD。RMSD 大时不要把实验配体读到 AlphaFold 坐标系。标题旁「编号锁」对照 UniProt / AlphaFold / PDB auth 与 label。residue_hit 缺则结构编号为 —。",
+    en: "The right panel records the AlphaFold model, mean pLDDT, coverage, experimental PDB and superposition RMSD. If RMSD is large, do not read ligands in the AlphaFold frame. Numbering lock beside the heading compares UniProt / AlphaFold / PDB auth vs label. If residue_hit is missing, structure numbers stay —.",
+  },
+  "tour.pocketctl.t": { zh: "口袋来源与重置", en: "Pocket source and reset" },
+  "tour.pocketctl.b": {
+    zh: "下拉在实验口袋、fpocket、P2Rank、L2 残基簇之间切换 3D 显示。fpocket / P2Rank 是外部工具，未运行就没有记录。L2 只排序残基，不是口袋检测。重置视角只恢复旋转和缩放，不改图层。",
+    en: "The menu switches the 3D overlay among experimental pockets, fpocket, P2Rank and L2 residue clusters. fpocket / P2Rank are external tools; if they were not run, nothing is recorded. L2 ranks residues, it does not detect pockets. Reset view restores rotation and zoom only, not the layers.",
   },
   "tour.pockets.t": { zh: "口袋", en: "Pockets" },
   "tour.pockets.b": {

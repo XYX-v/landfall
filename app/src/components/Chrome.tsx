@@ -40,7 +40,7 @@ export function Header() {
           <span className="brand__name">Landfall</span>
         </a>
 
-        <nav className="site-nav" aria-label="Primary">
+        <nav className="site-nav" data-tour="chrome" aria-label="Primary">
           {navLinks.map((l) => (
             <a key={l.path} href={hrefFor(l.path)} className={cx("site-nav__link", current === l.path && "is-active")}>
               {t(l.key)}
@@ -123,6 +123,7 @@ export function Header() {
             onClick={() => setMenu((v) => !v)}
             aria-label={t("nav.menu")}
             aria-expanded={menu}
+            data-tour="chrome"
           >
             <span className="menu-glyph" aria-hidden="true">
               <i />
