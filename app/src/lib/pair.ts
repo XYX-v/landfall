@@ -54,6 +54,10 @@ export function collapseImpacts(impacts: ChemblImpact[]): CollapsedImpact[] {
   return [...map.values()];
 }
 
+export function impactsForMutation(impacts: ChemblImpact[] | undefined, mutation: string): ChemblImpact[] {
+  return (impacts ?? []).filter((i) => i.mutation === mutation);
+}
+
 export function pairPack(
   gene: GeneBundle | null,
   index: DemoIndex | null,
@@ -75,12 +79,13 @@ export function pairPack(
   if (scope.source === "bundle") {
     const chembl = gene?.chembl;
     if (!chembl || chembl.mutation !== mut) return null;
+    const impacts = impactsForMutation(chembl.impacts, mut);
     return {
       scope,
       pairs: chembl.pairs ?? [],
-      impacts: chembl.impacts ?? [],
+      impacts,
       nPairsAll: chembl.pairs?.length ?? null,
-      nPosAll: (chembl.impacts ?? []).filter((i) => i.source === "experiment" && i.y === 1).length,
+      nPosAll: impacts.filter((i) => i.source === "experiment" && i.y === 1).length,
       split: null,
       method: chembl.method ?? chembl.pairs?.[0]?.method ?? null,
       dataSource: `demo-data/genes/${symbol}.json`,

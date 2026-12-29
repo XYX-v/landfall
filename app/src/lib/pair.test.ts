@@ -73,5 +73,20 @@ describe("pair helpers", () => {
     } as unknown as DemoIndex;
     expect(pairPack(gene, index, "EGFR", "T790M")?.dataField).toBe("l3_examples[].impacts");
     expect(pairPack(gene, index, "EGFR", "L858R")?.dataSource).toContain("EGFR.json");
+
+    const mixed = {
+      symbol: "EGFR",
+      chembl: {
+        mutation: "L858R",
+        pairs: [],
+        impacts: [
+          { chembl_id: "CHEMBL_L858R", mutation: "L858R", source: "experiment", y: 1 },
+          { chembl_id: "CHEMBL_T790M", mutation: "T790M", source: "experiment", y: 1 },
+        ],
+      },
+    } as unknown as GeneBundle;
+    const l858r = pairPack(mixed, index, "EGFR", "L858R");
+    expect(l858r?.impacts.map((i) => i.mutation)).toEqual(["L858R"]);
+    expect(l858r?.nPosAll).toBe(1);
   });
 });

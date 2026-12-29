@@ -9,6 +9,7 @@ import { download, safeName, sessionCsv, sessionHtml, sessionJson, sessionScript
 import { markTourSeen, tourSeen, tourSteps } from "../lib/tour";
 import { parseVariantSection, type VariantSection } from "../lib/section";
 import { atQueryMatches, fiveWay } from "../lib/landing";
+import { impactsForMutation } from "../lib/pair";
 
 export function useVariantSession() {
   const route = useRoute();
@@ -130,8 +131,9 @@ export function useVariantSession() {
   const impactInfo = useMemo(() => {
     if (!q) return null;
     const m = mutationOf(q);
-    if (gene?.chembl?.mutation === m && (gene.chembl.impacts?.length ?? 0) > 0) {
-      return { impacts: gene.chembl!.impacts!, source: `demo-data/genes/${gene.symbol}.json`, field: "chembl.impacts", fromL3Examples: false };
+    const bundleImpacts = impactsForMutation(gene?.chembl?.impacts, m);
+    if (gene?.chembl?.mutation === m && bundleImpacts.length > 0) {
+      return { impacts: bundleImpacts, source: `demo-data/genes/${gene.symbol}.json`, field: "chembl.impacts", fromL3Examples: false };
     }
     const ex = index?.l3_examples?.find((e: { symbol?: string; mutation?: string; impacts?: unknown[] }) => e.symbol === q.gene && e.mutation === m);
     if (ex?.impacts?.length) {
