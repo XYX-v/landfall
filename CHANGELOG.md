@@ -8,6 +8,7 @@
 - ClinVar rows come from every `clinvar.sites` entry. The page previously read `lollipops`, which stops at 400 rows in 15 of the 18 genes.
 - GBA: AlphaFold model AF-P04062-F1 added. Its ClinVar count shows — because no row matched the gene symbol; it used to show 0.
 - Scores no longer count up from 0. The tour is six steps and starts only on request; the full tour is on the guide page.
+- The 3D preview on the home, gene and compare pages turns continuously; it rests under a reduced-motion preference.
 - Phone variant page scrolls as one page. No text under 12 px, and text contrast raised in both themes.
 - Service worker cache is `landfall-v2`. Frozen `results/models/` unchanged.
 

@@ -21,7 +21,7 @@ export function HeroTrace({
   const { data } = useStructure(symbol);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
-  const state = useRef({ rx: -0.3, ry: 0.4, spin: 0.006 });
+  const state = useRef({ rx: -0.3, ry: 0.4 });
   const parsed = mutation.match(/^([A-Z])(\d+)([A-Z])$/i);
 
   useEffect(() => {
@@ -54,13 +54,9 @@ export function HeroTrace({
     let raf = 0;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const born = performance.now();
-    state.current.spin = reduce ? 0 : 0.006;
     const draw = (time: number) => {
       const st = state.current;
-      if (st.spin > 0) {
-        st.ry += st.spin;
-        st.spin = st.spin * 0.978 < 0.0002 ? 0 : st.spin * 0.978;
-      }
+      if (!reduce) st.ry += 0.0022;
       const cosX = Math.cos(st.rx);
       const sinX = Math.sin(st.rx);
       const cosY = Math.cos(st.ry);
@@ -101,12 +97,13 @@ export function HeroTrace({
         const ease = 1 - (1 - drop) ** 3;
         const py = mut.y - (1 - ease) * 78;
         drawMutationPin(ctx, mut.x, mut.y, {
-          time: reduce || ease >= 1 ? 0 : time,
+          time: reduce ? 0 : time,
           pinY: py,
           alpha: ease,
         });
       }
-      const settled = state.current.spin === 0 && time - born > 1400;
+      // turns continuously; only a reduced-motion preference lets it rest
+      const settled = reduce && time - born > 1400;
       if (settled) {
         raf = 0;
         return;
