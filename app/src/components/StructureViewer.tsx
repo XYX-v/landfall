@@ -13,10 +13,8 @@ type ColorMode = "plddt" | "l2";
 
 type Pt = { x: number; y: number; z: number; plddt?: number | null; pos: number };
 
-/** One settling turn on arrival, then the model rests. Never a permanent loop. */
-const SPIN_START = 0.0075;
-const SPIN_DECAY = 0.976;
-const SPIN_STOP = 0.00022;
+/** Continuous turn, as before; it pauses while the pointer drags. */
+const SPIN = 0.0028;
 
 const LIGAND_COLORS = ["#ffb35c", "#6fe0c8", "#9aa8ff", "#ff8f8f", "#d3a4ff", "#f2e27a", "#8fd0ff", "#ff9ad5"];
 
@@ -60,7 +58,7 @@ export function StructureViewer({
   const { t } = useApp();
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const stateRef = useRef({ rx: -0.35, ry: 0.6, zoom: 1, spin: 0, dirty: true, dragging: false, lastX: 0, lastY: 0 });
+  const stateRef = useRef({ rx: -0.35, ry: 0.6, zoom: 1, spin: 0, auto: true, dirty: true, dragging: false, lastX: 0, lastY: 0 });
   const touch = useCallback(() => {
     stateRef.current.dirty = true;
   }, []);
@@ -199,10 +197,7 @@ export function StructureViewer({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       const st = stateRef.current;
-      if (st.spin > 0 && !st.dragging) {
-        st.ry += st.spin;
-        st.spin = st.spin * SPIN_DECAY < SPIN_STOP ? 0 : st.spin * SPIN_DECAY;
-      }
+      if (st.auto && !st.dragging) st.ry += SPIN;
       const { rx, ry, zoom } = st;
       const cosX = Math.cos(rx);
       const sinX = Math.sin(rx);
@@ -339,7 +334,7 @@ export function StructureViewer({
             ?? gene.transcripts.find((tr) => tr.protein?.[pos - 1])?.protein?.[pos - 1]
             ?? "";
           drawMutationPin(ctx, pt.x, pt.y, {
-            time: stateRef.current.spin > 0 ? time : 0,
+            time: stateRef.current.auto ? time : 0,
             label: mutationLabel || (aa ? `p.${aa}${pos}` : `p.${pos}`),
             maxX: w - 86,
           });
@@ -361,13 +356,12 @@ export function StructureViewer({
     [geometry, colorMode, l2Map, showMutation, showNeighbors, neighborSet, pos, showPockets, pockets, pocketSource, mode, showLigands, gene, mutationLabel, showAtoms],
   );
 
-  // Redraw on demand only: a resting canvas should not hold a frame loop.
   useEffect(() => {
     stateRef.current.dirty = true;
     let raf = 0;
     const loop = (time: number) => {
       const st = stateRef.current;
-      if (st.dirty || st.spin > 0 || st.dragging) {
+      if (st.auto || st.dirty || st.dragging) {
         st.dirty = false;
         draw(time);
       }
@@ -386,17 +380,13 @@ export function StructureViewer({
     return () => mo.disconnect();
   }, [touch]);
 
-  // Arrival turn, so the shape reads as three-dimensional without looping.
   useEffect(() => {
-    if (!geometry) return;
-    stateRef.current.spin = prefersReducedMotion() ? 0 : SPIN_START;
-    stateRef.current.dirty = true;
-  }, [geometry]);
+    stateRef.current.auto = !prefersReducedMotion();
+  }, []);
 
   const onPointerDown = (e: React.PointerEvent) => {
     (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
     stateRef.current.dragging = true;
-    stateRef.current.spin = 0;
     stateRef.current.lastX = e.clientX;
     stateRef.current.lastY = e.clientY;
     setDragHint(false);
@@ -410,7 +400,6 @@ export function StructureViewer({
       st.lastY = e.clientY;
       st.ry += dx * 0.008;
       st.rx = Math.max(-1.5, Math.min(1.5, st.rx + dy * 0.008));
-      st.spin = 0;
       st.dirty = true;
       return;
     }
