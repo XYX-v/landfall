@@ -14,7 +14,9 @@ Or `cd app; npm install; npm run dev`. Open the URL Vite prints. Default theme i
 
 Three-minute walkthrough (read aloud while recording): `docs/demo-script.md`. Public site: https://xyx-v.github.io/landfall/
 
-Batch table: `#/lab`. Paste queries or upload CSV. The static site can list the 26 demo records. Connect the local API (`python -m landfall serve-api`) to score other missense on those 18 genes. See `docs/lab-api.md`.
+Any missense substitution in the 18 genes opens, for example `#/v/TP53/R175G`. Without a full record the page shows the L1, L2, AlphaMissense and ClinVar values stored for that gene, plus 3D where a structure file exists; anything not stored is `—`.
+
+Batch table: `#/lab`. Paste queries or upload CSV / VCF. The public site reads the same gene files in the browser, so other missense in the 18 genes is annotated without the local API. Connect the local API (`python -m landfall serve-api`) only for the 250-gene panel. Classroom cases: `#/course`. Frozen-file audit: `#/audit`. Evidence filters: `#/graph`. See `docs/lab-api.md`, `docs/course-guide.md`, `docs/prd-a-b.md`, and `docs/reproduce.md`.
 
 ## Five investigations
 
@@ -57,6 +59,7 @@ Open `#/v/TP53/R175H`.
 
 - Protein track + AlphaMissense saturation: each cell is one substitution. Clicking a cell is a hypothetical mutation, not a new annotation.
 - Several TP53 demo variants exist (R175H, R248Q, R273H) for same-gene compare.
+- A substitution without its own ClinVar row, such as `#/v/TP53/R175G`, still lists the ClinVar rows at residue 175.
 
 ## Keyboard
 

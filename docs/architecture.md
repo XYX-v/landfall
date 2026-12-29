@@ -34,7 +34,7 @@ Environment: `LANDFALL_DEMO_DATA` overrides the demo JSON directory. `VITE_LANDF
 
 ## Honesty
 
-- 18 genes, 26 precomputed queries. Other missense in the 18 genes opens from the gene bundle and score tables; the browser reads values and never computes a score.
+- 18 genes, 26 full records. Other missense in the 18 genes opens from the gene bundle and score tables; the browser reads values and never computes a score.
 - Missing values stay missing (`null` / `—`). Never fill with 0.
 - L1 and AlphaMissense are separate fields. They are never summed.
 - L2 ranks residues. It does not predict pocket coordinates (`not_a_pocket_location`).

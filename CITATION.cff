@@ -4,8 +4,8 @@ message: If you use this software, please cite it as below.
 type: software
 authors:
   - family-names: Landfall contributors
-version: "1.0.0"
-date-released: "2026-12-16"
+version: "1.2.0"
+date-released: "2026-12-30"
 license: MIT
 url: "https://xyx-v.github.io/landfall/"
 repository-code: "https://github.com/XYX-v/landfall"

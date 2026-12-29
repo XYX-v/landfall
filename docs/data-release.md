@@ -7,6 +7,7 @@ Research and teaching only. Missing stays missing.
 Shipped with the static site:
 
 - `demo-data/` — 18 gene bundles, 26 queries, catalog, scores, `graph.json`
+- `app/public/demo-data/lookup.json` — reference sequence and score coverage per gene, so any missense substitution can be checked and opened
 - `app/public/data/meta.json` — models/research numbers copied from `results/`
 - `app/public/reference/results/` — selected frozen JSON for source chips and `#/audit`
 
@@ -16,7 +17,7 @@ Not shipped: `results/panel_scores/` (gitignored). Public Pages cannot score the
 
 | Layer | What | Where |
 |---|---|---|
-| Demo missense | 26 records, bundles, AM, ClinVar, 3D | `demo-data/` |
+| Demo missense | 26 full records, bundles, AM, ClinVar, 3D; other substitutions read the same bundles | `demo-data/` |
 | Panel L1 | `l1-evo-0.1`, 227/250 covered | `results/panel_scores/l1_*.json` |
 | Panel L2 | `l2-evo-0.3`, 105/260 covered | `results/panel_scores/l2_*.json` |
 | Panel list | 250 genes, 240 UniProt | `results/gene_panel_250.json` |

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — 2026-12-29
+## 1.2.0 — 2026-12-30
 
 - Any missense substitution in the 18 genes opens a page. Without a full record it shows what the gene bundle and score tables hold (L1, L2, AlphaMissense, ClinVar, 3D); absent values stay —. The 26 full records are unchanged.
 - Gene pages take a site or substitution; a site alone lists its 19 options. A wrong wild-type letter or out-of-range site is explained, not corrected.
@@ -11,6 +11,7 @@
 - The 3D preview on the home, gene and compare pages, and the variant-page viewer, turn continuously; the viewer pauses while dragged and everything rests under a reduced-motion preference.
 - Phone variant page scrolls as one page. No text under 12 px, and text contrast raised in both themes.
 - Service worker cache is `landfall-v2`. Frozen `results/models/` unchanged.
+- README and docs describe the current site. `docs/reproduce.md` lists what runs from a clone.
 
 ## 1.1.4 — 2026-12-18
 

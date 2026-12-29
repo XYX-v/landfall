@@ -10,9 +10,9 @@ Research and teaching only. **Not for clinical decisions.**
 
 - **Site:** https://xyx-v.github.io/landfall/
 - **Source:** https://github.com/XYX-v/landfall
-- **Release:** https://github.com/XYX-v/landfall/releases/tag/v1.1.3
-- **Freeze:** tag `v1.1.3` / `freeze-2026-12-18-v1.1.3` (variant five-way + 10 Å neighbors). Paper header screenshots: tag **v1.1.1**.
-- Demo set: **18 genes, 26 precomputed records**. The public site is the atlas (`#/v/…`). Missing stays missing — never filled with 0.
+- **Release:** https://github.com/XYX-v/landfall/releases/tag/v1.2.0
+- Demo set: **18 genes**. Any missense substitution in them opens a page. **26** substitutions have a full record (transcript lock, pockets, compounds); the others show the scores, ClinVar rows and 3D already stored for that gene. Missing stays missing — never filled with 0.
+- Earlier snapshots stay available as tags, e.g. `v1.1.3`.
 - v1.1 pages still resolve (`#/lab` `#/course` `#/audit` `#/graph` `#/drug`) but are not in the main nav. Header layout with those items: tag **v1.1.1**.
 
 [![QR for the public site](docs/qr-pages.png)](https://xyx-v.github.io/landfall/)
@@ -29,7 +29,7 @@ Local:
 
 Or `cd app; npm install; npm run dev`. `/` focuses search; `⌘K` opens the command palette.
 
-Try `BRAF V600E`, `EGFR T790M`, `ABL1 T315I`.
+Try `BRAF V600E`, `EGFR T790M`, `ABL1 T315I`, or a substitution without a full record such as `TP53 R175G`. On a gene page, type a site such as `R175` to list its 19 substitutions.
 
 ## Models
 
@@ -79,6 +79,10 @@ docker compose up --build
 
 Then `http://localhost:8080/` (site) and `http://localhost:8000/docs` (API).
 
+## Reproduce
+
+A clone is enough to run the tests, the CLI on the 18 genes, and the site. Raw downloads and the 250-gene panel scores are not in the repository; `docs/reproduce.md` says what needs them.
+
 ## Tests
 
 ```powershell
@@ -93,6 +97,7 @@ cd app; npm run build
 |---|---|
 | `docs/lab-api.md` | Batch annotate schema, CLI, `/v1/annotate` |
 | `docs/course-guide.md` | Classroom cases and instructor links |
+| `docs/reproduce.md` | What runs from a clone, and what needs files that are not in the repository |
 | `docs/prd-a-b.md` | A+B product PRD |
 | `docs/data-release.md` | What Pages ships vs local panel files |
 | `docs/panel-support-matrix.md` | 250-gene L1/L2 file coverage |
@@ -105,7 +110,6 @@ cd app; npm run build
 | `docs/evaluation.md` | Metrics and honesty limits |
 | `docs/paper-notes.md` | Map from thesis sections to `results/` (paper not in this repo) |
 
-Course email deadline: **2027-01-01**.
 
 ## Layout
 

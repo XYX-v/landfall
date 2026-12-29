@@ -2,7 +2,7 @@
 
 Research and teaching only. Not for clinical decisions. Missing scores stay missing and are never filled with 0.
 
-The public Pages site does not annotate new variants in the browser. Batch scoring uses the local API (`python -m landfall serve-api`) after an explicit **Connect local API** click. The site never probes `127.0.0.1:8000` on a public host until that opt-in.
+The public Pages site annotates missense substitutions in the 18 demo genes in the browser, from the gene files it ships. The local API (`python -m landfall serve-api`) adds the 250-gene panel and the command-line schema. The site calls it only after an explicit **Connect local API** click and never probes `127.0.0.1:8000` on a public host before that.
 
 ## Schema
 
@@ -67,7 +67,7 @@ Body may be `{ "queries": ["BRAF V600E"] }` or `{ "rows": [{ "id": "r1", "query"
 
 ## Product UI
 
-`#/lab` pastes or uploads CSV / JSON / VCF. Without the local API it can only tabulate the 26 demo records from static `demo-data/`. Connecting the API sends the list to `/v1/annotate`. The 250-gene panel toggle requires that connection.
+`#/lab` pastes or uploads CSV / JSON / VCF. Without the local API it annotates the 26 full records and any other missense substitution in the 18 genes from static `demo-data/`; rows it cannot place say why. Connecting the API sends the list to `/v1/annotate`. The 250-gene panel toggle requires that connection.
 
 `#/drug/DASATINIB` reverse-looks up `l3_examples`. `#/gene/EGFR` shows domain / structure / ClinVar / L1–L2 table counts and links to `#/graph?gene=EGFR`.
 
