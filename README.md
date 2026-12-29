@@ -105,7 +105,6 @@ cd app; npm run build
 | `docs/maf-example.maf` | MAF missense + unsupported rows |
 | `docs/usage.md` | How to read a variant page |
 | `docs/demo-script.md` | 3-minute recording voice-over |
-| `docs/usability.md` | Classmate test log (fill after real sessions) |
 | `docs/release.md` | Pages, tag, course email |
 | `docs/evaluation.md` | Metrics and honesty limits |
 | `docs/paper-notes.md` | Map from thesis sections to `results/` (paper not in this repo) |

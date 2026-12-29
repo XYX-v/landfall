@@ -17,7 +17,6 @@ Suggested Fuzhou University undergraduate structure:
 | Product | Screenshots of `app/`; URL of the public Pages site once it exists; PWA |
 | Results | Copy tables from `docs/evaluation.md`; gold standard `results/gold_standard.json`; public reproductions `results/public_reproductions.json` |
 | Failures | Frozen-test use counts; ESM homolog caveat; 40.7% L3 label mix; 155 genes without L2 |
-| Usability | `docs/usability.md` — only filled rows |
 | Limitations | Not clinical; 26 demo queries; Cα default 3D; no live annotation on Pages |
 | AI use | State that code/docs were drafted with assistance; author owns mapping, splits, and the decision to keep losing models |
 | Licence | MIT code; ChEMBL CC BY-SA 3.0; AF/AM CC BY 4.0; gnomAD CC0 |

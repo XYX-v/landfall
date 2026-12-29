@@ -170,7 +170,6 @@ python -m landfall annotate docs\batch-example.csv --format csv --out lab-demo.c
      - 每案例用时、完成率、学生最困惑的一步；
      - 哪些解释被误读；
      - 教师是否愿意再次使用。
-   - 结果写入 `docs/usability.md`。
 
 ### Phase 3：研究深水区（B，约 2–4 周，分批）
 

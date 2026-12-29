@@ -32,5 +32,3 @@ Copy buttons on `#/course` build the same URLs for the current origin.
 | `kras-g12d` | KRAS G12D | Missing AM vs G12C; L2 centre hit 0/32 belongs in the paper |
 
 Sources listed on each case are files in this repo. Do not invent extra numbers.
-
-Classroom usability logs stay empty until real testers sit down (`docs/usability.md`).

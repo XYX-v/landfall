@@ -14,27 +14,33 @@ The site is task-oriented, not a dashboard:
   discussion prompts for the course.
 - `#/v/BRAF/V600E` — investigate one variant; a “how to read this variant”
   summary and a six-item investigation checklist sit above the long report.
-- `#/v/BRAF/V600E?tour=1` — the seven-step, ~5-minute course route. It scrolls
+- `#/v/BRAF/V600E?tour=1` — the six-step tour on a full-record page. It scrolls
   each section and explains what to look at; close it any time.
 - `#/compare?left=BRAF:V600E&right=EGFR:T790M` — compare two variants field by
   field.
-- `#/gene/BRAF` — browse every demo variant in one gene, plus its MANE
-  transcript, structure availability and L2 coverage. GBA has no demo variant
-  and says so instead of hiding the gene.
+- `#/gene/BRAF` — browse one gene, plus its MANE transcript, structure
+  availability and L2 coverage. Type a site such as `R175` to list its 19
+  substitutions. GBA has no full record and says so instead of hiding the gene.
+- `#/v/TP53/R175G` — a substitution without a full record. The page shows the
+  L1, L2, AlphaMissense and ClinVar values stored for that gene, plus 3D where
+  a structure file exists. Anything not stored stays `—`.
 - `#/models`, `#/research`, `#/data` — product numbers, failed gates, frozen-test
   ledger, external validation, provenance and licences.
-- `#/lab` — paste or upload CSV / VCF; connect the local API to annotate beyond
-  the 26 static rows. The 250-gene panel stays on this machine.
+- `#/lab` — paste or upload CSV / VCF. The public site annotates any missense
+  substitution in the 18 genes from the gene files it ships. Connect the local
+  API only for the 250-gene panel. The panel stays on this machine.
 - `#/course` — six real demo cases. Instructor notes: `#/course?role=instructor`.
 
-New variants cannot be annotated live on Pages: the static build contains 26 precomputed
-records across 18 genes. Search explains this, lists same-gene demo records, and
-links to the gene page instead of returning a dead end.
+The static build ships 18 genes and 26 full records. Any other missense
+substitution in those genes opens from the same gene bundle and score tables.
+The browser reads stored values and never computes a score. A gene outside the
+demo set, a wrong wild-type letter, or a position past the reference sequence
+is rejected. Missing stays missing.
 
 ## Run
 
 ```powershell
-cd E:\生物信息学\landfall\app
+cd app
 npm install --ignore-scripts   # esbuild's postinstall is not needed for the build to run here
 npm run dev
 ```

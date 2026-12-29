@@ -45,4 +45,4 @@ Audit and Graph **read existing files**. They are not a new evaluation, not a le
 
 ## User-owned (not this repo)
 
-Paper, 3-minute recording, filled `docs/usability.md`, course email name/id.
+Paper, 3-minute recording, course email name/id.
