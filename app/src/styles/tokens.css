@@ -26,8 +26,8 @@
   --blue: #3d6ea8;
   --amber: #c48a12;
   --violet: #5b6abf;
-  --good: #2e7d4f;
-  --bad: #c4473a;
+  --good: #1c6b3a;
+  --bad: #ad3528;
   --shadow: 0 16px 40px rgba(9, 10, 13, 0.12);
   --shadow-card: 0 1px 2px rgba(9, 10, 13, 0.06), 0 10px 28px rgba(9, 10, 13, 0.06);
   --plddt-1: #ff7d45;
@@ -37,7 +37,7 @@
   --plddt-5: #0053d6;
   --font-sans: "IBM Plex Sans", "IBM Plex Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-display: "IBM Plex Sans", "IBM Plex Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --font-mono: "IBM Plex Mono", "IBM Plex Sans SC", "SFMono-Regular", Consolas, "PingFang SC", "Microsoft YaHei", monospace;
   --max: 1280px;
   --gutter: clamp(28px, 5vw, 72px);
   --nav-h: 60px;

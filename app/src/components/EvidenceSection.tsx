@@ -57,13 +57,13 @@ export function EvidenceSection({
                     </Badge>
                   </div>
                   <div className="stars" aria-label={`${c.stars ?? 0} ${t("common.stars")}`}>
-                    <span className="mono tiny stars__n">{c.stars ?? "—"}★</span>
+                    <span className="mono tiny stars__n">{c.stars ?? "—"}</span>
                     {Array.from({ length: 4 }).map((_, i) => (
                       <span key={i} className={i < (c.stars ?? 0) ? "on" : "off"} aria-hidden="true">★</span>
                     ))}
                   </div>
                   <span className="mono tiny">
-                    chr{c.pos} {c.ref}&gt;{c.alt}
+                    {gene.gene?.chrom ? `chr${gene.gene.chrom.replace(/^chr/i, "")}:${c.pos}` : c.pos} {c.ref}&gt;{c.alt}
                   </span>
                 </div>
               ))}

@@ -10,6 +10,7 @@ import { AtlasList } from "../atlas/AtlasList";
 import { groupQueries } from "../atlas/group";
 import { ScoreStrip } from "../instrument/ScoreStrip";
 import { ProteinTrack } from "../components/ProteinTrack";
+import { GeneOpen } from "../components/GeneOpen";
 
 export function GenePage() {
   const route = useRoute();
@@ -58,7 +59,8 @@ export function GenePage() {
   const pdb = gene.structure?.experimental?.pdb_id ?? null;
   const afOk = gene.structure?.alphafold?.ok === true;
   const structureKey = pdb && afOk ? "gene.structureYes" : afOk ? "gene.structureAfOnly" : pdb ? "gene.structureXpOnly" : "gene.structureNo";
-  const clinvarN = gene.clinvar?.n_snv_mapped_to_active_isoform ?? gene.clinvar?.lollipops?.length ?? 0;
+  // No ClinVar row matched this gene symbol at all: that is "not recorded", not a count of zero.
+  const clinvarN = gene.clinvar?.n_records_in_geneinfo ? gene.clinvar.n_snv_mapped_to_active_isoform ?? null : null;
   const l1N = l1State.data?.cells?.length ?? 0;
   const l2N = l2State.data?.residues?.length ?? 0;
 
@@ -98,36 +100,37 @@ export function GenePage() {
             <dt>{t("gene.structure")}</dt>
             <dd>
               {t(structureKey)}{pdb ? ` · ${pdb}` : ""}
-              <SourceChip path={`demo-data/genes/${gene.symbol}.json`} field="structure" />
             </dd>
           </div>
           <div>
             <dt>{t("gene.domains")}</dt>
             <dd>
-              <span className="mono">{fmtInt(domains.length)}</span>
+              <span className={domains.length ? "mono" : "muted"}>{domains.length ? fmtInt(domains.length) : t("gene.noDomain")}</span>
               {domainNames.length > 0 && <span className="gene-domain-names">{domainNames.join(" · ")}</span>}
-              <SourceChip path={`demo-data/genes/${gene.symbol}.json`} field="uniprot.features" />
             </dd>
           </div>
           <div>
             <dt>{t("gene.colClinvar")}</dt>
             <dd>
-              <span className="mono">{fmtInt(clinvarN)}</span>
-              <SourceChip path={`demo-data/genes/${gene.symbol}.json`} field="clinvar" />
+              <span className="mono">{clinvarN === null ? "—" : fmtInt(clinvarN)}</span>
             </dd>
           </div>
           <div>
             <dt>{t("gene.coverage")}</dt>
             <dd>
               <span className="mono">
-                L1 {fmtInt(l1N)}{l1State.data?.model_version ? ` · ${l1State.data.model_version}` : ""} · L2 {fmtInt(l2N)}
-                {l2State.data?.model_version ? ` · ${l2State.data.model_version}` : ""}
+                L1 {l1State.data ? fmtInt(l1N) : "—"} · L2 {l2State.data ? fmtInt(l2N) : "—"}
               </span>
-              <SourceChip path={`demo-data/scores/l1_${gene.symbol}.json`} field="n / model_version" />
-              <SourceChip path={`demo-data/scores/l2_${gene.symbol}.json`} field="n / model_version" />
             </dd>
           </div>
         </dl>
+        <div className="gene-sources">
+          <span className="muted">{t("gene.sources")}</span>
+          <SourceChip path={`demo-data/genes/${gene.symbol}.json`} field="structure / uniprot.features / clinvar" label={t("gene.srcBundle")} />
+          <SourceChip path={`demo-data/scores/l1_${gene.symbol}.json`} field="n / model_version" label="L1" />
+          <SourceChip path={`demo-data/scores/l2_${gene.symbol}.json`} field="n / model_version" label="L2" />
+        </div>
+        <GeneOpen symbol={gene.symbol} />
         {partner && (
           <p className="atlas-sub">
             <a className="btn btn--ghost btn--tiny" href={`#/compare?left=${gene.symbol}:${mutationOf(rows[0])}&right=${partner}`}>

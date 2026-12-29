@@ -19,6 +19,7 @@ import { VariantHead, VariantIdent } from "../instrument/VariantHead";
 import { useVariantSession } from "../instrument/useVariantSession";
 import { LandingCompare } from "../components/LandingCompare";
 import { VARIANT_SECTIONS, type VariantSection } from "../lib/section";
+import { DerivedVariant } from "./Derived";
 
 export function Variant() {
   const s = useVariantSession();
@@ -36,7 +37,7 @@ export function Variant() {
         const id = hit?.target.getAttribute("data-section");
         if (id) s.setActive(id as VariantSection);
       },
-      { root, rootMargin: "-10% 0px -65% 0px", threshold: [0.08, 0.25, 0.5] },
+      { root: getComputedStyle(root).overflowY === "visible" ? null : root, rootMargin: "-10% 0px -65% 0px", threshold: [0.08, 0.25, 0.5] },
     );
     for (const id of VARIANT_SECTIONS) {
       const el = document.getElementById(`panel-${id}`);
@@ -50,21 +51,9 @@ export function Variant() {
   }
 
   if (!q) {
-    return (
-      <div className="container page not-found-variant">
-        <span className="eyebrow">{s.symbol || "—"} {s.mut}</span>
-        <h1 className="display">{t("variant.notFound")}</h1>
-        <p className="lede">{t("variant.notFoundHint")}</p>
-        <div className="chips">
-          {s.alts.map((h) => (
-            <a className="chip" key={h.query.query} href={queryHref(h.query)}>
-              {h.query.query}
-            </a>
-          ))}
-          <a className="chip" href="#/search">{t("nav.search")}</a>
-        </div>
-      </div>
-    );
+    if (!s.derived && !s.dataError) return <div className="container page"><Loading /></div>;
+    if (s.derived?.ok) return <DerivedVariant res={s.derived} />;
+    return <VariantMiss s={s} />;
   }
 
   if (geneState.error) {
@@ -91,9 +80,16 @@ export function Variant() {
       document.getElementById(`tab-${id}`)?.focus();
       const root = document.querySelector(".desk__scroll") as HTMLElement | null;
       const panel = document.getElementById(`panel-${id}`);
-      if (s.expandAll && panel && root) {
+      if (s.expandAll && panel && root && getComputedStyle(root).overflowY !== "visible") {
         const y = panel.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop - 8;
         root.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        return;
+      }
+      if (root && getComputedStyle(root).overflowY === "visible") {
+        const tabs = document.querySelector(".desk__tabs") as HTMLElement | null;
+        const target = (s.expandAll && panel ? panel : root).getBoundingClientRect().top;
+        const edge = (tabs?.getBoundingClientRect().height ?? 0) + (Number.parseFloat(getComputedStyle(tabs ?? root).top) || 0);
+        if (s.expandAll || target < edge) window.scrollBy({ top: target - edge, behavior: "auto" });
         return;
       }
       root?.scrollTo({ top: 0 });
@@ -165,6 +161,13 @@ export function Variant() {
                 aria-controls={`panel-${id}`}
                 tabIndex={s.active === id ? 0 : -1}
                 className={cx(s.active === id && "is-active")}
+                ref={(el) => {
+                  // keep the current tab visible in the phone tab row
+                  const bar = el?.parentElement;
+                  if (!el || !bar || s.active !== id || bar.dataset.at === id) return;
+                  bar.dataset.at = id;
+                  bar.scrollLeft = el.offsetLeft - (bar.clientWidth - el.offsetWidth) / 2;
+                }}
                 onClick={() => go(id)}
               >
                 <span className="ot-jump__label">{t(`variant.${id}`)}</span>
@@ -365,6 +368,80 @@ export function Variant() {
       </div>
       {s.tourStep !== null && (
         <Tour steps={s.steps} step={s.tourStep} onStep={s.setTourStep} onClose={s.closeTour} />
+      )}
+    </div>
+  );
+}
+
+/**
+ * Nothing matched. Say which part of the input failed and offer the nearest
+ * real thing, instead of a bare "not found".
+ */
+function VariantMiss({ s }: { s: ReturnType<typeof useVariantSession> }) {
+  const { t, derived, symbol, mut, suggestions } = s;
+  const reason = derived && !derived.ok ? derived.reason : "no-gene";
+  const geneName = derived?.gene?.symbol ?? symbol;
+
+  const headline =
+    reason === "wrong-wt"
+      ? t("miss.wrongWt", { gene: geneName, pos: String(derived && !derived.ok ? derived.pos ?? "" : ""), given: mut.slice(0, 1), expected: (derived && !derived.ok && derived.expectedWt) || "—" })
+      : reason === "out-of-range"
+        ? t("miss.outOfRange", { gene: geneName, length: String(derived?.gene?.length ?? "—") })
+        : reason === "same-aa"
+          ? t("miss.sameAa")
+          : reason === "no-sequence"
+            ? t("miss.noSequence", { gene: geneName })
+          : reason === "no-gene"
+            ? t("miss.noGene", { gene: symbol || "—" })
+            : t("miss.badFormat");
+
+  return (
+    <div className="container page miss-page">
+      <nav className="crumb" aria-label="Breadcrumb">
+        <a href="#/">Landfall</a>
+        {derived?.gene && (
+          <>
+            <span className="crumb__sep" aria-hidden="true">›</span>
+            <a href={`#/gene/${derived.gene.symbol}`}>{derived.gene.symbol}</a>
+          </>
+        )}
+      </nav>
+      <h1 className="display miss-page__title">
+        {symbol} {mut}
+      </h1>
+      <p className="lede">{headline}</p>
+
+      {suggestions.length > 0 && (
+        <>
+          <p className="muted">{t("miss.tryThese")}</p>
+          <div className="alt-grid">
+            {suggestions.map((sg) => (
+              <a key={sg.mutation} className={cx("alt-cell", sg.full && "is-full")} href={`#/v/${sg.symbol}/${sg.mutation}`}>
+                <span className="alt-cell__mut mono">{sg.mutation}</span>
+                {sg.full && <span className="alt-cell__flag">{t("derived.hasFull")}</span>}
+              </a>
+            ))}
+          </div>
+        </>
+      )}
+
+      <div className="miss-page__actions">
+        {derived?.gene && (
+          <a className="btn btn--solid" href={`#/gene/${derived.gene.symbol}`}>
+            {t("search.openGene", { gene: derived.gene.symbol })}
+          </a>
+        )}
+        <a className="btn btn--ghost" href="#/search">{t("nav.search")}</a>
+      </div>
+
+      {suggestions.length === 0 && s.alts.length > 0 && (
+        <div className="chips">
+          {s.alts.map((h) => (
+            <a className="chip" key={h.query.query} href={queryHref(h.query)}>
+              {h.query.query}
+            </a>
+          ))}
+        </div>
       )}
     </div>
   );

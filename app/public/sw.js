@@ -1,5 +1,5 @@
 /* Landfall service worker — hand-written, no build-time dependency. */
-const VERSION = "landfall-v1";
+const VERSION = "landfall-v2";
 const SHELL = [
   "./",
   "./index.html",

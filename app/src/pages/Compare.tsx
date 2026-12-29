@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useRoute } from "../lib/router";
 import { useApp } from "../lib/store";
 import { navigate } from "../lib/url";
@@ -23,6 +23,10 @@ export function Compare() {
   const { t, lang, queries, index, showToast } = useApp();
   const leftKey = route.params.get("left");
   const rightKey = route.params.get("right");
+  useEffect(() => {
+    if (leftKey || rightKey) return;
+    navigate("/compare?left=BRAF:V600E&right=EGFR:T790M", { replace: true });
+  }, [leftKey, rightKey]);
   const left = parseSide(leftKey);
   const right = parseSide(rightKey);
   const lq = left ? findQuery(queries, left.gene, left.mut) : null;
@@ -142,14 +146,14 @@ export function Compare() {
   );
 
   const leftScores = [
-    ...(lv?.l1 != null ? [{ label: "L1", value: fmt(lv.l1, 3) }] : []),
-    ...(lv?.am != null ? [{ label: "AM", value: fmt(lv.am, 3) }] : []),
-    ...(lv?.l2 != null ? [{ label: "L2", value: fmt(lv.l2, 3) }] : []),
+    { label: "L1", value: lv?.l1 != null ? fmt(lv.l1, 3) : "—" },
+    { label: "AM", value: lv?.am != null ? fmt(lv.am, 3) : "—" },
+    { label: "L2", value: lv?.l2 != null ? fmt(lv.l2, 3) : "—" },
   ];
   const rightScores = [
-    ...(rv?.l1 != null ? [{ label: "L1", value: fmt(rv.l1, 3) }] : []),
-    ...(rv?.am != null ? [{ label: "AM", value: fmt(rv.am, 3) }] : []),
-    ...(rv?.l2 != null ? [{ label: "L2", value: fmt(rv.l2, 3) }] : []),
+    { label: "L1", value: rv?.l1 != null ? fmt(rv.l1, 3) : "—" },
+    { label: "AM", value: rv?.am != null ? fmt(rv.am, 3) : "—" },
+    { label: "L2", value: rv?.l2 != null ? fmt(rv.l2, 3) : "—" },
   ];
 
   if (!lq || !rq) {
@@ -170,7 +174,7 @@ export function Compare() {
       <div className="compare-head">
         <h1 className="display">
           {lq.gene} {mutationOf(lq)}
-          <span className="compare-vs"> 与 </span>
+          <span className="compare-vs"> {lang === "zh" ? "与" : "vs"} </span>
           {rq.gene} {mutationOf(rq)}
         </h1>
         <button

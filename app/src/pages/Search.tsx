@@ -11,12 +11,13 @@ import {
   searchFormatHints,
   searchQueries,
 } from "../lib/query";
+import { resolveMutation, suggestAlts, type Suggestion } from "../lib/lookup";
 import { enableLocalApi, isPublicHost, liveLookup, wantsLocalApi, type LiveLookup } from "../lib/api";
 import { fmt } from "../lib/format";
 import { Loading } from "../components/ui";
 import { HeroTrace } from "../components/HeroTrace";
 import { AtlasList } from "../atlas/AtlasList";
-import { AtlasHud } from "../atlas/Hud";
+import { markTourSeen, tourSeen } from "../lib/tour";
 import { groupQueries, withEmptyGenes } from "../atlas/group";
 
 type LiveState =
@@ -27,12 +28,13 @@ type LiveState =
   | { status: "hit" | "miss" | "unrecognized"; payload: LiveLookup };
 
 export function SearchPage() {
-  const { t, lang, index, queries } = useApp();
+  const { t, lang, index, queries, lookup, fullSet } = useApp();
   const initial = parseHash().params.get("q") ?? "";
   const [text, setText] = useState(initial);
   const [q, setQ] = useState(initial);
   const [sel, setSel] = useState(0);
   const [live, setLive] = useState<LiveState>({ status: "idle" });
+  const [showTourInvite, setShowTourInvite] = useState(() => !tourSeen());
 
   useEffect(() => {
     setText(initial);
@@ -47,6 +49,20 @@ export function SearchPage() {
     () => (parsed.gene ? geneQueries(queries, parsed.gene) : []),
     [parsed.gene, queries],
   );
+  /** Any missense the bundled sequence can place, including half-typed "TP53 R175". */
+  const openable = useMemo<Suggestion[]>(() => {
+    if (!lookup || !q) return [];
+    if (parsed.gene && parsed.mut) {
+      const r = resolveMutation(lookup, parsed.gene, parsed.mut);
+      if (!r.ok) return [];
+      const full = fullSet.has(`${r.gene.symbol} ${r.mutation}`);
+      return full ? [] : [{ symbol: r.gene.symbol, mutation: r.mutation, pos: r.pos, wt: r.wt, alt: r.alt, full }];
+    }
+    const half = q.trim().match(/^([A-Z][A-Z0-9-]{1,9})[\s:]+(?:p\.)?([A-Z])?(\d{1,5})$/i);
+    if (!half) return [];
+    return suggestAlts(lookup, half[1], Number(half[3]), half[2]?.toUpperCase() ?? null, fullSet, 19);
+  }, [lookup, q, parsed.gene, parsed.mut, fullSet]);
+  const exactOpen = parsed.mut && openable.length === 1 ? openable[0] : null;
   const formatHints = useMemo(
     () => (parsed.gene && sameGene.length > 0 ? [] : searchFormatHints(queries, parsed.gene)),
     [queries, parsed.gene, sameGene.length],
@@ -63,7 +79,7 @@ export function SearchPage() {
   }, [q]);
 
   useEffect(() => {
-    if (!q || hits.length > 0) {
+    if (!q || hits.length > 0 || openable.length > 0) {
       setLive({ status: "idle" });
       return;
     }
@@ -94,12 +110,20 @@ export function SearchPage() {
     return () => {
       alive = false;
     };
-  }, [q, hits.length, queries]);
+  }, [q, hits.length, openable.length, queries]);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (exactOpen) {
+      navigate(`/v/${exactOpen.symbol}/${exactOpen.mutation}`);
+      return;
+    }
     if (preview) {
       navigate(queryHref(preview));
+      return;
+    }
+    if (parsed.gene && parsed.mut && index?.genes.includes(parsed.gene)) {
+      navigate(`/v/${parsed.gene}/${parsed.mut}`);
       return;
     }
     const next = text.trim();
@@ -130,12 +154,27 @@ export function SearchPage() {
         <h1 className="atlas-title display">{q ? `“${q}”` : t("search.browse")}</h1>
         <p className="atlas-sub muted">
           {q
-            ? list.length
+            ? list.length || openable.length
               ? t("search.candidates")
               : t("search.noRecord")
             : t("search.atlasCount", { genes: String(index.genes.length), n: String(queries.length) })}
         </p>
-        {!q && <AtlasHud />}
+        {!q && showTourInvite && (
+          <p className="first-run">
+            <span>{t("search.firstTime")}</span>
+            <a className="btn btn--ghost btn--tiny" href="#/v/BRAF/V600E?tour=1">{t("search.firstTimeCta")}</a>
+            <button
+              type="button"
+              className="btn btn--ghost btn--tiny"
+              onClick={() => {
+                markTourSeen();
+                setShowTourInvite(false);
+              }}
+            >
+              {t("search.firstTimeDismiss")}
+            </button>
+          </p>
+        )}
         <form className="atlas-form" onSubmit={submit} role="search">
           <input
             id="landfall-search"
@@ -158,18 +197,33 @@ export function SearchPage() {
             aria-label={t("nav.search")}
             autoComplete="off"
             spellCheck={false}
-            autoFocus
+            autoFocus={window.matchMedia("(hover: hover) and (pointer: fine)").matches}
           />
           <button type="submit" className="btn btn--solid">
             {t("home.searchAction")}
           </button>
         </form>
 
+        {openable.length > 0 && (
+          <section className="search-open" aria-label={t("search.openAny")}>
+            <h2 className="search-open__title">{t("search.openAny")}</h2>
+            <div className="alt-grid">
+              {openable.map((o) => (
+                <a key={o.mutation} className={o.full ? "alt-cell is-full" : "alt-cell"} href={`#/v/${o.symbol}/${o.mutation}`}>
+                  <span className="alt-cell__mut mono">{o.symbol} {o.mutation}</span>
+                  {o.full && <span className="alt-cell__flag">{t("derived.hasFull")}</span>}
+                </a>
+              ))}
+            </div>
+            <p className="muted">{t("search.openAnyNote")}</p>
+          </section>
+        )}
+
         {list.length > 0 && (
           <AtlasList groups={groups} flat={list} grouped={grouped} sel={sel} lang={lang} onHover={setSel} />
         )}
 
-        {q && list.length === 0 && (
+        {q && list.length === 0 && openable.length === 0 && (
           <div className="atlas-empty">
             <p>{t("search.supported")}</p>
             {live.status === "need" && (

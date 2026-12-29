@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import type { GeneBundle, L1ScoreFile, L2ScoreFile } from "../lib/types";
 import { fmtAf, fmt, fmtPct } from "../lib/format";
 import { useApp } from "../lib/store";
+import { clinvarRows } from "../lib/clinvar";
 
 const DOMAIN_TONES: Record<string, string> = {
   Domain: "var(--accent)",
@@ -45,7 +46,7 @@ export function ProteinTrack({
   l2?: L2ScoreFile | null;
 }) {
   const { t, lang } = useApp();
-  const wrapRef = useRef<HTMLDivElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
   const [hover, setHover] = useState<number | null>(null);
   const length = gene.uniprot?.length ?? 0;
   const W = 1000;
@@ -59,7 +60,7 @@ export function ProteinTrack({
     const domains = (gene.uniprot?.features ?? []).filter(
       (f) => f.begin && f.end && f.end <= length && DOMAIN_TONES[f.type],
     );
-    const lollipops = gene.clinvar?.lollipops ?? [];
+    const lollipops = clinvarRows(gene);
     const bins = 180;
     const clinvarBins = new Array(bins).fill(0);
     const clinvarPatho = new Array(bins).fill(0);
@@ -150,7 +151,7 @@ export function ProteinTrack({
       : null;
 
   const onMove = (e: React.PointerEvent) => {
-    const rect = wrapRef.current?.getBoundingClientRect();
+    const rect = svgRef.current?.getBoundingClientRect();
     if (!rect) return;
     const rx = ((e.clientX - rect.left) / rect.width) * W;
     if (rx < x0 || rx > x1) {
@@ -162,8 +163,9 @@ export function ProteinTrack({
   };
 
   return (
-    <div className="protein-track" ref={wrapRef} onPointerMove={onMove} onPointerLeave={() => setHover(null)}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t("variant.proteinMap")}>
+    <div className="protein-track" onPointerMove={onMove} onPointerLeave={() => setHover(null)}>
+      <div className="protein-track__scroll">
+      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t("variant.proteinMap")}>
         <defs>
           <linearGradient id="amGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="var(--amber)" stopOpacity="0.85" />
@@ -276,6 +278,7 @@ export function ProteinTrack({
           </g>
         )}
       </svg>
+      </div>
 
       <div className="track-readout" aria-live="polite">
         {hoverInfo ? (

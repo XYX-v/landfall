@@ -169,12 +169,25 @@ function xpTrace(cifPath, chainId, pockets, length) {
 const round = (v) => Math.round(v * 100) / 100;
 
 const index = JSON.parse(fs.readFileSync(path.join(demoDir, "index.json"), "utf8"));
+// `--only GBA` rebuilds one gene and leaves the other payloads untouched.
+const onlyAt = process.argv.indexOf("--only");
+const only = onlyAt > 0 ? process.argv[onlyAt + 1] : null;
+const indexFile = path.join(outDir, "index.json");
+const previous = only && fs.existsSync(indexFile) ? JSON.parse(fs.readFileSync(indexFile, "utf8")).genes : [];
 const summary = [];
 for (const sym of index.genes) {
+  if (only && sym !== only) {
+    const kept = previous.find((p) => p.symbol === sym);
+    if (kept) summary.push(kept);
+    continue;
+  }
   const g = JSON.parse(fs.readFileSync(path.join(demoDir, "genes", `${sym}.json`), "utf8"));
   const length = g.uniprot?.length ?? null;
   const afMeta = g.structure?.alphafold ?? null;
-  const af = afMeta?.ok ? afTrace(afMeta.cif_path, length) : null;
+  // The bundle may record the model without a local path; use the bundled CIF then.
+  const bundled = afMeta?.cif_url ? path.join(root, "demo-data", "structures", path.basename(afMeta.cif_url)) : null;
+  const afCif = afMeta?.cif_path ?? bundled;
+  const af = afMeta?.ok ? afTrace(afCif, length) : null;
   const xpMeta = g.structure?.experimental ?? null;
   const xp = xpMeta
     ? xpTrace(xpMeta.cif_path, xpMeta.chain_id, xpMeta.pockets?.pockets, length)
@@ -188,7 +201,7 @@ for (const sym of index.genes) {
       ? {
           model_id: afMeta.model_id ?? null,
           source_url: afMeta.cif_url ?? null,
-          source_file: `data/raw/alphafold/${path.basename(afMeta.cif_path ?? "")}`,
+          source_file: afMeta.cif_path ? `data/raw/alphafold/${path.basename(afMeta.cif_path)}` : `demo-data/structures/${path.basename(afCif)}`,
           numbering: "CIF pdbx_sifts_xref_db_num (fallback label_seq_id)",
           color_field: "B_iso_or_equiv = pLDDT",
           ...af,

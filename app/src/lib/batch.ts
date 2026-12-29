@@ -1,7 +1,8 @@
 import { loadJson } from "./data";
 import { fmt } from "./format";
+import { deriveRecord, resolveMutation, type LookupFile, type Resolution } from "./lookup";
 import { findQuery, mutationOf, parseInput, searchQueries } from "./query";
-import type { L1ScoreFile, L2ScoreFile, QueryRecord } from "./types";
+import type { GeneBundle, L1ScoreFile, L2ScoreFile, QueryRecord } from "./types";
 
 export const ANNOTATION_SCHEMA = "landfall.annotation.v1";
 export const ANNOTATION_RELEASE = "2026.12";
@@ -81,7 +82,7 @@ export function honestyReport(rows: LabRow[]): HonestyReport {
     const scored = row.status === "ok" || row.status === "partial";
     if (scored && !row.scores.am.available) missingAm.push(row.query);
     if (scored && !row.structure_summary) noStructure.push(row.query);
-    if (row.model_domain === "panel" || (scored && !row.catalog_hit)) noAtlas.push(row.query);
+    if (row.model_domain === "panel" || (scored && !row.detail_href)) noAtlas.push(row.query);
     const cv = row.clinvar_summary || "";
     if (/冲突|conflict/i.test(cv) && row.scores.l1.available && row.scores.am.available) {
       highScoreConflict.push(row.query);
@@ -509,6 +510,62 @@ function fromCatalog(item: ParseItem, index: number, q: QueryRecord, l1File: L1S
   });
 }
 
+/** Why a row could not be placed, in words a reader can act on. */
+export function placeReason(res: Extract<Resolution, { ok: false }>): string {
+  const g = res.gene?.symbol ?? "this gene";
+  if (res.reason === "wrong-wt") return `${g} has ${res.expectedWt} at position ${res.pos}; check the wild-type letter or isoform`;
+  if (res.reason === "out-of-range") return `position ${res.pos} is outside ${g} (${res.gene?.length} aa)`;
+  if (res.reason === "same-aa") return "no amino-acid change";
+  if (res.reason === "no-sequence") return `no reference sequence recorded for ${g}`;
+  if (res.reason === "no-gene") return "gene is not among the 18 on this site";
+  return "not a missense substitution";
+}
+
+/** A row without a full record: read what the gene bundle and score tables hold. */
+export function fromBundle(
+  item: ParseItem,
+  index: number,
+  res: Extract<Resolution, { ok: true }>,
+  gene: GeneBundle | null,
+  l1File: L1ScoreFile | null,
+  l2File: L2ScoreFile | null,
+): LabRow {
+  const rec = deriveRecord(gene, l1File, l2File, res);
+  const l1 = rec?.l1 != null
+    ? cell(rec.l1, true, l1File?.model_version)
+    : cell(null, false, l1File?.model_version, l1File ? "this missense is not in the precomputed L1 table" : "no L1 score file for this gene");
+  const l2 = rec?.l2 != null
+    ? cell(rec.l2, true, l2File?.model_version)
+    : cell(null, false, l2File?.model_version, l2File ? "this residue is not in the precomputed L2 table" : "no L2 score file for this gene");
+  const am = rec?.am != null
+    ? cell(rec.am, true)
+    : cell(null, false, null, "AlphaMissense not recorded for this substitution");
+  const l3 = cell(null, false, null, "ChEMBL pairs are recorded only for full records");
+  const missing = [!l1.available && "l1", !am.available && "am", !l2.available && "l2"].filter(Boolean) as string[];
+  const af = gene?.structure?.alphafold;
+  return packRow({
+    input_id: item.input_id || `row-${index}`,
+    query: item.query,
+    status: missing.length ? "partial" : "ok",
+    lookup_status: "resolved",
+    reason: missing.length ? `missing ${missing.join(", ")}` : null,
+    gene: res.gene.symbol,
+    mutation: res.mutation,
+    protein_pos: res.pos,
+    aa_ref: res.wt,
+    aa_alt: res.alt,
+    transcript: rec?.transcript ?? null,
+    catalog_hit: false,
+    detail_href: `#/v/${res.gene.symbol}/${res.mutation}`,
+    scores: { l1, am, l2, l3 },
+    clinvar_summary: rec?.clinvarExact?.clnsig ?? null,
+    gnomad_af: null,
+    structure_summary: af?.ok === true && rec?.uniprot ? `AF-${rec.uniprot}-F1 res ${res.pos}` : null,
+    error: null,
+    model_domain: "demo",
+  });
+}
+
 function matchCatalog(query: string, queries: QueryRecord[]): QueryRecord[] {
   const text = query.trim();
   if (!text) return [];
@@ -524,19 +581,38 @@ function matchCatalog(query: string, queries: QueryRecord[]): QueryRecord[] {
   return hits.filter((h) => h.score === best).map((h) => h.query);
 }
 
-export async function annotateStatic(items: ParseItem[], queries: QueryRecord[]): Promise<AnnotatePayload> {
+export async function annotateStatic(
+  items: ParseItem[],
+  queries: QueryRecord[],
+  lookup: LookupFile | null = null,
+): Promise<AnnotatePayload> {
   const geneSet = new Set<string>();
+  const bundleSet = new Set<string>();
+  const placed = new Map<number, Resolution>();
   const matched: Array<{ item: ParseItem; index: number; hits: QueryRecord[] }> = items.map((item, i) => {
     const records = matchCatalog(item.query, queries);
     if (records.length === 1) geneSet.add(records[0].gene);
+    const parsed = records.length || !lookup ? null : parseInput(item.query);
+    if (parsed?.gene && parsed.mut) {
+      const res = resolveMutation(lookup, parsed.gene, parsed.mut);
+      placed.set(i + 1, res);
+      if (res.ok) {
+        geneSet.add(res.gene.symbol);
+        bundleSet.add(res.gene.symbol);
+      }
+    }
     return { item, index: i + 1, hits: records };
   });
   const files = new Map<string, { l1: L1ScoreFile | null; l2: L2ScoreFile | null }>();
-  await Promise.all(
-    [...geneSet].map(async (gene) => {
+  const bundles = new Map<string, GeneBundle | null>();
+  await Promise.all([
+    ...[...geneSet].map(async (gene) => {
       files.set(gene, await scoreFiles(gene));
     }),
-  );
+    ...[...bundleSet].map(async (gene) => {
+      bundles.set(gene, await loadJson<GeneBundle>(`demo-data/genes/${gene}.json`).catch(() => null));
+    }),
+  ]);
   const rows = matched.map(({ item, index, hits }) => {
     if (hits.length > 1) {
       const empty = cell(null, false, null, "multiple demo records match");
@@ -567,10 +643,15 @@ export async function annotateStatic(items: ParseItem[], queries: QueryRecord[])
       const pack = files.get(q.gene) || { l1: null, l2: null };
       return fromCatalog(item, index, q, pack.l1, pack.l2);
     }
+    const res = placed.get(index);
+    if (res?.ok) {
+      const pack = files.get(res.gene.symbol) || { l1: null, l2: null };
+      return fromBundle(item, index, res, bundles.get(res.gene.symbol) ?? null, pack.l1, pack.l2);
+    }
     return unsupportedRow(
       item,
       index,
-      "not in the 26 demo records; connect the local API to score other missense on the 18 genes",
+      res ? placeReason(res) : "write it as gene plus substitution, e.g. BRAF V600K; HGVS c., ClinVar ids and coordinates match only the 26 full records",
     );
   });
   return {

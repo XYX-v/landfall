@@ -34,7 +34,7 @@ Environment: `LANDFALL_DEMO_DATA` overrides the demo JSON directory. `VITE_LANDF
 
 ## Honesty
 
-- 18 genes, 26 precomputed queries. The browser does not annotate new variants.
+- 18 genes, 26 precomputed queries. Other missense in the 18 genes opens from the gene bundle and score tables; the browser reads values and never computes a score.
 - Missing values stay missing (`null` / `—`). Never fill with 0.
 - L1 and AlphaMissense are separate fields. They are never summed.
 - L2 ranks residues. It does not predict pocket coordinates (`not_a_pocket_location`).
@@ -48,7 +48,7 @@ Environment: `LANDFALL_DEMO_DATA` overrides the demo JSON directory. `VITE_LANDF
 |---|---|
 | `#/` `#/search` | Atlas: gene-grouped catalog |
 | `#/v/GENE/MUT` | Instrument: 3D + one report panel at a time (`?sec=` `?t=` `?tour=`) |
-| `#/gene/SYMBOL` | Atlas gene page (GBA is an honest empty) |
+| `#/gene/SYMBOL` | Atlas gene page (GBA has gene-level data and 3D, no full record) |
 | `#/compare` | Dual traces |
 | `#/models` `#/research` `#/data` `#/about` `#/guide` | Lab: failure-first numbers from `results/` |
 

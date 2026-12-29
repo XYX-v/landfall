@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T07:52:15.535Z",
+ "generated_at": "2026-12-29T14:55:12.230Z",
  "genes": [
   {
    "symbol": "BRAF",
@@ -108,10 +108,10 @@
   },
   {
    "symbol": "GBA",
-   "af_ca": 0,
+   "af_ca": 536,
    "xp_ca": 497,
    "ligands": 6,
-   "bytes": 20138
+   "bytes": 35740
   },
   {
    "symbol": "LDLR",

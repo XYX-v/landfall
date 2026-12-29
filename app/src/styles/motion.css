@@ -11,16 +11,12 @@
   }
 }
 
-@keyframes uncover {
+@keyframes pageIn {
   from {
     opacity: 0;
-    clip-path: inset(6% 0 0 0);
-    transform: translateY(12px);
   }
   to {
     opacity: 1;
-    clip-path: inset(0);
-    transform: none;
   }
 }
 
@@ -47,7 +43,7 @@
 }
 
 main {
-  animation: uncover 0.48s var(--ease-out) both;
+  animation: pageIn 180ms var(--ease-out) both;
 }
 
 ::view-transition-old(root),
@@ -68,7 +64,7 @@ main {
 .doc-link,
 .metric,
 .not-list li {
-  animation: riseIn 0.45s var(--ease-out) both;
+  animation: riseIn 220ms var(--ease-out) both;
 }
 .desk__score:nth-child(1),
 .gene-tile:nth-child(1),
@@ -194,7 +190,7 @@ main {
 .atlas-row:hover,
 .download:hover,
 .compare-example:hover {
-  transform: translateY(-3px);
+  border-color: var(--line-strong);
 }
 .gene-tile:active,
 .export-card:active,
@@ -203,7 +199,7 @@ main {
 .atlas-row:active,
 .download:active,
 .compare-example:active {
-  transform: translateY(-1px) scale(0.99);
+  transform: scale(0.98);
 }
 
 .hit,
@@ -224,42 +220,12 @@ main {
 .readout__row:hover,
 .checklist__item:hover,
 .search-same__item:hover {
-  transform: translateX(8px);
+  background: var(--bg-elev);
 }
 .hit:active,
 .case-row:active,
 .task-card:active {
-  transform: translateX(4px) scale(0.995);
-}
-
-/* Pointer follow — structure wells */
-.viewer__canvas-wrap,
-.hero-trace,
-.compare-trace__view,
-.stage {
-  --mx: 50%;
-  --my: 48%;
-}
-.viewer__canvas-wrap::after,
-.compare-trace__view::after,
-.stage::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  background: radial-gradient(
-    220px circle at var(--mx) var(--my),
-    color-mix(in srgb, var(--accent) 14%, transparent),
-    transparent 68%
-  );
-  opacity: 0;
-  transition: opacity var(--dur-slow) var(--ease-out);
-}
-.viewer__canvas-wrap:hover::after,
-.compare-trace__view:hover::after,
-.stage:hover::after {
-  opacity: 1;
+  transform: scale(0.99);
 }
 
 .viewer__hud,
@@ -324,10 +290,5 @@ main {
   .drawer,
   .tour {
     animation: none !important;
-  }
-  .viewer__canvas-wrap::after,
-  .compare-trace__view::after,
-  .stage::after {
-    display: none;
   }
 }

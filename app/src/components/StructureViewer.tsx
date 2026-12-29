@@ -5,12 +5,18 @@ import { fmt, plddtHex } from "../lib/format";
 import { drawMutationPin, isLightTheme } from "../lib/drawPin";
 import { loadCifAtoms, type CifAtom } from "../lib/mmcif";
 import { neighborResidues } from "../lib/landing";
+import { prefersReducedMotion } from "../lib/motion";
 import { cx } from "./ui";
 
 type Mode = "af" | "xp";
 type ColorMode = "plddt" | "l2";
 
 type Pt = { x: number; y: number; z: number; plddt?: number | null; pos: number };
+
+/** One settling turn on arrival, then the model rests. Never a permanent loop. */
+const SPIN_START = 0.0075;
+const SPIN_DECAY = 0.976;
+const SPIN_STOP = 0.00022;
 
 const LIGAND_COLORS = ["#ffb35c", "#6fe0c8", "#9aa8ff", "#ff8f8f", "#d3a4ff", "#f2e27a", "#8fd0ff", "#ff9ad5"];
 
@@ -54,7 +60,10 @@ export function StructureViewer({
   const { t } = useApp();
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const stateRef = useRef({ rx: -0.35, ry: 0.6, zoom: 1, auto: true, dragging: false, lastX: 0, lastY: 0 });
+  const stateRef = useRef({ rx: -0.35, ry: 0.6, zoom: 1, spin: 0, dirty: true, dragging: false, lastX: 0, lastY: 0 });
+  const touch = useCallback(() => {
+    stateRef.current.dirty = true;
+  }, []);
   const sizeRef = useRef({ w: 640, h: 520, dpr: 2 });
   const ptsRef = useRef<Array<{ x: number; y: number; z: number; pos: number; plddt?: number | null }>>([]);
   const hoverRef = useRef<{ x: number; y: number; pos: number; plddt?: number | null } | null>(null);
@@ -167,6 +176,7 @@ export function StructureViewer({
       const rect = el.getBoundingClientRect();
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       sizeRef.current = { w: rect.width, h: rect.height, dpr };
+      stateRef.current.dirty = true;
       const c = canvasRef.current;
       if (c) {
         c.width = Math.round(rect.width * dpr);
@@ -189,7 +199,10 @@ export function StructureViewer({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       const st = stateRef.current;
-      if (st.auto && !st.dragging) st.ry += 0.0028;
+      if (st.spin > 0 && !st.dragging) {
+        st.ry += st.spin;
+        st.spin = st.spin * SPIN_DECAY < SPIN_STOP ? 0 : st.spin * SPIN_DECAY;
+      }
       const { rx, ry, zoom } = st;
       const cosX = Math.cos(rx);
       const sinX = Math.sin(rx);
@@ -326,7 +339,7 @@ export function StructureViewer({
             ?? gene.transcripts.find((tr) => tr.protein?.[pos - 1])?.protein?.[pos - 1]
             ?? "";
           drawMutationPin(ctx, pt.x, pt.y, {
-            time,
+            time: stateRef.current.spin > 0 ? time : 0,
             label: mutationLabel || (aa ? `p.${aa}${pos}` : `p.${pos}`),
             maxX: w - 86,
           });
@@ -348,19 +361,42 @@ export function StructureViewer({
     [geometry, colorMode, l2Map, showMutation, showNeighbors, neighborSet, pos, showPockets, pockets, pocketSource, mode, showLigands, gene, mutationLabel, showAtoms],
   );
 
+  // Redraw on demand only: a resting canvas should not hold a frame loop.
   useEffect(() => {
+    stateRef.current.dirty = true;
     let raf = 0;
     const loop = (time: number) => {
-      draw(time);
+      const st = stateRef.current;
+      if (st.dirty || st.spin > 0 || st.dragging) {
+        st.dirty = false;
+        draw(time);
+      }
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
   }, [draw]);
 
+  useEffect(() => {
+    touch();
+  }, [atomStatus, touch]);
+  useEffect(() => {
+    const mo = new MutationObserver(touch);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => mo.disconnect();
+  }, [touch]);
+
+  // Arrival turn, so the shape reads as three-dimensional without looping.
+  useEffect(() => {
+    if (!geometry) return;
+    stateRef.current.spin = prefersReducedMotion() ? 0 : SPIN_START;
+    stateRef.current.dirty = true;
+  }, [geometry]);
+
   const onPointerDown = (e: React.PointerEvent) => {
     (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
     stateRef.current.dragging = true;
+    stateRef.current.spin = 0;
     stateRef.current.lastX = e.clientX;
     stateRef.current.lastY = e.clientY;
     setDragHint(false);
@@ -374,6 +410,8 @@ export function StructureViewer({
       st.lastY = e.clientY;
       st.ry += dx * 0.008;
       st.rx = Math.max(-1.5, Math.min(1.5, st.rx + dy * 0.008));
+      st.spin = 0;
+      st.dirty = true;
       return;
     }
     const rect = canvasRef.current?.getBoundingClientRect();
@@ -391,9 +429,11 @@ export function StructureViewer({
     }
     if (best && bestD < 81) {
       const next = { x: mx, y: my, pos: best.pos, plddt: best.plddt };
+      if (hoverRef.current?.pos !== next.pos) touch();
       hoverRef.current = next;
       setHover(next);
     } else {
+      if (hoverRef.current) touch();
       hoverRef.current = null;
       setHover(null);
     }
@@ -404,9 +444,10 @@ export function StructureViewer({
   const onWheel = (e: React.WheelEvent) => {
     e.preventDefault();
     stateRef.current.zoom = Math.max(0.5, Math.min(2.6, stateRef.current.zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
+    touch();
   };
   const reset = () => {
-    stateRef.current = { ...stateRef.current, rx: -0.35, ry: 0.6, zoom: 1 };
+    stateRef.current = { ...stateRef.current, rx: -0.35, ry: 0.6, zoom: 1, dirty: true };
   };
 
   if (!structure || !geometry) {
@@ -433,6 +474,7 @@ export function StructureViewer({
           onPointerUp={onPointerUp}
           onPointerLeave={() => {
             onPointerUp();
+            touch();
             hoverRef.current = null;
             setHover(null);
           }}

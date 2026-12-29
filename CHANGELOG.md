@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased — 2026-12-29
+
+- Any missense substitution in the 18 genes opens a page. Without a full record it shows what the gene bundle and score tables hold (L1, L2, AlphaMissense, ClinVar, 3D); absent values stay —. The 26 full records are unchanged.
+- Gene pages take a site or substitution; a site alone lists its 19 options. A wrong wild-type letter or out-of-range site is explained, not corrected.
+- `#/lab` on the public site reads the same bundles in the browser. The local API is only needed for the 250-gene panel.
+- ClinVar rows come from every `clinvar.sites` entry. The page previously read `lollipops`, which stops at 400 rows in 15 of the 18 genes.
+- GBA: AlphaFold model AF-P04062-F1 added. Its ClinVar count shows — because no row matched the gene symbol; it used to show 0.
+- Scores no longer count up from 0. The tour is six steps and starts only on request; the full tour is on the guide page.
+- Phone variant page scrolls as one page. No text under 12 px, and text contrast raised in both themes.
+- Service worker cache is `landfall-v2`. Frozen `results/models/` unchanged.
+
 ## 1.1.4 — 2026-12-18
 
 - `#/lock`: one variant, five numberings (genome / cDNA / UniProt / AlphaFold / PDB auth vs label). `residue_hit` missing ⇒ AF/PDB stay —. KRAS MANE 188 vs UniProt 189 is a length split, not a missing score.

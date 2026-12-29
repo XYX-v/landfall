@@ -6,17 +6,30 @@ import { findQuery, mutationOf, activeConsequence, searchQueries, comparePartner
 import { useGene, useL1, useL2, useStructure } from "../lib/data";
 import { fmt } from "../lib/format";
 import { download, safeName, sessionCsv, sessionHtml, sessionJson, sessionScript, type Session } from "../lib/export";
-import { markTourSeen, tourSeen, tourSteps } from "../lib/tour";
+import { markTourSeen, tourSteps } from "../lib/tour";
 import { parseVariantSection, type VariantSection } from "../lib/section";
 import { atQueryMatches, fiveWay } from "../lib/landing";
 import { impactsForMutation } from "../lib/pair";
+import { resolveMutation, suggestAlts } from "../lib/lookup";
 
 export function useVariantSession() {
   const route = useRoute();
-  const { t, lang, queries, index, meta, showToast } = useApp();
+  const { t, lang, queries, index, meta, showToast, lookup, fullSet, dataError } = useApp();
   const symbol = (route.segments[1] ?? "").toUpperCase();
   const mut = (route.segments[2] ?? "").toUpperCase();
   const q = findQuery(queries, symbol, mut);
+
+  /** No full record: can the bundled sequence still place this substitution? */
+  const derived = useMemo(
+    () => (q || !lookup ? null : resolveMutation(lookup, symbol, mut)),
+    [q, lookup, symbol, mut],
+  );
+  const suggestions = useMemo(() => {
+    if (q || !derived || derived.ok) return [];
+    const pos = "pos" in derived ? derived.pos : null;
+    if (!derived.gene || pos == null) return [];
+    return suggestAlts(lookup, derived.gene.symbol, pos, null, fullSet, 6);
+  }, [q, derived, lookup, fullSet]);
   const geneState = useGene(q?.gene ?? null);
   const gene = geneState.data;
   const l1State = useL1(q?.gene ?? null);
@@ -36,14 +49,7 @@ export function useVariantSession() {
 
   useEffect(() => {
     if (!q) return;
-    if (route.params.get("tour") === "1") {
-      setTourStep(0);
-      return;
-    }
-    if (!tourSeen()) {
-      setTourStep(0);
-      patchParams({ tour: "1" });
-    }
+    if (route.params.get("tour") === "1") setTourStep(0);
   }, [q?.query, route.params.get("tour")]);
 
   useEffect(() => {
@@ -331,6 +337,9 @@ export function useVariantSession() {
     symbol,
     mut,
     q,
+    derived,
+    dataError,
+    suggestions,
     queries,
     gene,
     geneState,

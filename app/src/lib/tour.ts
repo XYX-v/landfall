@@ -46,8 +46,15 @@ const DEFS: Array<{ id: VariantSection; key: string; anchor: string }> = [
   { id: "models", key: "models", anchor: "[data-tour=models]" },
 ];
 
-export function tourSteps(t: (key: string) => string): TourStepDef[] {
-  return DEFS.map((d) => ({
+/**
+ * The overlay walks six steps. The guide page prints all fifteen, so the long
+ * text is still available without holding a first-time reader in a slideshow.
+ */
+export const TOUR_CORE = ["five", "coord", "axis", "viewer", "pockets", "models"] as const;
+
+export function tourSteps(t: (key: string) => string, mode: "core" | "full" = "core"): TourStepDef[] {
+  const defs = mode === "full" ? DEFS : DEFS.filter((d) => (TOUR_CORE as readonly string[]).includes(d.key));
+  return defs.map((d) => ({
     ...d,
     title: t(`tour.${d.key}.t`),
     body: t(`tour.${d.key}.b`),

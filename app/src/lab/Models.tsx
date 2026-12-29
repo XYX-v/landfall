@@ -81,7 +81,7 @@ export function Models() {
             <span className="eyebrow">Official test · n = {fmtInt(l1.test.n)}</span>
             <span className="mono tiny muted">AUROC / AUPRC</span>
           </div>
-          <table className="mini-table">
+          <div className="table-wrap"><table className="mini-table">
             <thead>
               <tr>
                 <th>model</th>
@@ -116,7 +116,7 @@ export function Models() {
                 <td>parent</td>
               </tr>
             </tbody>
-          </table>
+          </table></div>
           <div className="source-foot">
             <SourceChip path="results/l1_evo_test.json" field="test" />
             <SourceChip path="results/models/l1/metrics.json" field="test.baselines.B_alphamissense / test.models" />
@@ -174,7 +174,7 @@ export function Models() {
               <span className="eyebrow">{t("models.l1Gate")}</span>
               <span className="mono tiny muted">n_train {fmtInt(l1.gate.n_train)}</span>
             </div>
-            <table className="mini-table">
+            <div className="table-wrap"><table className="mini-table">
               <thead>
                 <tr>
                   <th>{t("research.candidate")}</th>
@@ -209,7 +209,7 @@ export function Models() {
                   <td className="num mono is-good">+{fmt(l1.gate.both_delta, 4)}</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
             <SourceChip path={l1.gate.source} field="without_new / msa / esm / combo" />
           </div>
 

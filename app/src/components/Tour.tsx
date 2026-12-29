@@ -22,8 +22,9 @@ function queryTourAnchor(sel: string): Element | null {
 
 function revealTarget(el: Element, cardH: number, mobile: boolean) {
   const scroller = el.closest(".desk__scroll") as HTMLElement | null;
-  if (!scroller) {
-    el.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "auto" });
+  if (!scroller || getComputedStyle(scroller).overflowY === "visible") {
+    const top = el.getBoundingClientRect().top - navHeight() - 96;
+    if (Math.abs(top) > 1) window.scrollBy({ top, behavior: "instant" });
     return;
   }
   const s = scroller.getBoundingClientRect();
@@ -131,6 +132,7 @@ export function Tour({
     };
     scroller?.addEventListener("scroll", onScrollOrResize, { passive: true });
     window.addEventListener("resize", onScrollOrResize);
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
     const stage = document.querySelector(".desk__stage");
     const mo = new MutationObserver(() => apply());
     if (stage) mo.observe(stage, { childList: true });
@@ -140,6 +142,7 @@ export function Tour({
       window.cancelAnimationFrame(frame);
       scroller?.removeEventListener("scroll", onScrollOrResize);
       window.removeEventListener("resize", onScrollOrResize);
+      window.removeEventListener("scroll", onScrollOrResize);
       document.querySelectorAll(".is-tour-target").forEach((el) => el.classList.remove("is-tour-target"));
     };
   }, [current]);

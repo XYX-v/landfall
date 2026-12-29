@@ -351,6 +351,8 @@ function PanelCatalog() {
   const file = useJson<PanelFile>("reference/results/panel_l2_evo_precompute.json");
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<"all" | "demo" | "ok" | "missing">("all");
+  const [showAll, setShowAll] = useState(false);
+  const PAGE = 40;
 
   useEffect(() => {
     if (parseHash().params.get("view") !== "panel") return;
@@ -413,7 +415,7 @@ function PanelCatalog() {
             </tr>
           </thead>
           <tbody>
-            {rows.map((g) => {
+            {(showAll ? rows : rows.slice(0, PAGE)).map((g) => {
               const canOpen = g.demo || demoSet.has(g.symbol);
               return (
                 <tr key={g.symbol} className={g.status !== "ok" ? "is-missing-row" : undefined}>
@@ -441,6 +443,13 @@ function PanelCatalog() {
           </tbody>
         </table>
       </div>
+      {rows.length > PAGE && (
+        <button type="button" className="btn btn--ghost panel-more" onClick={() => setShowAll((v) => !v)}>
+          {showAll
+            ? t("data.panelLess")
+            : t("data.panelMore", { shown: String(PAGE), total: String(rows.length) })}
+        </button>
+      )}
       <SourceChip path="results/panel_l2_evo_precompute.json" field="genes[]" />
     </div>
   );

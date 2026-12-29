@@ -56,7 +56,7 @@ describe("placeTourCard", () => {
 
 describe("tourSteps", () => {
   test("follows on-page order: five-way before coordinates", () => {
-    const steps = tourSteps((k) => k);
+    const steps = tourSteps((k) => k, "full");
     expect(steps.map((s) => s.key)).toEqual([
       "chrome",
       "five",
@@ -74,5 +74,9 @@ describe("tourSteps", () => {
       "evidence",
       "models",
     ]);
+  });
+
+  test("the overlay walks six steps, in page order", () => {
+    expect(tourSteps((k) => k).map((x) => x.key)).toEqual(["five", "coord", "axis", "viewer", "pockets", "models"]);
   });
 });

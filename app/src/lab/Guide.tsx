@@ -6,7 +6,7 @@ import { LabStrip } from "../components/LabStrip";
 
 export function Guide() {
   const { t } = useApp();
-  const steps = tourSteps(t);
+  const steps = tourSteps(t, "full");
   return (
     <div className="container page guide-page">
       <header className="guide-hero">

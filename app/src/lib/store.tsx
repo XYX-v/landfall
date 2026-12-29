@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { loadJson } from "./data";
 import { translate, type Lang } from "./i18n";
 import { parseHash, patchParams } from "./url";
+import type { LookupFile } from "./lookup";
 import type { DemoIndex, Meta, QueryRecord } from "./types";
 
 type Theme = "dark" | "light";
@@ -24,6 +25,8 @@ type AppState = {
   t: (key: string, vars?: Record<string, string | number>) => string;
   index: DemoIndex | null;
   queries: QueryRecord[];
+  lookup: LookupFile | null;
+  fullSet: Set<string>;
   meta: Meta | null;
   dataError: Error | null;
   paletteOpen: boolean;
@@ -60,6 +63,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(initialTheme);
   const [index, setIndex] = useState<DemoIndex | null>(null);
   const [queries, setQueries] = useState<QueryRecord[]>([]);
+  const [lookup, setLookup] = useState<LookupFile | null>(null);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [dataError, setDataError] = useState<Error | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -87,6 +91,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       .catch((e) => alive && setDataError(e));
     loadJson<{ queries: QueryRecord[] }>("demo-data/queries.json")
       .then((v) => alive && setQueries(v.queries))
+      .catch((e) => alive && setDataError(e));
+    loadJson<LookupFile>("demo-data/lookup.json")
+      .then((v) => alive && setLookup(v))
       .catch((e) => alive && setDataError(e));
     return () => {
       alive = false;
@@ -147,6 +154,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [lang],
   );
 
+  /** "GENE MUT" keys that have a full demo record, used to rank suggestions. */
+  const fullSet = useMemo(() => {
+    const out = new Set<string>();
+    for (const q of queries) {
+      const c = q.consequences.find((x) => x.is_mane) ?? q.consequences[0];
+      if (c?.aa_ref && c.protein_pos && c.aa_alt) out.add(`${q.gene} ${c.aa_ref}${c.protein_pos}${c.aa_alt}`);
+    }
+    return out;
+  }, [queries]);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -186,6 +203,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       t,
       index,
       queries,
+      lookup,
+      fullSet,
       meta,
       dataError,
       paletteOpen,
@@ -199,7 +218,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       install,
       installed,
     }),
-    [lang, theme, setLang, setTheme, toggleLang, toggleTheme, t, index, queries, meta, dataError, paletteOpen, source, openSource, closeSource, toast, showToast, installEvent, install, installed],
+    [lang, theme, setLang, setTheme, toggleLang, toggleTheme, t, index, queries, lookup, fullSet, meta, dataError, paletteOpen, source, openSource, closeSource, toast, showToast, installEvent, install, installed],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

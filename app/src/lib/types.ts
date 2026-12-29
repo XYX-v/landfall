@@ -137,7 +137,7 @@ export type GeneBundle = {
   gene: { id: string; chrom: string; start: number; end: number; strand: number };
   uniprot: { accession: string; id?: string; length?: number; features: Array<{ type: string; begin: number; end: number; description?: string | null }> };
   transcripts: Transcript[];
-  clinvar: { n_records_in_geneinfo: number; n_snv_mapped_to_active_isoform: number; lollipops: Array<{ protein_pos: number; clnsig?: string | null; stars?: number | null }> };
+  clinvar: { n_records_in_geneinfo: number; n_snv_mapped_to_active_isoform: number; lollipops: Array<{ protein_pos: number; clnsig?: string | null; stars?: number | null }>; sites?: Record<string, { clinvar_id?: string; clnsig?: string | null; stars?: number | null; pos: number; ref: string; alt: string }> };
   gnomad?: {
     dataset?: string;
     vcf?: string;

@@ -20,7 +20,7 @@ import {
   type LabRow,
 } from "../lib/batch";
 import { download } from "../lib/export";
-import { fmtAf } from "../lib/format";
+import { clnsig, fmtAf } from "../lib/format";
 import { Badge, SourceChip, cx } from "../components/ui";
 import { LabStrip } from "../components/LabStrip";
 import { ScoreStrip } from "../instrument/ScoreStrip";
@@ -34,8 +34,24 @@ function statusTone(status: AnnStatus): "good" | "amber" | "line" | "bad" {
   return "line";
 }
 
+/** Exports keep the English reason; the page shows it in the reader's language. */
+function reasonText(reason: string | null, lang: "zh" | "en"): string | null {
+  if (!reason || lang === "en") return reason;
+  let m = reason.match(/^missing (.+)$/);
+  if (m) return `缺 ${m[1].toUpperCase().replaceAll(", ", "、")}`;
+  m = reason.match(/^(\S+) has (\w) at position (\d+)/);
+  if (m) return `${m[1]} 第 ${m[3]} 位是 ${m[2]}，检查原氨基酸或转录本编号`;
+  m = reason.match(/^position (\d+) is outside (\S+) \((\d+) aa\)/);
+  if (m) return `${m[2]} 只有 ${m[3]} 个氨基酸`;
+  if (reason.startsWith("gene is not among")) return "不在本站的 18 个基因里";
+  if (reason.startsWith("no amino-acid change")) return "氨基酸没有变化";
+  if (reason.startsWith("not a missense")) return "不是错义替换";
+  if (reason.startsWith("write it as gene")) return "请写成基因加替换，如 BRAF V600K";
+  return reason;
+}
+
 export function LabPage() {
-  const { t, queries, index, showToast } = useApp();
+  const { t, lang, queries, index, lookup, showToast } = useApp();
   const [text, setText] = useState("");
   const [live, setLive] = useState<"off" | "on" | "probing">("off");
   const [busy, setBusy] = useState(false);
@@ -117,7 +133,7 @@ export function LabPage() {
         showToast(t("lab.apiFail"));
         if (scope === "panel") return;
       }
-      const staticPayload = await annotateStatic(items, queries);
+      const staticPayload = await annotateStatic(items, queries, lookup);
       setPayload(staticPayload);
       setMode("static");
       requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
@@ -369,7 +385,7 @@ export function LabPage() {
                           >
                             <span className="lab-expand-cue">{open ? t("lab.collapse") : t("lab.expand")}</span>
                             <span className="mono">{row.query}</span>
-                            {row.reason && <span className="lab-reason">{row.reason}</span>}
+                            {row.reason && <span className="lab-reason">{reasonText(row.reason, lang)}</span>}
                           </button>
                         </td>
                         <td className="mono">{row.gene || "—"}</td>
@@ -381,11 +397,11 @@ export function LabPage() {
                         <td className="num mono" title={row.l1_reason ?? undefined}>{scoreText(row.scores.l1)}</td>
                         <td className="num mono" title={row.scores.am.reason ?? undefined}>{scoreText(row.scores.am)}</td>
                         <td className="num mono" title={row.l2_reason ?? undefined}>{scoreText(row.scores.l2)}</td>
-                        <td>{row.clinvar_summary || "—"}</td>
+                        <td>{row.clinvar_summary ? clnsig(row.clinvar_summary, lang) : "—"}</td>
                         <td className="mono">{fmtAf(row.gnomad_af)}</td>
                         <td>{row.structure_summary || "—"}</td>
                         <td>
-                          {row.detail_href && row.catalog_hit ? (
+                          {row.detail_href ? (
                             <a className="link-arrow" href={row.detail_href}>{t("action.open")}</a>
                           ) : (
                             <span className="muted" title={t("lab.noPage")}>—</span>
@@ -411,13 +427,13 @@ export function LabPage() {
                               <li>{layerLine("L2", row.scores.l2)} · {t("lab.layer.l2")}</li>
                               <li>L3 · {row.scores.l3.reason || t("lab.layer.l3")}</li>
                             </ul>
-                            {!(row.detail_href && row.catalog_hit) && <p className="muted">{t("lab.noPage")}</p>}
+                            {!row.detail_href && <p className="muted">{t("lab.noPage")}</p>}
                             <div className="source-foot">
-                              {row.gene && row.catalog_hit && (
+                              {row.gene && row.detail_href && (
                                 <SourceChip path={`demo-data/scores/l1_${row.gene}.json`} field="p_gbdt" />
                               )}
                               {row.catalog_hit && <SourceChip path="demo-data/catalog.json" field="alphamissense_at_site" />}
-                              {row.gene && row.catalog_hit && (
+                              {row.gene && row.detail_href && (
                                 <SourceChip path={`demo-data/genes/${row.gene}.json`} field="structure / clinvar" />
                               )}
                               {row.model_domain === "panel" && (
