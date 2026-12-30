@@ -12,6 +12,9 @@ cd landfall
 
 # Python package, lookup and batch annotation on the 18 genes
 pip install -e ".[api,dev]"
+
+# Python tests also need PyTorch; lookup and annotation do not
+pip install torch
 python -m pytest -q
 python -m landfall lookup "BRAF V600E"
 python -m landfall annotate docs\batch-example.csv --format csv --out lab-demo.csv

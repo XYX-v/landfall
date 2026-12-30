@@ -85,7 +85,11 @@ A clone is enough to run the tests, the CLI on the 18 genes, and the site. Raw d
 
 ## Tests
 
+Some Python tests need PyTorch. Lookup, batch annotation and the site do not.
+
 ```powershell
+pip install -e ".[api,dev]"
+pip install torch
 python -m pytest -q
 cd app; npm test
 cd app; npm run build

@@ -17,6 +17,8 @@ The public site is `app/`. Do not extend `web/` or `site/`. Do not copy UI from 
 ## Checks before a pull request
 
 ```powershell
+pip install -e ".[api,dev]"
+pip install torch
 python -m pytest -q
 cd app; npm test
 cd app; npm run build
