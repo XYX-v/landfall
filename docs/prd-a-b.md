@@ -2,7 +2,7 @@
 
 Research and teaching only. Not for clinical decisions. Version target: **v1.1.0** (frozen snapshot was v1.0.2).
 
-This is the product PRD. The stepwise history lives in `docs/plan-a-b.md`.
+This is the product PRD.
 
 ## Product
 
@@ -42,7 +42,3 @@ Audit and Graph **read existing files**. They are not a new evaluation, not a le
 - L3 product: volume rule `l3-small-0.1`; learned models lose on new targets
 - Panel: L1 227/250, L2 105/260
 - BRAF V600E: L1 0.992, AM 0.993, L2 0.597, ligand 8.48 Å
-
-## User-owned (not this repo)
-
-Paper, 3-minute recording, course email name/id.

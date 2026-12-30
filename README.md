@@ -38,7 +38,7 @@ Numbers copied from `results/`, not rounded into a new claim.
 | Layer | Job | Product | Frozen test | Limit |
 |---|---|---|---|---|
 | L1 | missense pathogenicity | `l1-evo-0.1` | AUROC **0.9517** / AUPRC **0.9726** | below AlphaMissense 0.961 / 0.979 |
-| L2 | ligand-contact residues | `l2-evo-0.3` | AUPRC **0.4484** / AUROC **0.8448** | centre hit **0/32** — ranks residues, not pocket coordinates |
+| L2 | ligand-contact residues | `l2-evo-0.3` | AUPRC **0.4484** / AUROC **0.8448** | ranks residues, not pocket coordinates (centre hit **0/32** was measured on the earlier `l2-small-0.4`) |
 | L3 | ≥10× potency drop | volume rule `l3-small-0.1` | AUPRC **0.342** | learned models lose on new targets; 40.7% label mix |
 
 Sources: `results/l1_evo_test.json`, `results/l2_v5_test.json`, `results/models/l3/metrics.json`, `results/l2_pocket_summary.json`, `results/l3_v2_diagnosis.json`. Official `results/models/l1/` and `results/models/l2/` were not overwritten.
@@ -105,10 +105,9 @@ cd app; npm run build
 | `docs/maf-example.maf` | MAF missense + unsupported rows |
 | `docs/usage.md` | How to read a variant page |
 | `docs/demo-script.md` | 3-minute recording voice-over |
-| `docs/release.md` | Pages, tag, course email |
+| `docs/release.md` | Pages, tag, local setup |
 | `docs/evaluation.md` | Metrics and honesty limits |
-| `docs/paper-notes.md` | Map from thesis sections to `results/` (paper not in this repo) |
-
+| `docs/architecture.md` | How the pipeline, data files and site fit together |
 
 ## Layout
 

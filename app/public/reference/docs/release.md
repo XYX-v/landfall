@@ -26,16 +26,6 @@ git push origin v1.2.0
 gh release create v1.2.0 --title "Landfall 1.2.0" --notes-file docs/release-notes-v1.2.0.md
 ```
 
-## Course email
-
-- To: huanhu@fzu.edu.cn
-- Subject: `学号_姓名_课程名称` (fill your own)
-- Body: repository + Pages. Do not attach the code archive.
-- Attach: the paper (when it exists).
-- Confirm on QQ.
-
-Template (`docs/email-draft.txt`): fill 学号 / 姓名 / 课程名称, then send.
-
 ## Local productization
 
 ```powershell

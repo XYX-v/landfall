@@ -4,7 +4,7 @@ Record the site, not the IDE. Speak the honesty lines. Research and teaching onl
 
 Start the production build or Pages: https://xyx-v.github.io/landfall/
 
-A voiced 3-minute screen recording is not in this repo (course artefact you record locally). Speak the lines below. Do not invent classmate times.
+Follow the steps below.
 
 | Time | Hash | Say |
 |---|---|---|
@@ -17,7 +17,7 @@ A voiced 3-minute screen recording is not in this repo (course artefact you reco
 | 2:10 | `#/v/EGFR/T790M` | “T790M AlphaMissense is missing. The page keeps it missing.” |
 | 2:18 | `#/v/TP53/R175G` | “No full record for this one. L1, L2 and the ClinVar rows at residue 175 are read from the gene file; AlphaMissense is not stored, so it stays a dash.” |
 | 2:25 | `#/compare?left=BRAF:V600E&right=EGFR:T790M` | “Two mutations side by side: scores, pocket, compounds.” |
-| 2:40 | `#/models` | “L1 still below AlphaMissense. L2 pocket-centre hit 0/32. L3 learned models lose on new targets, so the product keeps the volume rule.” |
+| 2:40 | `#/models` | “L1 still below AlphaMissense. L2 ranks residues only; the 0/32 pocket-centre hit is from the earlier l2-small-0.4. L3 learned models lose on new targets, so the product keeps the volume rule.” |
 | 2:55 | export HTML | “Session walks out as HTML, JSON, CSV, and reproduce.sh with the source files attached.” |
 
 Do not claim clinical use. Do not round model numbers into a new claim.

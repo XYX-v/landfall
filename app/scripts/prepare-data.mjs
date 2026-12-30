@@ -106,7 +106,6 @@ const docFiles = [
   "l3-stop.md",
   "architecture.md",
   "usage.md",
-  "paper-notes.md",
   "coordinates.md",
   "data-dictionary.md",
   "demo-script.md",
